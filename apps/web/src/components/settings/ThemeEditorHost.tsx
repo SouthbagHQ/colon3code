@@ -1,6 +1,8 @@
+import { msg } from "gt-react";
 import { lazy, Suspense, useSyncExternalStore } from "react";
 
 import { useTheme } from "../../hooks/useTheme";
+import { m } from "../../i18n/messages";
 import {
   getThemeDefinition,
   subscribeToCustomThemes,
@@ -38,8 +40,8 @@ export function ThemeEditorHost() {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: "aw, couldn't save your theme 3:",
-            description: "browser storage is unavailable, so the change didn't stick.",
+            title: m(msg("aw, couldn't save your theme 3:")),
+            description: m(msg("browser storage is unavailable, so the change didn't stick.")),
           }),
         );
         return false;
@@ -60,8 +62,8 @@ export function ThemeEditorHost() {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: "aw, couldn't save your theme 3:",
-          description: "browser storage is unavailable, so the change didn't stick.",
+          title: m(msg("aw, couldn't save your theme 3:")),
+          description: m(msg("browser storage is unavailable, so the change didn't stick.")),
         }),
       );
       return false;

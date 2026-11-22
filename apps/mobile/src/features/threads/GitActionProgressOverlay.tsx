@@ -1,3 +1,4 @@
+import { useGT } from "gt-react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import Animated, { FadeIn, FadeOut, ReduceMotion } from "react-native-reanimated";
 import { Toast } from "../../components/ui/Toast";
@@ -10,6 +11,7 @@ export function GitActionProgressOverlay(props: {
   readonly onDismiss: () => void;
   readonly onOpenPullRequest?: (url: string) => Promise<boolean>;
 }) {
+  const gt = useGT();
   const { progress, onDismiss } = props;
   const openPullRequest = props.onOpenPullRequest;
   const top = useBarInset() + 8;
@@ -37,7 +39,7 @@ export function GitActionProgressOverlay(props: {
     >
       <Toast
         singleLine
-        message={progress.label ?? "source control"}
+        message={progress.label ?? gt("source control")}
         description={progress.description ?? undefined}
         tone={
           progress.phase === "error"
@@ -47,7 +49,14 @@ export function GitActionProgressOverlay(props: {
               : "default"
         }
         busy={progress.phase === "running"}
-        action={progress.prUrl ? { label: "view", onPress: handlePress } : undefined}
+        action={
+          progress.prUrl
+            ? {
+                label: gt("view", { $context: "verb, opens the pull request" }),
+                onPress: handlePress,
+              }
+            : undefined
+        }
       />
     </Animated.View>
   );

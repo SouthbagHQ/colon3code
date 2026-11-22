@@ -1,9 +1,11 @@
 import type { EnvironmentId } from "@t3tools/contracts";
+import { msg } from "gt-react";
 
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
 } from "../../sidebarProjectGrouping";
+import { m, type MessageResolver } from "../../i18n/messages";
 import type { EnvironmentPresentation } from "../../state/environments";
 
 export interface SettingsScopeSearch {
@@ -59,6 +61,7 @@ export function resolveSettingsScope(
   search: SettingsScopeSearch,
   groups: readonly SidebarProjectSnapshot[],
   environments: readonly Pick<EnvironmentPresentation, "environmentId" | "label">[],
+  resolve: MessageResolver = m,
 ): ResolvedSettingsScope {
   const unavailable = (
     reason: Extract<ResolvedSettingsScope, { kind: "unavailable" }>["reason"],
@@ -66,24 +69,34 @@ export function resolveSettingsScope(
   ): ResolvedSettingsScope => ({
     kind: "unavailable",
     reason,
-    label: "unavailable selection",
+    label: resolve(msg("unavailable selection")),
     message,
     members: [],
     environmentIds: [],
   });
 
   if (search.checkout && !search.project) {
-    return unavailable("project-required", "pick a project first, then one of its checkouts ;3");
+    return unavailable(
+      "project-required",
+      resolve(msg("pick a project first, then one of its checkouts ;3")),
+    );
   }
 
   const environment = environments.find((candidate) => candidate.environmentId === search.machine);
   if (search.machine && !environment) {
-    return unavailable("environment-missing", "aw, this environment isn't around anymore 3:");
+    return unavailable(
+      "environment-missing",
+      resolve(msg("aw, this environment isn't around anymore 3:")),
+    );
   }
 
   if (search.project) {
     const group = groups.find((candidate) => candidate.projectKey === search.project);
-    if (!group) return unavailable("project-missing", "aw, this project isn't around anymore 3:");
+    if (!group)
+      return unavailable(
+        "project-missing",
+        resolve(msg("aw, this project isn't around anymore 3:")),
+      );
     const members = group.memberProjects.filter(
       (member) =>
         (search.machine === undefined || member.environmentId === search.machine) &&
@@ -93,8 +106,10 @@ export function resolveSettingsScope(
       return unavailable(
         "checkout-missing",
         search.checkout
-          ? "aw, this checkout isn't in the selected project and environment anymore 3:"
-          : "this project has no checkout on this environment yet ;3",
+          ? resolve(
+              msg("aw, this checkout isn't in the selected project and environment anymore 3:"),
+            )
+          : resolve(msg("this project has no checkout on this environment yet ;3")),
       );
     }
     if (search.checkout) {
@@ -105,7 +120,7 @@ export function resolveSettingsScope(
       if (!checkoutEnvironment) {
         return unavailable(
           "environment-missing",
-          "aw, this checkout's environment isn't around anymore 3:",
+          resolve(msg("aw, this checkout's environment isn't around anymore 3:")),
         );
       }
       const sharesEnvironment = group.memberProjects.some(
@@ -127,7 +142,7 @@ export function resolveSettingsScope(
       kind: "project",
       group,
       environmentId: environment?.environmentId ?? null,
-      label: `${group.displayName} / ${environment?.label ?? "all checkouts"}`,
+      label: `${group.displayName} / ${environment?.label ?? resolve(msg("all checkouts"))}`,
       members,
       environmentIds: [...new Set(members.map((member) => member.environmentId))],
     };
@@ -143,7 +158,7 @@ export function resolveSettingsScope(
   }
   return {
     kind: "all",
-    label: "all environments",
+    label: resolve(msg("all environments")),
     members: [],
     environmentIds: environments.map((candidate) => candidate.environmentId),
   };

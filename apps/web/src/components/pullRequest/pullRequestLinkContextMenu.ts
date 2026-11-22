@@ -4,21 +4,29 @@ import {
   UNKNOWN_SOURCE_CONTROL_CLIENT,
 } from "@t3tools/client-runtime/source-control-clients";
 
+import { msg } from "gt-react";
+
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
+import { m, type MessageResolver } from "~/i18n/messages";
 import { readLocalApi } from "~/localApi";
 
 import { toastManager } from "../ui/toast";
 
 export type PullRequestLinkContextMenuAction = "copy-link" | "open-external";
 
-export const openOnHostLabel = (host: SourceControlDefinition): string =>
-  host === UNKNOWN_SOURCE_CONTROL_CLIENT ? "open on host" : `open on ${host.label}`;
+export const openOnHostLabel = (
+  host: SourceControlDefinition,
+  resolve: MessageResolver = m,
+): string =>
+  host === UNKNOWN_SOURCE_CONTROL_CLIENT
+    ? resolve(msg("open on host"))
+    : resolve(msg("open on {host}", { host: host.label }));
 
 function pullRequestLinkContextMenuItems(
   openLabel: string,
 ): readonly ContextMenuItem<PullRequestLinkContextMenuAction>[] {
   return [
-    { id: "copy-link", label: "copy link", icon: "copy" },
+    { id: "copy-link", label: m(msg("copy link")), icon: "copy" },
     { id: "open-external", label: openLabel },
   ];
 }
@@ -41,15 +49,20 @@ export async function showPullRequestLinkContextMenu({
     return;
   }
   try {
-    if (action === "copy-link") await writeTextToClipboard(url, "link");
+    if (action === "copy-link")
+      await writeTextToClipboard(url, {
+        target: "link",
+        unavailableMessage: msg("Clipboard API is unavailable while copying link."),
+        failureMessage: msg("Failed to copy link to the clipboard."),
+      });
     else if (action === "open-external") await api.shell.openExternal(url);
   } catch {
     toastManager.add({
       type: "error",
       title:
         action === "copy-link"
-          ? "oops, couldn't copy the link 3:"
-          : "oops, couldn't open the link 3:",
+          ? m(msg("oops, couldn't copy the link 3:"))
+          : m(msg("oops, couldn't open the link 3:")),
     });
   }
 }

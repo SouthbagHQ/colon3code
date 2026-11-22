@@ -7,6 +7,7 @@ export function authClientMetadata(appVersion?: string): AuthClientPresentationM
   const deviceModel = Device.modelName?.trim();
 
   return {
+    // oxlint-disable-next-line colon3code/no-untranslated-copy -- product name
     label: ":3 Code Mobile",
     deviceType:
       Device.deviceType === Device.DeviceType.TABLET

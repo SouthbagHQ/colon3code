@@ -1,4 +1,5 @@
 import type { EnvironmentId } from "@t3tools/contracts";
+import { useGT } from "gt-react-native";
 import { View } from "react-native";
 
 import { EmptyState } from "../../components/ui/EmptyState";
@@ -39,13 +40,14 @@ export function AttachmentDocumentBody(props: {
   readonly onOpenNative: () => void;
 }) {
   const { document } = props;
+  const gt = useGT();
   if (document.error) {
     return (
       <View className="flex-1 items-center justify-center bg-sheet px-6">
         <EmptyState
-          title="file unavailable 3:"
+          title={gt("file unavailable 3:")}
           detail={document.error}
-          actionLabel="try again"
+          actionLabel={gt("try again")}
           onAction={document.retry}
           face="sad"
         />
@@ -53,19 +55,19 @@ export function AttachmentDocumentBody(props: {
     );
   }
   if (props.nativeViewer !== null && props.nativeViewer !== "unavailable") {
-    return <FilePreviewLoading message="opening in file viewer…" />;
+    return <FilePreviewLoading message={gt("opening in file viewer…")} />;
   }
   // ZIP text entries are read into memory and have no file URI.
   if (document.needsText ? !document.content : !document.uri) {
-    return <FilePreviewLoading message="loading file…" />;
+    return <FilePreviewLoading message={gt("loading file…")} />;
   }
   if (document.needsText && document.content) {
     const { content, table } = document;
     return (
       <View className="flex-1 bg-sheet">
         {content.truncated ? (
-          <FilePreviewNotice title="partial file">
-            Preview limited to the first 1 MB. Save or share the file to read it in full.
+          <FilePreviewNotice title={gt("partial file")}>
+            {gt("Preview limited to the first 1 MB. Save or share the file to read it in full.")}
           </FilePreviewNotice>
         ) : null}
         {table && document.activeMode === "table" ? (
@@ -99,12 +101,12 @@ export function AttachmentDocumentBody(props: {
   return (
     <View className="flex-1 items-center justify-center bg-sheet px-6">
       <EmptyState
-        title="no preview for this file :3"
+        title={gt("no preview for this file :3")}
         detail={
           props.nativeError ??
-          "No app on this device can show this format. Save or share it to open it elsewhere."
+          gt("No app on this device can show this format. Save or share it to open it elsewhere.")
         }
-        actionLabel="try again"
+        actionLabel={gt("try again")}
         onAction={props.onOpenNative}
       />
     </View>

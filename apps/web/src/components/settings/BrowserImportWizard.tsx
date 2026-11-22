@@ -1,9 +1,11 @@
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import type { BrowserImportSource } from "@t3tools/contracts";
-import { BROWSER_IMPORT_FAILURE_COPY } from "@t3tools/contracts";
+import { browserImportFailureMessage } from "@t3tools/client-runtime/contract-labels";
+import type { BROWSER_IMPORT_FAILURE_COPY, BrowserImportSource } from "@t3tools/contracts";
 import { ArrowDownIcon, ArrowRightIcon, CheckIcon, HardDriveIcon } from "~/icons";
 import { useRef, useState } from "react";
+import { msg, T, useGT, useMessages, Var } from "gt-react";
+import type { MessageResolver } from "~/i18n/messages";
 
 import { cn, randomUUID } from "~/lib/utils";
 
@@ -66,6 +68,7 @@ export function BrowserImportWizard({
   onCheckFullDiskAccess,
   onClose,
 }: BrowserImportWizardProps) {
+  const gt = useGT();
   const [source, setSource] = useState(initialSource);
   const [step, setStep] = useState<WizardStep>(() => initialWizardStep(initialSource));
   const [sourceProfileDirectory, setSourceProfileDirectory] = useState(
@@ -84,7 +87,7 @@ export function BrowserImportWizard({
     const chosen = resolveWizardTarget(target, newProfileId.current, targetProfiles);
     if (chosen === undefined) {
       setTargetError(
-        "hmm, that profile isn't around anymore. pick where these cookies should go 3:",
+        gt("hmm, that profile isn't around anymore. pick where these cookies should go 3:"),
       );
       setStep({ step: "configure" });
       return;
@@ -195,30 +198,39 @@ function QuitStep({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>quit {source.name} to import</DialogTitle>
+        <DialogTitle>
+          <T>
+            quit <Var>{source.name}</Var> to import
+          </T>
+        </DialogTitle>
         <DialogDescription>
-          {source.name} is open, so its cookies can&rsquo;t be read just yet. quit it, then we can
-          continue :3
+          <T>
+            <Var>{source.name}</Var> is open, so its cookies can&rsquo;t be read just yet. quit it,
+            then we can continue :3
+          </T>
         </DialogDescription>
       </DialogHeader>
       <DialogFooter>
         <Button variant="outline" onClick={onCancel}>
-          cancel
+          <T>cancel</T>
         </Button>
-        <DialogAction onClick={onRechecked}>I&rsquo;ve quit it</DialogAction>
+        <DialogAction onClick={onRechecked}>
+          <T>I&rsquo;ve quit it</T>
+        </DialogAction>
       </DialogFooter>
     </>
   );
 }
 
-function cookieCountLabel(count: number | undefined): string | undefined {
+function cookieCountLabel(count: number | undefined, resolve: MessageResolver): string | undefined {
   if (count === undefined) return undefined;
-  if (count === 0) return "no cookies";
-  return `${count.toLocaleString()} ${count === 1 ? "cookie" : "cookies"}`;
-}
-
-function cookieResultCount(count: number): string {
-  return `${count.toLocaleString()} ${count === 1 ? "cookie" : "cookies"}`;
+  if (count === 0) return resolve(msg("no cookies"));
+  return resolve(
+    msg("{count, plural, one {{formatted} cookie} other {{formatted} cookies}}", {
+      count,
+      formatted: count.toLocaleString(),
+    }),
+  );
 }
 
 type ConfigureStepProps = {
@@ -250,6 +262,7 @@ function FullDiskAccessStep({
   readonly onGranted: () => void;
   readonly stillRequired: boolean;
 }) {
+  const gt = useGT();
   const [opening, setOpening] = useState(false);
   const [openingError, setOpeningError] = useState<string | null>(null);
   const permission = usePermissionStatus(async () => ({ fullDiskAccess: await onCheck() }), {
@@ -261,17 +274,23 @@ function FullDiskAccessStep({
     setOpeningError(null);
     void Promise.resolve()
       .then(onOpenSettings)
-      .catch(() => setOpeningError("oops, couldn't open System Settings. try allow again 3:"))
+      .catch(() => setOpeningError(gt("oops, couldn't open System Settings. try allow again 3:")))
       .finally(() => setOpening(false));
   };
   return (
     <>
       <DialogHeader>
-        <DialogTitle>let :3 Code read {source.name}&rsquo;s cookies</DialogTitle>
+        <DialogTitle>
+          <T>
+            let :3 Code read <Var>{source.name}</Var>&rsquo;s cookies
+          </T>
+        </DialogTitle>
         <DialogDescription>
-          to import cookies from {source.name} :3 Code needs Full Disk Access. turn it on in System
-          Settings, then come back to finish the import. you can revoke it again once the import is
-          done
+          <T>
+            to import cookies from <Var>{source.name}</Var> :3 Code needs Full Disk Access. turn it
+            on in System Settings, then come back to finish the import. you can revoke it again once
+            the import is done
+          </T>
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
@@ -286,8 +305,10 @@ function FullDiskAccessStep({
                   aria-hidden="true"
                 />
               ),
-              title: "full disk access",
-              description: `read ${source.name}'s cookies for this import.`,
+              title: gt("full disk access"),
+              description: gt("Read {browser}''s cookies for this import.", {
+                browser: source.name,
+              }),
               granted: permission.status.fullDiskAccess,
               onAllow: () => void allow(),
             },
@@ -301,21 +322,25 @@ function FullDiskAccessStep({
         {!permission.isReady(["fullDiskAccess"]) ? (
           <p className="mt-3 text-xs text-muted-foreground">
             {stillRequired
-              ? "access is still required. quit and reopen :3 Code if you just allowed it, then retry the import."
-              : "if access doesn't update after you allow it, quit and reopen :3 Code, then retry the import,"}
+              ? gt(
+                  "access is still required. quit and reopen :3 Code if you just allowed it, then retry the import.",
+                )
+              : gt(
+                  "if access doesn't update after you allow it, quit and reopen :3 Code, then retry the import,",
+                )}
           </p>
         ) : null}
       </DialogPanel>
       <DialogFooter>
         <Button variant="outline" onClick={onCancel}>
-          cancel
+          <T>cancel</T>
         </Button>
         <PermissionContinueButton
           ready={permission.isReady(["fullDiskAccess"])}
           busy={opening}
           onClick={onGranted}
         >
-          continue
+          <T>continue</T>
         </PermissionContinueButton>
       </DialogFooter>
     </>
@@ -334,6 +359,8 @@ function ConfigureStep({
   onCancel,
   onImport,
 }: ConfigureStepProps) {
+  const gt = useGT();
+  const m = useMessages();
   const targetMissing =
     target.kind === "existing" &&
     !targetProfiles.some((profile) => profile.id === target.profileId);
@@ -341,30 +368,36 @@ function ConfigureStep({
   const targetFeedback =
     targetError ??
     (targetMissing
-      ? "hmm, that profile isn't around anymore. pick where these cookies should go 3:"
+      ? gt("hmm, that profile isn't around anymore. pick where these cookies should go 3:")
       : targetUncreatable
-        ? "you've hit the profile limit, pick an existing profile to import into ^w^"
+        ? gt("you've hit the profile limit, pick an existing profile to import into ^w^")
         : undefined);
   return (
     <>
       <DialogHeader>
-        <DialogTitle>let's import from {source.name} ^w^</DialogTitle>
+        <DialogTitle>
+          <T>
+            let's import from <Var>{source.name}</Var> ^w^
+          </T>
+        </DialogTitle>
         <DialogDescription>
-          pick which cookies to bring over for {destinationEnvironmentName} :3
+          <T>
+            pick which cookies to bring over for <Var>{destinationEnvironmentName}</Var> :3
+          </T>
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <section className="flex-1 space-y-2">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              from
+              {gt("from", { $context: "source browser profile" })}
             </p>
             {source.profiles.map((profile) => (
               <SelectableTile
                 key={profile.directory}
                 selected={sourceProfileDirectory === profile.directory}
                 title={profile.name}
-                subtitle={cookieCountLabel(profile.cookieCount)}
+                subtitle={cookieCountLabel(profile.cookieCount, m)}
                 onSelect={() => onSourceProfileChange(profile.directory)}
               />
             ))}
@@ -375,13 +408,13 @@ function ConfigureStep({
           </div>
           <section className="flex-1 space-y-2">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              into
+              {gt("into", { $context: "destination profile" })}
             </p>
             {canCreateProfile ? (
               <SelectableTile
                 selected={target.kind === "new"}
-                title="new profile"
-                subtitle="created for these cookies"
+                title={gt("new profile")}
+                subtitle={gt("created for these cookies")}
                 onSelect={() => onTargetChange({ kind: "new" })}
               />
             ) : null}
@@ -390,7 +423,7 @@ function ConfigureStep({
                 key={profile.id}
                 selected={target.kind === "existing" && target.profileId === profile.id}
                 title={profile.name}
-                subtitle="existing profile"
+                subtitle={gt("existing profile")}
                 onSelect={() => onTargetChange({ kind: "existing", profileId: profile.id })}
               />
             ))}
@@ -404,13 +437,13 @@ function ConfigureStep({
       </DialogPanel>
       <DialogFooter>
         <Button variant="outline" onClick={onCancel}>
-          cancel
+          <T>cancel</T>
         </Button>
         <Button
           disabled={sourceProfileDirectory === "" || targetMissing || targetUncreatable}
           onClick={onImport}
         >
-          import
+          {gt("import", { $context: "verb" })}
         </Button>
       </DialogFooter>
     </>
@@ -464,13 +497,19 @@ function ImportingStep() {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>importing cookies, hang tight ^w^</DialogTitle>
-        <DialogDescription>this may take a little moment ^w^</DialogDescription>
+        <DialogTitle>
+          <T>importing cookies, hang tight ^w^</T>
+        </DialogTitle>
+        <DialogDescription>
+          <T>this may take a little moment ^w^</T>
+        </DialogDescription>
       </DialogHeader>
       <DialogPanel>
         <div className="flex items-center gap-3 py-2">
           <Spinner size="md" tone="muted" />
-          <span className="text-sm text-muted-foreground">Importing…</span>
+          <span className="text-sm text-muted-foreground">
+            <T>Importing…</T>
+          </span>
         </div>
       </DialogPanel>
     </>
@@ -484,21 +523,26 @@ function CheckingStep({
   readonly sourceName: string;
   readonly check: "browser" | "fullDiskAccess";
 }) {
+  const gt = useGT();
   return (
     <>
       <DialogHeader>
-        <DialogTitle>checking {sourceName}</DialogTitle>
+        <DialogTitle>
+          <T>
+            checking <Var>{sourceName}</Var>
+          </T>
+        </DialogTitle>
         <DialogDescription>
           {check === "fullDiskAccess"
-            ? "just a sec, checking Full Disk Access ^w^"
-            : "just a sec, checking whether the browser has closed :3"}
+            ? gt("just a sec, checking Full Disk Access ^w^")
+            : gt("just a sec, checking whether the browser has closed :3")}
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
         <div className="flex items-center gap-3 py-2">
           <Spinner size="md" tone="muted" />
           <span className="text-sm text-muted-foreground">
-            {check === "fullDiskAccess" ? "Checking access…" : "Checking…"}
+            {check === "fullDiskAccess" ? gt("Checking access…") : gt("Checking…")}
           </span>
         </div>
       </DialogPanel>
@@ -521,35 +565,54 @@ function DoneStep({
   readonly destinationEnvironmentName: string;
   readonly onClose: () => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
+  const environment = destinationEnvironmentName;
   return (
     <>
       <DialogHeader>
         <DialogTitle>
           {imported > 0
-            ? `imported ${cookieResultCount(imported)}`
+            ? gt(
+                "{count, plural, one {Imported {formatted} cookie} other {Imported {formatted} cookies}}",
+                { count: imported, formatted: imported.toLocaleString() },
+              )
             : skipped > 0
-              ? `skipped ${cookieResultCount(skipped)}`
-              : "aw, no cookies found 3:"}
+              ? gt(
+                  "{count, plural, one {Skipped {formatted} cookie} other {Skipped {formatted} cookies}}",
+                  { count: skipped, formatted: skipped.toLocaleString() },
+                )
+              : gt("aw, no cookies found 3:")}
         </DialogTitle>
         <DialogDescription>
           {imported > 0
-            ? `tucked into ${targetName} for ${destinationEnvironmentName}${skipped > 0 ? `, ${cookieResultCount(skipped)} skipped` : ""} :3`
+            ? skipped > 0
+              ? gt(
+                  "{count, plural, one {tucked into {target} for {environment}, {formatted} cookie skipped :3} other {tucked into {target} for {environment}, {formatted} cookies skipped :3}}",
+                  {
+                    count: skipped,
+                    formatted: skipped.toLocaleString(),
+                    target: targetName,
+                    environment,
+                  },
+                )
+              : gt("tucked into {target} for {environment} :3", { target: targetName, environment })
             : skipped > 0
-              ? `no cookies were imported for ${destinationEnvironmentName} this time ^w^`
-              : `there were no cookies to import for ${destinationEnvironmentName} :3`}
+              ? gt("no cookies were imported for {environment} this time ^w^", { environment })
+              : gt("there were no cookies to import for {environment} :3", { environment })}
         </DialogDescription>
       </DialogHeader>
       {skippedDomains.length > 0 ? (
         <DialogPanel>
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            skipped
+            {gt("skipped", { $context: "heading, cookie domains that were skipped" })}
           </p>
-          <p className="mt-1 text-sm text-foreground">{formatSkippedDomains(skippedDomains)}</p>
+          <p className="mt-1 text-sm text-foreground">{formatSkippedDomains(skippedDomains, m)}</p>
         </DialogPanel>
       ) : null}
       <DialogFooter>
         <DialogClose render={<Button />} onClick={onClose}>
-          done
+          <T>done</T>
         </DialogClose>
       </DialogFooter>
     </>
@@ -569,17 +632,28 @@ function BlockedStep({
   readonly onClose: () => void;
   readonly onRetry: (() => void) | undefined;
 }) {
+  const messages = useMessages();
   return (
     <>
       <DialogHeader>
-        <DialogTitle>mrrp, couldn&rsquo;t import from {source.name} 3:</DialogTitle>
-        <DialogDescription>{message ?? BROWSER_IMPORT_FAILURE_COPY[reason]}</DialogDescription>
+        <DialogTitle>
+          <T>
+            mrrp, couldn&rsquo;t import from <Var>{source.name}</Var> 3:
+          </T>
+        </DialogTitle>
+        <DialogDescription>
+          {message ?? browserImportFailureMessage(reason, messages)}
+        </DialogDescription>
       </DialogHeader>
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
-          close
+          <T>close</T>
         </Button>
-        {onRetry ? <DialogAction onClick={onRetry}>try again</DialogAction> : null}
+        {onRetry ? (
+          <DialogAction onClick={onRetry}>
+            <T>try again</T>
+          </DialogAction>
+        ) : null}
       </DialogFooter>
     </>
   );

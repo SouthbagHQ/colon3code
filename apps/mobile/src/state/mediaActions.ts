@@ -1,7 +1,10 @@
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import type { MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
+import { msg, useGT } from "gt-react-native";
+import { m } from "../i18n/messages";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
@@ -42,6 +45,7 @@ function canReadHostMedia(environmentId: EnvironmentId | null): boolean {
 
 export function useMediaActions(source: MediaActionsSource | undefined, onOpenFile?: () => void) {
   const navigation = useNavigation();
+  const gt = useGT();
   const hostEnvironmentId =
     source &&
     "resource" in source &&
@@ -75,8 +79,10 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
       .catch((error: unknown) => {
         if (!request.signal.aborted) {
           Dialog.alert(
-            kind === "share" ? "could not share file 3:" : "could not save image 3:",
-            error instanceof Error ? error.message : "try again.",
+            kind === "share"
+              ? m(msg("could not share file 3:"))
+              : m(msg("could not save image 3:")),
+            errorDisplayMessage(error, m) ?? m(msg("try again.")),
           );
         }
       })
@@ -91,7 +97,9 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
   const hostUri = async (source: MediaActionsSource, signal: AbortSignal) => {
     const uri = "uri" in source ? normalizeNativeMarkdownUrl(source.uri) : await refresh();
     if (signal.aborted || !canReadHostMedia(hostEnvironmentId)) return null;
-    if (uri === null) throw new Error("The file could not be loaded. Reconnect and try again.");
+    if (uri === null) {
+      throw new Error(m(msg("The file could not be loaded. Reconnect and try again.")));
+    }
     return uri;
   };
 
@@ -151,7 +159,7 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
             ? [
                 {
                   id: "copy-full-path" as const,
-                  title: "copy full path",
+                  title: gt("copy full path"),
                   run: () => copyTextWithHaptic(formatFilePathForClipboard(reference.path)),
                 },
               ]
@@ -160,7 +168,7 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
             ? [
                 {
                   id: "copy-relative-path" as const,
-                  title: "copy relative path",
+                  title: gt("copy relative path"),
                   run: () =>
                     copyTextWithHaptic(formatFilePathForClipboard(relativePath, reference.path)),
                 },
@@ -170,7 +178,7 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
             ? [
                 {
                   id: "copy-url" as const,
-                  title: "copy URL",
+                  title: gt("copy URL"),
                   run: () => copyTextWithHaptic(reference.url),
                 },
               ]
@@ -179,7 +187,7 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
             ? [
                 {
                   id: "open-file" as const,
-                  title: "open in file viewer",
+                  title: gt("open in file viewer"),
                   disabled: !canReadMedia,
                   run: () => {
                     if (!canReadHostMedia(hostEnvironmentId)) return;
@@ -197,7 +205,7 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
             ? [
                 {
                   id: "save-image" as const,
-                  title: busy === "save-image" ? "saving image…" : "save image",
+                  title: busy === "save-image" ? gt("saving image…") : gt("save image"),
                   run: saveImage,
                   disabled: busy !== null || !canReadMedia,
                 },
@@ -207,10 +215,10 @@ export function useMediaActions(source: MediaActionsSource | undefined, onOpenFi
             id: "save" as const,
             title:
               busy === "share"
-                ? "opening share sheet…"
+                ? gt("opening share sheet…")
                 : canSaveImageToLibrary(source.mimeType)
-                  ? "share"
-                  : "save or share",
+                  ? gt("share", { $context: "verb, opens the system share sheet" })
+                  : gt("save or share"),
             run: share,
             disabled: busy !== null || !canReadMedia,
           },

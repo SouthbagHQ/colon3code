@@ -1,4 +1,5 @@
 import { workspaceAreaProps } from "../lib/workspaceFocus";
+import { T, useGT } from "gt-react";
 import { MessageSquareDashedIcon, PlusIcon } from "~/icons";
 
 import { openCommandPalette } from "../commandPaletteBus";
@@ -17,7 +18,8 @@ const WINK_FACE_CLASS =
   "hidden size-16 text-6xl text-accent/35 sm:size-20 sm:text-7xl group-has-[button:hover]/hero:inline-flex group-has-[button:focus-visible]/hero:inline-flex";
 
 export function NoProjectsHero() {
-  const contentArea = workspaceAreaProps("home", 1, "Home");
+  const gt = useGT();
+  const contentArea = workspaceAreaProps("home", 1, gt("Home"));
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const { scratchEnvironmentId, startScratchThread } = useScratchProject();
   const scratchTargetEnvironmentId = scratchEnvironmentId(primaryEnvironmentId);
@@ -36,15 +38,16 @@ export function NoProjectsHero() {
                 <CatFace expression="happy" className={HAPPY_FACE_CLASS} aria-hidden />
                 <CatFace expression="wink" className={WINK_FACE_CLASS} />
               </EmptyMedia>
-              <EmptyTitle variant="hero"> meow! what should we make today? :3</EmptyTitle>
+              <EmptyTitle variant="hero">
+                <T>meow! what should we make today? :3</T>
+              </EmptyTitle>
               <EmptyDescription variant="hero">
-                {" "}
-                add a project and we'll start your first thread together :3
+                {gt("add a project and we'll start your first thread together :3")}
               </EmptyDescription>
               <div className="mt-6 flex justify-center gap-2">
                 <Button size="sm" onClick={() => openCommandPalette({ open: "add-project" })}>
                   <PlusIcon className="size-4" />
-                  add project
+                  <T>add project</T>
                 </Button>
                 {scratchTargetEnvironmentId === null ? null : (
                   <Button
@@ -53,7 +56,7 @@ export function NoProjectsHero() {
                     onClick={() => void startScratchThread(scratchTargetEnvironmentId)}
                   >
                     <MessageSquareDashedIcon className="size-4" />
-                    start without a project
+                    <T>start without a project</T>
                   </Button>
                 )}
               </div>

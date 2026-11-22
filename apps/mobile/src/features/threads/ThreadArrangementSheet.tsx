@@ -5,6 +5,7 @@ import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { effectiveSnoozed } from "@t3tools/client-runtime/state/thread-settled";
 import { sortInboxThreadsByReturn } from "@t3tools/client-runtime/state/thread-inbox";
+import { msg, T, useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Modal, Pressable, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
@@ -64,6 +65,13 @@ type Drag = {
   destination: Destination | null;
 };
 
+const SECTION_LABELS = {
+  pinned: msg("Pinned", { $context: "thread list section" }),
+  active: msg("Active", { $context: "thread list section" }),
+  snoozed: msg("Snoozed", { $context: "thread list section" }),
+  settled: msg("Settled", { $context: "thread list section" }),
+} as const;
+
 function ArrangementRow(props: {
   height: number;
   offset: number;
@@ -104,6 +112,7 @@ function DragHandle(props: {
   canMoveUp: boolean;
   canMoveDown: boolean;
 }) {
+  const gt = useGT();
   const latest = useRef(props);
   /* oxlint-disable react/refs -- The pan gesture captures its callbacks once per `disabled` change; they read the latest handlers when native gesture events fire. */
   latest.current = props;
@@ -128,13 +137,15 @@ function DragHandle(props: {
         collapsable={false}
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={`reorder ${props.title}`}
-        accessibilityHint="move up and move down reorder within this section. other actions move between sections."
+        accessibilityLabel={gt("reorder {title}", { title: props.title })}
+        accessibilityHint={gt(
+          "move up and move down reorder within this section. other actions move between sections.",
+        )}
         accessibilityState={{ disabled: props.disabled }}
         accessibilityActions={[
           ...props.sectionActions,
-          ...(props.canMoveUp ? [{ name: "decrement", label: "move up" }] : []),
-          ...(props.canMoveDown ? [{ name: "increment", label: "move down" }] : []),
+          ...(props.canMoveUp ? [{ name: "decrement", label: gt("move up") }] : []),
+          ...(props.canMoveDown ? [{ name: "increment", label: gt("move down") }] : []),
         ]}
         onAccessibilityAction={({ nativeEvent }) => {
           if (props.disabled) return;
@@ -164,6 +175,8 @@ function DragHandle(props: {
 }
 
 function ThreadArrangementSheet(props: { onClose: () => void }) {
+  const gt = useGT();
+  const m = useMessages();
   const { appearance } = useAppearancePreferences();
   const { fontScale } = useWindowDimensions();
   const { rowHeight, headerHeight } = deriveThreadArrangementSizing({
@@ -396,12 +409,12 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
             <SafeAreaView style={{ flex: 1 }}>
               <SheetHeader
                 presentation="inline"
-                title="arrange threads"
+                title={gt("arrange threads")}
                 onClose={props.onClose}
-                accessibilityLabel="close arrange threads"
+                accessibilityLabel={gt("close arrange threads")}
               />
               <Text className="px-5 pb-3 text-sm text-foreground-muted">
-                drag to reorder, pin, or settle. changes save when you drop.
+                <T>drag to reorder, pin, or settle. changes save when you drop.</T>
               </Text>
               <View
                 onLayout={(event) => {
@@ -445,7 +458,7 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                           label: string;
                         }>((section) => {
                           if (section === item.section) return [];
-                          const label = threadDragAction(item.section, section);
+                          const label = threadDragAction(item.section, section, m);
                           if (!label) return [];
                           if (section === "settled")
                             return configLoaded ? [{ name: section, label }] : [];
@@ -539,10 +552,15 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                           >
                             <Text className="text-sm text-foreground-muted">
                               {olderSettledShelf.loading
-                                ? "loading…"
+                                ? gt("loading…", { $context: "older threads are loading" })
                                 : olderSettledShelf.failed
-                                  ? "could not load older threads. retry"
-                                  : `show more (${settledCount - visibleSettled.length} settled hidden)`}
+                                  ? gt("could not load older threads. retry")
+                                  : gt(
+                                      "{count, plural, one {Show more ({count} settled hidden)} other {Show more ({count} settled hidden)}}",
+                                      {
+                                        count: settledCount - visibleSettled.length,
+                                      },
+                                    )}
                             </Text>
                           </Pressable>
                         ) : (
@@ -556,11 +574,13 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                             }}
                           >
                             <Text className="text-sm font-t3-semibold text-foreground-muted">
-                              {item.section[0]!.toUpperCase() + item.section.slice(1)} (
-                              {item.section === "settled"
-                                ? settledCount
-                                : sections[item.section].length}
-                              )
+                              {gt("{section} ({count})", {
+                                section: m(SECTION_LABELS[item.section]),
+                                count:
+                                  item.section === "settled"
+                                    ? settledCount
+                                    : sections[item.section].length,
+                              })}
                             </Text>
                           </Pressable>
                         )}
@@ -585,6 +605,7 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                         {threadDragAction(
                           visiblePreview.sourceSection,
                           visiblePreview.destination.section,
+                          m,
                         )}
                       </Text>
                     ) : null}

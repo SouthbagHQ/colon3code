@@ -1,4 +1,5 @@
 import type { EnvironmentMachineKind } from "@t3tools/contracts";
+import { msg } from "gt-react";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type IconProps } from "~/icons";
 import type { FunctionComponent, SVGProps } from "react";
 import { LinuxIcon } from "./Icons";
@@ -49,13 +50,13 @@ const ICON_BY_KIND: Record<EnvironmentMachineKind, FunctionComponent<IconProps>>
 };
 
 export const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string> = {
-  server: "server",
-  cloud: "cloud VM",
-  linux: "Linux/WSL",
-  desktop: "desktop",
-  laptop: "laptop",
-  "mac-mini": "mini PC",
-  "mac-studio": "workstation",
+  server: msg("server"),
+  cloud: msg("cloud VM"),
+  linux: msg("Linux/WSL"),
+  desktop: msg("desktop"),
+  laptop: msg("laptop"),
+  "mac-mini": msg("mini PC"),
+  "mac-studio": msg("workstation"),
 };
 
 export function environmentMachineIcon(kind: EnvironmentMachineKind): FunctionComponent<IconProps> {

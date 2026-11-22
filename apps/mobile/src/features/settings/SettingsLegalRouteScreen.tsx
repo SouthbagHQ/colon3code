@@ -1,6 +1,13 @@
+import { useGT } from "gt-react-native";
 import { SettingsLegalDocumentRouteScreen } from "./components/SettingsLegalDocumentRouteScreen";
 import { LEGAL_URL } from "./lib/legal-document-url";
 
 export function SettingsLegalRouteScreen() {
-  return <SettingsLegalDocumentRouteScreen documentName="legal" documentUrl={LEGAL_URL} />;
+  const gt = useGT();
+  return (
+    <SettingsLegalDocumentRouteScreen
+      documentName={gt("legal", { $context: "legal documents page title" })}
+      documentUrl={LEGAL_URL}
+    />
+  );
 }

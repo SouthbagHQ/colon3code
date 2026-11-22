@@ -1,9 +1,12 @@
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { m } from "~/i18n/messages";
 import {
   isModifierPairShortcut,
   type SnapShotModifier,
   type SnapShotShortcut,
 } from "@t3tools/contracts";
 import { parseKeybindingShortcut } from "@t3tools/shared/keybindings";
+import { useGT } from "gt-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
 import {
@@ -47,6 +50,7 @@ export function useSnapShotShortcutRecorder({
   onStart?: () => void;
   onError: (message: string) => void;
 }) {
+  const gt = useGT();
   const bridge = getDesktopSnapShotBridge();
   const displayShortcut = shortcutLabel ? parseDesktopSnapShotShortcut(shortcutLabel) : shortcut;
   const [recording, setRecording] = useState(false);
@@ -71,7 +75,9 @@ export function useSnapShotShortcutRecorder({
       if (!requests.owns(request)) return;
       requests.clear();
       onError(
-        error instanceof Error ? error.message : "oops, couldn't start recording your shortcut 3:",
+        error instanceof Error
+          ? (thrownErrorMessage(error, m) ?? error.message)
+          : gt("oops, couldn't start recording your shortcut 3:"),
       );
     }
   };
@@ -98,7 +104,7 @@ export function useSnapShotShortcutRecorder({
       const [left, right] = MODIFIER_CODES[modifier];
       if (held.has(left) && held.has(right)) {
         if (!allowModifierPairs) {
-          onError("hmm, add a letter, number, or function key to your shortcut :3");
+          onError(gt("hmm, add a letter, number, or function key to your shortcut :3"));
           return;
         }
         stopRecording();
@@ -129,8 +135,10 @@ export function useSnapShotShortcutRecorder({
         disabled={disabled}
         aria-label={
           displayShortcut
-            ? `record snapshot shortcut, currently ${formatSnapShotShortcutLabel(displayShortcut)}`
-            : "change snapshot shortcut"
+            ? gt("record snapshot shortcut, currently {shortcut}", {
+                shortcut: formatSnapShotShortcutLabel(displayShortcut),
+              })
+            : gt("change snapshot shortcut")
         }
         aria-pressed={recording}
         data-keybinding-capture=""
@@ -140,11 +148,11 @@ export function useSnapShotShortcutRecorder({
         onBlur={stopRecording}
       >
         {recording ? (
-          "press shortcut…"
+          gt("press shortcut…")
         ) : !displayShortcut ? (
-          "change shortcut"
+          gt("change shortcut")
         ) : !allowModifierPairs && isModifierPairShortcut(displayShortcut) ? (
-          "choose shortcut"
+          gt("choose shortcut")
         ) : (
           <SnapShotShortcutKeys shortcut={displayShortcut} />
         )}

@@ -4,6 +4,9 @@ import type { ThreadId } from "@t3tools/contracts";
 import { resolveMarkdownLinkPresentation } from "../../lib/markdownLinks";
 import type { MarkdownFileContextMenu } from "../../native/SelectableMarkdownText.types";
 import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
+import { msg } from "gt-react-native";
+
+import { m, type MessageResolver } from "../../i18n/messages";
 
 import {
   isAbsolutePath,
@@ -67,18 +70,23 @@ export function fileChipShareSource(target: FileChipTarget, threadId: ThreadId) 
     : null;
 }
 
-export function fileChipMenu(target: FileChipTarget): MarkdownFileContextMenu {
+export function fileChipMenu(
+  target: FileChipTarget,
+  resolve: MessageResolver = m,
+): MarkdownFileContextMenu {
   return {
     title: target.fullPath ?? target.relativePath ?? "",
     actions: [
-      ...(target.fullPath ? [{ id: "copy-full-path", title: "copy full path" }] : []),
-      ...(target.relativePath ? [{ id: "copy-relative-path", title: "copy relative path" }] : []),
-      { id: "open-file", title: "open in file viewer" },
+      ...(target.fullPath ? [{ id: "copy-full-path", title: resolve(msg("copy full path")) }] : []),
+      ...(target.relativePath
+        ? [{ id: "copy-relative-path", title: resolve(msg("copy relative path")) }]
+        : []),
+      { id: "open-file", title: resolve(msg("open in file viewer")) },
       ...(fileChipMetadata(target)
         ? [
             {
               id: "save",
-              title: "save or share",
+              title: resolve(msg("save or share")),
             },
           ]
         : []),

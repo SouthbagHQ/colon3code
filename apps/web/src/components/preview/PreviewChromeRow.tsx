@@ -14,6 +14,7 @@ import {
   type RefObject,
   useState,
 } from "react";
+import { T, useGT } from "gt-react";
 
 import { Button } from "~/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
@@ -78,6 +79,7 @@ export function PreviewChromeRow({
   trailingActions,
   leadingActions,
 }: Props) {
+  const gt = useGT();
   const [draft, setDraft] = useState(url);
   const [inputFocused, setInputFocused] = useState(false);
 
@@ -96,7 +98,7 @@ export function PreviewChromeRow({
         className="flex h-10 min-h-10 shrink-0 items-center gap-1 border-b border-border/60 bg-background px-2 in-data-[preview-panel-mode=inline]:mb-3 in-data-[preview-panel-mode=inline]:h-7 in-data-[preview-panel-mode=inline]:min-h-7 in-data-[preview-panel-mode=inline]:border-b-transparent"
         data-surface-subheader
       >
-        <div className="flex items-center gap-0.5" role="group" aria-label="navigation">
+        <div className="flex items-center gap-0.5" role="group" aria-label={gt("navigation")}>
           <Tooltip>
             <TooltipTrigger
               render={
@@ -105,14 +107,16 @@ export function PreviewChromeRow({
                   size="icon-xs"
                   onClick={canGoBack ? onBack : NOOP}
                   disabled={!canGoBack}
-                  aria-label="back"
+                  aria-label={gt("back", { $context: "browser navigation" })}
                   type="button"
                 />
               }
             >
               <ArrowLeftIcon />
             </TooltipTrigger>
-            <TooltipPopup>back</TooltipPopup>
+            <TooltipPopup>
+              <T context="browser navigation">back</T>
+            </TooltipPopup>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger
@@ -122,14 +126,16 @@ export function PreviewChromeRow({
                   size="icon-xs"
                   onClick={canGoForward ? onForward : NOOP}
                   disabled={!canGoForward}
-                  aria-label="forward"
+                  aria-label={gt("forward", { $context: "browser navigation" })}
                   type="button"
                 />
               }
             >
               <ArrowRightIcon />
             </TooltipTrigger>
-            <TooltipPopup>forward</TooltipPopup>
+            <TooltipPopup>
+              <T context="browser navigation">forward</T>
+            </TooltipPopup>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger
@@ -139,14 +145,18 @@ export function PreviewChromeRow({
                   size="icon-xs"
                   onClick={refreshDisabled ? NOOP : loading ? onStopLoading : onRefresh}
                   disabled={refreshDisabled}
-                  aria-label={loading ? "stop" : "refresh"}
+                  aria-label={
+                    loading ? gt("stop", { $context: "stop loading the page" }) : gt("refresh")
+                  }
                   type="button"
                 />
               }
             >
               <RefreshIcon refreshing={loading} />
             </TooltipTrigger>
-            <TooltipPopup>{loading ? "stop" : "refresh"}</TooltipPopup>
+            <TooltipPopup>
+              {loading ? gt("stop", { $context: "stop loading the page" }) : gt("refresh")}
+            </TooltipPopup>
           </Tooltip>
         </div>
 
@@ -181,8 +191,8 @@ export function PreviewChromeRow({
                       inputRef.current?.blur();
                     }
                   }}
-                  placeholder="search or type a URL :3"
-                  aria-label="search or enter URL"
+                  placeholder={gt("search or type a URL :3")}
+                  aria-label={gt("search or type a URL :3")}
                   data-workspace-focus-default
                   spellCheck={false}
                   disabled={inputDisabled}
@@ -203,14 +213,16 @@ export function PreviewChromeRow({
                         variant="ghost"
                         size="icon-xs"
                         onClick={onOpenInBrowser}
-                        aria-label="open in system browser"
+                        aria-label={gt("open in system browser")}
                         type="button"
                       />
                     }
                   >
                     <ExternalLinkIcon />
                   </TooltipTrigger>
-                  <TooltipPopup>Open in system browser</TooltipPopup>
+                  <TooltipPopup>
+                    <T>Open in system browser</T>
+                  </TooltipPopup>
                 </Tooltip>
               </span>
             </InputGroupAddon>
@@ -226,7 +238,7 @@ export function PreviewChromeRow({
                   size="icon-xs"
                   onClick={onPickElement}
                   disabled={pickDisabled}
-                  aria-label={pickActive ? "cancel annotation" : "annotate preview"}
+                  aria-label={pickActive ? gt("cancel annotation") : gt("annotate preview")}
                   aria-pressed={pickActive ? "true" : "false"}
                   type="button"
                 />
@@ -238,8 +250,8 @@ export function PreviewChromeRow({
               {pickDisabled && pickDisabledReason
                 ? pickDisabledReason
                 : pickActive
-                  ? "cancel annotation (Esc)"
-                  : "annotate elements, regions, and little drawings ^w^"}
+                  ? gt("cancel annotation (Esc)")
+                  : gt("annotate elements, regions, and little drawings ^w^")}
             </TooltipPopup>
           </Tooltip>
         ) : null}
@@ -251,7 +263,7 @@ export function PreviewChromeRow({
                   variant={recording ? "secondary" : "ghost"}
                   size="icon-xs"
                   onClick={(event) => onCapture(event.shiftKey)}
-                  aria-label={recording ? "stop recording" : "capture screenshot"}
+                  aria-label={recording ? gt("stop recording") : gt("capture screenshot")}
                   type="button"
                   className="relative"
                   disabled={captureDisabled}
@@ -264,7 +276,7 @@ export function PreviewChromeRow({
               ) : null}
             </TooltipTrigger>
             <TooltipPopup>
-              {recording ? "stop recording" : "screenshot · Shift-click to record"}
+              {recording ? gt("stop recording") : gt("screenshot · Shift-click to record")}
             </TooltipPopup>
           </Tooltip>
         ) : null}
@@ -277,7 +289,7 @@ export function PreviewChromeRow({
                   size="icon-xs"
                   onClick={onPictureInPicture}
                   aria-label={
-                    pictureInPicture ? "close floating preview" : "float preview over chat"
+                    pictureInPicture ? gt("close floating preview") : gt("float preview over chat")
                   }
                   aria-pressed={pictureInPicture ? "true" : "false"}
                   type="button"
@@ -288,7 +300,7 @@ export function PreviewChromeRow({
               <PictureInPictureIcon className={cn(pictureInPicture && "text-primary")} />
             </TooltipTrigger>
             <TooltipPopup>
-              {pictureInPicture ? "close floating preview" : "float preview over chat"}
+              {pictureInPicture ? gt("close floating preview") : gt("float preview over chat")}
             </TooltipPopup>
           </Tooltip>
         ) : null}

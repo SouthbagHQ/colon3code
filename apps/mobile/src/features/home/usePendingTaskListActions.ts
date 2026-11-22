@@ -1,5 +1,9 @@
+import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
+import { msg } from "gt-react-native";
 import { useCallback } from "react";
+
+import { m } from "../../i18n/messages";
 
 import { removeThreadOutboxMessage } from "../../state/thread-outbox-removal";
 import { clearComposerDraftContent } from "../../state/use-composer-drafts";
@@ -40,33 +44,41 @@ export function usePendingTaskListActions(
 
   const confirmDeletePendingTask = useCallback((pendingTask: PendingNewTask) => {
     if (pendingTask.kind === "draft") {
-      Dialog.alert("discard draft?", `“${pendingTask.title}” will be removed.`, [
-        { text: "cancel", style: "cancel" },
-        {
-          text: "discard",
-          style: "destructive",
-          onPress: () => {
-            void withThreadDismissal(
-              pendingTask.key,
-              async () =>
-                clearComposerDraftContent(pendingTask.draftKey, {
-                  clearModelSelection: true,
-                  clearWorkspaceSelection: true,
-                }),
-              () => true,
-            );
+      Dialog.alert(
+        m(msg("discard draft?")),
+        m(msg("“{title}” will be removed.", { title: pendingTask.title })),
+        [
+          { text: m(msg("Cancel")), style: "cancel" },
+          {
+            text: m(msg("discard", { $context: "verb, discards a draft" })),
+            style: "destructive",
+            onPress: () => {
+              void withThreadDismissal(
+                pendingTask.key,
+                async () =>
+                  clearComposerDraftContent(pendingTask.draftKey, {
+                    clearModelSelection: true,
+                    clearWorkspaceSelection: true,
+                  }),
+                () => true,
+              );
+            },
           },
-        },
-      ]);
+        ],
+      );
       return;
     }
     Dialog.alert(
-      "delete pending task?",
-      `“${pendingTask.title}” has not been sent yet and will be removed from the outbox.`,
+      m(msg("delete pending task?")),
+      m(
+        msg("“{title}” has not been sent yet and will be removed from the outbox.", {
+          title: pendingTask.title,
+        }),
+      ),
       [
-        { text: "cancel", style: "cancel" },
+        { text: m(msg("Cancel")), style: "cancel" },
         {
-          text: "delete",
+          text: m(msg("delete", { $context: "verb, deletes a pending task" })),
           style: "destructive",
           onPress: () => {
             // Hold delivery from confirmation so reconnects cannot send a task during removal.
@@ -90,8 +102,10 @@ export function usePendingTaskListActions(
               .catch((error) => {
                 releaseUnlessEditing();
                 Dialog.alert(
-                  "could not delete pending task 3:",
-                  error instanceof Error ? error.message : "The pending task could not be removed.",
+                  m(msg("could not delete pending task 3:")),
+                  error instanceof Error
+                    ? (errorDisplayMessage(error, m) ?? error.message)
+                    : m(msg("The pending task could not be removed.")),
                 );
               });
           },

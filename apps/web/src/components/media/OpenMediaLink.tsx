@@ -1,3 +1,4 @@
+import { useGT } from "gt-react";
 import { DownloadIcon, ExternalLinkIcon } from "~/icons";
 
 import { resolveExternalWebLinkHost } from "../chat/externalLinkContextMenu";
@@ -10,6 +11,7 @@ export function OpenMediaLink(props: {
   readonly fileName?: string | undefined;
   readonly className?: string | undefined;
 }) {
+  const gt = useGT();
   const originalUrl =
     resolveExternalWebLinkHost(props.originalUrl) !== null ? props.originalUrl : undefined;
   const source = originalUrl ?? props.src;
@@ -38,7 +40,7 @@ export function OpenMediaLink(props: {
       }
     >
       {isBlob ? <DownloadIcon /> : <ExternalLinkIcon />}
-      {originalUrl ? "open original" : isBlob ? "download video" : "open in browser"}
+      {originalUrl ? gt("open original") : isBlob ? gt("download video") : gt("open in browser")}
     </Button>
   );
 }

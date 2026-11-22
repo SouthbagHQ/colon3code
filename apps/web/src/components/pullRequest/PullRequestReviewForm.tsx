@@ -1,7 +1,10 @@
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId, PullRequestRef, PullRequestReviewVerdict } from "@t3tools/contracts";
 import { CheckIcon, MessageSquareIcon, XCircleIcon } from "~/icons";
+import { msg, useGT, useMessages } from "gt-react";
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
+
+import { m } from "~/i18n/messages";
 
 import { TextFieldSpeechControls, useTextFieldSpeech } from "~/speech/useTextFieldSpeech";
 import { pullRequestEnvironment } from "~/state/pullRequests";
@@ -22,28 +25,36 @@ import {
   type PullRequestCompletionScope,
 } from "./PullRequestMarkdownTextarea";
 
+import type { ChangeRequestTermKind } from "./changeRequestTerm";
+
 const VERDICTS: ReadonlyArray<{
   readonly value: PullRequestReviewVerdict;
   readonly label: string;
-  readonly sent: (term: string) => string;
+  readonly sent: (term: ChangeRequestTermKind) => string;
   readonly icon: ReactNode;
 }> = [
   {
     value: "comment",
-    label: "comment",
-    sent: () => "review submitted, all done :3",
+    label: msg("comment", { $context: "review verdict" }),
+    sent: () => m(msg("review submitted, all done :3")),
     icon: <MessageSquareIcon className="size-3" />,
   },
   {
     value: "approve",
-    label: "approve",
-    sent: (term) => `${term} approved, yay :3`,
+    label: msg("approve", { $context: "review verdict" }),
+    sent: (term) =>
+      m(
+        msg(
+          "{term, select, mr {merge request} cr {change request} other {pull request}} approved, yay :3",
+          { term },
+        ),
+      ),
     icon: <CheckIcon className="size-3" />,
   },
   {
     value: "request-changes",
-    label: "request changes",
-    sent: () => "changes requested :3",
+    label: msg("request changes"),
+    sent: () => m(msg("changes requested :3")),
     icon: <XCircleIcon className="size-3" />,
   },
 ];
@@ -66,8 +77,7 @@ export function PullRequestReviewForm({
   active: boolean;
   reference: PullRequestRef;
   completionScope: PullRequestCompletionScope | null;
-  /** The host's word for a change request, as in "pull request". */
-  term: string;
+  term: ChangeRequestTermKind;
   verdicts: ReadonlyArray<PullRequestReviewVerdict>;
   requestChangesSummaryRequired: boolean;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
@@ -75,6 +85,8 @@ export function PullRequestReviewForm({
   onPendingChange: (pending: boolean) => void;
   onSubmitted: () => void;
 }) {
+  const gt = useGT();
+  const resolve = useMessages();
   const [requestedVerdict, setRequestedVerdict] = useState<PullRequestReviewVerdict>("comment");
   const comments = usePendingReviewComments(reference);
   const reviewKey = pullRequestReviewKey(reference);
@@ -122,10 +134,10 @@ export function PullRequestReviewForm({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: "mrrp, the review didn't go through 3:",
+        title: m(msg("mrrp, the review didn't go through 3:")),
         description: readableFailure(
           squashAtomCommandFailure(result),
-          "The host said no to the review. Your draft is still here to try again 3:",
+          m(msg("The host said no to the review. Your draft is still here to try again 3:")),
         ),
       });
       return;
@@ -147,10 +159,10 @@ export function PullRequestReviewForm({
       : verdict === "approve" || summary.trim().length > 0 || commentCount > 0;
   const placeholder =
     selectedVerdict === undefined || canSubmit(selectedVerdict.value, "", comments.length)
-      ? "sum up your review (optional) ^w^"
+      ? gt("sum up your review (optional) ^w^")
       : selectedVerdict.value === "request-changes" && requestChangesSummaryRequired
-        ? "sum up your review (required to request changes) :3"
-        : "sum up your review or add line comments :3";
+        ? gt("sum up your review (required to request changes) :3")
+        : gt("sum up your review or add line comments :3");
 
   return (
     <>
@@ -161,7 +173,7 @@ export function PullRequestReviewForm({
         readOnly={speech.freezesEditor}
         value={body}
         placeholder={placeholder}
-        aria-label="review summary"
+        aria-label={gt("review summary")}
         onValueChange={(next) => setSummary(reviewKey, next)}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing || event.keyCode === 229 || event.repeat) return;
@@ -185,10 +197,10 @@ export function PullRequestReviewForm({
               if (value !== null) setRequestedVerdict(value);
             }}
           >
-            <SelectTrigger size="xs" className="w-auto min-w-0" aria-label="review verdict">
+            <SelectTrigger size="xs" className="w-auto min-w-0" aria-label={gt("review verdict")}>
               <span className="flex items-center gap-1.5">
                 {selectedVerdict?.icon}
-                {selectedVerdict?.label}
+                {selectedVerdict ? resolve(selectedVerdict.label) : null}
               </span>
             </SelectTrigger>
             <SelectPopup side="top" alignItemWithTrigger={false}>
@@ -196,7 +208,7 @@ export function PullRequestReviewForm({
                 <SelectItem key={verdict.value} value={verdict.value}>
                   <span className="flex items-center gap-1.5">
                     {verdict.icon}
-                    {verdict.label}
+                    {resolve(verdict.label)}
                   </span>
                 </SelectItem>
               ))}
@@ -216,7 +228,7 @@ export function PullRequestReviewForm({
               speech.submitAfterDictation((text) => void submit(selectedVerdict, text));
           }}
         >
-          {pending ? "submitting…" : "submit review"}
+          {pending ? gt("submitting…") : gt("submit review")}
         </Button>
       </div>
     </>

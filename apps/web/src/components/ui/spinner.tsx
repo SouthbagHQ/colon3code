@@ -1,3 +1,4 @@
+import { useGT } from "gt-react";
 import type { SVGProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -29,9 +30,10 @@ function Spinner({
   tone,
   ...props
 }: SVGProps<SVGSVGElement> & VariantProps<typeof spinnerVariants>) {
+  const gt = useGT();
   return (
     <Colon3Wordmark
-      aria-label="loading"
+      aria-label={gt("loading")}
       ref={observeVisibleAnimation}
       className={cn(spinnerVariants({ size, tone }), className)}
       role="status"

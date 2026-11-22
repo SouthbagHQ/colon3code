@@ -1,3 +1,4 @@
+import { msg } from "gt-react";
 import { type ProviderDriverKind, SOUTHBAG_CODE_DRIVER_KIND } from "@t3tools/contracts";
 
 export { providerClients } from "@t3tools/client-runtime/provider-clients";
@@ -17,8 +18,9 @@ export const PROVIDER_DRIVER_INSTALL_HINTS: Partial<
   Record<ProviderDriverKind, ProviderDriverInstallHint>
 > = {
   [SOUTHBAG_CODE_DRIVER_KIND]: {
-    description:
+    description: msg(
       "kevin is watching. a pi-flavoured agent that writes code only slightly slower than kevin :3",
+    ),
     docsUrl: "https://github.com/SouthbagHQ/code",
     installCommand: "npm i -g @southbag/code",
   },

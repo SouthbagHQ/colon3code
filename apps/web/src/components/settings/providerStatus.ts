@@ -3,6 +3,9 @@ import type {
   ServerProviderVersionAdvisory,
   ServerProviderCompatibilityAdvisory,
 } from "@t3tools/contracts";
+import { msg } from "gt-react";
+
+import { m, type MessageResolver } from "../../i18n/messages";
 
 export const PROVIDER_STATUS_STYLES = {
   disabled: {
@@ -24,6 +27,15 @@ export const PROVIDER_STATUS_STYLES = {
 
 export type ProviderStatusKey = keyof typeof PROVIDER_STATUS_STYLES;
 
+/** The server names a custom endpoint in English; other auth labels are product or plan names. */
+export function providerAuthLabel(
+  auth: Pick<ServerProvider["auth"], "label" | "type">,
+  resolve: MessageResolver = m,
+): string | undefined {
+  if (auth.type === "customEndpoint") return resolve(msg("Custom API endpoint"));
+  return auth.label ?? auth.type;
+}
+
 // Antigravity's local health check verifies installation, not Google sign-in.
 // API-key and Agent Platform warnings still need attention.
 function isAntigravitySignInUnchecked(provider: ServerProvider): boolean {
@@ -44,62 +56,75 @@ export function getProviderStatusKey(provider: ServerProvider | undefined): Prov
   return provider?.status ?? "warning";
 }
 
-export function getProviderSummary(provider: ServerProvider | undefined) {
+export function getProviderSummary(
+  provider: ServerProvider | undefined,
+  resolve: MessageResolver = m,
+) {
   if (!provider) {
     return {
-      headline: "checking provider status :3",
-      detail:
-        "hang tight, waiting for the server to report installation and authentication details :3",
+      headline: resolve(msg("checking provider status :3")),
+      detail: resolve(
+        msg(
+          "hang tight, waiting for the server to report installation and authentication details :3",
+        ),
+      ),
     };
   }
   if (!provider.enabled || provider.status === "disabled") {
     return {
-      headline: "disabled",
+      headline: resolve(msg("disabled", { $context: "provider status" })),
       detail:
-        provider.message ?? "this provider is installed but disabled for new sessions in :3 Code",
+        provider.message ??
+        resolve(msg("this provider is installed but disabled for new sessions in :3 Code")),
     };
   }
   if (!provider.installed) {
     return {
-      headline: "not found",
-      detail: provider.message ?? "CLI not detected on PATH.",
+      headline: resolve(msg("not found", { $context: "provider status, CLI is missing" })),
+      detail: provider.message ?? resolve(msg("CLI not detected on PATH.")),
     };
   }
   if (provider.auth.status === "unauthenticated") {
-    const authLabel = provider.auth.label ?? provider.auth.type;
+    const authLabel = providerAuthLabel(provider.auth, resolve);
     return {
-      headline: authLabel ? `not authenticated · ${authLabel}` : "not authenticated",
+      headline: authLabel
+        ? resolve(msg("not authenticated · {method}", { method: authLabel }))
+        : resolve(msg("not authenticated")),
       detail: provider.message ?? null,
     };
   }
   if (isAntigravitySignInUnchecked(provider)) {
     return {
-      headline: "installed · sign-in not checked",
+      headline: resolve(msg("installed · sign-in not checked")),
       detail: provider.message ?? null,
     };
   }
   if (provider.status === "warning") {
     return {
-      headline: "needs attention",
+      headline: resolve(msg("needs attention")),
       detail:
-        provider.message ?? "the provider is installed, but the server couldn't fully verify it 3:",
+        provider.message ??
+        resolve(msg("the provider is installed, but the server couldn't fully verify it 3:")),
     };
   }
   if (provider.status === "error") {
     return {
-      headline: "unavailable",
-      detail: provider.message ?? "aw, the provider didn't pass its startup checks 3:",
+      headline: resolve(msg("unavailable", { $context: "provider status" })),
+      detail:
+        provider.message ?? resolve(msg("aw, the provider didn't pass its startup checks 3:")),
     };
   }
   if (provider.auth.status === "authenticated") {
-    const authLabel = provider.auth.label ?? provider.auth.type;
+    const authLabel = providerAuthLabel(provider.auth, resolve);
     return {
-      headline: authLabel ? `authenticated · ${authLabel}` : "authenticated",
+      headline: authLabel
+        ? resolve(msg("authenticated · {method}", { method: authLabel }))
+        : resolve(msg("authenticated")),
       detail: provider.message ?? null,
     };
   }
   return {
-    headline: "available",
+    headline: resolve(msg("available", { $context: "provider status" })),
     detail: provider.message ?? null,
   };
 }
@@ -115,15 +140,16 @@ export function getProviderVersionLabel(version: string | null | undefined) {
 }
 
 const COMPATIBILITY_TITLES = {
-  graceful: "Limited support",
-  unsupported: "Unsupported version",
-  broken: "Known broken version",
+  graceful: msg("Limited support"),
+  unsupported: msg("Unsupported version"),
+  broken: msg("Known broken version"),
 } as const;
 
 export function getProviderVersionAdvisoryPresentation(
   advisory: ServerProviderVersionAdvisory | undefined,
   compatibility?: ServerProviderCompatibilityAdvisory | undefined,
   showCompatibility = true,
+  resolve: MessageResolver = m,
 ): {
   readonly title: string;
   readonly detail: string;
@@ -146,10 +172,12 @@ export function getProviderVersionAdvisoryPresentation(
     // Latest package versions cannot be updated into recommendations requiring another package.
     const isAlreadyLatest = advisory?.status === "current";
     return {
-      title: COMPATIBILITY_TITLES[compatibility.status],
+      title: resolve(COMPATIBILITY_TITLES[compatibility.status]),
       detail:
         compatibility.message ??
-        (recommendation ? `Use ${recommendation} for full support.` : "Update for full support."),
+        (recommendation
+          ? resolve(msg("Use {version} for full support.", { version: recommendation }))
+          : resolve(msg("Update for full support."))),
       updateCommand:
         targetVersion || latestIsIncompatible || isAlreadyLatest
           ? null
@@ -167,17 +195,16 @@ export function getProviderVersionAdvisoryPresentation(
     return null;
   }
 
-  const label = "update available";
   const version = advisory.latestVersion;
   const versionLabel = getProviderVersionLabel(version);
 
   return {
-    title: label,
+    title: resolve(msg("Update available")),
     detail:
       advisory.message ??
       (versionLabel
-        ? `${label}: install ${versionLabel}`
-        : `${label}: install the latest provider version :3`),
+        ? resolve(msg("Update available: install {version}.", { version: versionLabel }))
+        : resolve(msg("Update available: install the latest provider version."))),
     updateCommand: advisory.updateCommand,
     emphasis: "normal" as const,
     targetVersion: null,

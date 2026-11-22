@@ -1,7 +1,10 @@
 import type { EnvironmentId, PullRequestRef } from "@t3tools/contracts";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
+import { msg } from "gt-react";
 import { useState } from "react";
+
+import { m } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
@@ -51,10 +54,10 @@ export function useReviewGuideWriter({
       useGuideRunStore.getState().settle(guideRunKey(environmentId, reference));
       toastManager.add({
         type: "error",
-        title: "couldn't start a review guide 3:",
+        title: m(msg("couldn't start a review guide 3:")),
         description: readableFailure(
           squashAtomCommandFailure(result),
-          "Check the review guide model in settings → source control.",
+          m(msg("Check the review guide model in Settings → Source control & issues.")),
         ),
       });
     }

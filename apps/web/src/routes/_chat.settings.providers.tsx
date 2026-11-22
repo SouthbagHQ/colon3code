@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
+import { useGT } from "gt-react";
 
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";
@@ -7,12 +8,13 @@ import { useSettingsScope } from "../components/settings/SettingsScopeContext";
 function SettingsProvidersRoute() {
   const target = Route.useSearch();
   const { environment, scope } = useSettingsScope();
+  const gt = useGT();
   if (!environment) {
     return (
       <p className="p-8 text-sm text-muted-foreground">
         {scope.kind === "environment"
-          ? `reconnect ${scope.label} and we’ll set up its providers :3`
-          : "connect an environment and we’ll set up its providers together ^w^"}
+          ? gt("reconnect {label} and we’ll set up its providers :3", { label: scope.label })
+          : gt("connect an environment and we’ll set up its providers together ^w^")}
       </p>
     );
   }

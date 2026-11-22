@@ -3,6 +3,7 @@
  * as a segmented group at the end. The scope icon becomes the project favicon
  * while a project is selected. `searchFieldRef` anchors the picker popup width.
  */
+import { useGT } from "gt-react";
 import { FolderPlusIcon, SearchIcon, SquarePenIcon, XIcon } from "~/icons";
 import {
   type ComponentProps,
@@ -54,12 +55,13 @@ export function SidebarThreadHeader({
   activeSearchResultIndex,
   onClearSearch,
 }: SidebarThreadHeaderProps) {
+  const gt = useGT();
   const resultsVisible = isSearching && searchResultCount > 0;
   // Shrinking results can remove the active option; never leave aria-activedescendant pointing at it.
   const activeResultExists = resultsVisible && activeSearchResultIndex < searchResultCount;
   const newThreadLabel = newThreadShortcutLabel
-    ? `new thread (${newThreadShortcutLabel})`
-    : "new thread";
+    ? gt("new thread ({shortcut})", { shortcut: newThreadShortcutLabel })
+    : gt("new thread");
 
   return (
     <div className="flex items-center gap-1">
@@ -72,8 +74,8 @@ export function SidebarThreadHeader({
           value={searchQuery}
           onChange={(event) => onSearchQueryChange(event.currentTarget.value)}
           onKeyDown={onSearchKeyDown}
-          placeholder="search"
-          aria-label="search threads"
+          placeholder={gt("search", { $context: "search field placeholder" })}
+          aria-label={gt("search threads")}
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={resultsVisible}
@@ -91,7 +93,7 @@ export function SidebarThreadHeader({
             size="icon-micro"
             variant="ghost-muted"
             className="shrink-0"
-            aria-label="clear thread search"
+            aria-label={gt("clear thread search")}
             onClick={() => {
               onClearSearch();
               searchInputRef.current?.focus();
@@ -105,20 +107,23 @@ export function SidebarThreadHeader({
         {hasProjects ? (
           <>
             {projectScope}
-            <SidebarHeaderIconButton label="add project" onClick={onNewProject}>
+            <SidebarHeaderIconButton label={gt("add project")} onClick={onNewProject}>
               <FolderPlusIcon />
             </SidebarHeaderIconButton>
           </>
         ) : null}
         <SidebarHeaderIconButton
-          label="new thread"
+          label={gt("new thread")}
           tooltip={
             showNewThreadInProjectHint ? (
               <span className="flex flex-col gap-0.5">
                 <span>{newThreadLabel}</span>
                 <span className="text-muted-foreground">
-                  new thread in current project: Shift+click
-                  {newThreadInProjectShortcutLabel ? ` (${newThreadInProjectShortcutLabel})` : ""}
+                  {newThreadInProjectShortcutLabel
+                    ? gt("new thread in current project: Shift+click ({shortcut})", {
+                        shortcut: newThreadInProjectShortcutLabel,
+                      })
+                    : gt("new thread in current project: Shift+click")}
                 </span>
               </span>
             ) : (

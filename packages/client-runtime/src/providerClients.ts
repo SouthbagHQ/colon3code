@@ -38,6 +38,7 @@ const definitions: ReadonlyArray<ProviderClientDefinition> = [
   // Southbag Code leads the list: it's the fork's own agent.
   {
     driverKind: SOUTHBAG_CODE_DRIVER_KIND,
+    // oxlint-disable-next-line colon3code/no-untranslated-copy -- product name
     label: "Southbag Code",
     settingsSchema: SouthbagCodeSettings,
   },

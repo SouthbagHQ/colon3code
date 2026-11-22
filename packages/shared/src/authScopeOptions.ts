@@ -11,12 +11,15 @@ import {
   AuthPreviewOperateScope,
   AuthProvidersManageScope,
   AuthRelayReadScope,
+  AuthRelayConfigureScope,
   AuthRelayWriteScope,
   AuthSettingsWriteScope,
   AuthSourceControlWriteScope,
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
 } from "@t3tools/contracts";
+import { mFallback, msg } from "gt-i18n";
+import type { MFunctionType } from "gt-i18n/types";
 
 export const AUTH_SCOPE_OPTIONS: ReadonlyArray<{
   readonly scope: AuthGrantScope;
@@ -25,98 +28,109 @@ export const AUTH_SCOPE_OPTIONS: ReadonlyArray<{
 }> = [
   {
     scope: AuthOrchestrationReadScope,
-    title: "view environment",
-    description: "Read threads, status, checkpoints, and configuration.",
+    title: msg("view environment"),
+    description: msg("Read threads, status, checkpoints, and configuration."),
   },
   {
     scope: AuthOrchestrationOperateScope,
-    title: "operate tasks",
-    description: "Start, update, and stop tasks.",
+    title: msg("operate tasks"),
+    description: msg("Start, update, and stop tasks."),
   },
   {
     scope: AuthSettingsWriteScope,
-    title: "change environment settings",
-    description: "Edit environment preferences and keybindings.",
+    title: msg("change environment settings"),
+    description: msg("Edit environment preferences and keybindings."),
   },
   {
     scope: AuthProvidersManageScope,
-    title: "manage providers",
-    description: "Configure, install, sign in to, and update providers and usage sources.",
+    title: msg("manage providers"),
+    description: msg("Configure, install, sign in to, and update providers and usage sources."),
   },
   {
     scope: AuthEnvironmentMaintainScope,
-    title: "maintain environment",
-    description: "Update the server and control environment processes.",
+    title: msg("maintain environment"),
+    description: msg("Update the server and control environment processes."),
   },
   {
     scope: AuthPreviewOperateScope,
-    title: "control previews",
-    description: "Open browser previews and host browser automation.",
+    title: msg("control previews"),
+    description: msg("Open browser previews and host browser automation."),
   },
   {
     scope: AuthDiagnosticsReadScope,
-    title: "view diagnostics and usage",
-    description: "Read process diagnostics, resource history, and usage totals.",
+    title: msg("view diagnostics and usage"),
+    description: msg("Read process diagnostics, resource history, and usage totals."),
   },
   {
     scope: AuthTerminalReadScope,
-    title: "view terminals",
-    description: "Read existing terminal output and status.",
+    title: msg("view terminals"),
+    description: msg("Read existing terminal output and status."),
   },
   {
     scope: AuthTerminalOperateScope,
-    title: "use terminals",
-    description: "Create terminals and send input to running shells.",
+    title: msg("use terminals"),
+    description: msg("Create terminals and send input to running shells."),
   },
   {
     scope: AuthSourceControlWriteScope,
-    title: "change source control",
-    description: "Commit, push, manage branches and repositories, and change pull requests.",
+    title: msg("change source control"),
+    description: msg("Commit, push, manage branches and repositories, and change pull requests."),
   },
   {
     scope: AuthFilesystemReadScope,
-    title: "read files",
-    description: "Browse host files, search workspaces, and inspect local changes.",
+    title: msg("read files"),
+    description: msg("Browse host files, search workspaces, and inspect local changes."),
   },
   {
     scope: AuthFilesystemWriteScope,
-    title: "write files",
-    description: "Edit workspace files and save plans to disk.",
+    title: msg("write files"),
+    description: msg("Edit workspace files and save plans to disk."),
   },
   {
     scope: AuthAccessReadScope,
-    title: "view access",
-    description: "Inspect pairing links and authorized clients.",
+    title: msg("view access"),
+    description: msg("Inspect pairing links and authorized clients."),
   },
   {
     scope: AuthAccessWriteScope,
-    title: "manage access",
-    description: "Issue and revoke credentials for other clients.",
+    title: msg("manage access"),
+    description: msg("Issue and revoke credentials for other clients."),
   },
   {
     scope: AuthRelayReadScope,
-    title: "view relay",
-    description: "Inspect managed relay connectivity.",
+    title: msg("view relay"),
+    description: msg("Inspect managed relay connectivity."),
   },
   {
     scope: AuthRelayWriteScope,
-    title: "manage relay",
-    description: "Change managed tunnel connectivity.",
+    title: msg("manage relay"),
+    description: msg("Update relay preferences or unlink T3 Connect."),
+  },
+  {
+    scope: AuthRelayConfigureScope,
+    title: msg("Configure relay (admin)"),
+    description: msg(
+      "Set up or replace T3 Connect, including its trusted pairing credential issuer.",
+    ),
   },
 ];
 
 /** Shown instead of the granted scopes while they are unknown, so every surface says the same thing. */
-export function sessionPermissionsUnavailableMessage(input: {
-  readonly connected: boolean;
-  /** The check errored; the client retries it while connected. */
-  readonly failed: boolean;
-  /** The environment answered that this session is not signed in; retrying will not change that. */
-  readonly rejected: boolean;
-}): string {
-  if (!input.connected) return "Connect to this environment to view this session’s permissions.";
+export function sessionPermissionsUnavailableMessage(
+  input: {
+    readonly connected: boolean;
+    /** The check errored; the client retries it while connected. */
+    readonly failed: boolean;
+    /** The environment answered that this session is not signed in; retrying will not change that. */
+    readonly rejected: boolean;
+  },
+  resolve: MFunctionType = mFallback,
+): string {
+  if (!input.connected)
+    return resolve(msg("Connect to this environment to view this session’s permissions."));
   if (input.rejected)
-    return "This environment did not accept your session. Reconnect to try again.";
+    return resolve(msg("This environment did not accept your session. Reconnect to try again."));
   return input.failed
-    ? "Could not verify your permissions. Retrying automatically."
-    : "checking permissions…";
+    ? resolve(msg("Could not verify your permissions. Retrying automatically."))
+    : resolve(msg("checking permissions…"));
 }

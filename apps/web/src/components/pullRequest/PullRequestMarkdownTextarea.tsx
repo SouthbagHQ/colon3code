@@ -15,6 +15,7 @@ import {
   type PullRequestCompletionSupport,
   type PullRequestComposerTrigger,
 } from "@t3tools/shared/pullRequestComposerTrigger";
+import { msg, useMessages } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon } from "~/icons";
 import { useId, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
@@ -95,17 +96,18 @@ function useCompletions(
 }
 
 function ReferenceStateIcon({ candidate }: { candidate: PullRequestReferenceCandidate }) {
+  const m = useMessages();
   const presentation =
     candidate.kind === "change-request"
-      ? resolvePullRequestState({ state: candidate.state, isDraft: false })
+      ? resolvePullRequestState({ state: candidate.state, isDraft: false }, m)
       : candidate.state === "open"
         ? {
-            label: "open issue",
+            label: m(msg("open issue")),
             Icon: CircleDotIcon,
             toneClassName: PULL_REQUEST_STATE_PRESENTATION.open.toneClassName,
           }
         : {
-            label: "closed issue",
+            label: m(msg("closed issue")),
             Icon: CircleCheckIcon,
             toneClassName: PULL_REQUEST_STATE_PRESENTATION.merged.toneClassName,
           };
@@ -143,16 +145,16 @@ function CompletionRow({ completion }: { completion: PullRequestCompletion }) {
 
 const EMPTY_STATE = {
   mention: {
-    label: "mention a user",
-    pending: "searching users…",
-    failed: "couldn't search users on the host",
-    none: "no matching users",
+    label: msg("mention a user"),
+    pending: msg("searching users…"),
+    failed: msg("couldn't search users on the host"),
+    none: msg("no matching users"),
   },
   reference: {
-    label: "reference an issue or change request",
-    pending: "searching…",
-    failed: "couldn't search the host",
-    none: "no matching issues or change requests",
+    label: msg("reference an issue or change request"),
+    pending: msg("searching…"),
+    failed: msg("couldn't search the host"),
+    none: msg("no matching issues or change requests"),
   },
 } as const;
 
@@ -177,6 +179,7 @@ export function PullRequestMarkdownTextarea({
   readonly onValueChange: (value: string) => void;
   readonly completionScope: PullRequestCompletionScope | null;
 }) {
+  const m = useMessages();
   const listId = useId();
   const [element, setElement] = useState<HTMLTextAreaElement | null>(null);
   const [caret, setCaret] = useState<number | null>(null);
@@ -299,7 +302,7 @@ export function PullRequestMarkdownTextarea({
             <div
               id={listId}
               role="listbox"
-              aria-label={EMPTY_STATE[trigger?.kind ?? "mention"].label}
+              aria-label={m(EMPTY_STATE[trigger?.kind ?? "mention"].label)}
               className="-mx-1.5"
             >
               {candidates.map((completion, index) => (
@@ -325,11 +328,11 @@ export function PullRequestMarkdownTextarea({
             </div>
           ) : (
             <p className="px-1 text-xs text-muted-foreground">
-              {
+              {m(
                 EMPTY_STATE[trigger?.kind ?? "mention"][
                   isPending ? "pending" : failed ? "failed" : "none"
-                ]
-              }
+                ],
+              )}
             </p>
           )}
         </PopoverPopup>

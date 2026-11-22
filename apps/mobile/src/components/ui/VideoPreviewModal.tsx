@@ -1,9 +1,12 @@
+import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import * as Dialog from "./Dialog";
 import { requireNativeModule } from "expo";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
+import { msg } from "gt-react-native";
 import { useEffect, useEffectEvent, useId } from "react";
 
+import { m } from "../../i18n/messages";
 import { loadLocalAttachmentPreview } from "../../lib/localAttachmentPreview";
 import { usePreviewPresentation, videoPreviewKey } from "../../lib/previewPresentation";
 import { fullscreenVideoClosed, fullscreenVideoOpened } from "../../lib/videoAudioSession";
@@ -48,15 +51,15 @@ function NativeVideoPreview(props: {
   // Mints a fresh URL for each presentation: AVKit retains the URL and offers no retry,
   // so a cached link that expired while the app was suspended would fail to play.
   const resolvePlaybackUrl = useEffectEvent(async (): Promise<string> => {
-    if (source.type !== "media") throw new Error("could not load this video.");
+    if (source.type !== "media") throw new Error(m(msg("could not load this video.")));
     if (!("resource" in source)) return source.uri;
     const url = await refreshAssetUrl(source.environmentId, source.resource).catch(() => null);
     const playbackUrl = mediaVideoPreviewUri(source, url);
     if (playbackUrl !== null) return playbackUrl;
     throw new Error(
       preparedConnection._tag === "None"
-        ? "reconnect to this environment and open the video again."
-        : "could not load this video. check the connection and try again.",
+        ? m(msg("reconnect to this environment and open the video again."))
+        : m(msg("could not load this video. check the connection and try again.")),
     );
   });
   const reauthorize = useEffectEvent(() => {
@@ -105,7 +108,11 @@ function NativeVideoPreview(props: {
         return;
       }
       const current = acquire();
-      if (!current || !(await activateAudioSession(current, true)) || controller.signal.aborted) {
+      if (
+        !current ||
+        !(await activateAudioSession(current, { nativePlayback: true })) ||
+        controller.signal.aborted
+      ) {
         release();
         file?.dispose();
         if (!controller.signal.aborted) onRequestClose();
@@ -126,12 +133,16 @@ function NativeVideoPreview(props: {
       // AVKit gives no retry, so re-mint now; the minted URL may already be unusable.
       if (ready) reauthorize();
       Dialog.alert(
-        "could not open video 3:",
+        m(msg("could not open video 3:")),
         ready
-          ? "this video couldn't be loaded or played. check the connection, or touch and hold the video to save or share the original."
+          ? m(
+              msg(
+                "this video couldn't be loaded or played. check the connection, or touch and hold the video to save or share the original.",
+              ),
+            )
           : error instanceof Error
-            ? error.message
-            : "could not load this video.",
+            ? (errorDisplayMessage(error, m) ?? error.message)
+            : m(msg("could not load this video.")),
       );
       onRequestClose();
     });

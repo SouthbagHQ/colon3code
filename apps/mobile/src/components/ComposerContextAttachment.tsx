@@ -1,3 +1,7 @@
+import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { T, useGT } from "gt-react-native";
+import { m } from "../i18n/messages";
+
 import { Button } from "./ui/Button";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
@@ -24,6 +28,7 @@ export function ComposerContextAttachment(props: {
   environmentId?: EnvironmentId;
   attachment?: DraftComposerAttachment;
 }) {
+  const gt = useGT();
   const { record, attachment } = props;
   const shareSourceIdentifier = useId();
   const resource = {
@@ -39,7 +44,7 @@ export function ComposerContextAttachment(props: {
   const asset = useAssetUrlState(remoteEnvironmentId, resource);
   const refresh = useRefreshAssetUrl(remoteEnvironmentId, resource);
   const localPreview = useLocalAttachmentPreview(local ?? null);
-  const error = localPreview.error ? "the local file is unavailable. attach it again." : null;
+  const error = localPreview.error ? gt("the local file is unavailable. attach it again.") : null;
   const [sharing, setSharing] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const uri = local
@@ -61,7 +66,7 @@ export function ComposerContextAttachment(props: {
         return;
       }
       const url = await refresh();
-      if (!url) throw new Error("Reconnect to the environment and try again.");
+      if (!url) throw new Error(gt("Reconnect to the environment and try again."));
       await downloadAndShareAttachment({
         url,
         attachment: record,
@@ -73,8 +78,10 @@ export function ComposerContextAttachment(props: {
     if (AsyncResult.isFailure(result)) {
       const cause = squashAtomCommandFailure(result);
       Dialog.alert(
-        "could not open attachment 3:",
-        cause instanceof Error ? cause.message : "try again.",
+        gt("could not open attachment 3:"),
+        cause instanceof Error
+          ? (errorDisplayMessage(cause, m) ?? cause.message)
+          : gt("try again."),
       );
     }
   };
@@ -83,7 +90,7 @@ export function ComposerContextAttachment(props: {
       {record.kind === "image" && uri ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`preview ${record.name}`}
+          accessibilityLabel={gt("preview {name}", { name: record.name })}
           onPress={() => setPreviewOpen(true)}
         >
           <Image
@@ -100,12 +107,12 @@ export function ComposerContextAttachment(props: {
       ) : null}
       {error || (!local && asset._tag === "Failure") ? (
         <Text className="text-foreground-muted">
-          {error ?? "attachment unavailable. reconnect and try again."}
+          {error ?? <T>attachment unavailable. reconnect and try again.</T>}
         </Text>
       ) : null}
       <PresentationSource identifier={shareSourceIdentifier}>
         <Button
-          label={sharing ? "opening attachment…" : "open or share attachment"}
+          label={sharing ? gt("opening attachment…") : gt("open or share attachment")}
           tone="secondary"
           disabled={sharing}
           onPress={() => void share()}

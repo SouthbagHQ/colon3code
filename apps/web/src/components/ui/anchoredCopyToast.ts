@@ -1,4 +1,7 @@
 import type { RefObject } from "react";
+import { msg } from "gt-react";
+
+import { m } from "~/i18n/messages";
 import { anchoredToastManager } from "./toast";
 
 export const ANCHORED_COPY_TOAST_TIMEOUT_MS = 1000;
@@ -10,8 +13,7 @@ export function showAnchoredCopyErrorToast(ref: RefObject<HTMLButtonElement | nu
     positionerProps: {
       anchor: ref.current,
     },
-    timeout: ANCHORED_COPY_TOAST_TIMEOUT_MS,
-    title: "aw, couldn't copy that 3:",
+    title: m(msg("aw, couldn't copy that 3:")),
     description: error.message,
   });
 }

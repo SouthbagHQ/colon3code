@@ -10,8 +10,10 @@ import {
   type PullRequestListResult,
   type PullRequestListStatsInput,
 } from "@t3tools/contracts";
+import { msg } from "gt-react-native";
 import type { PullRequestListControls } from "../../persistence/mobile-preferences";
 import { compareTimestamps } from "../../lib/time";
+import { m, type MessageResolver } from "../../i18n/messages";
 
 export const PR_LIST_PAGE_SIZE = 30;
 export type { PullRequestListControls } from "../../persistence/mobile-preferences";
@@ -188,6 +190,7 @@ export function pullRequestListRowsAreEqual(
       previous.title === next.title &&
       previous.url === next.url &&
       previous.state === next.state &&
+      previous.visibility === next.visibility &&
       previous.isDraft === next.isDraft &&
       previous.mergeability === next.mergeability &&
       previous.baseBranch === next.baseBranch &&
@@ -465,32 +468,33 @@ export function filterPullRequestList<
 
 export function pullRequestListReviewStatus(
   entry: Pick<PullRequestListEntry, "reviewDecision" | "viewerReviewRequested">,
+  resolve: MessageResolver = m,
 ) {
   if (entry.reviewDecision === "changes-requested")
     return {
-      label: "changes",
-      accessibleLabel: "changes requested",
+      label: resolve(msg("changes", { $context: "review status badge: changes requested" })),
+      accessibleLabel: resolve(msg("changes requested")),
       icon: "person.fill.xmark",
       tint: "accent-danger-foreground",
     } as const;
   if (entry.reviewDecision === "approved")
     return {
-      label: "approved",
-      accessibleLabel: "reviews approved",
+      label: resolve(msg("approved", { $context: "review status badge" })),
+      accessibleLabel: resolve(msg("reviews approved")),
       icon: "person.fill.checkmark",
       tint: "accent-adaptive-emerald-600-400",
     } as const;
   if (entry.viewerReviewRequested)
     return {
-      label: "your review",
-      accessibleLabel: "your review requested",
+      label: resolve(msg("your review")),
+      accessibleLabel: resolve(msg("your review requested")),
       icon: "person.badge.clock",
       tint: "accent-warning-foreground",
     } as const;
   if (entry.reviewDecision === "review-required")
     return {
-      label: "review",
-      accessibleLabel: "review required",
+      label: resolve(msg("review", { $context: "review status badge: review required" })),
+      accessibleLabel: resolve(msg("review required")),
       icon: "person.badge.clock",
       tint: "accent-icon-muted",
     } as const;

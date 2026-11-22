@@ -1,20 +1,30 @@
 import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@t3tools/contracts";
+import { msg } from "gt-react";
 
-export function revealInFileExplorerLabel(platform: string): string {
+import { m, type MessageResolver } from "~/i18n/messages";
+
+/** Components pass `useMessages()` so labels follow a language switch. */
+export function revealInFileExplorerLabel(platform: string, resolve: MessageResolver = m): string {
   const normalized = platform.toLowerCase();
-  if (normalized.includes("mac")) return "reveal in Finder";
-  if (normalized.includes("win")) return "reveal in File Explorer";
-  return "reveal in Files";
+  if (normalized.includes("mac")) return resolve(msg("reveal in Finder"));
+  if (normalized.includes("win")) return resolve(msg("reveal in File Explorer"));
+  return resolve(msg("reveal in Files"));
 }
 
-export function revealInFileExplorerLabelForOs(os: ExecutionEnvironmentPlatformOs): string {
-  if (os === "darwin") return "reveal in Finder";
-  if (os === "windows") return "reveal in File Explorer";
-  return "reveal in Files";
+export function revealInFileExplorerLabelForOs(
+  os: ExecutionEnvironmentPlatformOs,
+  resolve: MessageResolver = m,
+): string {
+  if (os === "darwin") return resolve(msg("reveal in Finder"));
+  if (os === "windows") return resolve(msg("reveal in File Explorer"));
+  return resolve(msg("reveal in Files"));
 }
 
-export function revealInFileExplorerLabelForKind(kind: FileManagerRevealKind): string {
-  if (kind === "finder") return "reveal in Finder";
-  if (kind === "file-explorer") return "reveal in File Explorer";
-  return "reveal in Files";
+export function revealInFileExplorerLabelForKind(
+  kind: FileManagerRevealKind,
+  resolve: MessageResolver = m,
+): string {
+  if (kind === "finder") return resolve(msg("reveal in Finder"));
+  if (kind === "file-explorer") return resolve(msg("reveal in File Explorer"));
+  return resolve(msg("reveal in Files"));
 }

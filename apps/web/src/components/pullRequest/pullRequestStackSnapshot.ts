@@ -1,4 +1,7 @@
 import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@t3tools/contracts";
+import { msg } from "gt-react";
+
+import { m, type MessageResolver } from "~/i18n/messages";
 
 /** Saved membership supports navigation, never action head SHAs. */
 export function savedPullRequestStack(
@@ -55,18 +58,20 @@ export function pullRequestStackView(
     error: string | null;
   },
   saved: PullRequestStack | null,
+  resolve: MessageResolver = m,
 ) {
   const data = query.isSuccess ? query.data : (query.data ?? saved);
   return {
     data,
-    isFresh: query.isSuccess,
+    // A settled read: one still out may be showing an answer restored from the device.
+    isFresh: query.isSuccess && !query.isPending,
     notice:
       data === null
         ? null
         : query.error
-          ? "hmm, the stack data may be stale (we couldn’t refresh it) 3:"
+          ? resolve(msg("hmm, the stack data may be stale (we couldn’t refresh it) 3:"))
           : !query.isSuccess || query.isPending
-            ? "refreshing the stack… showing saved data for now :3"
+            ? resolve(msg("refreshing the stack… showing saved data for now :3"))
             : null,
   };
 }

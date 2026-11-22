@@ -12,16 +12,19 @@ type UsageProviderPresentation = {
 
 export const PROVIDER_PRESENTATION = {
   codex: {
+    // oxlint-disable-next-line colon3code/no-untranslated-copy -- the fork's provider nickname, a name
     label: "jippity :3",
     color: "var(--contrast-foreground)",
     driverKind: ProviderDriverKind.make("codex"),
   },
   claude: {
+    // oxlint-disable-next-line colon3code/no-untranslated-copy -- the fork's provider nickname, a name
     label: "clod ^w^",
     color: "#d97757",
     driverKind: ProviderDriverKind.make("claudeAgent"),
   },
   grok: {
+    // oxlint-disable-next-line colon3code/no-untranslated-copy -- the fork's provider nickname, a name
     label: "gork build >:3",
     // Contrast-aware neutral between the Codex series and muted chart chrome.
     color: "color-mix(in oklab, var(--contrast-foreground) 72%, var(--background))",

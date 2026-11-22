@@ -1,5 +1,8 @@
 import type { ContextMenuItem } from "@t3tools/contracts";
 import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
+import { msg } from "gt-react";
+
+import { m, type MessageResolver } from "../i18n/messages";
 
 export type ThreadActionMenuId =
   | "find"
@@ -36,30 +39,53 @@ export type DraftActionMenuId =
   | "project-settings"
   | "discard";
 
-export function buildDraftActionMenuItems(options: {
-  readonly hasPath: boolean;
-  readonly hasBranch: boolean;
-  readonly hasProject: boolean;
-}): ReadonlyArray<ContextMenuItem<DraftActionMenuId>> {
+export function buildDraftActionMenuItems(
+  options: {
+    readonly hasPath: boolean;
+    readonly hasBranch: boolean;
+    readonly hasProject: boolean;
+  },
+  resolve: MessageResolver = m,
+): ReadonlyArray<ContextMenuItem<DraftActionMenuId>> {
   return [
     {
       id: "copy",
-      label: "copy",
+      label: resolve(msg("copy", { $context: "submenu of things to copy" })),
       icon: "copy",
       disabled: !options.hasPath && !options.hasBranch,
       children: [
-        ...(options.hasPath ? [{ id: "copy-path" as const, label: "path", icon: "folder" }] : []),
+        ...(options.hasPath
+          ? [
+              {
+                id: "copy-path" as const,
+                label: resolve(msg("path", { $context: "copy the file path" })),
+                icon: "folder",
+              },
+            ]
+          : []),
         ...(options.hasBranch
-          ? [{ id: "copy-branch" as const, label: "branch", icon: "git-branch" }]
+          ? [
+              {
+                id: "copy-branch" as const,
+                label: resolve(msg("branch", { $context: "copy the git branch name" })),
+                icon: "git-branch",
+              },
+            ]
           : []),
       ],
     },
     ...(options.hasProject
-      ? [{ id: "project-settings" as const, label: "project settings", icon: "settings" }]
+      ? [
+          {
+            id: "project-settings" as const,
+            label: resolve(msg("project settings")),
+            icon: "settings",
+          },
+        ]
       : []),
     {
       id: "discard",
-      label: "discard draft",
+      label: resolve(msg("discard draft")),
       icon: "trash",
       destructive: true,
       separatorBefore: true,
@@ -70,6 +96,8 @@ export function buildDraftActionMenuItems(options: {
 export interface ThreadActionMenuState {
   readonly canOperate: boolean;
   readonly canFind?: boolean;
+  /** False where no inline title editor is rendered, such as sidebar search results. */
+  readonly canRename?: boolean;
   readonly branch: string | null;
   readonly projectFilter: {
     readonly label: string;
@@ -115,16 +143,17 @@ export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean
 
 export function buildThreadActionMenuItems(
   state: ThreadActionMenuState,
+  resolve: MessageResolver = m,
 ): ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> {
   const items: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = [
     ...(state.canFind
-      ? [{ id: "find" as const, label: "find in thread", icon: "text-search" }]
+      ? [{ id: "find" as const, label: resolve(msg("find in thread")), icon: "text-search" }]
       : []),
     ...(state.branch
       ? [
           {
             id: "new-thread-on-branch" as const,
-            label: `new thread on ${state.branch}`,
+            label: resolve(msg("new thread on {branch}", { branch: state.branch })),
             icon: "message-square-plus",
           },
         ]
@@ -132,24 +161,28 @@ export function buildThreadActionMenuItems(
     ...(state.supports.pinning
       ? [
           state.isPinned
-            ? { id: "unpin" as const, label: "unpin thread", icon: "pin-off" }
-            : { id: "pin" as const, label: "pin thread", icon: "pin" },
+            ? { id: "unpin" as const, label: resolve(msg("unpin thread")), icon: "pin-off" }
+            : { id: "pin" as const, label: resolve(msg("pin thread")), icon: "pin" },
         ]
       : []),
     ...(state.supports.settlement
       ? [
           state.isSettled
-            ? { id: "unsettle" as const, label: "un-settle thread", icon: "circle-check" }
-            : { id: "settle" as const, label: "settle thread", icon: "circle-check" },
+            ? {
+                id: "unsettle" as const,
+                label: resolve(msg("un-settle thread")),
+                icon: "circle-check",
+              }
+            : { id: "settle" as const, label: resolve(msg("settle thread")), icon: "circle-check" },
         ]
       : []),
     ...(state.supports.snooze
       ? [
           state.isSnoozed
-            ? { id: "unsnooze" as const, label: "wake thread", icon: "clock" }
+            ? { id: "unsnooze" as const, label: resolve(msg("wake thread")), icon: "clock" }
             : {
                 id: "snooze" as const,
-                label: "snooze",
+                label: resolve(msg("snooze", { $context: "verb, snooze the thread" })),
                 icon: "clock",
                 disabled: !state.canSnoozeNow,
                 children: [
@@ -160,35 +193,43 @@ export function buildThreadActionMenuItems(
                   })),
                   {
                     id: "snooze:custom" as const,
-                    label: "custom…",
+                    label: resolve(msg("custom…")),
                     separatorBefore: state.snoozePresets.length > 0,
                   },
                 ],
               },
         ]
       : []),
-    { id: "rename", label: "rename thread", icon: "pencil", separatorBefore: true },
+    {
+      id: "rename",
+      label: resolve(msg("rename thread")),
+      icon: "pencil",
+      disabled: state.canRename === false,
+      separatorBefore: true,
+    },
     ...(state.supports.titleRegeneration
       ? [
           {
             id: "regenerate-title" as const,
-            label: state.isRegeneratingTitle ? "regenerating…" : "regenerate title",
+            label: state.isRegeneratingTitle
+              ? resolve(msg("regenerating…"))
+              : resolve(msg("regenerate title")),
             icon: "refresh-cw",
             disabled: state.isRegeneratingTitle,
           },
         ]
       : []),
-    { id: "mark-unread", label: "mark unread", icon: "mail-open" },
+    { id: "mark-unread", label: resolve(msg("mark unread")), icon: "mail-open" },
     ...(state.canShareWithGuest
-      ? [{ id: "share-guest" as const, label: "share with guest", icon: "user-plus" }]
+      ? [{ id: "share-guest" as const, label: resolve(msg("share with guest")), icon: "user-plus" }]
       : []),
     ...(state.projectFilter
       ? [
           {
             id: "filter-by-project" as const,
             label: state.projectFilter.isActive
-              ? "Show all projects"
-              : `Filter by ${state.projectFilter.label}`,
+              ? resolve(msg("Show all projects"))
+              : resolve(msg("Filter by {project}", { project: state.projectFilter.label })),
             icon: "folder-tree",
           },
         ]
@@ -197,7 +238,7 @@ export function buildThreadActionMenuItems(
       ? [
           {
             id: "turn-into-project" as const,
-            label: "turn into project",
+            label: resolve(msg("turn into project")),
             icon: "folder-plus",
             disabled: state.isRunning,
           },
@@ -207,17 +248,17 @@ export function buildThreadActionMenuItems(
       ? [
           {
             id: "auto-settle" as const,
-            label: "auto-settle behavior",
+            label: resolve(msg("auto-settle behavior")),
             icon: "timer",
             children: [
               {
                 id: "auto-settle:enabled" as const,
-                label: "follow settings",
+                label: resolve(msg("follow settings")),
                 checked: state.autoSettleEnabled,
               },
               {
                 id: "auto-settle:disabled" as const,
-                label: "never",
+                label: resolve(msg("never", { $context: "auto-settle never" })),
                 checked: !state.autoSettleEnabled,
               },
             ],
@@ -226,29 +267,43 @@ export function buildThreadActionMenuItems(
       : []),
     {
       id: "copy",
-      label: "copy",
+      label: resolve(msg("copy", { $context: "submenu of things to copy" })),
       icon: "copy",
       separatorBefore: true,
       children: [
-        { id: "copy-path", label: "path", icon: "folder" },
+        {
+          id: "copy-path",
+          label: resolve(msg("path", { $context: "copy the file path" })),
+          icon: "folder",
+        },
         ...(state.branch
-          ? [{ id: "copy-branch" as const, label: "branch", icon: "git-branch" }]
+          ? [
+              {
+                id: "copy-branch" as const,
+                label: resolve(msg("branch", { $context: "copy the git branch name" })),
+                icon: "git-branch",
+              },
+            ]
           : []),
-        { id: "copy-thread", label: "thread", icon: "message-square" },
-        { id: "copy-thread-id", label: "thread ID", icon: "hash" },
+        {
+          id: "copy-thread",
+          label: resolve(msg("thread", { $context: "copy the thread contents" })),
+          icon: "message-square",
+        },
+        { id: "copy-thread-id", label: resolve(msg("thread ID")), icon: "hash" },
       ],
     },
-    { id: "project-settings", label: "project settings", icon: "settings" },
+    { id: "project-settings", label: resolve(msg("project settings")), icon: "settings" },
     {
       id: "archive",
-      label: "archive thread",
+      label: resolve(msg("archive thread")),
       icon: "archive",
       disabled: state.isRunning,
       separatorBefore: true,
     },
     {
       id: "delete",
-      label: "delete",
+      label: resolve(msg("delete", { $context: "verb, delete the thread" })),
       destructive: true,
       icon: "trash",
     },

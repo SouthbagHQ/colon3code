@@ -1,6 +1,7 @@
-import { ExternalLinkIcon } from "~/icons";
+import { T } from "gt-react";
 import type { ComponentProps } from "react";
 import { CHATGPT_USAGE_URL } from "@t3tools/shared/usageLimits";
+import { ExternalLinkIcon } from "~/icons";
 import { ensureLocalApi } from "../../localApi";
 import { Button } from "../ui/button";
 
@@ -12,7 +13,7 @@ export function ChatGptUsageButton(props: Omit<ComponentProps<typeof Button>, "o
       {...props}
       onClick={() => void ensureLocalApi().shell.openExternal(CHATGPT_USAGE_URL)}
     >
-      manage usage
+      <T>manage usage</T>
       <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
     </Button>
   );

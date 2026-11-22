@@ -1,7 +1,9 @@
+import { msg } from "gt-react-native";
 import { AuthAccessWriteScope, type AuthPairingLink, type EnvironmentId } from "@t3tools/contracts";
 import { useEffect, useEffectEvent } from "react";
 
 import * as Dialog from "../../components/ui/Dialog";
+import { m } from "../../i18n/messages";
 import { authEnvironment } from "../../state/auth";
 import { useEnvironments } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
@@ -58,9 +60,9 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
       }
       if (outcome === "gone") {
         return Dialog.alert(
-          "request no longer waiting 3:",
-          "It expired or was answered elsewhere.",
-          [{ text: "OK", onPress: () => answer("done") }],
+          m(msg("request no longer waiting 3:")),
+          m(msg("It expired or was answered elsewhere.")),
+          [{ text: m(msg("OK")), onPress: () => answer("done") }],
           { onDismiss: () => answer("done") },
         );
       }
@@ -68,8 +70,8 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
         answer(watchedEnvironments.has(prompt.environmentId) ? "retry" : "done");
       Dialog.alert(
         failure,
-        "The request is still waiting. Try again.",
-        [{ text: "OK", onPress: retryIfWatched }],
+        m(msg("The request is still waiting. Try again.")),
+        [{ text: m(msg("OK")), onPress: retryIfWatched }],
         // Another dialog took the screen; offer the request again on the next update.
         { onDismiss: () => answer("later") },
       );
@@ -78,8 +80,14 @@ const approvalPrompts = createApprovalPromptQueue<QueuedApprovalPrompt>((prompt,
     prompt.title,
     prompt.message,
     [
-      { text: "deny", onPress: respond(prompt.deny, "could not deny the device 3:") },
-      { text: "approve", onPress: respond(prompt.approve, "could not approve the device 3:") },
+      {
+        text: m(msg("deny")),
+        onPress: respond(prompt.deny, m(msg("could not deny the device 3:"))),
+      },
+      {
+        text: m(msg("approve")),
+        onPress: respond(prompt.approve, m(msg("could not approve the device 3:"))),
+      },
     ],
     // Another dialog took the screen; offer the request again on the next update.
     { cancelable: false, onDismiss: () => answer("later") },

@@ -3,6 +3,9 @@ import type {
   ServerSettingsPatch,
   UsageModelPriceOverride,
 } from "@t3tools/contracts";
+import { msg } from "gt-react";
+
+import { m } from "~/i18n/messages";
 
 export interface UsagePriceTarget {
   readonly environmentId: EnvironmentId;
@@ -44,7 +47,7 @@ export async function writeUsagePrices(input: {
       if (target.unavailable !== null) {
         result = { status: "failed", error: target.unavailable };
       } else if (aliases.length > 0 && target.aliases === null) {
-        result = { status: "failed", error: "Update server to map models" };
+        result = { status: "failed", error: m(msg("Update server to map models")) };
       } else {
         try {
           const saved =
@@ -66,9 +69,9 @@ export async function writeUsagePrices(input: {
           result =
             saved._tag === "Success"
               ? { status: "saved" }
-              : { status: "failed", error: "aw, that didn't save 3: try again" };
+              : { status: "failed", error: m(msg("aw, that didn't save 3: try again")) };
         } catch {
-          result = { status: "failed", error: "aw, that didn't save 3: try again" };
+          result = { status: "failed", error: m(msg("aw, that didn't save 3: try again")) };
         }
       }
       input.onResult(target.environmentId, result);

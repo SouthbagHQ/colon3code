@@ -9,6 +9,9 @@ import type {
   PullRequestRef,
 } from "@t3tools/contracts";
 
+import { msg } from "gt-react";
+
+import { m } from "~/i18n/messages";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import {
   pullRequestEnvironment,
@@ -244,7 +247,7 @@ const filesViewedStore = createFilesViewedStore({
     ),
   refresh: (target) => appAtomRegistry.refresh(filesViewedAtom(target)),
   reportFailure: () =>
-    toastManager.add({ type: "error", title: "couldn't update viewed files 3:" }),
+    toastManager.add({ type: "error", title: m(msg("couldn't update viewed files 3:")) }),
 });
 
 export function filesViewedScope(target: FilesViewedTarget): FilesViewedScopeHandle {

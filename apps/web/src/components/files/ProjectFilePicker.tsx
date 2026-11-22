@@ -1,5 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
+import { msg, T, useGT, useMessages } from "gt-react";
 import { useState, type ReactNode } from "react";
+
+import type { MessageResolver } from "~/i18n/messages";
 
 import { useActiveProjectTarget, type ActiveProjectTarget } from "~/hooks/useActiveProjectTarget";
 import { useTheme } from "~/hooks/useTheme";
@@ -43,27 +46,37 @@ function HighlightedFuzzyText(props: {
   return <span className="text-muted-foreground">{parts}</span>;
 }
 
-function getEmptyStateMessage(query: string, error: string | null, isPending: boolean): string {
+function getEmptyStateMessage(
+  query: string,
+  error: string | null,
+  isPending: boolean,
+  resolve: MessageResolver,
+): string {
   if (error) return error;
   const isSearching = query.trim().length > 0;
-  if (isPending) return isSearching ? "searching workspace files…" : "indexing workspace files…";
-  return isSearching ? "hmm, no files match that :3" : "no files found in here 3:";
+  if (isPending)
+    return isSearching
+      ? resolve(msg("searching workspace files…"))
+      : resolve(msg("indexing workspace files…"));
+  return isSearching
+    ? resolve(msg("hmm, no files match that :3"))
+    : resolve(msg("no files found in here 3:"));
 }
 
 function EmptyProjectFilePicker() {
+  const gt = useGT();
   return (
     <CommandPaletteContent
-      aria-label="file picker"
-      escapeLabel="back"
-      footerActionLabel="open file"
-      inputProps={{ disabled: true, placeholder: "search files…" }}
+      aria-label={gt("file picker")}
+      escapeLabel={gt("back", { $context: "button, leaves the file picker" })}
+      footerActionLabel={gt("open file")}
+      inputProps={{ disabled: true, placeholder: gt("search files…") }}
       mode="none"
       testId="project-file-picker"
       value=""
     >
       <div className="py-10 text-center text-sm text-muted-foreground">
-        {" "}
-        open a project and we'll search its files together :3
+        <T>open a project and we'll search its files together :3</T>
       </div>
     </CommandPaletteContent>
   );
@@ -71,6 +84,8 @@ function EmptyProjectFilePicker() {
 
 function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveProjectTarget }) {
   const { target } = props;
+  const gt = useGT();
+  const messages = useMessages();
   const [query, setQuery] = useState("");
   const [highlightedItemValue, setHighlightedItemValue] = useState<string | null>(null);
   const result = useProjectFilePickerQuery(
@@ -78,6 +93,8 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
     target.cwd,
     query,
     PROJECT_FILE_PICKER_RESULT_LIMIT,
+    undefined,
+    messages,
   );
   const { resolvedTheme } = useTheme();
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
@@ -107,15 +124,15 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
     },
   }));
 
-  const emptyStateMessage = getEmptyStateMessage(query, result.error, result.isPending);
+  const emptyStateMessage = getEmptyStateMessage(query, result.error, result.isPending, messages);
 
   return (
     <CommandPaletteContent
-      aria-label="file picker"
+      aria-label={gt("file picker")}
       autoHighlight="always"
-      escapeLabel="back"
-      footerActionLabel="open file"
-      inputProps={{ placeholder: "search files…" }}
+      escapeLabel={gt("back", { $context: "button, leaves the file picker" })}
+      footerActionLabel={gt("open file")}
+      inputProps={{ placeholder: gt("search files…") }}
       mode="none"
       onItemHighlighted={(value) => {
         setHighlightedItemValue(typeof value === "string" ? value : null);

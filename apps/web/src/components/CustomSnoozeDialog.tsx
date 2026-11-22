@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { T, useGT } from "gt-react";
 import { useNavigate } from "@tanstack/react-router";
 import { create } from "zustand";
 import {
@@ -63,6 +64,7 @@ export function CustomSnoozeDialogHost() {
 }
 
 function CustomSnoozeDialog() {
+  const gt = useGT();
   const id = useId();
   const navigate = useNavigate();
   const [initial] = useState(() => new Date(Date.now() + 3_600_000));
@@ -94,8 +96,8 @@ function CustomSnoozeDialog() {
             if (!snoozedUntil) {
               setError(
                 mode === "date"
-                  ? "hmm, choose a date and time in the future ^w^"
-                  : "hmm, the duration needs to be positive ;3",
+                  ? gt("hmm, choose a date and time in the future ^w^")
+                  : gt("hmm, the duration needs to be positive ;3"),
               );
               return;
             }
@@ -103,15 +105,17 @@ function CustomSnoozeDialog() {
           }}
         >
           <DialogHeader>
-            <DialogTitle>custom snooze</DialogTitle>
+            <DialogTitle>
+              <T>custom snooze</T>
+            </DialogTitle>
             <DialogDescription>
-              choose when these threads wake up and return to your inbox uwu
+              <T>choose when these threads wake up and return to your inbox uwu</T>
             </DialogDescription>
           </DialogHeader>
           <DialogPanel>
             <div className="flex flex-col gap-4">
               <ToggleGroup
-                aria-label="schedule type"
+                aria-label={gt("schedule type")}
                 className="w-full *:flex-1"
                 value={[mode]}
                 onValueChange={(next) => {
@@ -120,14 +124,20 @@ function CustomSnoozeDialog() {
                   setError(null);
                 }}
               >
-                <Toggle value="date">Date and time</Toggle>
-                <Toggle value="duration">Duration</Toggle>
+                <Toggle value="date">
+                  <T>Date and time</T>
+                </Toggle>
+                <Toggle value="duration">
+                  <T>Duration</T>
+                </Toggle>
               </ToggleGroup>
               <div className="flex flex-col gap-4">
                 {mode === "date" ? (
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="flex min-w-0 flex-col gap-2">
-                      <Label htmlFor={`${id}-date`}>date</Label>
+                      <Label htmlFor={`${id}-date`}>
+                        <T context="calendar date">date</T>
+                      </Label>
                       <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
                         <PopoverTrigger
                           render={
@@ -145,7 +155,7 @@ function CustomSnoozeDialog() {
                           })}
                           <CalendarIcon className="size-4 text-muted-foreground" />
                         </PopoverTrigger>
-                        <PopoverPopup align="start" aria-label="choose snooze date">
+                        <PopoverPopup align="start" aria-label={gt("choose snooze date")}>
                           <Calendar
                             mode="single"
                             required
@@ -163,7 +173,7 @@ function CustomSnoozeDialog() {
                       </Popover>
                     </div>
                     <Label className="flex min-w-0 flex-col items-stretch" htmlFor={`${id}-time`}>
-                      Time
+                      <T context="time of day">Time</T>
                       <Input
                         nativeInput
                         id={`${id}-time`}
@@ -190,18 +200,20 @@ function CustomSnoozeDialog() {
                         setError(null);
                       }}
                     >
-                      <Label htmlFor={`${id}-amount`}>snooze for</Label>
+                      <Label htmlFor={`${id}-amount`}>
+                        <T>snooze for</T>
+                      </Label>
                       <NumberFieldGroup>
-                        <NumberFieldDecrement aria-label="decrease duration" />
+                        <NumberFieldDecrement aria-label={gt("decrease duration")} />
                         <NumberFieldInput required />
-                        <NumberFieldIncrement aria-label="increase duration" />
+                        <NumberFieldIncrement aria-label={gt("increase duration")} />
                       </NumberFieldGroup>
                     </NumberField>
                     <Label className="flex min-w-0 flex-col items-stretch" htmlFor={`${id}-unit`}>
-                      Unit
+                      <T context="unit of time">Unit</T>
                       <Select
                         value={unit}
-                        items={{ minutes: "minutes", hours: "hours", days: "days" }}
+                        items={{ minutes: gt("minutes"), hours: gt("hours"), days: gt("days") }}
                         onValueChange={(value) => {
                           if (value === "minutes" || value === "hours" || value === "days")
                             setUnit(value);
@@ -212,9 +224,15 @@ function CustomSnoozeDialog() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectPopup>
-                          <SelectItem value="minutes">minutes</SelectItem>
-                          <SelectItem value="hours">hours</SelectItem>
-                          <SelectItem value="days">days</SelectItem>
+                          <SelectItem value="minutes">
+                            <T>minutes</T>
+                          </SelectItem>
+                          <SelectItem value="hours">
+                            <T>hours</T>
+                          </SelectItem>
+                          <SelectItem value="days">
+                            <T>days</T>
+                          </SelectItem>
                         </SelectPopup>
                       </Select>
                     </Label>
@@ -242,12 +260,14 @@ function CustomSnoozeDialog() {
               }}
             >
               <Settings2Icon />
-              edit snooze options
+              <T>edit snooze options</T>
             </Button>
             <Button type="button" variant="outline" onClick={() => finish(null)}>
-              cancel
+              <T>cancel</T>
             </Button>
-            <Button type="submit">snooze</Button>
+            <Button type="submit">
+              <T context="verb">snooze</T>
+            </Button>
           </DialogFooter>
         </form>
       </DialogPopup>

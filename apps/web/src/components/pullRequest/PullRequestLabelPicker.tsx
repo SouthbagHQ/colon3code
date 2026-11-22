@@ -1,11 +1,21 @@
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId, PullRequestLabelCandidate, PullRequestRef } from "@t3tools/contracts";
 import { CheckIcon, TagIcon } from "~/icons";
+import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
+
+import { m } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import {
+  emptySelection,
+  isSelected,
+  changeBatches,
+  selectionChanges,
+  toggleSelection,
+} from "@t3tools/client-runtime/pull-request-selection";
 
 import { toastManager } from "../ui/toast";
 import { PullRequestCandidatePicker } from "./PullRequestCandidatePicker";
@@ -30,11 +40,14 @@ export function PullRequestLabelPicker({
   reference: PullRequestRef;
   allowed: boolean;
 }) {
+  const gt = useGT();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [draft, setDraft] = useState(emptySelection<PullRequestLabelCandidate>);
 
   const candidatesQuery = useEnvironmentQuery(
     open ? pullRequestEnvironment.labelCandidates({ environmentId, input: reference }) : null,
+    useMessages(),
   );
   const setLabels = useAtomCommand(pullRequestEnvironment.setLabels, {
     reportFailure: false,
@@ -44,49 +57,68 @@ export function PullRequestLabelPicker({
     matches(entry, query),
   );
 
-  // Each change shows at once and queues behind the one before it on the host.
-  const toggle = async (candidate: PullRequestLabelCandidate) => {
+  const send = async (labels: ReadonlyArray<PullRequestLabelCandidate>, applied: boolean) => {
+    for (const batch of changeBatches(labels)) await sendBatch(batch, applied);
+  };
+  const sendBatch = async (labels: ReadonlyArray<PullRequestLabelCandidate>, applied: boolean) => {
+    const names = labels.map((label) => label.name);
     const result = await setLabels({
       environmentId,
-      input: { ...reference, labels: [candidate.name], applied: !candidate.isApplied },
+      input: { ...reference, labels: names, applied },
     });
-    if (result._tag === "Failure") {
-      toastManager.add({
-        type: "error",
-        title: candidate.isApplied
-          ? `oops, couldn't take ${candidate.name} off 3:`
-          : `oops, couldn't put ${candidate.name} on 3:`,
-        description: readableFailure(
-          squashAtomCommandFailure(result),
-          "the host said no. check that you have triage access on this repository 3:",
-        ),
-      });
-      return;
-    }
+    if (result._tag === "Success") return;
+    toastManager.add({
+      type: "error",
+      title: applied
+        ? m(msg("Could not put {names} on", { names: names.join(", ") }))
+        : m(msg("Could not take {names} off", { names: names.join(", ") })),
+      description: readableFailure(
+        squashAtomCommandFailure(result),
+        m(msg("The host refused it. Check that you have triage access on this repository.")),
+      ),
+    });
+  };
+
+  const onOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) return;
+    const latest = candidatesQuery.data?.candidates ?? [];
+    const { add, remove } = selectionChanges(
+      draft,
+      (name, label) => latest.find((entry) => entry.name === name)?.isApplied ?? label.isApplied,
+    );
+    setDraft(emptySelection());
+    // Adding first keeps the Labels row from showing empty between the two writes.
+    void send(add, true).then(() => send(remove, false));
   };
 
   return (
     <PullRequestCandidatePicker
       icon={<TagIcon className="size-3.5" />}
-      label="change labels"
+      label={gt("change labels")}
       allowed={allowed}
-      disabledReason="to change labels, you'll need triage access on this repository :3"
+      disabledReason={gt("to change labels, you'll need triage access on this repository :3")}
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={onOpenChange}
       query={query}
       onQueryChange={setQuery}
-      searchLabel="search labels"
+      searchLabel={gt("search labels")}
       isPending={candidatesQuery.isPending && candidatesQuery.data === null}
       error={candidatesQuery.data === null ? candidatesQuery.error : null}
       candidates={candidates}
-      emptyLabel="this repository has no labels yet :3"
-      noMatchLabel="hmm, no label matches that ^w^"
-      errorLabel="aw, couldn't read the labels 3:"
+      emptyLabel={gt("this repository has no labels yet :3")}
+      noMatchLabel={gt("hmm, no label matches that ^w^")}
+      errorLabel={gt("aw, couldn't read the labels 3:")}
       truncated={candidatesQuery.data?.truncated === true}
-      truncatedLabel="there are more labels than we can list here, apply the rest on the host :3"
+      truncatedLabel={gt(
+        "there are more labels than we can list here, apply the rest on the host :3",
+      )}
       candidateKey={(candidate) => candidate.name}
-      disabled={false}
-      onSelect={(candidate) => void toggle(candidate)}
+      onSelect={(candidate) =>
+        setDraft((current) =>
+          toggleSelection(current, candidate.name, candidate, candidate.isApplied),
+        )
+      }
     >
       {(candidate) => {
         const dot = pullRequestLabelColor(candidate.color);
@@ -103,8 +135,11 @@ export function PullRequestLabelPicker({
                 <span className="text-muted-foreground"> · {candidate.description}</span>
               ) : null}
             </span>
-            {candidate.isApplied ? (
-              <CheckIcon aria-label="applied" className="size-3.5 shrink-0" />
+            {isSelected(draft, candidate.name, candidate.isApplied) ? (
+              <CheckIcon
+                aria-label={gt("applied", { $context: "label is applied" })}
+                className="size-3.5 shrink-0"
+              />
             ) : null}
           </>
         );

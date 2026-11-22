@@ -1,3 +1,4 @@
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { filePreviewDelimiter } from "@t3tools/shared/delimitedPreview";
 import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
 import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
@@ -22,14 +23,16 @@ import {
   WrapTextIcon,
   XIcon,
 } from "~/icons";
+import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { m, type MessageResolver } from "~/i18n/messages";
 
 import { useAssetUrlRefresh } from "~/assets/assetUrls";
 import ChatMarkdown from "~/components/ChatMarkdown";
 import { maskMarkdownFrontmatter } from "@t3tools/shared/markdownFrontmatter";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { toastManager } from "~/components/ui/toast";
-import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
+import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useClientSettings } from "~/hooks/useSettings";
 import { cn } from "~/lib/utils";
 
@@ -84,11 +87,14 @@ export function ReadOnlySourcePreview(props: { name: string; text: string; wordW
 function renderedToggleLabel(
   mode: "markdown" | "mermaid" | "html" | "table",
   rendered: boolean,
+  resolve: MessageResolver,
 ): string {
-  if (mode === "mermaid") return rendered ? "show Mermaid source" : "show rendered diagram";
-  if (mode === "markdown") return rendered ? "show markdown source" : "show rendered markdown";
-  if (mode === "table") return rendered ? "show source" : "show table";
-  return rendered ? "show HTML source" : "show rendered page";
+  if (mode === "mermaid")
+    return rendered ? resolve(msg("show Mermaid source")) : resolve(msg("show rendered diagram"));
+  if (mode === "markdown")
+    return rendered ? resolve(msg("show markdown source")) : resolve(msg("show rendered markdown"));
+  if (mode === "table") return rendered ? resolve(msg("show source")) : resolve(msg("show table"));
+  return rendered ? resolve(msg("show HTML source")) : resolve(msg("show rendered page"));
 }
 
 export function AttachmentFilePreview(props: {
@@ -123,20 +129,24 @@ export function AttachmentFilePreview(props: {
             : null;
   const attachmentId =
     props.asset && "attachmentId" in props.asset ? props.asset.attachmentId : undefined;
-  const { copyToClipboard, isCopied } = useCopyToClipboard({ target: props.name });
-  // useAssetUrlRefresh keys its callback on these objects, so they must stay cached.
-  const resource =
-    props.asset && "resource" in props.asset
-      ? props.asset.resource
-      : attachmentId
-        ? {
-            _tag: "attachment" as const,
-            attachmentId,
-            fileName: props.name,
-            mimeType: props.mimeType,
-            disposition: "inline" as const,
-          }
-        : null;
+  const gt = useGT();
+  const messages = useMessages();
+  const { copyToClipboard, isCopied } = useCopyToClipboard({
+    target: namedClipboardTarget(props.name),
+  });
+  // useAssetUrlRefresh keys its callback on these objects, so they must stay cached. Parents
+  // rebuild `asset` on every render, so the attachment resource derives only from its fields.
+  const assetResource = props.asset && "resource" in props.asset ? props.asset.resource : null;
+  const attachmentResource = attachmentId
+    ? {
+        _tag: "attachment" as const,
+        attachmentId,
+        fileName: props.name,
+        mimeType: props.mimeType,
+        disposition: "inline" as const,
+      }
+    : null;
+  const resource = assetResource ?? attachmentResource;
   const downloadResource = resource
     ? resource._tag === "draft-workspace-file"
       ? resource
@@ -175,14 +185,14 @@ export function AttachmentFilePreview(props: {
     void refresh()
       .then((url) => {
         if (cancelled) return;
-        if (!url) throw new Error("Reconnect to the environment and try again.");
+        if (!url) throw new Error(m(msg("Reconnect to the environment and try again.")));
         authorizedAt.current = Date.now();
         setRemoteUrl(url);
       })
       .catch((cause: unknown) => {
         if (!cancelled)
           setError(
-            cause instanceof Error ? cause.message : "aw, that attachment isn't available 3:",
+            thrownErrorMessage(cause, m) ?? m(msg("aw, that attachment isn't available 3:")),
           );
       });
     return () => {
@@ -209,7 +219,7 @@ export function AttachmentFilePreview(props: {
       if (!file && Date.now() - authorizedAt.current > STALE_URL_MS) {
         const target = await refresh();
         if (controller.signal.aborted) return;
-        if (!target) throw new Error("Reconnect to the environment and try again.");
+        if (!target) throw new Error(m(msg("Reconnect to the environment and try again.")));
         authorizedAt.current = Date.now();
         if (target !== url) {
           setRemoteUrl(target);
@@ -229,9 +239,7 @@ export function AttachmentFilePreview(props: {
       if (!controller.signal.aborted) setContent(result);
     })().catch((cause: unknown) => {
       if (!controller.signal.aborted)
-        setContentError(
-          cause instanceof Error ? cause.message : "mrrp, couldn't load this file 3:",
-        );
+        setContentError(thrownErrorMessage(cause, m) ?? m(msg("mrrp, couldn't load this file 3:")));
     });
     return () => controller.abort();
   }, [url, needsText, streamsText, revision, props.sizeBytes, props.file, refresh]);
@@ -252,9 +260,9 @@ export function AttachmentFilePreview(props: {
       let file = props.file;
       if (!file) {
         const target = await prepareDownload();
-        if (!target) throw new Error("Reconnect to the environment and try again.");
+        if (!target) throw new Error(gt("Reconnect to the environment and try again."));
         const response = await fetch(target);
-        if (!response.ok) throw new Error("The file could not be loaded. Try again.");
+        if (!response.ok) throw new Error(gt("The file could not be loaded. Try again."));
         file = await response.blob();
       }
       // Blob downloads keep desktop's custom app scheme from navigating to an external browser.
@@ -270,8 +278,8 @@ export function AttachmentFilePreview(props: {
         const cause = Cause.squash(result.cause);
         toastManager.add({
           type: "error",
-          title: "aw, that file didn't save 3:",
-          description: cause instanceof Error ? cause.message : "want to try again? 3:",
+          title: gt("aw, that file didn't save 3:"),
+          description: thrownErrorMessage(cause, m) ?? gt("want to try again? 3:"),
         });
       }
       setSaving(false);
@@ -363,7 +371,7 @@ export function AttachmentFilePreview(props: {
     <AudioPreview
       src={url}
       name={props.name}
-      onError={() => setError("hmm, couldn't load the audio 3:")}
+      onError={() => setError(gt("hmm, couldn't load the audio 3:"))}
     />
   ) : kind === "video" ? (
     <div className="flex min-h-0 flex-1 items-center justify-center bg-black">
@@ -373,7 +381,7 @@ export function AttachmentFilePreview(props: {
         src={url}
         aria-label={props.name}
         className="max-h-full max-w-full"
-        onError={() => setError("hmm, couldn't load the video 3:")}
+        onError={() => setError(gt("hmm, couldn't load the video 3:"))}
       />
     </div>
   ) : kind === "image" ? (
@@ -382,14 +390,21 @@ export function AttachmentFilePreview(props: {
       src={url}
       name={props.name}
       mimeType={props.mimeType}
-      onError={() => setError("hmm, couldn't load the image 3:")}
+      onError={() => setError(gt("hmm, couldn't load the image 3:"))}
     />
   ) : (
     <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1 px-6 text-center">
-      <p className="text-sm font-medium">no preview for this one :3</p>
+      <p className="text-sm font-medium">
+        <T>no preview for this one :3</T>
+      </p>
       <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-        save it to open in an app that supports {props.name.split(".").at(-1) || "this format"}{" "}
-        files
+        {props.name.split(".").at(-1) ? (
+          <T>
+            save it to open in an app that supports <Var>{props.name.split(".").at(-1)}</Var> files
+          </T>
+        ) : (
+          <T>save it to open in an app that supports this format files</T>
+        )}
       </p>
     </div>
   );
@@ -399,7 +414,7 @@ export function AttachmentFilePreview(props: {
       <div className={cn(FILE_SURFACE_SUBHEADER_CLASS)} data-surface-subheader>
         <div className="flex min-w-0 flex-1 items-center text-xs">
           <span className="shrink-0 px-0.5 text-muted-foreground">
-            {props.origin ?? "attachment"}
+            {props.origin ?? gt("attachment")}
           </span>
           <ChevronRightIcon className="mx-1 size-3.5 shrink-0 text-muted-foreground/60" />
           <span aria-current="page" className="min-w-0 truncate px-0.5 font-medium text-foreground">
@@ -407,13 +422,13 @@ export function AttachmentFilePreview(props: {
           </span>
           {props.sizeBytes > 0 ? (
             <span className="ml-2 shrink-0 text-muted-foreground">
-              {formatAttachmentSize(props.sizeBytes)}
+              {formatAttachmentSize(props.sizeBytes, messages)}
             </span>
           ) : null}
         </div>
         {renderedMode ? (
           <FileSurfaceAction
-            label={renderedToggleLabel(renderedMode, rendered)}
+            label={renderedToggleLabel(renderedMode, rendered, messages)}
             pressed={rendered}
             onPress={() => setRendered((value) => !value)}
           >
@@ -428,7 +443,7 @@ export function AttachmentFilePreview(props: {
         ) : null}
         {showsRawText ? (
           <FileSurfaceAction
-            label={wordWrap ? "disable word wrap" : "enable word wrap"}
+            label={wordWrap ? gt("disable word wrap") : gt("enable word wrap")}
             pressed={wordWrap}
             onPress={() => setWordWrapOverride(!wordWrap)}
           >
@@ -437,7 +452,13 @@ export function AttachmentFilePreview(props: {
         ) : null}
         {content || streamsText ? (
           <FileSurfaceAction
-            label={isCopied ? "copied" : content?.truncated ? "copy preview" : "copy contents"}
+            label={
+              isCopied
+                ? gt("copied")
+                : content?.truncated
+                  ? gt("copy preview")
+                  : gt("copy contents")
+            }
             onPress={() => {
               if (content) {
                 void copyToClipboard(content.text, undefined);
@@ -447,8 +468,8 @@ export function AttachmentFilePreview(props: {
               if (!copy) {
                 toastManager.add({
                   type: "error",
-                  title: "aw, couldn't copy the file 3:",
-                  description: "Wait for the file to finish loading before copying.",
+                  title: gt("aw, couldn't copy the file 3:"),
+                  description: gt("Wait for the file to finish loading before copying."),
                 });
                 return;
               }
@@ -457,8 +478,8 @@ export function AttachmentFilePreview(props: {
                 .catch((cause: unknown) =>
                   toastManager.add({
                     type: "error",
-                    title: "aw, couldn't copy the file 3:",
-                    description: cause instanceof Error ? cause.message : "Try again.",
+                    title: gt("aw, couldn't copy the file 3:"),
+                    description: thrownErrorMessage(cause, m) ?? gt("Try again."),
                   }),
                 );
             }}
@@ -468,7 +489,7 @@ export function AttachmentFilePreview(props: {
         ) : null}
         {url ? (
           <FileSurfaceAction
-            label={saving ? "preparing file…" : "save file"}
+            label={saving ? gt("preparing file…") : gt("save file")}
             disabled={saving}
             onPress={save}
           >
@@ -476,21 +497,27 @@ export function AttachmentFilePreview(props: {
           </FileSurfaceAction>
         ) : null}
         {props.onRemove ? (
-          <FileSurfaceAction label="remove from draft" onPress={props.onRemove}>
+          <FileSurfaceAction label={gt("remove from draft")} onPress={props.onRemove}>
             <TrashIcon className="size-3.5" />
           </FileSurfaceAction>
         ) : null}
         {props.onClose ? (
-          <FileSurfaceAction label="close" onPress={props.onClose}>
+          <FileSurfaceAction
+            label={gt("close", { $context: "button, closes the file preview" })}
+            onPress={props.onClose}
+          >
             <XIcon className="size-3.5" />
           </FileSurfaceAction>
         ) : null}
       </div>
       {content?.truncated ? (
         <FileSurfaceNotice>
-          preview limited to the first 1 MB
-          {props.sizeBytes > 0 ? ` of a ${props.sizeBytes.toLocaleString()} byte file` : ""}. Save
-          the file to read it in full.
+          {props.sizeBytes > 0
+            ? gt(
+                "preview limited to the first 1 MB of a {size} byte file. Save the file to read it in full.",
+                { size: props.sizeBytes.toLocaleString() },
+              )
+            : gt("preview limited to the first 1 MB. Save the file to read it in full.")}
         </FileSurfaceNotice>
       ) : null}
       {body}

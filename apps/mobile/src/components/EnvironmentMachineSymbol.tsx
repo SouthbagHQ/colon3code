@@ -1,4 +1,6 @@
 import type { EnvironmentMachineKind } from "@t3tools/contracts";
+import { msg, useMessages } from "gt-react-native";
+
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";
 
 export const ENVIRONMENT_MACHINE_SYMBOLS = {
@@ -12,13 +14,13 @@ export const ENVIRONMENT_MACHINE_SYMBOLS = {
 } as const satisfies Record<EnvironmentMachineKind, AppSymbolName>;
 
 const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string> = {
-  server: "server",
-  cloud: "cloud VM",
-  linux: "Linux/WSL",
-  desktop: "desktop",
-  laptop: "laptop",
-  "mac-mini": "mini PC",
-  "mac-studio": "workstation",
+  server: msg("server", { $context: "machine type" }),
+  cloud: msg("cloud VM"),
+  linux: msg("Linux/WSL"),
+  desktop: msg("desktop", { $context: "machine type" }),
+  laptop: msg("laptop"),
+  "mac-mini": msg("mini PC"),
+  "mac-studio": msg("workstation"),
 };
 
 export function EnvironmentMachineSymbol(props: {
@@ -26,9 +28,10 @@ export function EnvironmentMachineSymbol(props: {
   readonly size: number;
   readonly tintColorClassName: string;
 }) {
+  const m = useMessages();
   return (
     <SymbolView
-      accessibilityLabel={ENVIRONMENT_MACHINE_KIND_LABELS[props.kind]}
+      accessibilityLabel={m(ENVIRONMENT_MACHINE_KIND_LABELS[props.kind])}
       name={ENVIRONMENT_MACHINE_SYMBOLS[props.kind]}
       size={props.size}
       tintColorClassName={props.tintColorClassName}

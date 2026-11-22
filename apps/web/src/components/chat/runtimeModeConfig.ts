@@ -1,20 +1,38 @@
-import {
-  managedRuntimeModeDenial,
-  type ManagedPolicySummary,
-  type RuntimeMode,
-} from "@t3tools/contracts";
-import { RUNTIME_MODE_COPY } from "@t3tools/client-runtime/runtimeModeCopy";
+import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
+import type { ManagedPolicySummary, RuntimeMode } from "@t3tools/contracts";
+import { msg } from "gt-react";
+import { m, type MessageResolver } from "~/i18n/messages";
 import { type IconComponent, LockIcon, PenLineIcon, ShieldCheckIcon, ShieldOffIcon } from "~/icons";
 
 export const runtimeModeConfig: Record<
   RuntimeMode,
   { label: string; description: string; icon: IconComponent }
 > = {
-  "approval-required": { ...RUNTIME_MODE_COPY["approval-required"], icon: LockIcon },
-  "auto-accept-edits": { ...RUNTIME_MODE_COPY["auto-accept-edits"], icon: PenLineIcon },
-  auto: { ...RUNTIME_MODE_COPY.auto, icon: ShieldCheckIcon },
-  // An open lock reads like a closed one at small sizes; a crossed shield does not.
-  "full-access": { ...RUNTIME_MODE_COPY["full-access"], icon: ShieldOffIcon },
+  // Same voice as mobile's thread-settings-options.ts, kept as literal msg() calls so
+  // `gt generate` can find them.
+  "approval-required": {
+    label: msg("supervised", { $context: "permission mode, agent asks before acting" }),
+    description: msg("i'll ask before running commands or touching files :3"),
+    icon: LockIcon,
+  },
+  "auto-accept-edits": {
+    label: msg("auto-accept edits"),
+    description: msg("edits go straight in, i'll still ask before anything else ^w^"),
+    icon: PenLineIcon,
+  },
+  auto: {
+    label: msg("auto", { $context: "permission mode, provider approves routine actions" }),
+    description: msg(
+      "routine stuff just happens where the provider allows it, the rest still asks",
+    ),
+    icon: ShieldCheckIcon,
+  },
+  "full-access": {
+    label: msg("full access"),
+    description: msg("no prompts, i just go. brave choice uwu"),
+    // An open lock reads like a closed one at small sizes; a crossed shield does not.
+    icon: ShieldOffIcon,
+  },
 };
 
 export const runtimeModeOptions = Object.keys(runtimeModeConfig) as RuntimeMode[];
@@ -31,13 +49,51 @@ export function resolveCompatibleRuntimeMode(
   return { modes, mode: modes.includes(runtimeMode) ? runtimeMode : (modes[0] ?? runtimeMode) };
 }
 
+export function resolveRuntimeModeOption(
+  mode: RuntimeMode,
+  resolve: MessageResolver = m,
+): {
+  mode: RuntimeMode;
+  label: string;
+  description: string;
+  icon: IconComponent;
+  disabledReason?: string;
+} {
+  const config = runtimeModeConfig[mode];
+  return {
+    mode,
+    ...config,
+    label: resolve(config.label),
+    description: resolve(config.description),
+  };
+}
+
+/** Why `mode` is unavailable under `managedPolicy`, or undefined when it is allowed. */
+export function runtimeModeDenial(
+  managedPolicy: ManagedPolicySummary | undefined,
+  mode: RuntimeMode,
+  resolve: MessageResolver = m,
+) {
+  const ceiling = managedPolicy?.limits?.maxRuntimeMode;
+  if (ceiling === undefined || managedRuntimeModeDenial(managedPolicy, mode) === undefined) {
+    return undefined;
+  }
+  return resolve(
+    msg("{organization} limits threads to {mode}.", {
+      organization: managedPolicy!.organization,
+      mode: resolve(runtimeModeConfig[ceiling].label),
+    }),
+  );
+}
+
 export function resolveRuntimeModeOptions(
   modes: ReadonlyArray<RuntimeMode>,
   managedPolicy: ManagedPolicySummary | undefined,
+  resolve: MessageResolver = m,
 ) {
   return modes.map((mode) => {
-    const option = { mode, ...runtimeModeConfig[mode] };
-    const disabledReason = managedRuntimeModeDenial(managedPolicy, mode);
+    const option = resolveRuntimeModeOption(mode, resolve);
+    const disabledReason = runtimeModeDenial(managedPolicy, mode, resolve);
     return disabledReason === undefined ? option : { ...option, disabledReason };
   });
 }

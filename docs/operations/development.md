@@ -15,7 +15,18 @@ irm https://vite.plus/ps1 | iex
 ```
 
 `vp` provides the Node version pinned in `package.json` (Node 26), so no separate Node install is
-needed. From the repository root:
+needed.
+
+On Windows, clone with Git's long-path support enabled. The bundled reference repositories
+under `.repos/` can otherwise make checkout fail with `Filename too long`:
+
+```powershell
+git clone -c core.longpaths=true https://github.com/SouthbagHQ/colon3code.git
+```
+
+This saves the setting in the new clone before checkout, without changing your global Git settings.
+
+From the repository root:
 
 ```sh
 vp i
@@ -60,10 +71,19 @@ Running `vp run dev` through an agent's own shell tool does not attach it to thi
 ### State and ports
 
 Linked worktrees default to their own `.colon3code/userdata`, even when `COLON3CODE_HOME` is set.
-The main checkout defaults to `~/.colon3code/dev/userdata`. An explicit `--home-dir` wins in both cases.
+Any other checkout, including the main checkout and every plain `git clone`, uses
+`COLON3CODE_HOME` when it is set and otherwise `~/.colon3code/dev`, with default ports. Checkouts on
+`~/.colon3code/dev` share one database, settings, and secrets, and only one of their servers can run
+at a time. An explicit `--home-dir` wins in both cases. It and `COLON3CODE_HOME` store state in
+`<home>/userdata`.
+A home of `~/.colon3code`, from either source, still selects `~/.colon3code/dev`, because `~/.colon3code/userdata` is
+the live install.
 The first start in a worktree seeds its empty database from a read-only copy of
 `~/.colon3code/userdata/statev2.sqlite` if the source is at most 500 MiB. Larger sources warn
 and dev starts with an empty database. `--no-seed` or `COLON3CODE_DEV_SEED=0` skips seeding.
+Seeding targets only a worktree's own `.colon3code`, so a plain clone or a `--home-dir` outside the
+worktree starts empty. To give a clone its own seeded state, run
+`vp run migrate-dev-db --base-dir <clone>/.colon3code` and then `vp run dev --home-dir <clone>/.colon3code`.
 To copy a larger source, run `vp run migrate-dev-db` with dev stopped. It may use
 substantial disk space before pruning.
 The first start in any checkout also builds the native resource monitor with Cargo when

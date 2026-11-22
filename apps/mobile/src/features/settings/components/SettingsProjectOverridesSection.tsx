@@ -1,3 +1,4 @@
+import { useGT } from "gt-react-native";
 import { View } from "react-native";
 
 import { Button } from "../../../components/ui/Button";
@@ -11,16 +12,17 @@ export function SettingsProjectOverridesSection(props: {
   readonly disabled?: boolean;
   readonly onClear: () => void;
 }) {
+  const gt = useGT();
   return (
-    <SettingsSection title="project">
+    <SettingsSection title={gt("project")}>
       <View className="min-h-16 flex-row items-center gap-3 px-4 py-3">
         <Text className="min-w-0 flex-1 text-base text-foreground" numberOfLines={2}>
           {props.projectLabel}
         </Text>
         {!props.pending && props.hasOverrides ? (
           <Button
-            label="use defaults"
-            accessibilityHint="use environment defaults for this project"
+            label={gt("use defaults")}
+            accessibilityHint={gt("use environment defaults for this project")}
             tone="text"
             disabled={props.disabled}
             onPress={props.onClear}

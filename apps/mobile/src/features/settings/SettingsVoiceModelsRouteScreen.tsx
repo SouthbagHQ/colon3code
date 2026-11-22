@@ -1,3 +1,4 @@
+import { T, useGT, Var } from "gt-react-native";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { LegendList } from "@legendapp/list/react-native";
 import { useAtomValue } from "@effect/atom-react";
@@ -19,10 +20,11 @@ import { useVoiceModels, VoiceModelRow } from "./VoiceModelSection";
 export function SettingsVoiceModelsRouteScreen({
   route,
 }: StaticScreenProps<{ readonly environmentId: EnvironmentId }>) {
+  const gt = useGT();
   const { environments } = useEnvironments();
   const label =
     environments.find((environment) => environment.environmentId === route.params.environmentId)
-      ?.label ?? "This environment";
+      ?.label ?? gt("This environment");
   const voice = useVoiceModels(route.params.environmentId, label);
   const benchmarks = new Map(
     (
@@ -48,10 +50,10 @@ export function SettingsVoiceModelsRouteScreen({
     );
   return (
     <PullRequestSearchSheet
-      title="transcription models"
-      placeholder="search models or languages"
-      closeAccessibilityLabel="close transcription models"
-      clearAccessibilityLabel="clear model search"
+      title={gt("transcription models")}
+      placeholder={gt("search models or languages")}
+      closeAccessibilityLabel={gt("close transcription models")}
+      clearAccessibilityLabel={gt("clear model search")}
       query={query}
       onQueryChange={setQuery}
     >
@@ -73,7 +75,9 @@ export function SettingsVoiceModelsRouteScreen({
           ListHeaderComponent={
             voice.canManage ? undefined : (
               <Text className="pb-3 text-xs text-foreground-muted">
-                This connection can’t change settings on {label}.
+                <T>
+                  This connection can’t change settings on <Var>{label}</Var>.
+                </T>
               </Text>
             )
           }
@@ -93,9 +97,11 @@ export function SettingsVoiceModelsRouteScreen({
               <AppActivityIndicator className="my-8" />
             ) : (
               <EmptyState
-                title={needle ? "no models match" : "no transcription models"}
+                title={needle ? gt("no models match") : gt("no transcription models")}
                 detail={
-                  needle ? "Try another name or language." : `${label} has no models to list.`
+                  needle
+                    ? gt("Try another name or language.")
+                    : gt("{environment} has no models to list.", { environment: label })
                 }
                 variant="plain"
               />

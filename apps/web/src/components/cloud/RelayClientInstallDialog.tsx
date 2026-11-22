@@ -1,4 +1,5 @@
 import { DownloadIcon } from "~/icons";
+import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
 import type { RelayClientInstallProgressStage } from "@t3tools/contracts";
 
@@ -23,13 +24,13 @@ const installSteps: ReadonlyArray<{
   readonly stage: RelayClientInstallProgressStage;
   readonly label: string;
 }> = [
-  { stage: "checking", label: "checking current installation" },
-  { stage: "waiting_for_lock", label: "waiting for installer" },
-  { stage: "downloading", label: "downloading relay client" },
-  { stage: "verifying", label: "verifying download" },
-  { stage: "installing", label: "installing relay client" },
-  { stage: "validating", label: "validating executable" },
-  { stage: "activating", label: "activating installation" },
+  { stage: "checking", label: msg("checking current installation") },
+  { stage: "waiting_for_lock", label: msg("waiting for installer") },
+  { stage: "downloading", label: msg("downloading relay client") },
+  { stage: "verifying", label: msg("verifying download") },
+  { stage: "installing", label: msg("installing relay client") },
+  { stage: "validating", label: msg("validating executable") },
+  { stage: "activating", label: msg("activating installation") },
 ];
 
 export function RelayClientInstallDialog() {
@@ -38,6 +39,8 @@ export function RelayClientInstallDialog() {
     readRelayClientInstallDialogState,
     readRelayClientInstallDialogState,
   );
+  const gt = useGT();
+  const m = useMessages();
   const view = state.status === "closing" ? state.view : state;
   const isConfirming = view.status === "confirming";
   const isInstalling = view.status === "installing";
@@ -67,13 +70,15 @@ export function RelayClientInstallDialog() {
           </div>
           <DialogTitle>
             {isInstalling
-              ? "installing the relay client, hang tight… ^w^"
-              : "install the relay client? :3"}
+              ? gt("installing the relay client, hang tight… ^w^")
+              : gt("install the relay client? :3")}
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? ":3 Code is preparing this environment for secure access through T3 Connect"
-              : ":3 Code needs the relay client to make this environment available through T3 Connect."}
+              ? gt(":3 Code is preparing this environment for secure access through T3 Connect")
+              : gt(
+                  ":3 Code needs the relay client to make this environment available through T3 Connect.",
+                )}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel scrollFade={false}>
@@ -81,28 +86,35 @@ export function RelayClientInstallDialog() {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-3 text-sm">
                 <p aria-live="polite" className="font-medium text-foreground">
-                  {activeStep?.label}
+                  {activeStep ? m(activeStep.label) : null}
                 </p>
                 <p className="shrink-0 tabular-nums text-muted-foreground">
-                  {activeStepIndex + 1} of {installSteps.length}
+                  {gt("{step} of {total}", {
+                    step: activeStepIndex + 1,
+                    total: installSteps.length,
+                  })}
                 </p>
               </div>
               <progress
-                aria-label="relay client installation progress"
+                aria-label={gt("relay client installation progress")}
                 className="h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary"
                 max={installSteps.length}
                 value={activeStepIndex + 1}
               />
               <p className="text-xs leading-relaxed text-muted-foreground">
-                keep :3 Code open while the relay client is installed.
+                <T>keep :3 Code open while the relay client is installed.</T>
               </p>
             </div>
           ) : (
             <div className="rounded-xl border border-border/70 bg-muted/35 p-3">
-              <p className="text-sm font-medium text-foreground">managed relay client</p>
+              <p className="text-sm font-medium text-foreground">
+                <T>managed relay client</T>
+              </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                :3 Code will download and install version{" "}
-                {view.status === "confirming" ? view.version : ""} locally.
+                <T>
+                  :3 Code will download and install version{" "}
+                  <Var>{view.status === "confirming" ? view.version : ""}</Var> locally.
+                </T>
               </p>
             </div>
           )}
@@ -113,10 +125,10 @@ export function RelayClientInstallDialog() {
               variant="outline"
               onClick={() => respondToRelayClientInstallConfirmation(false)}
             >
-              cancel
+              <T>cancel</T>
             </Button>
             <DialogAction onClick={() => respondToRelayClientInstallConfirmation(true)}>
-              download and install
+              <T>download and install</T>
             </DialogAction>
           </DialogFooter>
         ) : null}

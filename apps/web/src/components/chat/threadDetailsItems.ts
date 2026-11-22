@@ -1,19 +1,32 @@
 import type { ClientSettings } from "@t3tools/contracts";
+import { msg } from "gt-react";
 
 // Ids are stored in client settings, so never rename one.
 export const THREAD_DETAILS_ITEMS = [
-  { id: "environment", label: "environment and worktree", defaultVisible: true },
-  { id: "openIn", label: "open in editor", defaultVisible: true },
-  { id: "scripts", label: "project scripts", defaultVisible: true },
-  { id: "branch", label: "branch and pull request", defaultVisible: true },
-  { id: "gitActions", label: "Git actions", defaultVisible: true },
-  { id: "changes", label: "changes", defaultVisible: true },
-  { id: "servers", label: "servers", defaultVisible: true },
-  { id: "automations", label: "automations", defaultVisible: true },
-  { id: "lineage", label: "Lineage", defaultVisible: true },
-  { id: "sideChats", label: "side chats", defaultVisible: true },
-  { id: "usage", label: "usage limits", defaultVisible: false },
-  { id: "context", label: "context window", defaultVisible: false },
+  { id: "environment", label: msg("environment and worktree"), defaultVisible: true },
+  { id: "openIn", label: msg("open in editor"), defaultVisible: true },
+  { id: "scripts", label: msg("project scripts"), defaultVisible: true },
+  { id: "branch", label: msg("branch and pull request"), defaultVisible: true },
+  { id: "gitActions", label: msg("Git actions"), defaultVisible: true },
+  {
+    id: "changes",
+    label: msg("changes", { $context: "thread details item: version control changes" }),
+    defaultVisible: true,
+  },
+  {
+    id: "servers",
+    label: msg("servers", { $context: "thread details item: running dev servers" }),
+    defaultVisible: true,
+  },
+  { id: "automations", label: msg("automations"), defaultVisible: true },
+  {
+    id: "lineage",
+    label: msg("Lineage", { $context: "thread details item: parent and child agents" }),
+    defaultVisible: true,
+  },
+  { id: "sideChats", label: msg("side chats"), defaultVisible: true },
+  { id: "usage", label: msg("usage limits"), defaultVisible: false },
+  { id: "context", label: msg("context window"), defaultVisible: false },
 ] as const;
 
 export type ThreadDetailsItemId = (typeof THREAD_DETAILS_ITEMS)[number]["id"];

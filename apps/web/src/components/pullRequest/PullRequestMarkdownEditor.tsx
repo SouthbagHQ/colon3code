@@ -1,3 +1,4 @@
+import { T, useGT } from "gt-react";
 import { useState } from "react";
 import {
   AuthSourceControlWriteScope,
@@ -43,6 +44,7 @@ export function PullRequestMarkdownEditor({
   readonly onSave: (next: string) => void;
   readonly onCancel: () => void;
 }) {
+  const gt = useGT();
   const canWriteSourceControl = useEnvironmentScope(environmentId, AuthSourceControlWriteScope);
   const [draft, setDraft] = useState(value);
   const [preview, setPreview] = useState(false);
@@ -81,7 +83,7 @@ export function PullRequestMarkdownEditor({
       }}
     >
       <ToggleGroup
-        aria-label="markdown editor mode"
+        aria-label={gt("markdown editor mode")}
         variant="segmented"
         value={[preview ? "preview" : "write"]}
         disabled={saving}
@@ -90,13 +92,19 @@ export function PullRequestMarkdownEditor({
           if (mode === "write" || mode === "preview") setPreview(mode === "preview");
         }}
       >
-        <Toggle value="write">write</Toggle>
-        <Toggle value="preview">preview</Toggle>
+        <Toggle value="write">
+          <T context="verb, markdown editor mode">write</T>
+        </Toggle>
+        <Toggle value="preview">
+          <T context="markdown editor mode">preview</T>
+        </Toggle>
       </ToggleGroup>
       {preview ? (
         <div className="rounded-lg border border-border/60 px-3 py-2">
           {empty ? (
-            <p className="text-xs text-muted-foreground">nothing to preview</p>
+            <p className="text-xs text-muted-foreground">
+              <T>nothing to preview</T>
+            </p>
           ) : (
             <PullRequestMarkdown
               text={draft}
@@ -120,7 +128,7 @@ export function PullRequestMarkdownEditor({
       )}
       <div className="flex justify-end gap-2">
         <Button size="xs" variant="ghost" disabled={saving} onClick={onCancel}>
-          cancel
+          <T>cancel</T>
         </Button>
         <Button
           size="xs"
@@ -136,7 +144,7 @@ export function PullRequestMarkdownEditor({
             onSave(draft);
           }}
         >
-          {saving ? "saving…" : "save"}
+          {saving ? gt("saving…") : gt("save")}
         </Button>
       </div>
     </div>

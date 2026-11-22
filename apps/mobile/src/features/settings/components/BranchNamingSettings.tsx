@@ -1,3 +1,4 @@
+import { msg, T, useGT, useMessages } from "gt-react-native";
 import { BranchNamingMode, type ServerSettingsPatch } from "@t3tools/contracts";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { View } from "react-native";
@@ -7,14 +8,19 @@ import { ListChoiceRow as SettingsChoiceRow } from "../../../components/ui/ListC
 import { SettingsSection } from "./SettingsSection";
 
 const MODES = {
-  static: { label: "static prefix", description: "Add your prefix to the generated branch name." },
+  static: {
+    label: msg("static prefix"),
+    description: msg("Add your prefix to the generated branch name."),
+  },
   semantic: {
-    label: "semantic prefix",
-    description: "Let the model choose feat/, fix/, refactor/, or another prefix.",
+    label: msg("semantic prefix"),
+    description: msg("Let the model choose {examples}, or another prefix.", {
+      examples: "feat/, fix/, refactor/",
+    }),
   },
   custom: {
-    label: "custom instructions",
-    description: "Generate the complete name with no added prefix or suffix.",
+    label: msg("custom instructions"),
+    description: msg("Generate the complete name with no added prefix or suffix."),
   },
 } satisfies Record<BranchNamingMode, { label: string; description: string }>;
 
@@ -26,6 +32,8 @@ export function BranchNamingSettings(props: {
   disabled: Readonly<Record<"mode" | "prefix" | "instructions", boolean>>;
   onChange: (patch: ServerSettingsPatch) => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   // Save on exit too: Android Back hides the keyboard without ending editing.
   type Field = "branchNamePrefix" | "branchNameInstructions";
   const drafts = useRef<Partial<Record<Field, { text: string; over: string | null }>>>({});
@@ -55,16 +63,20 @@ export function BranchNamingSettings(props: {
   useEffect(() => () => saveDrafts(), []);
   return (
     <SettingsSection
-      title="worktree branch naming"
+      title={gt("worktree branch naming")}
       trailing={
-        props.mode === null ? <Text className="text-xs text-foreground-muted">mixed</Text> : null
+        props.mode === null ? (
+          <Text className="text-xs text-foreground-muted">
+            <T>mixed</T>
+          </Text>
+        ) : null
       }
     >
       {BranchNamingMode.literals.map((mode, index) => (
         <SettingsChoiceRow
           key={mode}
-          label={MODES[mode].label}
-          description={MODES[mode].description}
+          label={m(MODES[mode].label)}
+          description={m(MODES[mode].description)}
           selected={props.mode === mode}
           separated={index > 0}
           disabled={props.disabled.mode}
@@ -74,14 +86,18 @@ export function BranchNamingSettings(props: {
       {props.mode === "static" ? (
         <View className="gap-2 px-4 py-3">
           <Text className="text-sm text-foreground-muted">
-            Use t3 or t3/ for t3/add-search. Leave empty for no prefix.
+            {gt("Use {short} or {slash} for {example}. Leave empty for no prefix.", {
+              short: "t3",
+              slash: "t3/",
+              example: "t3/add-search",
+            })}
           </Text>
           <AppTextInput
             key={props.prefix}
-            accessibilityLabel="branch prefix"
+            accessibilityLabel={gt("branch prefix")}
             onChangeText={(text) => edit("branchNamePrefix", text)}
             defaultValue={props.prefix ?? ""}
-            placeholder={props.prefix === null ? "mixed" : "no prefix"}
+            placeholder={props.prefix === null ? gt("mixed") : gt("no prefix")}
             editable={!props.disabled.prefix}
             autoCapitalize="none"
             autoCorrect={false}
@@ -93,17 +109,19 @@ export function BranchNamingSettings(props: {
       {props.mode === "custom" ? (
         <View className="gap-2 px-4 py-3">
           <Text className="text-sm text-foreground-muted">
-            Append instructions to the naming prompt.
+            <T>Append instructions to the naming prompt.</T>
           </Text>
           <AppTextInput
             key={props.instructions}
-            accessibilityLabel="branch naming instructions"
+            accessibilityLabel={gt("branch naming instructions")}
             onChangeText={(text) => edit("branchNameInstructions", text)}
             defaultValue={props.instructions ?? ""}
             placeholder={
               props.instructions === null
-                ? "Mixed. Enter instructions for all selected targets."
-                : "Use julius/ followed by the issue ID and a short description."
+                ? gt("Mixed. Enter instructions for all selected targets.")
+                : gt("Use {prefix} followed by the issue ID and a short description.", {
+                    prefix: "julius/",
+                  })
             }
             editable={!props.disabled.instructions}
             multiline

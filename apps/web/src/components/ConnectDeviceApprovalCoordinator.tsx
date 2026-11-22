@@ -1,3 +1,4 @@
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { useNavigate } from "@tanstack/react-router";
 import {
   type AtomCommandResult,
@@ -7,7 +8,9 @@ import {
 import { AuthAccessWriteScope, type EnvironmentId } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { useEffect, useRef, useState } from "react";
+import { msg } from "gt-react";
 
+import { m } from "../i18n/messages";
 import { authEnvironment } from "../state/auth";
 import { useEnvironments } from "../state/environments";
 import { useEnvironmentQuery } from "../state/query";
@@ -53,7 +56,7 @@ async function reportFailure(
       stackedThreadToast({
         type: "error",
         title,
-        description: error instanceof Error ? error.message : "An error occurred.",
+        description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
       }),
     );
   }
@@ -115,16 +118,21 @@ function ConnectDeviceRequestToasts({
       };
       const options = stackedThreadToast({
         type: "info",
-        title: `a device wants to connect to ${environmentLabel}`,
-        description: `${device}. Approve only if it shows code ${request.verificationCode}.`,
+        title: m(msg("a device wants to connect to {environmentLabel}", { environmentLabel })),
+        description: m(
+          msg("{device}. Approve only if it shows code {code}.", {
+            device,
+            code: request.verificationCode,
+          }),
+        ),
         timeout: remainingMs,
         actionProps: {
-          children: "approve",
+          children: m(msg("approve")),
           onClick: () => {
             close();
             void settle(
               id,
-              reportFailure("aw, couldn't approve the device 3:", () =>
+              reportFailure(m(msg("aw, couldn't approve the device 3:")), () =>
                 approve({ environmentId, input: { pairingLinkId: id } }),
               ),
             );
@@ -133,12 +141,12 @@ function ConnectDeviceRequestToasts({
         data: {
           hideCopyButton: true,
           secondaryActionProps: {
-            children: "deny",
+            children: m(msg("deny")),
             onClick: () => {
               close();
               void settle(
                 id,
-                reportFailure("aw, couldn't deny the device 3:", () =>
+                reportFailure(m(msg("aw, couldn't deny the device 3:")), () =>
                   deny({ environmentId, input: { id } }),
                 ),
               );
@@ -148,7 +156,7 @@ function ConnectDeviceRequestToasts({
             {
               id: "review",
               props: {
-                children: "review",
+                children: m(msg("review", { $context: "verb, opens the device in settings" })),
                 onClick: () =>
                   void navigate({ to: "/settings/access", search: { machine: environmentId } }),
               },

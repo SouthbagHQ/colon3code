@@ -1,3 +1,6 @@
+import { msg, useGT } from "gt-react";
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { m } from "~/i18n/messages";
 import { useLoadBalancedEnvironment } from "../../hooks/useLoadBalancedEnvironment";
 import { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvironments";
 import { useScratchProject } from "../../hooks/useScratchProject";
@@ -35,6 +38,7 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import type { DraftSessionState } from "../../composerDraftStore";
 import { loadBalancingSendWarning } from "./composerSend.logic";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
+import { seedDraftModelSelection } from "../../lib/seedDraftModelSelection";
 import { draftFanoutSelectionsAtom } from "./chatViewSend";
 
 interface DraftEnvironmentRoutingInput {
@@ -79,6 +83,7 @@ function carryFanoutSelections(
  * target machine prepares one, and the playbook link follows.
  */
 export function useDraftEnvironmentRouting(input: DraftEnvironmentRoutingInput) {
+  const gt = useGT();
   const {
     draftId,
     draftThread,
@@ -231,9 +236,12 @@ export function useDraftEnvironmentRouting(input: DraftEnvironmentRoutingInput) 
       toastManager.add({
         type: "warning",
         id: "load-balancing-attachments",
-        title: "let's keep attachments on this machine 3:",
-        description:
-          "pop the attachments off before choosing automatic routing, then attach them again on the selected machine ;3",
+        title: m(msg("let's keep attachments on this machine 3:")),
+        description: m(
+          msg(
+            "pop the attachments off before choosing automatic routing, then attach them again on the selected machine ;3",
+          ),
+        ),
       });
       return;
     }
@@ -250,12 +258,12 @@ export function useDraftEnvironmentRouting(input: DraftEnvironmentRoutingInput) 
   const onAutoEnvironmentStable = useStableCallback(onAutoEnvironment);
   const autoEnvironmentLabel = automaticEnvironment
     ? draftThread?.loadBalancedEnvironmentId
-      ? "auto balance"
+      ? gt("auto balance")
       : loadBalancing.pending
-        ? "checking machines…"
+        ? gt("checking machines…")
         : loadBalancing.failed
-          ? "auto balance unavailable"
-          : "auto balance"
+          ? gt("auto balance unavailable")
+          : gt("auto balance")
     : undefined;
 
   // A change in flight belongs to the draft and project it started on.
@@ -337,6 +345,7 @@ export function useDraftEnvironmentRouting(input: DraftEnvironmentRoutingInput) 
           loadBalancedEnvironmentId: null,
         });
       }
+      seedDraftModelSelection(draftId, projectRef);
     };
     const finish = () => {
       if (environmentChangeRef.current === request) environmentChangeRef.current = null;
@@ -364,8 +373,8 @@ export function useDraftEnvironmentRouting(input: DraftEnvironmentRoutingInput) 
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: "aw, couldn't switch machines 3:",
-            description: error instanceof Error ? error.message : "An error occurred.",
+            title: m(msg("aw, couldn't switch machines 3:")),
+            description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
           }),
         );
       }
@@ -376,7 +385,7 @@ export function useDraftEnvironmentRouting(input: DraftEnvironmentRoutingInput) 
       if (triagePrompt === null) return;
       const project =
         knownProject ??
-        (await openScratchProject(target.environmentId, "aw, couldn't switch machines 3:"));
+        (await openScratchProject(target.environmentId, m(msg("aw, couldn't switch machines 3:"))));
       if (project) retarget(project, triagePrompt);
     };
     setBusyEnvironmentChange(request);

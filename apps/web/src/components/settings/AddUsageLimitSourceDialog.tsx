@@ -1,4 +1,5 @@
 import type { EnvironmentId, SecretReference, UnifiedSettings } from "@t3tools/contracts";
+import { T, useGT, Var } from "gt-react";
 import { useId, useState } from "react";
 
 import { useUpdateEnvironmentSettings } from "../../hooks/useSettings";
@@ -31,6 +32,7 @@ export function AddUsageLimitSourceDialog({
   readonly environmentLabel: string;
   readonly sources: UnifiedSettings["usageLimitSources"];
 }) {
+  const gt = useGT();
   const formId = useId();
   const updateSettings = useUpdateEnvironmentSettings(environmentId);
   const [label, setLabel] = useState("");
@@ -77,10 +79,14 @@ export function AddUsageLimitSourceDialog({
     >
       <DialogPopup className="max-w-md">
         <DialogHeader>
-          <DialogTitle>let's add a CLIProxyAPI hub :3</DialogTitle>
+          <DialogTitle>
+            <T>let's add a CLIProxyAPI hub :3</T>
+          </DialogTitle>
           <DialogDescription>
-            peek at the quota of every account the hub pools, right next to the providers on{" "}
-            {environmentLabel}. the key stays tucked away on that server :3
+            <T>
+              peek at the quota of every account the hub pools, right next to the providers on{" "}
+              <Var>{environmentLabel}</Var>. the key stays tucked away on that server :3
+            </T>
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
@@ -93,7 +99,9 @@ export function AddUsageLimitSourceDialog({
             }}
           >
             <div className="grid gap-1.5">
-              <Label htmlFor="usage-source-url">hub URL</Label>
+              <Label htmlFor="usage-source-url">
+                <T>hub URL</T>
+              </Label>
               <Input
                 id="usage-source-url"
                 placeholder="https://hub.example.ts.net:8318"
@@ -103,10 +111,12 @@ export function AddUsageLimitSourceDialog({
               />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="usage-source-key">management key</Label>
+              <Label htmlFor="usage-source-key">
+                <T>management key</T>
+              </Label>
               <SecretSourceInput
                 id="usage-source-key"
-                aria-label="management key"
+                aria-label={gt("management key")}
                 value={keyDraft}
                 sources={secretSources}
                 environmentId={environmentId}
@@ -116,10 +126,12 @@ export function AddUsageLimitSourceDialog({
               />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="usage-source-label">label (optional)</Label>
+              <Label htmlFor="usage-source-label">
+                <T>label (optional)</T>
+              </Label>
               <Input
                 id="usage-source-label"
-                placeholder="defaults to the hub's host name"
+                placeholder={gt("defaults to the hub's host name")}
                 value={label}
                 onChange={(event) => setLabel(event.target.value)}
               />
@@ -134,10 +146,10 @@ export function AddUsageLimitSourceDialog({
               onOpenChange(false);
             }}
           >
-            cancel
+            <T>cancel</T>
           </Button>
           <Button type="submit" form={formId} disabled={!canSave}>
-            add hub
+            <T>add hub</T>
           </Button>
         </DialogFooter>
       </DialogPopup>

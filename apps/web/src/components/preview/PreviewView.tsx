@@ -1,3 +1,5 @@
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { settlePromise } from "@t3tools/client-runtime/state/runtime";
@@ -25,6 +27,7 @@ import {
   previewPdfAssetUrl,
   resolveSearchUrlTemplate,
 } from "@t3tools/shared/preview";
+import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import {
@@ -43,7 +46,10 @@ import {
   updatePreviewServerSnapshot,
   useThreadPreviewState,
 } from "~/previewStateStore";
-import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
+import {
+  resolveDiscoveredServerUrl,
+  resolveExternalServerUrl,
+} from "~/browser/browserTargetResolver";
 import { useEnvironmentSupportsServerBrowser } from "~/state/entities";
 import {
   useEnvironment,
@@ -81,10 +87,15 @@ import { useBrowserLayoutZoomFactor } from "~/browser/useBrowserLayoutZoomFactor
 import { previewRuntimeTabId } from "~/browser/previewRuntimeTabId";
 import { isBrowserSettingsReadError } from "~/browser/openFileInPreview";
 import { PreviewFileNotShown, PreviewUnreachable } from "./PreviewUnreachable";
+import type { MessageResolver } from "~/i18n/messages";
 import { revealInFileExplorerLabel } from "./fileExplorerLabel";
 import { Badge } from "~/components/ui/badge";
 import { BrowserSurfaceSlot } from "~/browser/BrowserSurfaceSlot";
-import { alternatePreviewRuntime, useRendersServerTabNatively } from "~/browser/previewRuntime";
+import {
+  alternatePreviewRuntime,
+  useDesktopLoadsLoopback,
+  useRendersServerTabNatively,
+} from "~/browser/previewRuntime";
 import { ServerBrowserSurface, type ServerBrowserHandle } from "~/browser/ServerBrowserSurface";
 import { cn } from "~/lib/utils";
 import { useBrowserSurfaceStore } from "~/browser/browserSurfaceStore";
@@ -117,8 +128,11 @@ interface Props {
 function previewProfileName(
   profiles: ReadonlyArray<{ readonly id: string; readonly name: string }>,
   profileId: string,
+  resolve: MessageResolver,
 ): string {
-  return profiles.find((profile) => profile.id === profileId)?.name ?? "removed profile";
+  return (
+    profiles.find((profile) => profile.id === profileId)?.name ?? resolve(msg("removed profile"))
+  );
 }
 
 const localApi = typeof window === "undefined" ? null : ensureLocalApi();
@@ -166,6 +180,8 @@ export function PreviewView({
   visible,
   onSendAnnotation,
 }: Props) {
+  const gt = useGT();
+  const messages = useMessages();
   const urlInputRef = useRef<HTMLInputElement | null>(null);
   const [find, setFind] = useState<{ tabId: string; requestId: number } | null>(null);
   const [pickActive, setPickActive] = useState(false);
@@ -190,9 +206,10 @@ export function PreviewView({
   const environmentHttpBaseUrl = useEnvironmentHttpBaseUrl(threadRef.environmentId);
   const open = useAtomCommand(previewEnvironment.open);
   const closePreview = useAtomCommand(previewEnvironment.close, "preview close");
-  const environmentLabel = useEnvironment(threadRef.environmentId)?.label ?? "the environment";
+  const environmentLabel = useEnvironment(threadRef.environmentId)?.label ?? null;
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const serverBrowser = useEnvironmentSupportsServerBrowser(threadRef.environmentId);
+  const desktopLoadsLoopback = useDesktopLoadsLoopback(threadRef.environmentId);
   const adjust = useAtomCommand(previewEnvironment.adjust, "preview appearance or zoom");
 
   usePreviewSession(threadRef);
@@ -229,7 +246,7 @@ export function PreviewView({
   }, [serverToolbarShown]);
   const [serverControlledTabId, setServerControlledTabId] = useState<string | null>(null);
   const serverInputDisabled = isServerTab && serverControlledTabId !== runtimeTabId;
-  const [serverFrameTabId, setServerFrameTabId] = useState<string | null>(null);
+  const [serverStreamSettledTabId, setServerStreamSettledTabId] = useState<string | null>(null);
   // A desktop page that mounted before its tab went headless leaves its stale state here.
   const desktopOverlay =
     tabId && !isServerTab ? (previewState.desktopByTabId[tabId] ?? null) : null;
@@ -248,13 +265,13 @@ export function PreviewView({
   const isUnreachable = navStatus._tag === "LoadFailed";
   const showEmptyState = navStatus._tag === "Idle";
   const serverStreamPending =
-    isServerTab && !showEmptyState && !isUnreachable && serverFrameTabId !== runtimeTabId;
+    isServerTab && !showEmptyState && !isUnreachable && serverStreamSettledTabId !== runtimeTabId;
   const controller = desktopOverlay?.controller ?? "none";
   const viewport = snapshot?.viewport ?? FILL_PREVIEW_VIEWPORT;
   const browserDefaults = useBrowserDefaults();
   // IPC interprets undefined profile ids as all profiles.
   const activeProfileId = snapshot?.profileId ?? DEFAULT_BROWSER_PROFILE_ID;
-  const activeProfileName = previewProfileName(browserDefaults.profiles, activeProfileId);
+  const activeProfileName = previewProfileName(browserDefaults.profiles, activeProfileId, messages);
   const panelRect = useBrowserSurfaceStore((state) =>
     runtimeTabId ? (state.byTabId[runtimeTabId]?.rect ?? null) : null,
   );
@@ -279,7 +296,7 @@ export function PreviewView({
       if (isBrowserSettingsReadError(error)) {
         toastManager.add({
           type: "error",
-          title: "mrrp, couldn't open the browser 3:",
+          title: gt("mrrp, couldn't open the browser 3:"),
           description: error.message,
         });
       }
@@ -302,12 +319,10 @@ export function PreviewView({
     } catch (error) {
       toastManager.add({
         type: "error",
-        title: "hmm, couldn't open this address 3:",
+        title: gt("hmm, couldn't open this address 3:"),
         description: isPreviewUrlNormalizationError(error)
-          ? "Enter an http or https URL."
-          : error instanceof Error
-            ? error.message
-            : "An error occurred.",
+          ? gt("Enter an http or https URL.")
+          : (thrownErrorMessage(error, m) ?? gt("An error occurred.")),
       });
     }
   };
@@ -324,12 +339,10 @@ export function PreviewView({
     } catch (error) {
       toastManager.add({
         type: "error",
-        title: "hmm, couldn't open this address 3:",
+        title: gt("hmm, couldn't open this address 3:"),
         description: isPreviewUrlNormalizationError(error)
-          ? "Enter an http or https URL."
-          : error instanceof Error
-            ? error.message
-            : "An error occurred.",
+          ? gt("Enter an http or https URL.")
+          : (thrownErrorMessage(error, m) ?? gt("An error occurred.")),
       });
     }
   };
@@ -354,8 +367,8 @@ export function PreviewView({
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: "hmm, couldn't change the browser tab 3:",
-        description: error instanceof Error ? error.message : "An error occurred.",
+        title: gt("hmm, couldn't change the browser tab 3:"),
+        description: thrownErrorMessage(error, m) ?? gt("an error occurred."),
       });
       return;
     }
@@ -386,7 +399,7 @@ export function PreviewView({
     !isUnreachable;
   const handleFind = () => {
     if (!canFindInPage) {
-      toastManager.add({ type: "info", title: "find on page isn't available for this page" });
+      toastManager.add({ type: "info", title: gt("find on page isn't available for this page") });
       return;
     }
     setFind((previous) => ({ tabId: runtimeTabId, requestId: (previous?.requestId ?? 0) + 1 }));
@@ -446,17 +459,24 @@ export function PreviewView({
 
   const handleOpenInBrowser = () => {
     if (!localApi || !url) return;
-    void localApi.shell.openExternal(url).catch(() => undefined);
+    // A desktop tab's localhost is the environment's; the system browser needs its own route there.
+    const externalUrl = isServerTab ? url : resolveExternalServerUrl(threadRef.environmentId, url);
+    void localApi.shell.openExternal(externalUrl).catch(() => undefined);
   };
 
   const moveTarget = alternatePreviewRuntime(
     threadRef.environmentId,
     primaryEnvironmentId,
     serverBrowser,
+    desktopLoadsLoopback,
     snapshot,
   );
   const moveLabel =
-    moveTarget === "server" ? `open in ${environmentLabel}'s browser` : "open on this computer";
+    moveTarget === "server"
+      ? environmentLabel === null
+        ? gt("Open in the environment's browser")
+        : gt("Open in {environment}''s browser", { environment: environmentLabel })
+      : gt("open on this computer");
   const handleMoveTab = async () => {
     if (!moveTarget || !tabId || !snapshot) return;
     const result = await openPreviewSession({
@@ -479,8 +499,8 @@ export function PreviewView({
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: "hmm, couldn't move the browser tab 3:",
-        description: error instanceof Error ? error.message : "An error occurred.",
+        title: gt("hmm, couldn't move the browser tab 3:"),
+        description: thrownErrorMessage(error, m) ?? gt("an error occurred."),
       });
       return;
     }
@@ -550,8 +570,8 @@ export function PreviewView({
     void operation(runtimeTabId).catch((error) => {
       toastManager.add({
         type: "error",
-        title: "oops, couldn't update the popped-out preview 3:",
-        description: error instanceof Error ? error.message : "an error occurred.",
+        title: gt("oops, couldn't update the popped-out preview 3:"),
+        description: thrownErrorMessage(error, m) ?? gt("an error occurred."),
       });
     });
   };
@@ -572,8 +592,8 @@ export function PreviewView({
                 toastId,
                 stackedThreadToast({
                   type: "error",
-                  title: "oops, couldn't copy the recording path 3:",
-                  description: "The clipboard API isn't available here 3:",
+                  title: gt("oops, couldn't copy the recording path 3:"),
+                  description: gt("The clipboard API isn't available here 3:"),
                   actionProps: revealAction,
                 }),
               );
@@ -594,8 +614,8 @@ export function PreviewView({
                   toastId,
                   stackedThreadToast({
                     type: "error",
-                    title: "oops, couldn't copy the recording path 3:",
-                    description: error instanceof Error ? error.message : "An error occurred.",
+                    title: gt("oops, couldn't copy the recording path 3:"),
+                    description: thrownErrorMessage(error, m) ?? gt("an error occurred."),
                     actionProps: revealAction,
                   }),
                 );
@@ -604,7 +624,7 @@ export function PreviewView({
           };
 
           const revealAction = {
-            children: revealInFileExplorerLabel(navigator.platform),
+            children: revealInFileExplorerLabel(navigator.platform, messages),
             onClick: () => void bridge.revealArtifact(artifact.path),
           };
           const updateRecordingToast = () => {
@@ -612,11 +632,11 @@ export function PreviewView({
               toastId,
               stackedThreadToast({
                 type: "success",
-                title: "recording saved, purr :3",
+                title: gt("recording saved, purr :3"),
                 actionProps: revealAction,
                 data: {
                   secondaryActionProps: {
-                    children: pathCopied ? "copied!" : "copy path",
+                    children: pathCopied ? gt("copied!") : gt("copy path"),
                     disabled: pathCopied,
                     onClick: copyPath,
                   },
@@ -629,11 +649,11 @@ export function PreviewView({
           toastId = toastManager.add(
             stackedThreadToast({
               type: "success",
-              title: "recording saved, purr :3",
+              title: gt("recording saved, purr :3"),
               actionProps: revealAction,
               data: {
                 secondaryActionProps: {
-                  children: "copy path",
+                  children: gt("copy path"),
                   onClick: copyPath,
                 },
                 secondaryActionVariant: "outline",
@@ -644,8 +664,8 @@ export function PreviewView({
         (error) => {
           toastManager.add({
             type: "error",
-            title: "hmm, couldn't stop the recording 3:",
-            description: error instanceof Error ? error.message : "An error occurred.",
+            title: gt("hmm, couldn't stop the recording 3:"),
+            description: thrownErrorMessage(error, m) ?? gt("an error occurred."),
           });
         },
       );
@@ -653,11 +673,11 @@ export function PreviewView({
     }
     if (record) {
       void startBrowserRecording(runtimeTabId, threadRef, tabId).catch((error) => {
-        const description = error instanceof Error ? error.message : "An error occurred.";
+        const description = thrownErrorMessage(error, m) ?? gt("An error occurred.");
         if (isBrowserRecordingStartCancelledError(error)) return;
         toastManager.add({
           type: "error",
-          title: "hmm, couldn't start the recording 3:",
+          title: gt("hmm, couldn't start the recording 3:"),
           description,
         });
       });
@@ -666,7 +686,7 @@ export function PreviewView({
     void bridge.captureScreenshot(runtimeTabId).then(
       (artifact) => {
         const revealAction = {
-          children: revealInFileExplorerLabel(navigator.platform),
+          children: revealInFileExplorerLabel(navigator.platform, messages),
           onClick: () => void bridge.revealArtifact(artifact.path),
         };
         let pathCopied = false;
@@ -675,7 +695,7 @@ export function PreviewView({
 
         const updateScreenshotToast = (
           type: "success" | "error" = "success",
-          title = "screenshot saved, meow :3",
+          title = gt("screenshot saved, meow :3"),
           description?: string,
         ) => {
           toastManager.update(
@@ -685,7 +705,7 @@ export function PreviewView({
               title,
               description,
               actionProps: {
-                children: imageCopied ? "copied!" : "copy image",
+                children: imageCopied ? gt("copied!") : gt("copy image"),
                 disabled: imageCopied,
                 onClick: copyImage,
               },
@@ -694,7 +714,7 @@ export function PreviewView({
                   {
                     id: "copy-path",
                     props: {
-                      children: pathCopied ? "copied!" : "copy path",
+                      children: pathCopied ? gt("copied!") : gt("copy path"),
                       disabled: pathCopied,
                       onClick: copyPath,
                     },
@@ -713,8 +733,8 @@ export function PreviewView({
           if (!navigator.clipboard?.writeText) {
             updateScreenshotToast(
               "error",
-              "oops, couldn't copy the screenshot path 3:",
-              "The clipboard API isn't available here 3:",
+              gt("oops, couldn't copy the screenshot path 3:"),
+              gt("The clipboard API isn't available here 3:"),
             );
             return;
           }
@@ -731,8 +751,8 @@ export function PreviewView({
             (error) => {
               updateScreenshotToast(
                 "error",
-                "oops, couldn't copy the screenshot path 3:",
-                error instanceof Error ? error.message : "An error occurred.",
+                gt("oops, couldn't copy the screenshot path 3:"),
+                thrownErrorMessage(error, m) ?? gt("an error occurred."),
               );
             },
           );
@@ -751,8 +771,8 @@ export function PreviewView({
             (error) => {
               updateScreenshotToast(
                 "error",
-                "oops, couldn't copy the screenshot 3:",
-                error instanceof Error ? error.message : "An error occurred.",
+                gt("oops, couldn't copy the screenshot 3:"),
+                thrownErrorMessage(error, m) ?? gt("an error occurred."),
               );
             },
           );
@@ -761,9 +781,9 @@ export function PreviewView({
         toastId = toastManager.add(
           stackedThreadToast({
             type: "success",
-            title: "screenshot saved, meow :3",
+            title: gt("screenshot saved, meow :3"),
             actionProps: {
-              children: "copy image",
+              children: gt("copy image"),
               onClick: copyImage,
             },
             data: {
@@ -771,7 +791,7 @@ export function PreviewView({
                 {
                   id: "copy-path",
                   props: {
-                    children: "copy path",
+                    children: gt("copy path"),
                     onClick: copyPath,
                   },
                 },
@@ -787,8 +807,8 @@ export function PreviewView({
       (error) => {
         toastManager.add({
           type: "error",
-          title: "aw, couldn't capture a screenshot 3:",
-          description: error instanceof Error ? error.message : "An error occurred.",
+          title: gt("aw, couldn't capture a screenshot 3:"),
+          description: thrownErrorMessage(error, m) ?? gt("an error occurred."),
         });
       },
     );
@@ -866,8 +886,8 @@ export function PreviewView({
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: "aw, couldn't capture the picked element 3:",
-            description: "We kept the annotation, just without the screenshot ;3",
+            title: gt("aw, couldn't capture the picked element 3:"),
+            description: gt("We kept the annotation, just without the screenshot ;3"),
           }),
         );
       }
@@ -974,6 +994,7 @@ export function PreviewView({
     <div
       className="flex min-h-0 flex-1 flex-col bg-background"
       data-thread-key={scopedThreadKey(threadRef)}
+      data-preview-view
     >
       {pickActive && runtimeTabId && annotationVoice ? (
         <PreviewAnnotationSpeech
@@ -1012,7 +1033,7 @@ export function PreviewView({
         pickActive={pickActive}
         pickDisabled={!tabId || isUnreachable}
         pickDisabledReason={
-          isUnreachable ? "the page didn't load, picking waits until it renders 3:" : undefined
+          isUnreachable ? gt("the page didn't load, picking waits until it renders 3:") : undefined
         }
         leadingActions={
           activeProfileId !== browserDefaults.profileId ? (
@@ -1094,7 +1115,8 @@ export function PreviewView({
                     : null
                 }
                 visible={visible}
-                onFirstFrame={() => setServerFrameTabId(runtimeTabId)}
+                onFirstFrame={() => setServerStreamSettledTabId(runtimeTabId)}
+                onNoFrames={() => setServerStreamSettledTabId(runtimeTabId)}
                 onControl={(control) =>
                   setServerControlledTabId(control?.controller === "you" ? runtimeTabId : null)
                 }
@@ -1115,7 +1137,7 @@ export function PreviewView({
           ) : (
             <div className="flex h-full items-center justify-center p-8 text-center">
               <p className="max-w-sm text-sm text-muted-foreground">
-                This tab is open in the :3 Code desktop app.
+                <T>This tab is open in the :3 Code desktop app.</T>
               </p>
             </div>
           )

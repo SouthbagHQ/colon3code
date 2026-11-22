@@ -1,3 +1,4 @@
+import { useGT } from "gt-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronDownIcon, ChevronUpIcon, XIcon } from "~/icons";
 import { Button } from "../ui/button";
@@ -12,6 +13,7 @@ interface PreviewFindBarProps {
 }
 
 export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBarProps) {
+  const gt = useGT();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<{ active: number; matches: number } | null>(null);
@@ -85,7 +87,7 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
         variant="popover"
         size="lg"
         role="search"
-        aria-label="find in page"
+        aria-label={gt("find in page")}
         className="w-full"
       >
         <InputGroupInput
@@ -93,8 +95,8 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
           type="search"
           size="sm"
           value={query}
-          aria-label="find in page"
-          placeholder="find in page"
+          aria-label={gt("find in page")}
+          placeholder={gt("find in page")}
           maxLength={200}
           spellCheck={false}
           autoComplete="off"
@@ -114,7 +116,7 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label="previous match"
+            aria-label={gt("previous match")}
             disabled={navigationDisabled}
             onClick={() => step(false)}
           >
@@ -123,13 +125,13 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label="next match"
+            aria-label={gt("next match")}
             disabled={navigationDisabled}
             onClick={() => step(true)}
           >
             <ChevronDownIcon />
           </Button>
-          <Button size="icon-xs" variant="ghost" aria-label="close find" onClick={onClose}>
+          <Button size="icon-xs" variant="ghost" aria-label={gt("close find")} onClick={onClose}>
             <XIcon />
           </Button>
         </InputGroupAddon>

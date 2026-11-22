@@ -10,6 +10,7 @@ import {
   useNavigate,
   useRouter,
 } from "@tanstack/react-router";
+import { msg, T, useGT, Var } from "gt-react";
 import { CheckIcon, CopyIcon } from "~/icons";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -120,12 +121,18 @@ function RootRouteNotFoundView() {
     <main className="flex min-h-0 min-w-0 flex-1 items-center justify-center p-6">
       <div className="flex max-w-sm flex-col items-center gap-4 text-center">
         <CatFace expression="sad" className="size-14 text-accent/35" aria-hidden />
-        <h1 className="text-lg font-medium text-foreground">hmm, page not found 3:</h1>
+        <h1 className="text-lg font-medium text-foreground">
+          <T>hmm, page not found 3:</T>
+        </h1>
         <p className="text-sm text-muted-foreground">
-          this link doesn’t point to a page in {APP_DISPLAY_NAME}. let’s head home and pick a
-          project or start a thread ^w^
+          <T>
+            this link doesn’t point to a page in <Var>{APP_DISPLAY_NAME}</Var>. let’s head home and
+            pick a project or start a thread ^w^
+          </T>
         </p>
-        <Button render={<Link to="/" replace />}>go home</Button>
+        <Button render={<Link to="/" replace />}>
+          <T>go home</T>
+        </Button>
       </div>
     </main>
   );
@@ -181,9 +188,11 @@ function RootRouteBranch() {
   // first-run gate and the event router, whose first navigation would leave the page.
   const appHosts = (
     <>
-      {primaryEnvironmentAuthenticated ? <DesktopAppActivationCoordinator /> : null}
       {primaryEnvironmentAuthenticated || localEnvironmentDisabled ? (
-        <DesktopWebLinkCoordinator />
+        <>
+          <DesktopAppActivationCoordinator />
+          <DesktopWebLinkCoordinator />
+        </>
       ) : null}
       {isElectron ? <RunningThreadKeepAlive /> : null}
       <RelayClientInstallDialog />
@@ -238,14 +247,15 @@ function RootRouteBranch() {
 
 function RootRouteErrorView({ error }: ErrorComponentProps) {
   const router = useRouter();
-  const message = errorMessage(error);
+  const gt = useGT();
+  const message = errorMessage(error) ?? gt("an unexpected router error occurred.");
   // Router pathname rather than window.location: desktop uses hash history, where the window path is always "/".
   const pathname = useLocation({ select: (location) => location.pathname });
   const report = errorReport(error, pathname);
 
   return (
     <StandalonePage>
-      <StandalonePageHeader title="oops, something went wrong 3:" description={message} />
+      <StandalonePageHeader title={gt("oops, something went wrong 3:")} description={message} />
 
       <div className="mt-5 flex flex-wrap gap-2">
         <Button
@@ -254,16 +264,18 @@ function RootRouteErrorView({ error }: ErrorComponentProps) {
             isChunkLoadError(error) ? window.location.reload() : void router.invalidate()
           }
         >
-          try again
+          <T>try again</T>
         </Button>
         <Button size="sm" variant="outline" onClick={() => window.location.reload()}>
-          reload app
+          <T>reload app</T>
         </Button>
         <CopyErrorButton report={report} />
       </div>
 
       <div className="mt-5 overflow-hidden rounded-lg border border-border/70 bg-background/55">
-        <p className="px-3 py-1.5 text-xs font-medium text-muted-foreground">error report</p>
+        <p className="px-3 py-1.5 text-xs font-medium text-muted-foreground">
+          <T>error report</T>
+        </p>
         <pre className="max-h-64 overflow-auto border-t border-border/70 bg-background/80 px-3 py-2 text-xs whitespace-pre-wrap text-foreground/85">
           {report}
         </pre>
@@ -273,17 +285,24 @@ function RootRouteErrorView({ error }: ErrorComponentProps) {
 }
 
 function CopyErrorButton({ report }: { report: string }) {
-  const { copyToClipboard, isCopied } = useCopyToClipboard({ target: "error-report" });
+  const { copyToClipboard, isCopied } = useCopyToClipboard({
+    target: {
+      target: "error-report",
+      unavailableMessage: msg("Clipboard API is unavailable while copying error-report."),
+      failureMessage: msg("Failed to copy error-report to the clipboard."),
+    },
+  });
+  const gt = useGT();
 
   return (
     <Button size="sm" variant="outline" onClick={() => copyToClipboard(report)}>
       {isCopied ? <CheckIcon className="text-success" /> : <CopyIcon />}
-      {isCopied ? "copied" : "copy error"}
+      {isCopied ? gt("copied") : gt("copy error")}
     </Button>
   );
 }
 
-function errorMessage(error: unknown): string {
+function errorMessage(error: unknown): string | null {
   if (error instanceof Error && error.message.trim().length > 0) {
     return error.message;
   }
@@ -292,7 +311,7 @@ function errorMessage(error: unknown): string {
     return error;
   }
 
-  return "an unexpected router error occurred.";
+  return null;
 }
 
 function errorDetails(error: unknown): string {

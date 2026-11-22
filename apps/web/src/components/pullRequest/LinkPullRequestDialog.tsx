@@ -1,3 +1,4 @@
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import {
   pullRequestLinkProject,
@@ -5,7 +6,9 @@ import {
 } from "@t3tools/client-runtime/pull-request-link-input";
 import { useAtomValue } from "@effect/atom-react";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { msg, T, useGT } from "gt-react";
 import { useRef, useState } from "react";
+import { m } from "~/i18n/messages";
 
 import { useProjects, useThreadShell } from "~/state/entities";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
@@ -63,6 +66,7 @@ function LinkPullRequestDialog({
   projectId,
   onOpenChange,
 }: LinkPullRequestDialogProps) {
+  const gt = useGT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [reference, setReference] = useState("");
   const [dirty, setDirty] = useState(false);
@@ -104,7 +108,7 @@ function LinkPullRequestDialog({
     if (result._tag === "Failure") {
       const error = squashAtomCommandFailure(result);
       setSubmitError(
-        error instanceof Error ? error.message : "aw, couldn't link the pull request 3:",
+        thrownErrorMessage(error, m) ?? m(msg("aw, couldn't link the pull request 3:")),
       );
       return;
     }
@@ -114,9 +118,9 @@ function LinkPullRequestDialog({
   const validation = !dirty
     ? null
     : reference.trim().length === 0
-      ? "paste a pull request URL or enter 123 / #123."
+      ? gt("paste a pull request URL or enter 123 / #123.")
       : resolved === null
-        ? "try a pull request URL, 123, or #123 ;3"
+        ? gt("try a pull request URL, 123, or #123 ;3")
         : "error" in resolved
           ? resolved.error
           : null;
@@ -125,16 +129,20 @@ function LinkPullRequestDialog({
     <Dialog open={open} onOpenChange={(next) => (pending ? undefined : onOpenChange(next))}>
       <DialogPopup className="max-w-xl" initialFocus={inputRef}>
         <DialogHeader>
-          <DialogTitle>link pull request :3</DialogTitle>
+          <DialogTitle>
+            <T>link pull request :3</T>
+          </DialogTitle>
           <DialogDescription>
-            Let's attach a pull request to this thread by its URL, or by its number for this
-            thread's repository :3
+            <T>
+              Attach a pull request to this thread by its URL, or by its number for this thread's
+              repository.
+            </T>
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
           <Input
             ref={inputRef}
-            placeholder="pull request URL or #42"
+            placeholder={gt("pull request URL or #42")}
             value={reference}
             onChange={(event) => {
               setDirty(true);
@@ -163,7 +171,7 @@ function LinkPullRequestDialog({
             onClick={() => onOpenChange(false)}
             disabled={pending}
           >
-            cancel
+            <T>cancel</T>
           </Button>
           <Button
             type="button"
@@ -171,7 +179,7 @@ function LinkPullRequestDialog({
             onClick={() => void submit()}
             disabled={pending || resolved === null || "error" in resolved}
           >
-            {pending ? "linking…" : "link"}
+            {pending ? gt("linking…") : gt("link", { $context: "verb, button" })}
           </Button>
         </DialogFooter>
       </DialogPopup>

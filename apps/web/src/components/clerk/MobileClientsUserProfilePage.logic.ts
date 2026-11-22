@@ -1,4 +1,7 @@
 import type { RelayClientDeviceRecord } from "@t3tools/contracts/relay";
+import { msg } from "gt-react";
+
+import { m, type MessageResolver } from "~/i18n/messages";
 
 const mobileClientUpdatedAtFormatter = new Intl.DateTimeFormat(undefined, {
   dateStyle: "medium",
@@ -6,10 +9,10 @@ const mobileClientUpdatedAtFormatter = new Intl.DateTimeFormat(undefined, {
 });
 
 const NOTIFICATION_PREFERENCES = [
-  ["notifyOnApproval", "approvals"],
-  ["notifyOnInput", "input requests"],
-  ["notifyOnCompletion", "completions"],
-  ["notifyOnFailure", "failures"],
+  ["notifyOnApproval", msg("approvals")],
+  ["notifyOnInput", msg("input requests")],
+  ["notifyOnCompletion", msg("completions")],
+  ["notifyOnFailure", msg("failures")],
 ] as const satisfies ReadonlyArray<
   readonly [keyof RelayClientDeviceRecord["notifications"], string]
 >;
@@ -24,22 +27,29 @@ export function mobileClientPlatformLabel(device: RelayClientDeviceRecord): stri
   return `${platform}${device.appVersion ? ` · :3 Code ${device.appVersion}` : ""}`;
 }
 
-export function mobileClientNotificationDetail(device: RelayClientDeviceRecord): string {
+/** Components pass `useMessages()` so the detail follows a language switch. */
+export function mobileClientNotificationDetail(
+  device: RelayClientDeviceRecord,
+  resolve: MessageResolver = m,
+): string {
   if (!device.notifications.enabled) {
-    return "push notifications are off on this device :3";
+    return resolve(msg("push notifications are off on this device :3"));
   }
 
   const enabledPreferences = NOTIFICATION_PREFERENCES.flatMap(([preference, label]) =>
-    device.notifications[preference] ? [label] : [],
+    device.notifications[preference] ? [resolve(label)] : [],
   );
   return enabledPreferences.length > 0
-    ? `alerts enabled for ${enabledPreferences.join(", ")}.`
-    : "push notifications are on, but no alert types are picked yet ^w^";
+    ? resolve(msg("alerts enabled for {alerts}.", { alerts: enabledPreferences.join(", ") }))
+    : resolve(msg("push notifications are on, but no alert types are picked yet ^w^"));
 }
 
-export function mobileClientUpdatedAtLabel(updatedAt: string): string {
+export function mobileClientUpdatedAtLabel(
+  updatedAt: string,
+  resolve: MessageResolver = m,
+): string {
   const date = new Date(updatedAt);
   return Number.isNaN(date.getTime())
-    ? "update time unavailable"
-    : `updated ${mobileClientUpdatedAtFormatter.format(date)}`;
+    ? resolve(msg("update time unavailable"))
+    : resolve(msg("updated {date}", { date: mobileClientUpdatedAtFormatter.format(date) }));
 }

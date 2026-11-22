@@ -1,4 +1,5 @@
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
+import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState, useId } from "react";
 import { findRevealRef } from "./markdownFindContext";
 import {
@@ -53,6 +54,8 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   workspaceRoot: string | undefined;
   findActive?: boolean;
 }) {
+  const gt = useGT();
+  const messages = useMessages();
   const [expanded, setExpanded] = useState(false);
   const canWriteFiles = useEnvironmentScope(environmentId, AuthFilesystemWriteScope);
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
@@ -62,24 +65,28 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
     reportFailure: false,
   });
   const { copyToClipboard, isCopied } = useCopyToClipboard({
-    target: "plan",
+    target: {
+      target: "plan",
+      unavailableMessage: msg("Clipboard API is unavailable while copying plan."),
+      failureMessage: msg("Failed to copy plan to the clipboard."),
+    },
     onError: (error) => {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: "aw, couldn't copy the plan 3:",
+          title: gt("aw, couldn't copy the plan 3:"),
           description:
-            error instanceof Error ? error.message : "something went wrong while copying.",
+            error instanceof Error ? error.message : gt("something went wrong while copying."),
         }),
       );
     },
   });
-  const title = proposedPlanTitle(planMarkdown) ?? "proposed plan";
+  const title = proposedPlanTitle(planMarkdown) ?? gt("proposed plan");
   const lineCount = planMarkdown.split("\n").length;
   const canCollapse = planMarkdown.length > 900 || lineCount > 20;
   const displayedPlanMarkdown = stripDisplayedPlanMarkdown(planMarkdown);
   const collapsedPreview = canCollapse
-    ? buildCollapsedProposedPlanPreviewMarkdown(planMarkdown, { maxLines: 10 })
+    ? buildCollapsedProposedPlanPreviewMarkdown(planMarkdown, { maxLines: 10 }, messages)
     : null;
   const isCollapsed = canCollapse && !expanded;
   // Mount clipped plans during find to count hidden matches without revealing them.
@@ -102,8 +109,8 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: "hmm, there's no workspace path 3:",
-          description: "this thread doesn't have a workspace path to save into.",
+          title: gt("hmm, there's no workspace path 3:"),
+          description: gt("this thread doesn't have a workspace path to save into."),
         }),
       );
       return;
@@ -119,7 +126,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
     if (!relativePath) {
       toastManager.add({
         type: "warning",
-        title: "we need a workspace path first 3:",
+        title: gt("we need a workspace path first 3:"),
       });
       return;
     }
@@ -140,7 +147,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
         setIsSaveDialogOpen(false);
         toastManager.add({
           type: "success",
-          title: "plan saved to your workspace, purr :3",
+          title: gt("plan saved to your workspace, purr :3"),
           description: result.value.relativePath,
         });
         return;
@@ -150,9 +157,9 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: "aw, that plan didn't save 3:",
+            title: gt("aw, that plan didn't save 3:"),
             description:
-              error instanceof Error ? error.message : "something went wrong while saving.",
+              error instanceof Error ? error.message : gt("something went wrong while saving."),
           }),
         );
       }
@@ -163,7 +170,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
     <div className="rounded-2xl border border-border/80 bg-card/70 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Badge variant="secondary">plan</Badge>
+          <Badge variant="secondary">{gt("plan", { $context: "badge, noun" })}</Badge>
           {}
           <h3 data-thread-find-text="true" className="truncate text-sm font-medium text-foreground">
             {title}
@@ -171,20 +178,22 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
         </div>
         <Menu>
           <MenuTrigger
-            render={<Button aria-label="plan actions" size="icon-xs" variant="outline" />}
+            render={<Button aria-label={gt("plan actions")} size="icon-xs" variant="outline" />}
           >
             <EllipsisIcon aria-hidden="true" className="size-4" />
           </MenuTrigger>
           <MenuPopup align="end">
             <MenuItem onClick={handleCopyPlan}>
-              {isCopied ? "copied it for you, purr :3" : "copy to clipboard"}
+              {isCopied ? gt("copied it for you, purr :3") : gt("copy to clipboard")}
             </MenuItem>
-            <MenuItem onClick={handleDownload}>download as markdown</MenuItem>
+            <MenuItem onClick={handleDownload}>
+              <T>download as markdown</T>
+            </MenuItem>
             <MenuItem
               onClick={openSaveDialog}
               disabled={!canWriteFiles || !workspaceRoot || isSavingToWorkspace}
             >
-              save to workspace
+              <T>save to workspace</T>
             </MenuItem>
           </MenuPopup>
         </Menu>
@@ -227,7 +236,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
               data-scroll-anchor-ignore
               onClick={() => setExpanded((value) => !value)}
             >
-              {expanded ? "collapse plan" : "expand plan"}
+              {expanded ? gt("collapse plan") : gt("expand plan")}
             </Button>
           </div>
         ) : null}
@@ -274,19 +283,36 @@ function SavePlanToWorkspaceForm({
   onCancel: () => void;
   onSave: (path: string) => void;
 }) {
+  const gt = useGT();
   const [savePath, setSavePath] = useState(initialPath);
   const savePathInputId = useId();
   return (
     <>
       <DialogHeader>
-        <DialogTitle>tuck this plan into your workspace :3</DialogTitle>
+        <DialogTitle>
+          <T>tuck this plan into your workspace :3</T>
+        </DialogTitle>
         <DialogDescription>
-          give it a path relative to <code>{workspaceRoot ?? "the workspace"}</code> ^w^
+          {workspaceRoot !== undefined ? (
+            <T>
+              give it a path relative to{" "}
+              <code>
+                <Var>{workspaceRoot}</Var>
+              </code>{" "}
+              ^w^
+            </T>
+          ) : (
+            <T>
+              give it a path relative to <code>the workspace</code> ^w^
+            </T>
+          )}
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
         <label htmlFor={savePathInputId} className="grid gap-1.5">
-          <span className="text-xs font-medium text-foreground">workspace path</span>
+          <span className="text-xs font-medium text-foreground">
+            <T>workspace path</T>
+          </span>
           <Input
             id={savePathInputId}
             value={savePath}
@@ -299,10 +325,10 @@ function SavePlanToWorkspaceForm({
       </DialogPanel>
       <DialogFooter>
         <Button variant="outline" size="sm" onClick={onCancel} disabled={saving}>
-          cancel
+          <T>cancel</T>
         </Button>
         <Button size="sm" onClick={() => onSave(savePath)} disabled={!canWriteFiles || saving}>
-          {saving ? "saving…" : "save"}
+          {saving ? gt("saving…") : gt("save")}
         </Button>
       </DialogFooter>
     </>

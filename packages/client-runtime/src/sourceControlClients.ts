@@ -33,11 +33,6 @@ export function readHostCredentialSettings(
   return readSourceControlHostSettings(HostCredentialSettings, settings.sourceControlHosts[kind]);
 }
 
-/** A host's change request term where it opens a sentence: "Merge request merged". */
-export function capitalizeTerm(term: string): string {
-  return term.charAt(0).toUpperCase() + term.slice(1);
-}
-
 /** The repository a remote names, when its host has an app sign-in that could reach it. */
 export function appSignInTargetForRemote(remoteUrl: string): {
   readonly definition: SourceControlDefinition;

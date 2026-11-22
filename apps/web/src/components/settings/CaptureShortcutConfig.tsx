@@ -6,6 +6,7 @@ import {
 } from "@t3tools/contracts";
 import { parseKeybindingShortcut } from "@t3tools/shared/keybindings";
 import { FileDiff } from "@pierre/diffs/react";
+import { T, useGT, Var } from "gt-react";
 import { parseDiffFromFile } from "@pierre/diffs";
 import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
@@ -35,6 +36,7 @@ export function CaptureShortcutConfig({
   onSaved?: () => Promise<unknown>;
   onComplete?: () => Promise<void>;
 }) {
+  const gt = useGT();
   const bridge = getDesktopSnapShotBridge();
   const resolvedTheme = useRenderedAppearance();
   const { copyToClipboard, isCopied } = useCopyToClipboard();
@@ -105,7 +107,7 @@ export function CaptureShortcutConfig({
     } else {
       const cause = Cause.squash(previewed.cause);
       setError({
-        message: "hmm, couldn't prepare the changes. peek at advanced for help 3:",
+        message: gt("hmm, couldn't prepare the changes. peek at advanced for help 3:"),
         ...(cause instanceof Error ? { detail: cause.message } : {}),
       });
     }
@@ -121,8 +123,10 @@ export function CaptureShortcutConfig({
       if (!applied.warning && preview.operation === "install" && onComplete) {
         toastManager.add({
           type: "success",
-          title: "shortcut saved, purr :3",
-          description: `press ${preview.shortcut} from any other app ^w^`,
+          title: gt("shortcut saved, purr :3"),
+          description: gt("press {shortcut} from any other app ^w^", {
+            shortcut: preview.shortcut,
+          }),
         });
         await onComplete();
       }
@@ -130,7 +134,7 @@ export function CaptureShortcutConfig({
     if (saved._tag === "Failure") {
       const cause = Cause.squash(saved.cause);
       setError({
-        message: "aw, couldn't save your shortcut. review the changes and try again 3:",
+        message: gt("aw, couldn't save your shortcut. review the changes and try again 3:"),
         ...(cause instanceof Error ? { detail: cause.message } : {}),
       });
       setPreview(null);
@@ -142,38 +146,42 @@ export function CaptureShortcutConfig({
     <div className="space-y-4 text-sm">
       {!result ? (
         <div className="flex items-center justify-between gap-3">
-          <span>shortcut</span>
+          <span>
+            <T>shortcut</T>
+          </span>
           {recorder.input}
         </div>
       ) : null}
       {recorder.recording ? (
         <p role="status" className="text-xs text-muted-foreground">
-          go ahead, press your shortcut. Esc cancels ^w^
+          <T>go ahead, press your shortcut. Esc cancels ^w^</T>
         </p>
       ) : null}
       {result ? (
         <p role="status">
           {result.warning
-            ? "saved, but the shortcut needs a little attention. peek at advanced for help 3:"
+            ? gt("saved, but the shortcut needs a little attention. peek at advanced for help 3:")
             : preview?.operation === "remove"
-              ? "shortcut removed, all tidy ;3"
-              : `press ${preview?.shortcut} from any other app to capture a window ^w^`}
+              ? gt("shortcut removed, all tidy ;3")
+              : gt("press {shortcut} from any other app to capture a window ^w^", {
+                  shortcut: preview?.shortcut,
+                })}
         </p>
       ) : preview ? (
         <>
           <p className="text-muted-foreground">
             {changed
               ? preview.operation === "remove"
-                ? "take a peek at the change below, then we'll remove your shortcut ^w^"
-                : "take a peek at the change below, then save your shortcut :3"
+                ? gt("take a peek at the change below, then we'll remove your shortcut ^w^")
+                : gt("take a peek at the change below, then save your shortcut :3")
               : preview.operation === "remove"
-                ? "there's no capture shortcut to remove, nothing to do :3"
-                : "this shortcut is already set up, nice :3"}
+                ? gt("there's no capture shortcut to remove, nothing to do :3")
+                : gt("this shortcut is already set up, nice :3")}
           </p>
           {diff ? (
             <div
               className="max-h-80 overflow-auto rounded-lg border text-xs"
-              aria-label="shortcut changes"
+              aria-label={gt("shortcut changes")}
             >
               <FileDiff
                 fileDiff={diff}
@@ -188,7 +196,7 @@ export function CaptureShortcutConfig({
           ) : null}
           {changed ? (
             <p className="text-xs text-muted-foreground">
-              only these changes get saved, and we'll tuck away a backup ;3
+              <T>only these changes get saved, and we'll tuck away a backup ;3</T>
             </p>
           ) : null}
           <div className="flex gap-2">
@@ -202,31 +210,33 @@ export function CaptureShortcutConfig({
                 onClick={() => void apply()}
               >
                 {working === "writing"
-                  ? "saving…"
+                  ? gt("saving…")
                   : changed
                     ? preview.operation === "install"
-                      ? "save shortcut"
-                      : "remove shortcut"
-                    : "done"}
+                      ? gt("save shortcut")
+                      : gt("remove shortcut")
+                    : gt("done")}
               </Button>
             ) : null}
             <Button variant="ghost" disabled={actionBusy} onClick={() => setPreview(null)}>
-              cancel
+              <T>cancel</T>
             </Button>
           </div>
         </>
       ) : (
         <>
           <p className="text-muted-foreground">
-            let :3 Code read your desktop settings. you'll get to review any changes here before
-            saving.
+            <T>
+              let :3 Code read your desktop settings. you'll get to review any changes here before
+              saving.
+            </T>
           </p>
           <Button
             disabled={actionBusy || !bridge}
             aria-busy={working === "reading"}
             onClick={() => void read()}
           >
-            {working === "reading" ? "preparing changes…" : "review changes"}
+            {working === "reading" ? gt("preparing changes…") : gt("review changes")}
           </Button>
         </>
       )}
@@ -238,29 +248,43 @@ export function CaptureShortcutConfig({
       {state.shortcutActionRegistered === false && state.shortcutMessage ? (
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
-            ? "connecting to your desktop…"
-            : "restart :3 Code and we'll finish connecting your shortcut."}
+            ? gt("connecting to your desktop…")
+            : gt("restart :3 Code and we'll finish connecting your shortcut.")}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
-        <summary className="cursor-pointer">advanced</summary>
+        <summary className="cursor-pointer">
+          <T>advanced</T>
+        </summary>
         <div className="mt-3 space-y-3">
           {error?.detail || result?.warning ? (
             <div className="space-y-1">
-              <p className="font-medium text-foreground">troubleshooting</p>
+              <p className="font-medium text-foreground">
+                <T>troubleshooting</T>
+              </p>
               <p className="break-words">{error?.detail ?? result?.warning}</p>
             </div>
           ) : null}
           <div className="space-y-1">
-            <p className="font-medium text-foreground">settings file</p>
+            <p className="font-medium text-foreground">
+              <T>settings file</T>
+            </p>
             <p className="break-all font-mono">
               {preview?.path ??
                 state.shortcutConfigPath ??
                 (niri ? "~/.config/niri/config.kdl" : "~/.config/hypr/hyprland.conf")}
             </p>
-            {niri ? <p>:3 Code also peeks at any files this file includes :3</p> : null}
+            {niri ? (
+              <p>
+                <T>:3 Code also peeks at any files this file includes :3</T>
+              </p>
+            ) : null}
             {preview && preview.resolvedPath !== preview.path ? (
-              <p className="break-all">linked to {preview.resolvedPath}. the link will be kept.</p>
+              <p className="break-all">
+                <T>
+                  linked to <Var>{preview.resolvedPath}</Var>. the link will be kept.
+                </T>
+              </p>
             ) : null}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -270,7 +294,7 @@ export function CaptureShortcutConfig({
               disabled={actionBusy || !bridge}
               onClick={() => void read(true)}
             >
-              choose a different file…
+              <T>choose a different file…</T>
             </Button>
             <Button
               size="sm"
@@ -278,7 +302,7 @@ export function CaptureShortcutConfig({
               disabled={actionBusy || !bridge}
               onClick={() => void read(customFile, "remove")}
             >
-              remove shortcut…
+              <T>remove shortcut…</T>
             </Button>
             {result ? (
               <Button
@@ -287,24 +311,34 @@ export function CaptureShortcutConfig({
                 disabled={actionBusy || !bridge}
                 onClick={() => void read()}
               >
-                review changes
+                <T>review changes</T>
               </Button>
             ) : null}
           </div>
           <p>
-            use your desktop's shortcut settings file.{" "}
             {niri
-              ? "A custom --config or NIRI_CONFIG can change its location."
-              : "on Omarchy, use your own bindings file, not its defaults."}{" "}
-            ^w^
+              ? gt(
+                  "use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location. ^w^",
+                )
+              : gt(
+                  "use your desktop's shortcut settings file. on Omarchy, use your own bindings file, not its defaults. ^w^",
+                )}
           </p>
-          {result?.backupPath ? <p className="break-all">backup: {result.backupPath}</p> : null}
-          <p className="font-medium text-foreground">manual setup</p>
+          {result?.backupPath ? (
+            <p className="break-all">{gt("backup: {path}", { path: result.backupPath })}</p>
+          ) : null}
+          <p className="font-medium text-foreground">
+            <T>manual setup</T>
+          </p>
           <p>
             {niri
-              ? "paste this inside binds { … } in your Niri config, then save."
-              : "add this binding to your Hyprland config, then save."}{" "}
-            change the keys if you like ;3
+              ? gt(
+                  "paste this inside {block} in your Niri config, then save. change the keys if you like ;3",
+                  { block: "binds { … }" },
+                )
+              : gt(
+                  "add this binding to your Hyprland config, then save. change the keys if you like ;3",
+                )}
           </p>
           <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-muted/50 p-3">
             {state.shortcutBinding}
@@ -317,11 +351,13 @@ export function CaptureShortcutConfig({
               if (state.shortcutBinding) copyToClipboard(state.shortcutBinding);
             }}
           >
-            {isCopied ? "copied" : "copy shortcut"}
+            {isCopied ? gt("copied") : gt("copy shortcut")}
           </Button>
           <p>
-            turn capture off in :3 Code to stop it. remove the shortcut from {desktop} to free the
-            keys back up :3
+            <T>
+              turn capture off in :3 Code to stop it. remove the shortcut from <Var>{desktop}</Var>{" "}
+              to free the keys back up :3
+            </T>
           </p>
           {state.shortcutActionRegistered === false ? (
             <p role="status">{state.shortcutMessage}</p>
@@ -333,7 +369,7 @@ export function CaptureShortcutConfig({
               disabled={actionBusy || state.shortcutActionRegistered === false}
               onClick={() => void onComplete()}
             >
-              i've added the shortcut
+              <T>i've added the shortcut</T>
             </Button>
           ) : null}
         </div>

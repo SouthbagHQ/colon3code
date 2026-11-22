@@ -1,19 +1,37 @@
 import { EDITORS, type EditorId } from "@t3tools/contracts";
 
 import { getLocalFileManagerName } from "~/lib/utils";
+import { msg } from "gt-react";
+
+import { m, type MessageResolver } from "./i18n/messages";
 
 const editorLabels = new Map<EditorId, string>(EDITORS.map((editor) => [editor.id, editor.label]));
 
-export function editorLabelForPlatform(editorId: EditorId, platform: string): string {
+export function editorLabelForPlatform(
+  editorId: EditorId,
+  platform: string,
+  resolve: MessageResolver = m,
+): string {
   if (editorId === "file-manager") {
-    return getLocalFileManagerName(platform);
+    return getLocalFileManagerName(platform, resolve);
   }
 
-  return editorLabels.get(editorId) ?? "editor";
+  return (
+    editorLabels.get(editorId) ?? resolve(msg("editor", { $context: "noun, a code editor app" }))
+  );
 }
 
-export function openInEditorMenuLabel(editorId: EditorId | null): string {
+export function openInEditorMenuLabel(
+  editorId: EditorId | null,
+  resolve: MessageResolver = m,
+): string {
   return editorId === null || editorId === "file-manager"
-    ? "open in editor"
-    : `open in ${editorLabels.get(editorId) ?? "editor"}`;
+    ? resolve(msg("open in editor"))
+    : resolve(
+        msg("open in {editor}", {
+          editor:
+            editorLabels.get(editorId) ??
+            resolve(msg("editor", { $context: "noun, a code editor app" })),
+        }),
+      );
 }

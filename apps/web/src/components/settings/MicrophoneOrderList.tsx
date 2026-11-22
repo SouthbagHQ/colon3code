@@ -9,6 +9,7 @@ import {
 import { restrictToParentElement, restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { T, useGT } from "gt-react";
 import { ArrowDownIcon, ArrowUpIcon, GripVerticalIcon, XIcon } from "~/icons";
 
 import { cn } from "~/lib/utils";
@@ -27,6 +28,7 @@ export function MicrophoneOrderList(props: {
   readonly order: ReadonlyArray<MicrophoneEntry>;
   readonly devices: ReadonlyArray<BrowserMicrophone>;
 }) {
+  const gt = useGT();
   const { order, devices } = props;
   const keys = order.map(microphoneEntryKey);
   const inUse = microphoneEntryKey(preferredMicrophone(order, devices));
@@ -51,7 +53,7 @@ export function MicrophoneOrderList(props: {
     >
       <SortableContext items={keys} strategy={verticalListSortingStrategy}>
         <ol
-          aria-label="microphones, preferred first"
+          aria-label={gt("microphones, preferred first")}
           className="divide-y divide-border/60 rounded-lg border border-border/60"
         >
           {order.map((entry, index) => {
@@ -66,8 +68,8 @@ export function MicrophoneOrderList(props: {
                 id={key}
                 name={
                   entry.kind === "default"
-                    ? "system default"
-                    : entry.label || device?.label || "saved microphone"
+                    ? gt("system default")
+                    : entry.label || device?.label || gt("saved microphone")
                 }
                 position={index + 1}
                 count={order.length}
@@ -98,6 +100,7 @@ function MicrophoneRow(props: {
   readonly onMove: (steps: number) => void;
   readonly onForget: (() => void) | undefined;
 }) {
+  const gt = useGT();
   const { name } = props;
   const { listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
     useSortable({ id: props.id });
@@ -118,10 +121,12 @@ function MicrophoneRow(props: {
       <span className="col-start-2 flex @min-[32rem]/settings-row:col-start-auto">
         {props.inUse ? (
           <span className="rounded-sm bg-success/12 px-1 text-2xs text-success-foreground">
-            in use
+            <T>in use</T>
           </span>
         ) : props.notConnected ? (
-          <span className="text-2xs text-muted-foreground">not connected</span>
+          <span className="text-2xs text-muted-foreground">
+            <T>not connected</T>
+          </span>
         ) : null}
       </span>
       <span
@@ -138,7 +143,7 @@ function MicrophoneRow(props: {
           size="icon-xs"
           variant="ghost-muted"
           disabled={props.position === 1}
-          aria-label={`move ${name} up`}
+          aria-label={gt("move {name} up", { name })}
           onClick={() => props.onMove(-1)}
         >
           <ArrowUpIcon />
@@ -148,7 +153,7 @@ function MicrophoneRow(props: {
           size="icon-xs"
           variant="ghost-muted"
           disabled={props.position === props.count}
-          aria-label={`move ${name} down`}
+          aria-label={gt("move {name} down", { name })}
           onClick={() => props.onMove(1)}
         >
           <ArrowDownIcon />
@@ -158,7 +163,7 @@ function MicrophoneRow(props: {
             type="button"
             size="icon-xs"
             variant="ghost-muted"
-            aria-label={`forget ${name}`}
+            aria-label={gt("forget {name}", { name })}
             onClick={props.onForget}
           >
             <XIcon />

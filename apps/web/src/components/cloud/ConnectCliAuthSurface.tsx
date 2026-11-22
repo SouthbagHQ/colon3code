@@ -1,5 +1,6 @@
 import { useAuth, useClerk } from "@clerk/react";
 import { readConnectAuthorizeRequest } from "@t3tools/shared/connectAuth";
+import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import {
@@ -13,14 +14,17 @@ import { retryClerkLoad, useClerkLoadFailed } from "../clerk/clerkLoadFailure";
 import { Button } from "../ui/button";
 
 const invalidLinkMessage = {
-  context: "authorization request",
-  title: "hmm, this connect link is incomplete 3:",
-  description:
+  context: msg("authorization request"),
+  title: msg("hmm, this connect link is incomplete 3:"),
+  description: msg(
     "this link is missing its authorization request. re-run `t3 connect` in your terminal and open the freshly printed URL 3:",
+  ),
 } as const;
 
 export function ConnectCliAuthorizeSurface() {
   const [request] = useState(() => readConnectAuthorizeRequest(new URL(window.location.href)));
+  const gt = useGT();
+  const m = useMessages();
   const clerk = useClerk();
   const { isLoaded, isSignedIn } = useAuth();
   const loadFailed = useClerkLoadFailed();
@@ -63,7 +67,11 @@ export function ConnectCliAuthorizeSurface() {
   if (!request) {
     return (
       <StandalonePage>
-        <StandalonePageHeader {...invalidLinkMessage} />
+        <StandalonePageHeader
+          context={m(invalidLinkMessage.context)}
+          title={m(invalidLinkMessage.title)}
+          description={m(invalidLinkMessage.description)}
+        />
       </StandalonePage>
     );
   }
@@ -71,24 +79,24 @@ export function ConnectCliAuthorizeSurface() {
   return (
     <StandalonePage>
       <StandalonePageHeader
-        context="browser authorization"
-        title="let’s connect your terminal :3"
+        context={gt("browser authorization")}
+        title={gt("let’s connect your terminal :3")}
         description={
           isSignedIn
-            ? "redirecting to authorize T3 Connect for your CLI…"
-            : "sign in and we'll finish authorizing T3 Connect for your CLI ^w^"
+            ? gt("redirecting to authorize T3 Connect for your CLI…")
+            : gt("sign in and we'll finish authorizing T3 Connect for your CLI ^w^")
         }
       />
       {loadFailed ? (
         <div className="mt-6">
           <Button type="button" onClick={retryClerkLoad}>
-            Retry sign-in
+            <T>Retry sign-in</T>
           </Button>
         </div>
       ) : isLoaded && !isSignedIn ? (
         <div className="mt-6">
           <Button type="button" onClick={openSignIn}>
-            sign in
+            <T>sign in</T>
           </Button>
         </div>
       ) : null}

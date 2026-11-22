@@ -1,3 +1,4 @@
+import { useGT } from "gt-react-native";
 import { useId, useState } from "react";
 import { Image, Pressable, View } from "react-native";
 
@@ -14,6 +15,7 @@ function ResolvedWorkspaceFileImagePreview(props: {
   readonly uri: string;
   readonly actionsSource?: MediaActionsSource;
 }) {
+  const gt = useGT();
   const [loadError, setLoadError] = useState<string | null>(null);
   const [preview, setPreview] = useState<FilePreviewSource | null>(null);
   const sourceIdentifier = useId();
@@ -25,9 +27,11 @@ function ResolvedWorkspaceFileImagePreview(props: {
       <MediaActionsMenu media={mediaActions} style={{ flex: 1 }}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`open full-screen preview of ${props.accessibilityLabel}`}
+          accessibilityLabel={gt("open full-screen preview of {name}", {
+            name: props.accessibilityLabel,
+          })}
           accessibilityHint={
-            mediaActions.actions.length > 0 ? "touch and hold for media actions" : undefined
+            mediaActions.actions.length > 0 ? gt("touch and hold for media actions") : undefined
           }
           disabled={loadError !== null}
           className="flex-1 p-4 active:bg-subtle-strong"
@@ -49,7 +53,7 @@ function ResolvedWorkspaceFileImagePreview(props: {
               resizeMode="contain"
               onLoadStart={() => setLoadError(null)}
               onError={(event) => {
-                setLoadError(event.nativeEvent.error || "the image could not be rendered.");
+                setLoadError(event.nativeEvent.error || gt("the image could not be rendered."));
               }}
             />
           </PresentationSource>
@@ -60,7 +64,7 @@ function ResolvedWorkspaceFileImagePreview(props: {
           pointerEvents="none"
           className="absolute inset-0 items-center justify-center bg-card px-6"
         >
-          <EmptyState title="image unavailable 3:" detail={loadError} face="sad" />
+          <EmptyState title={gt("image unavailable 3:")} detail={loadError} face="sad" />
         </View>
       ) : null}
       <FilePreviewModal source={preview} onRequestClose={() => setPreview(null)} />
@@ -73,8 +77,9 @@ export function WorkspaceFileImagePreview(props: {
   readonly uri: string | null;
   readonly actionsSource?: MediaActionsSource;
 }) {
+  const gt = useGT();
   if (props.uri === null) {
-    return <FilePreviewLoading message="preparing image preview…" background="card" />;
+    return <FilePreviewLoading message={gt("preparing image preview…")} background="card" />;
   }
 
   return (

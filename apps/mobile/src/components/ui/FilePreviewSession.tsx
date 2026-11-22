@@ -1,5 +1,6 @@
 import { AssetWorkspaceAssetNotFoundError } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
+import { msg, useGT } from "gt-react-native";
 import * as Dialog from "./Dialog";
 import { useContext, useEffect, useEffectEvent, useState, type ComponentType } from "react";
 
@@ -10,6 +11,7 @@ import {
   shareLocalAttachment,
 } from "../../lib/attachmentDownload";
 import { usePreviewPresentation } from "../../lib/previewPresentation";
+import { m } from "../../i18n/messages";
 import { refreshAssetUrl } from "../../state/assets";
 import {
   filePreviewGallery,
@@ -46,10 +48,12 @@ const isAssetNotFoundError = Schema.is(AssetWorkspaceAssetNotFoundError);
 
 function remotePreviewFailureMessage(error: unknown): string {
   if (!isAssetNotFoundError(error)) {
-    return "reconnect to this environment and try again. the file may have been moved or deleted.";
+    return m(
+      msg("reconnect to this environment and try again. the file may have been moved or deleted."),
+    );
   }
   const path = error.checkedPath ?? ("path" in error.resource ? error.resource.path : undefined);
-  return path ? `The file was not found at ${path}.` : error.message;
+  return path ? m(msg("The file was not found at {path}.", { path })) : error.message;
 }
 
 interface ResolvedPreviewUri {
@@ -66,14 +70,14 @@ async function resolvePreviewUri(
     return loadLocalAttachmentPreview(item.attachment, signal).catch((error: unknown) => {
       throw new PreviewResolutionError({
         cause: error,
-        fallbackMessage: "attach the file again and retry.",
+        fallbackMessage: m(msg("attach the file again and retry.")),
       });
     });
   }
   // Refresh expired URLs before handing them to Quick Look or ACTION_VIEW, which retain them.
   const url = await refreshAssetUrl(item.environmentId, item.resource, signal)
     .then((value) => {
-      if (!value) throw new Error("Reconnect to this environment and try again.");
+      if (!value) throw new Error(m(msg("Reconnect to this environment and try again.")));
       return value;
     })
     .catch((error: unknown) => {
@@ -105,6 +109,7 @@ function ResolvedFilePreview(
     readonly onPresent: (isFinished: () => boolean) => void;
   },
 ) {
+  const gt = useGT();
   const { progressiveGallery, Viewer } = props;
   // Freeze the group at opening; streaming messages and URL refreshes must not reopen the viewer.
   const [items] = useState(() => filePreviewGallery(props.source, []));
@@ -116,7 +121,7 @@ function ResolvedFilePreview(
   );
   const onResolutionError = useEffectEvent((error: PreviewResolutionError) => {
     if (props.onOpenError) props.onOpenError(error.cause);
-    else Dialog.alert("could not open preview 3:", error.fallbackMessage);
+    else Dialog.alert(gt("could not open preview 3:"), error.fallbackMessage);
     props.onRequestClose();
   });
   // Resolves once per presentation and holds local file leases until it closes.
@@ -136,12 +141,12 @@ function ResolvedFilePreview(
         },
         (error: unknown) => {
           if (controller.signal.aborted) return;
-          if (progressiveGallery && index !== selectedIndex) return settle(index, null);
+          if (index !== selectedIndex) return settle(index, null);
           controller.abort();
           onResolutionError(
             isPreviewResolutionError(error)
               ? error
-              : new PreviewResolutionError({ cause: error, fallbackMessage: "try again." }),
+              : new PreviewResolutionError({ cause: error, fallbackMessage: m(msg("try again.")) }),
           );
         },
       );
@@ -150,7 +155,7 @@ function ResolvedFilePreview(
       controller.abort();
       for (const dispose of leases) dispose();
     };
-  }, [items, selectedIndex, progressiveGallery]);
+  }, [items, selectedIndex]);
   const selected = { ...items[selectedIndex]!, name: filePreviewName(items[selectedIndex]!) };
   if (selected.kind === "image") {
     // A viewer that resets image gestures when its sources change waits for every image.
@@ -177,12 +182,12 @@ function ResolvedFilePreview(
   if (!uri) return null;
   const onOpenError = (error: unknown) => {
     if (props.onOpenError) return props.onOpenError(error);
-    Dialog.alert("could not open preview 3:", nativeViewerErrorMessage(error), [
-      { text: "cancel", style: "cancel" },
+    Dialog.alert(gt("could not open preview 3:"), nativeViewerErrorMessage(error), [
+      { text: gt("cancel"), style: "cancel" },
       ...(selected.kind === "document"
         ? [
             {
-              text: "save or share",
+              text: gt("save or share"),
               onPress: () => {
                 const input = {
                   attachment: {
@@ -195,7 +200,7 @@ function ResolvedFilePreview(
                   ? shareLocalAttachment({ ...input, uri })
                   : downloadAndShareAttachment({ ...input, url: uri });
                 void sharing.catch(() =>
-                  Dialog.alert("could not share file 3:", "Please try again."),
+                  Dialog.alert(gt("could not share file 3:"), gt("Please try again.")),
                 );
               },
             },

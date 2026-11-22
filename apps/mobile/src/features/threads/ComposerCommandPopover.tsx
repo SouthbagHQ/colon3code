@@ -11,6 +11,7 @@ import type {
   ServerProviderSlashCommand,
 } from "@t3tools/contracts";
 import type { ComposerTriggerKind } from "@t3tools/shared/composerTrigger";
+import { msg, useMessages } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 
@@ -20,6 +21,7 @@ import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachine
 import { GlassSurface } from "../../components/ui/GlassSurface";
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
 import { ProviderIcon } from "../../components/ProviderIcon";
+import type { MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/cn";
 import type { ModelOption } from "../../lib/modelOptions";
 import { pullRequestStatus } from "../pull-requests/pullRequestStatus";
@@ -140,45 +142,52 @@ function itemIcon(item: ComposerCommandItem): AppSymbolName | null {
 function groupLabel(
   triggerKind: ComposerTriggerKind | null,
   items: ReadonlyArray<ComposerCommandItem>,
+  resolve: MessageResolver,
 ): string | null {
   switch (triggerKind) {
     case "pull-request":
-      return "pull requests";
+      return resolve(msg("pull requests"));
     case "slash-command":
-      return "commands";
+      return resolve(msg("commands"));
     case "skill":
-      return "skills";
+      return resolve(msg("skills"));
     case "path":
-      return items.every((item) => item.type === "path") ? "files" : "mentions";
+      return items.every((item) => item.type === "path")
+        ? resolve(msg("files"))
+        : resolve(msg("mentions"));
     default:
       return null;
   }
 }
 
-function emptyText(triggerKind: ComposerTriggerKind | null, isLoading: boolean): string {
+function emptyText(
+  triggerKind: ComposerTriggerKind | null,
+  isLoading: boolean,
+  resolve: MessageResolver,
+): string {
   if (isLoading) {
     switch (triggerKind) {
       case "path":
-        return "peeking through workspace files… ^w^";
+        return resolve(msg("peeking through workspace files… ^w^"));
       case "skill":
-        return "peeking through workspace skills… ^w^";
+        return resolve(msg("peeking through workspace skills… ^w^"));
       case "pull-request":
-        return "looking for that pull request… :3";
+        return resolve(msg("looking for that pull request… :3"));
       default:
-        return "loading… :3";
+        return resolve(msg("loading… :3"));
     }
   }
   switch (triggerKind) {
     case "pull-request":
-      return "hmm, no pull requests matched :3";
+      return resolve(msg("hmm, no pull requests matched :3"));
     case "path":
-      return "hmm, no mentions matched :3";
+      return resolve(msg("hmm, no mentions matched :3"));
     case "skill":
-      return "hmm, no skills here. try / to browse provider commands 3:";
+      return resolve(msg("hmm, no skills here. try / to browse provider commands 3:"));
     case "slash-command":
-      return "hmm, no command matched ^w^";
+      return resolve(msg("hmm, no command matched ^w^"));
     default:
-      return "hmm, nothing matched :3";
+      return resolve(msg("hmm, nothing matched :3"));
   }
 }
 
@@ -245,7 +254,8 @@ const CommandRow = memo(function CommandRow(props: {
 export const ComposerCommandPopover = memo(function ComposerCommandPopover(
   props: ComposerCommandPopoverProps,
 ) {
-  const label = groupLabel(props.triggerKind, props.items);
+  const m = useMessages();
+  const label = groupLabel(props.triggerKind, props.items, m);
 
   return (
     <PopoverSurface>
@@ -275,7 +285,7 @@ export const ComposerCommandPopover = memo(function ComposerCommandPopover(
       ) : (
         <View className="px-3.5 py-2.5">
           <Text className="text-xs text-foreground-tertiary">
-            {props.error ?? emptyText(props.triggerKind, props.isLoading)}
+            {props.error ?? emptyText(props.triggerKind, props.isLoading, m)}
           </Text>
         </View>
       )}

@@ -1,20 +1,40 @@
+import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
 import { cuteOptionLabel } from "@t3tools/client-runtime/cuteTraits";
-import { RUNTIME_MODE_COPY } from "@t3tools/client-runtime/runtimeModeCopy";
-import {
-  managedRuntimeModeDenial,
-  type ManagedPolicySummary,
-  type RuntimeMode,
-} from "@t3tools/contracts";
+import type { ManagedPolicySummary, RuntimeMode } from "@t3tools/contracts";
 import { getProviderOptionCurrentLabel } from "@t3tools/shared/model";
+import { msg } from "gt-react-native";
+
+import { m, type MessageResolver } from "../../i18n/messages";
 
 export const RUNTIME_MODE_CHOICES: ReadonlyArray<{
   readonly mode: RuntimeMode;
   readonly label: string;
   readonly description: string;
-}> = (Object.keys(RUNTIME_MODE_COPY) as RuntimeMode[]).map((mode) => ({
-  mode,
-  ...RUNTIME_MODE_COPY[mode],
-}));
+}> = [
+  // Same voice as the runtime-mode copy in apps/web/src/components/chat/runtimeModeConfig.ts.
+  {
+    mode: "approval-required",
+    label: msg("supervised"),
+    description: msg("i'll ask before running commands or touching files :3"),
+  },
+  {
+    mode: "auto-accept-edits",
+    label: msg("auto-accept edits"),
+    description: msg("edits go straight in, i'll still ask before anything else ^w^"),
+  },
+  {
+    mode: "auto",
+    label: msg("auto"),
+    description: msg(
+      "routine stuff just happens where the provider allows it, the rest still asks",
+    ),
+  },
+  {
+    mode: "full-access",
+    label: msg("full access"),
+    description: msg("no prompts, i just go. brave choice uwu"),
+  },
+];
 
 export function runtimeModeChoicesForSupportedModes(
   supportedRuntimeModes: ReadonlyArray<RuntimeMode> | undefined,
@@ -36,10 +56,11 @@ export type RuntimeModeChoice = (typeof RUNTIME_MODE_CHOICES)[number] & {
 export function withManagedRuntimeModeLimits(
   choices: ReadonlyArray<RuntimeModeChoice>,
   policies: ReadonlyArray<ManagedPolicySummary | undefined>,
+  resolve: MessageResolver = m,
 ): ReadonlyArray<RuntimeModeChoice> {
   return choices.map((choice) => {
     const reason = policies
-      .map((policy) => managedRuntimeModeDenial(policy, choice.mode))
+      .map((policy) => managedRuntimeModeDenial(policy, choice.mode, resolve))
       .find((denial) => denial !== undefined);
     return reason === undefined ? choice : { ...choice, disabledReason: reason };
   });

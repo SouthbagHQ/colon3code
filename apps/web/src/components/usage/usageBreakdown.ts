@@ -6,6 +6,8 @@ import {
   type SpeedCost,
 } from "@t3tools/shared/usageMerge";
 
+import { msg } from "gt-react";
+
 import type { ShareSegment } from "./UsageShareBar";
 
 export function sortModelsByTokens(models: readonly ModelTotals[]) {
@@ -47,11 +49,15 @@ const TYPE_COLORS = {
 
 export function costTypeSegments(cost: CategoryCost): readonly ShareSegment[] {
   return [
-    { label: "input", value: cost.input, color: TYPE_COLORS.input },
-    { label: "cache read", value: cost.cacheRead, color: TYPE_COLORS.cacheRead },
-    { label: "cache write", value: cost.cacheWrite, color: TYPE_COLORS.cacheWrite },
-    { label: "output", value: cost.output, color: TYPE_COLORS.output },
-    { label: "other", value: cost.unsplit >= 0.005 ? cost.unsplit : 0, color: TYPE_COLORS.other },
+    { label: msg("input"), value: cost.input, color: TYPE_COLORS.input },
+    { label: msg("cache read"), value: cost.cacheRead, color: TYPE_COLORS.cacheRead },
+    { label: msg("cache write"), value: cost.cacheWrite, color: TYPE_COLORS.cacheWrite },
+    { label: msg("output"), value: cost.output, color: TYPE_COLORS.output },
+    {
+      label: msg("other"),
+      value: cost.unsplit >= 0.005 ? cost.unsplit : 0,
+      color: TYPE_COLORS.other,
+    },
   ];
 }
 
@@ -59,17 +65,17 @@ export function tokenTypeSegments(
   tokens: Omit<UsageTokenTotals, "reasoningTokens">,
 ): readonly ShareSegment[] {
   return [
-    { label: "input", value: tokens.uncachedInputTokens, color: TYPE_COLORS.input },
-    { label: "cache read", value: tokens.cachedInputTokens, color: TYPE_COLORS.cacheRead },
-    { label: "cache write", value: tokens.cacheCreationTokens, color: TYPE_COLORS.cacheWrite },
-    { label: "output", value: tokens.outputTokens, color: TYPE_COLORS.output },
+    { label: msg("input"), value: tokens.uncachedInputTokens, color: TYPE_COLORS.input },
+    { label: msg("cache read"), value: tokens.cachedInputTokens, color: TYPE_COLORS.cacheRead },
+    { label: msg("cache write"), value: tokens.cacheCreationTokens, color: TYPE_COLORS.cacheWrite },
+    { label: msg("output"), value: tokens.outputTokens, color: TYPE_COLORS.output },
   ];
 }
 
 export function speedCostSegments(cost: SpeedCost): readonly ShareSegment[] {
   return [
-    { label: "standard", value: cost.standard, color: ink(34) },
-    { label: "fast", value: cost.fast, color: ink(66) },
-    { label: "ultrafast", value: cost.ultrafast, color: ink(100) },
+    { label: msg("standard"), value: cost.standard, color: ink(34) },
+    { label: msg("fast"), value: cost.fast, color: ink(66) },
+    { label: msg("ultrafast"), value: cost.ultrafast, color: ink(100) },
   ];
 }
