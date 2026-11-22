@@ -205,7 +205,7 @@ it.each(["failed read", "batch install"])(
 
     expect(getCustomThemes().map((theme) => theme.label)).toEqual([]);
     expect(page.getByRole("alert").element().textContent).toMatch(/^That file is/);
-    await expect.element(page.getByRole("button", { name: "Choose files" })).toBeEnabled();
+    await expect.element(page.getByRole("button", { name: "choose files" })).toBeEnabled();
   },
 );
 

@@ -891,7 +891,7 @@ export function ServerBrowserSurface(props: {
                 <T>cancel</T>
               </Button>
               <Button size="sm" onClick={() => fileInputRef.current?.click()}>
-                {fileChooser.multiple ? <T>Choose files</T> : <T>Choose file</T>}
+                {fileChooser.multiple ? <T>choose files</T> : <T>choose file</T>}
               </Button>
             </div>
           </div>

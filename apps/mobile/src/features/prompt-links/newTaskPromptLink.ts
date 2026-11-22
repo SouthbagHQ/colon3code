@@ -418,7 +418,7 @@ function resolveLink(linkSearch: string) {
     return;
   }
   Dialog.alert(
-    m(msg("You don't have {repository}", { repository: promptLinkRepositoryName(repository) })),
+    m(msg("you don't have {repository}", { repository: promptLinkRepositoryName(repository) })),
     undefined,
     [
       { text: m(msg("Cancel")), style: "cancel" },

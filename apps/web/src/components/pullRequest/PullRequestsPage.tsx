@@ -1201,8 +1201,8 @@ export function PullRequestsPage() {
   const searchInput = (
     <PullRequestSearchInput
       value={search.q ?? ""}
-      label={gt("Search pull requests")}
-      placeholder={gt("Search pull requests, or label:bug")}
+      label={gt("search pull requests")}
+      placeholder={gt("search pull requests, or label:bug")}
       busy={typedQuery.length > 0 && (!querySettled || showingCarried)}
       onChange={(query) => updateListScope({ q: query || undefined })}
       onSubmit={submitQuery}
@@ -1534,7 +1534,7 @@ export function PullRequestsPage() {
       toastManager.add({
         type: "error",
         title: m(
-          msg("Failed to copy {term, select, mr {MR} cr {change request} other {PR}} link", {
+          msg("failed to copy {term, select, mr {MR} cr {change request} other {PR}} link", {
             term: changeRequestTermKind(terminology),
           }),
         ),

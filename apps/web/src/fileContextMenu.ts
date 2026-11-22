@@ -141,7 +141,7 @@ export function useFileContextMenu(environmentId: EnvironmentId | null) {
           : reveal
             ? resolve(msg("Unable to reveal file"))
             : resolve(
-                msg("Could not open in {editor}", {
+                msg("could not open in {editor}", {
                   editor: EDITOR_LABEL_BY_ID.get(editor) ?? editor,
                 }),
               ),

@@ -328,7 +328,7 @@ export function pullRequestChecksState(
 const REVIEW_OUTCOME_PRESENTATION = {
   approved: {
     label: msg("approved", { $context: "review outcome" }),
-    staleLabel: msg("Approved earlier changes", {
+    staleLabel: msg("approved earlier changes", {
       $context: "tooltip: this approval was given before the latest commits were pushed",
     }),
     Icon: CircleCheckIcon,
@@ -341,7 +341,7 @@ const REVIEW_OUTCOME_PRESENTATION = {
   },
   "changes-requested": {
     label: msg("changes requested"),
-    staleLabel: msg("Changes requested earlier changes", {
+    staleLabel: msg("changes requested earlier changes", {
       $context:
         "tooltip: the reviewer requested changes on an older version, before the latest commits",
     }),
@@ -354,7 +354,7 @@ const REVIEW_OUTCOME_PRESENTATION = {
   },
   dismissed: {
     label: msg("review dismissed"),
-    staleLabel: msg("Review dismissed earlier changes", {
+    staleLabel: msg("review dismissed earlier changes", {
       $context: "tooltip: a review of an older version, before the latest commits, was dismissed",
     }),
     Icon: CircleDashedIcon,
@@ -532,7 +532,7 @@ export function PullRequestActorLabel({
                   href={profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={gt("Open {login}'s profile", { login })}
+                  aria-label={gt("open {login}'s profile", { login })}
                 />
               }
             />

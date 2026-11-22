@@ -67,7 +67,7 @@ export function deriveThreadTitleSeed(
 
   const attachmentName = normalizeTitleSeed(input.attachments[0]?.name ?? "");
   if (attachmentName.length > 0) {
-    return truncate(resolve(msg("File: {name}", { name: attachmentName })));
+    return truncate(resolve(msg("file: {name}", { name: attachmentName })));
   }
 
   for (const label of input.fallbackLabels ?? []) {

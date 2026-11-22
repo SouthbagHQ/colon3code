@@ -402,7 +402,7 @@ function GateScreen({
     </Button>
   );
   const offlineTitle = gt("{environment}''s T3 Connect is offline", { environment: name });
-  const cannotCheckTitle = gt("Can't check T3 Connect on {environment}", { environment: name });
+  const cannotCheckTitle = gt("can't check T3 Connect on {environment}", { environment: name });
   const checkAgain = retry(() => void check());
   switch (gate.kind) {
     case "checking":
@@ -472,7 +472,7 @@ function GateScreen({
           <GateMessage
             title={reachability ? offlineTitle : cannotCheckTitle}
             lines={
-              reachability ? [reachability.reason, gt("Fix: {fix}", { fix: reachability.fix })] : []
+              reachability ? [reachability.reason, gt("fix: {fix}", { fix: reachability.fix })] : []
             }
           >
             {checkAgain}
@@ -930,7 +930,7 @@ function ManageAccessButton({
         void navigate({ to: "/settings/access", search: { machine: environment.environmentId } });
       }}
     >
-      {label ?? gt("Manage access")}
+      {label ?? gt("manage access")}
     </Button>
   );
 }

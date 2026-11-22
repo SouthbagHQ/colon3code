@@ -88,11 +88,11 @@ export function PullRequestComposer({
               )
             : reviewStarted || !canComment
               ? gt(
-                  "Review {term, select, mr {merge request} cr {change request} other {pull request}}",
+                  "review {term, select, mr {merge request} cr {change request} other {pull request}}",
                   { term },
                 )
               : gt(
-                  "Comment on {term, select, mr {merge request} cr {change request} other {pull request}}",
+                  "comment on {term, select, mr {merge request} cr {change request} other {pull request}}",
                   { term },
                 )
         }
@@ -135,7 +135,7 @@ export function PullRequestComposer({
               </Toggle>
               <Toggle value="review">
                 {pendingComments.length > 0
-                  ? gt("Review ({count})", { count: pendingComments.length })
+                  ? gt("review ({count})", { count: pendingComments.length })
                   : gt("Review", { $context: "noun, composer mode" })}
               </Toggle>
             </ToggleGroup>
@@ -143,11 +143,11 @@ export function PullRequestComposer({
             <PopoverTitle>
               {mode === "review"
                 ? gt(
-                    "Review {term, select, mr {merge request} cr {change request} other {pull request}}",
+                    "review {term, select, mr {merge request} cr {change request} other {pull request}}",
                     { term },
                   )
                 : gt(
-                    "Comment on {term, select, mr {merge request} cr {change request} other {pull request}}",
+                    "comment on {term, select, mr {merge request} cr {change request} other {pull request}}",
                     { term },
                   )}
             </PopoverTitle>

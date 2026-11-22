@@ -424,7 +424,7 @@ it("shows a turn's repositories in a folder that is not a Git repository", async
   // Both pickers keep their labels in a phone-width panel.
   await expect.element(screen.getByText("Latest turn", { exact: true })).toBeVisible();
   const picker = screen.getByRole("button", { name: "Repository: All repositories" });
-  await expect.element(picker.getByText("All repositories")).toBeVisible();
+  await expect.element(picker.getByText("all repositories")).toBeVisible();
   await userEvent.click(picker);
   await userEvent.click(page.getByRole("menuitemradio", { name: "web" }));
   await expect.element(web).toBeVisible();

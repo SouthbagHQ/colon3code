@@ -173,8 +173,8 @@ export function ThemePreviewCircles({
                 <button
                   aria-label={
                     mode === "light"
-                      ? gt("Use {label} light mode", { label })
-                      : gt("Use {label} dark mode", { label })
+                      ? gt("use {label} light mode", { label })
+                      : gt("use {label} dark mode", { label })
                   }
                   aria-pressed={isPicked}
                   className={cn(

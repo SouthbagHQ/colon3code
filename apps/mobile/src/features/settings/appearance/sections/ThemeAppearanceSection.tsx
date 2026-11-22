@@ -144,8 +144,8 @@ function ThemeCard(props: {
     <Pressable
       accessibilityHint={
         appearance === "light"
-          ? gt("Sets the light appearance only")
-          : gt("Sets the dark appearance only")
+          ? gt("sets the light appearance only")
+          : gt("sets the dark appearance only")
       }
       accessibilityLabel={
         appearance === "light"

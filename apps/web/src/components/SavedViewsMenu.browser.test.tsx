@@ -76,7 +76,7 @@ describe("SavedViewsMenu", () => {
     const { menu } = fixture;
     await using first = await render(menu());
     await openMenu(first);
-    await choose("Save current view…");
+    await choose("save current view…");
     expect(document.querySelector("input")?.value).toBe("PRs Requesting My Review");
     await submit();
     expect(storedViews()).toEqual([
@@ -106,17 +106,17 @@ describe("SavedViewsMenu", () => {
     await choose("Review queue");
     await screen.rerender(menu({ ...reviewing, checks: "passing" }));
     await openMenu(screen);
-    await choose("Update saved view");
+    await choose("update saved view");
     expect(storedViews()[0]?.preferences.checks).toBe("passing");
     await openMenu(screen);
-    await choose("Rename view…");
+    await choose("rename view…");
     await nameView("My PRs");
     expect(document.body.textContent).toContain("A view with this name already exists.");
     await nameView("  Ready to review  ");
     await submit();
     expect(storedViews()[0]?.name).toBe("Ready to review");
     await openMenu(screen);
-    await choose("Delete view");
+    await choose("delete view");
     expect(storedViews().map((view) => view.id)).toEqual(["authored"]);
   });
 
@@ -136,7 +136,7 @@ describe("SavedViewsMenu", () => {
     await screen.rerender(menu(other.preferences));
     expect(screen.container.textContent).toContain("Review queue*");
     await openMenu(screen);
-    await choose("Update saved view");
+    await choose("update saved view");
     expect(storedViews()).toEqual([
       { id: "reviewing", name: "Review queue", preferences: other.preferences },
       other,

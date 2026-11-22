@@ -721,8 +721,8 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
         disabled={!props.canOperateThread}
         accessibilityLabel={
           compactBeforeSend.keepFullHistory
-            ? gt("Next send keeps all {tokens} tokens of history", { tokens: compactTokens })
-            : gt("Next send compacts {tokens} tokens of history first", { tokens: compactTokens })
+            ? gt("next send keeps all {tokens} tokens of history", { tokens: compactTokens })
+            : gt("next send compacts {tokens} tokens of history first", { tokens: compactTokens })
         }
         accessibilityHint={
           compactBeforeSend.keepFullHistory ? gt("Compacts first") : gt("Keeps the full history")

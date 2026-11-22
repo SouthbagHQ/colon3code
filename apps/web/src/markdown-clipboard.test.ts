@@ -601,7 +601,7 @@ describe("copying a table as HTML", () => {
         row(),
       ),
       new FakeElement("TFOOT").append(
-        row(cell("TD", "Total"), cell("TD", "3", { colspan: "2garbage" })),
+        row(cell("TD", "total"), cell("TD", "3", { colspan: "2garbage" })),
       ),
     );
 

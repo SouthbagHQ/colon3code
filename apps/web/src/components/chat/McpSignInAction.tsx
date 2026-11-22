@@ -70,7 +70,7 @@ export function McpSignInAction({
   };
   const done = () => {
     close();
-    toastManager.add({ type: "success", title: gt("Signed in to {server}", { server }) });
+    toastManager.add({ type: "success", title: gt("signed in to {server}", { server }) });
   };
   const begin = async () => {
     const current = ++attempt.current;
@@ -111,7 +111,7 @@ export function McpSignInAction({
         </span>
       ) : (
         <InlineButton
-          aria-label={gt("Sign in to {server}", { server })}
+          aria-label={gt("sign in to {server}", { server })}
           onClick={(event) => {
             event.stopPropagation();
             void begin();
@@ -129,7 +129,7 @@ export function McpSignInAction({
       >
         <DialogPopup className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{gt("Sign in to {server}", { server })}</DialogTitle>
+            <DialogTitle>{gt("sign in to {server}", { server })}</DialogTitle>
             <DialogDescription>
               <T>
                 Approve access in your browser. It then opens a page that may not load: copy that
@@ -140,7 +140,7 @@ export function McpSignInAction({
           <DialogPanel>
             {signIn?.phase === "starting" ? (
               <p className="text-sm text-muted-foreground">
-                <T>Starting the sign-in…</T>
+                <T>starting the sign-in…</T>
               </p>
             ) : null}
             {url !== null ? (
@@ -159,15 +159,15 @@ export function McpSignInAction({
                     onClick={() => void ensureLocalApi().shell.openExternal(url)}
                   >
                     <ExternalLinkIcon aria-hidden />
-                    <T>Open sign-in page</T>
+                    <T>open sign-in page</T>
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => copyToClipboard(url)}>
                     {isCopied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-                    <T>Copy link</T>
+                    <T>copy link</T>
                   </Button>
                 </div>
                 <label className="grid gap-1.5 text-sm">
-                  <T>Address of the page your browser opened</T>
+                  <T>address of the page your browser opened</T>
                   <Input
                     // Browsers can hide `http://`, which the environment adds back.
                     inputMode="url"

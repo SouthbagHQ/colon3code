@@ -279,7 +279,7 @@ function AppBarView(props: AppBarProps & { readonly searchState?: SearchState })
               ) : null
             ) : (
               <ScreenHeaderButton
-                accessibilityLabel={search.closeAccessibilityLabel ?? gt("Close search")}
+                accessibilityLabel={search.closeAccessibilityLabel ?? gt("close search")}
                 icon="arrow.left"
                 onPress={closeSearch}
               />

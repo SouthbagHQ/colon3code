@@ -185,7 +185,7 @@ function ReclaimRow({
       description={
         status.reclaimFailure === undefined
           ? gt("Restarts :3 Code there. It will be offline for about {minutes} min.", { minutes })
-          : gt("The last attempt failed: {reason}", { reason: status.reclaimFailure })
+          : gt("the last attempt failed: {reason}", { reason: status.reclaimFailure })
       }
       control={
         <div className="flex flex-wrap items-center gap-1.5">

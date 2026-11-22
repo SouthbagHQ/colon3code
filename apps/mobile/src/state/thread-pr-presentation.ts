@@ -174,11 +174,11 @@ export function resolveThreadPrBadgeAction(pr: ThreadPrPresentation, resolve: Me
   return pr.kind === "stack" || pr.others > 0
     ? {
         kind: "list" as const,
-        accessibilityLabel: resolve(msg("Show {label}", { label: pr.accessibilityLabel })),
+        accessibilityLabel: resolve(msg("show {label}", { label: pr.accessibilityLabel })),
       }
     : {
         kind: "open" as const,
-        accessibilityLabel: resolve(msg("Open {label}", { label: pr.accessibilityLabel })),
+        accessibilityLabel: resolve(msg("open {label}", { label: pr.accessibilityLabel })),
       };
 }
 

@@ -98,7 +98,7 @@ export function IssueThreadLinks({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: remove ? m(msg("Could not unlink the issue")) : m(msg("Could not link the issue")),
+        title: remove ? m(msg("could not unlink the issue")) : m(msg("could not link the issue")),
         description: readableFailure(
           squashAtomCommandFailure(result),
           m(msg("The server refused it.")),
@@ -123,7 +123,7 @@ export function IssueThreadLinks({
           "{count, plural, one {Linked from {count} thread} other {Linked from {count} threads}}",
           { count: linkedThreads.length },
         )
-      : gt("Linked threads");
+      : gt("linked threads");
   // A failed read shows "?" and falls back to searching threads for the issue's link.
   const relationsKnown = (relations.data ?? lastRelations) !== null;
   return (
@@ -162,7 +162,7 @@ export function IssueThreadLinks({
               <Button
                 size="icon-xs"
                 variant="ghost"
-                aria-label={linkedHere ? gt("Unlink from thread") : gt("Link to thread")}
+                aria-label={linkedHere ? gt("Unlink from thread") : gt("link to thread")}
                 aria-pressed={thread === null ? undefined : linkedHere}
                 disabled={pending}
                 onClick={() => {
@@ -180,11 +180,11 @@ export function IssueThreadLinks({
           </TooltipTrigger>
           <TooltipPopup>
             {linkedHere ? (
-              <T>Unlink from this thread</T>
+              <T>unlink from this thread</T>
             ) : thread === null ? (
-              gt("Link to thread")
+              gt("link to thread")
             ) : (
-              <T>Link to this thread</T>
+              <T>link to this thread</T>
             )}
           </TooltipPopup>
         </Tooltip>
@@ -193,7 +193,7 @@ export function IssueThreadLinks({
         <Dialog open onOpenChange={setPickerOpen}>
           <DialogPopup className="max-w-md" showCloseButton={false}>
             <DialogTitle className="sr-only">
-              <T>Link issue to a thread</T>
+              <T>link issue to a thread</T>
             </DialogTitle>
             <ThreadLinkPicker
               environmentId={environmentId}

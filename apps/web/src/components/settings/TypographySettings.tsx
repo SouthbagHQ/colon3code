@@ -63,7 +63,7 @@ function useFontDefaultFamilies() {
   const sans = defaults.sans ?? gt("System default");
   return {
     sans,
-    code: defaults.code ?? gt("System monospace"),
+    code: defaults.code ?? gt("system monospace"),
     interfaceFamily: settings.fontFamilySans.trim() || sans,
   };
 }
@@ -77,7 +77,7 @@ function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
   return (
     <FontFamilySettingsRow
       {...searchableSetting("interface-font")}
-      resetLabel={gt("Reset interface font to default")}
+      resetLabel={gt("reset interface font to default")}
       description={gt("all the text outside code blocks and the terminal :3")}
       defaultFamily={defaults.sans}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilySans}
@@ -111,7 +111,7 @@ function PromptFontRow() {
   return (
     <FontFamilySettingsRow
       {...searchableSetting("prompt-font")}
-      resetLabel={gt("Reset prompt font to default")}
+      resetLabel={gt("reset prompt font to default")}
       description={gt("just the box you write prompts in. mono feels nice here ;3")}
       defaultFamily={defaults.interfaceFamily}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyComposer}
@@ -156,7 +156,7 @@ function CodeFontRow({
     <FontFamilySettingsRow
       {...searchableSetting("code-font")}
       {...(title !== undefined ? { title } : {})}
-      resetLabel={resetLabel ?? gt("Reset code font to default")}
+      resetLabel={resetLabel ?? gt("reset code font to default")}
       description={description ?? gt("Code blocks, diffs, and file previews.")}
       defaultFamily={defaults.code}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyCode}
@@ -191,7 +191,7 @@ function TerminalFontRow() {
   return (
     <FontFamilySettingsRow
       {...searchableSetting("terminal-font")}
-      resetLabel={gt("Reset terminal font to default")}
+      resetLabel={gt("reset terminal font to default")}
       description={gt("terminal output, separate from code blocks and diffs uwu")}
       defaultFamily={defaults.code}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyTerminal}
@@ -239,7 +239,7 @@ function FontSmoothingRow() {
       resetAction={
         settings.fontSmoothing !== DEFAULT_UNIFIED_SETTINGS.fontSmoothing ? (
           <SettingResetButton
-            ariaLabel={gt("Reset font smoothing to default")}
+            ariaLabel={gt("reset font smoothing to default")}
             onClick={() =>
               updateSettings({ fontSmoothing: DEFAULT_UNIFIED_SETTINGS.fontSmoothing })
             }
@@ -269,7 +269,7 @@ function WordWrapRow() {
       resetAction={
         settings.wordWrap !== DEFAULT_UNIFIED_SETTINGS.wordWrap ? (
           <SettingResetButton
-            ariaLabel={gt("Reset word wrapping to default")}
+            ariaLabel={gt("reset word wrapping to default")}
             onClick={() => updateSettings({ wordWrap: DEFAULT_UNIFIED_SETTINGS.wordWrap })}
           />
         ) : null
@@ -330,7 +330,7 @@ function SimpleFontRows() {
       <InterfaceFontRow preview={<PromptFontPreview />} />
       <CodeFontRow
         title={gt("monospace font")}
-        resetLabel={gt("Reset monospace font to default")}
+        resetLabel={gt("reset monospace font to default")}
         description={gt("code blocks, diffs, file previews, and the terminal ;3")}
         preview={
           <>

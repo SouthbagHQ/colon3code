@@ -160,7 +160,7 @@ export function MediaActions({
         });
       items.push({
         id: "save",
-        label: isImage ? m(msg("Save image")) : m(msg("Save video")),
+        label: isImage ? m(msg("save image")) : m(msg("save video")),
         disabled: unavailable,
       });
       if (source.kind === "image") {
@@ -175,20 +175,20 @@ export function MediaActions({
       if (!action) return;
       failureTitle =
         action === "copy-full-path"
-          ? m(msg("Could not copy full path"))
+          ? m(msg("could not copy full path"))
           : action === "copy-relative-path"
-            ? m(msg("Could not copy relative path"))
+            ? m(msg("could not copy relative path"))
             : action === "copy-url"
-              ? m(msg("Could not copy url"))
+              ? m(msg("could not copy url"))
               : action === "open-file"
-                ? m(msg("Could not open in file viewer"))
+                ? m(msg("could not open in file viewer"))
                 : action === "save"
                   ? isImage
-                    ? m(msg("Could not save image"))
-                    : m(msg("Could not save video"))
+                    ? m(msg("could not save image"))
+                    : m(msg("could not save video"))
                   : action === "copy-image"
-                    ? m(msg("Could not copy image"))
-                    : m(msg("Could not complete media action"));
+                    ? m(msg("could not copy image"))
+                    : m(msg("could not complete media action"));
       const text =
         action === "copy-full-path" && reference?.kind === "file"
           ? reference.path
@@ -223,8 +223,8 @@ export function MediaActions({
           title:
             action === "save"
               ? isImage
-                ? m(msg("Preparing image download…"))
-                : m(msg("Preparing video download…"))
+                ? m(msg("preparing image download…"))
+                : m(msg("preparing video download…"))
               : m(msg("copying image…")),
         });
         await (action === "save" ? save() : copyImage());

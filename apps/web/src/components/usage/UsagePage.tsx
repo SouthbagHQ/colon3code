@@ -804,11 +804,11 @@ function UsageOverview({
           <h2 className="text-sm font-medium text-foreground">
             {shownHourly
               ? metric === "tokens"
-                ? gt("Hourly processed tokens")
-                : gt("Hourly cost")
+                ? gt("hourly processed tokens")
+                : gt("hourly cost")
               : metric === "tokens"
-                ? gt("Daily processed tokens")
-                : gt("Daily cost")}
+                ? gt("daily processed tokens")
+                : gt("daily cost")}
           </h2>
           <UsageProviderChart
             providers={activeProviders}

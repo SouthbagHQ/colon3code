@@ -913,7 +913,7 @@ function KeybindingKeyControl({
         >
           {row.isUnassigned ? (
             <span className="text-sm text-muted-foreground">
-              <T context="keyboard shortcut with no key assigned">Unassigned</T>
+              <T context="keyboard shortcut with no key assigned">unassigned</T>
             </span>
           ) : (
             <KeybindingPill shortcut={row.binding.shortcut} />
@@ -1030,7 +1030,7 @@ function KeybindingRowMenu({
         ) : null}
         {canUnassign ? (
           <MenuItem variant="destructive" disabled={isSaving} onClick={() => onUnassign(row)}>
-            {gt("Unassign", { $context: "verb, removes the key from a keyboard shortcut" })}
+            {gt("unassign", { $context: "verb, removes the key from a keyboard shortcut" })}
           </MenuItem>
         ) : null}
         {canRemove ? (
@@ -1085,7 +1085,7 @@ function KeybindingRowWhen({
         {gt("When", { $context: "heading for keybinding conditions" })}
       </span>
       <WhenClauseControl
-        editLabel={gt("Edit when clause for {command}", { command: commandLabel(row.command, m) })}
+        editLabel={gt("edit when clause for {command}", { command: commandLabel(row.command, m) })}
         expression={editor.whenDraftExpression}
         value={editor.whenDraft}
         variables={variables}
@@ -1324,7 +1324,7 @@ function NewKeybindingKeyInput({
       autoFocus={autoFocus}
       aria-label={
         draft.commandLabelText === null
-          ? gt("Keybinding for new keybinding")
+          ? gt("keybinding for new keybinding")
           : gt("keybinding for {command}", { command: draft.commandLabelText })
       }
       value={draft.isRecording ? "" : draft.keyDraft}
@@ -1352,8 +1352,8 @@ function NewKeybindingWhen({
     <WhenClauseControl
       editLabel={
         draft.commandLabelText === null
-          ? gt("Edit when clause for new keybinding")
-          : gt("Edit when clause for {command}", { command: draft.commandLabelText })
+          ? gt("edit when clause for new keybinding")
+          : gt("edit when clause for {command}", { command: draft.commandLabelText })
       }
       expression={draft.whenDraftExpression}
       value={draft.whenDraft}

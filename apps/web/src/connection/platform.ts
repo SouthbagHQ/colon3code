@@ -194,7 +194,7 @@ function sshPreparationError(cause: unknown) {
   }
   return new ConnectionTransientError({
     reason: "remote-unavailable",
-    detail: m(msg("Could not prepare the SSH environment: {message}", { message })),
+    detail: m(msg("could not prepare the SSH environment: {message}", { message })),
   });
 }
 
@@ -408,7 +408,7 @@ const layerCapabilities = Layer.effectContext(
           new ConnectionTransientError({
             reason: "remote-unavailable",
             detail: m(
-              msg("Could not load the desktop primary credential: {cause}", {
+              msg("could not load the desktop primary credential: {cause}", {
                 cause: String(cause),
               }),
             ),
@@ -450,7 +450,7 @@ const layerCapabilities = Layer.effectContext(
             new ConnectionTransientError({
               reason: "remote-unavailable",
               detail: m(
-                msg("Could not disconnect the SSH environment: {cause}", { cause: String(cause) }),
+                msg("could not disconnect the SSH environment: {cause}", { cause: String(cause) }),
               ),
             }),
         });

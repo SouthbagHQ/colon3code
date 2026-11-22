@@ -237,12 +237,12 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
           <Button
             aria-label={
               status.status === "error"
-                ? gt("Dismiss {provider} provider error", { provider: providerName })
+                ? gt("dismiss {provider} provider error", { provider: providerName })
                 : status.status === "warning"
-                  ? gt("Dismiss {provider} provider warning", { provider: providerName })
+                  ? gt("dismiss {provider} provider warning", { provider: providerName })
                   : status.status === "ready"
-                    ? gt("Dismiss {provider} provider ready", { provider: providerName })
-                    : gt("Dismiss {provider} provider disabled", { provider: providerName })
+                    ? gt("dismiss {provider} provider ready", { provider: providerName })
+                    : gt("dismiss {provider} provider disabled", { provider: providerName })
             }
             onClick={onDismiss}
             size="icon-xs"

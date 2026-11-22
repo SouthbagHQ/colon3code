@@ -202,7 +202,7 @@ export function useRemoteConnections() {
         environmentId,
       );
       const openAccount = {
-        text: m(msg("Open {account}", { account: "T3 Account" })),
+        text: m(msg("open {account}", { account: "T3 Account" })),
         onPress: () => navigation.navigate("SettingsAuth"),
       };
       const cancel = { text: m(msg("Cancel")), style: "cancel" } as const;

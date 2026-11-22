@@ -439,7 +439,7 @@ export function ComposerContextSheet(props: {
               void openPullRequest(pullRequestUrl).catch(() =>
                 Dialog.alert(
                   gt(
-                    "Could not open {term, select, mr {merge request} cr {change request} other {pull request}}",
+                    "could not open {term, select, mr {merge request} cr {change request} other {pull request}}",
                     { term },
                   ),
                   gt("try again when connected."),
@@ -467,7 +467,7 @@ export function ComposerContextSheet(props: {
         {props.onOpenPullRequest && !pullRequestUrl ? (
           <Button
             label={gt(
-              "Open {term, select, mr {merge request} cr {change request} other {pull request}}",
+              "open {term, select, mr {merge request} cr {change request} other {pull request}}",
               { term },
             )}
             tone="secondary"

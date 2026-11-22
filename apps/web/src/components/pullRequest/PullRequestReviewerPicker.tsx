@@ -48,7 +48,7 @@ const TRUNCATED_LABELS: Record<
     ),
   "search-failed": (error, resolve) =>
     resolve(
-      msg("Only the people already listed are matched: the host search failed. {error}", {
+      msg("only the people already listed are matched: the host search failed. {error}", {
         error: error ?? "",
       }),
     ),

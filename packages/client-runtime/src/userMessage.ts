@@ -26,7 +26,7 @@ export const IDLE_COMPACTING_LABELS = {
 
 /** Leads the finished compaction's token counts, in place of "Context compacted". */
 export const IDLE_COMPACTION_TITLES = {
-  beforeCacheExpires: msg("Auto-compacted before cache expiry"),
+  beforeCacheExpires: msg("auto-compacted before cache expiry"),
   onReturn: msg("Context compacted before sending"),
 } satisfies Record<OrchestrationV2IdleCompaction, string>;
 

@@ -258,7 +258,7 @@ export function PullRequestBranchRow(props: RowProps) {
         ...methods.map((id) => ({
           id,
           title: gt(
-            "Update with {method, select, merge {merge} rebase {rebase} other {{method}}}",
+            "update with {method, select, merge {merge} rebase {rebase} other {{method}}}",
             {
               method: id,
             },
@@ -352,7 +352,7 @@ export function PullRequestReviewersRow(props: RowProps) {
                 {review.author?.login ?? gt("unknown reviewer")}
               </Text>
               {review.outdated ? (
-                <Text className="shrink-0 text-sm text-foreground-muted">{gt("Outdated")}</Text>
+                <Text className="shrink-0 text-sm text-foreground-muted">{gt("outdated")}</Text>
               ) : null}
             </View>
           ))}

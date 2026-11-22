@@ -360,8 +360,8 @@ function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRe
             <div className="flex flex-col gap-1.5">
               <Label htmlFor={`${id}-path`}>
                 {target
-                  ? gt("Folder on {machine}", { machine: target.label })
-                  : gt("Folder on the other machine")}
+                  ? gt("folder on {machine}", { machine: target.label })
+                  : gt("folder on the other machine")}
               </Label>
               <Input
                 id={`${id}-path`}
@@ -472,7 +472,7 @@ function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRe
                 ? gt("starting…")
                 : target
                   ? gt("clone to {machine}", { machine: target.label })
-                  : gt("Clone to machine")}
+                  : gt("clone to machine")}
             </Button>
           </DialogFooter>
         </form>

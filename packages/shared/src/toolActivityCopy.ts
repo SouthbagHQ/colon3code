@@ -21,7 +21,7 @@ export function dynamicToolTitle(
     case "run-javascript":
       return resolve(msg("Run JavaScript"));
     case "skill":
-      return resolve(msg("Skill: {name}", { name: title.name }));
+      return resolve(msg("skill: {name}", { name: title.name }));
   }
 }
 
@@ -31,11 +31,11 @@ export function formatSearchToolLabel(
   resolve: MFunctionType = mFallback,
 ): string | undefined {
   const { query, glob, target } = searchToolLabelParts(data);
-  if (query && target) return resolve(msg("Searched {query} in {target}", { query, target }));
-  if (glob && target) return resolve(msg("Searched files {glob} in {target}", { glob, target }));
-  if (glob) return resolve(msg("Searched files {glob}", { glob }));
-  if (query) return resolve(msg("Searched {query}", { query }));
-  if (target) return resolve(msg("Searched in {target}", { target }));
+  if (query && target) return resolve(msg("searched {query} in {target}", { query, target }));
+  if (glob && target) return resolve(msg("searched files {glob} in {target}", { glob, target }));
+  if (glob) return resolve(msg("searched files {glob}", { glob }));
+  if (query) return resolve(msg("searched {query}", { query }));
+  if (target) return resolve(msg("searched in {target}", { target }));
   return undefined;
 }
 
@@ -48,10 +48,10 @@ export function formatReadToolLabel(
   const trimmed = path.trim();
   if (!trimmed) {
     return extraCount > 0
-      ? resolve(msg("Read file +{count} more", { count: extraCount }))
+      ? resolve(msg("read file +{count} more", { count: extraCount }))
       : resolve(msg("Read file"));
   }
   return extraCount > 0
-    ? resolve(msg("Read {path} +{count} more", { path: trimmed, count: extraCount }))
-    : resolve(msg("Read {path}", { path: trimmed }));
+    ? resolve(msg("read {path} +{count} more", { path: trimmed, count: extraCount }))
+    : resolve(msg("read {path}", { path: trimmed }));
 }

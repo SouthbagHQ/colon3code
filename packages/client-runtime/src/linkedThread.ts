@@ -133,7 +133,7 @@ export function linkedThreadFailure(
   if (!hasStringField(error, "_tag") || error._tag !== "PeerLinkThreadReadError") {
     // An environment from before this read answers with an unknown method.
     return {
-      title: resolve(msg("Could not read this thread through {via}", { via })),
+      title: resolve(msg("could not read this thread through {via}", { via })),
       detail:
         serverMessage ||
         resolve(msg("{via} may need an update before it can read linked threads.", { via })),
@@ -146,7 +146,7 @@ export function linkedThreadFailure(
   switch (reason) {
     case "disabled":
       return {
-        title: resolve(msg("Linked environments is off on {via}", { via })),
+        title: resolve(msg("linked environments is off on {via}", { via })),
         detail: resolve(
           msg(
             "Turn it on in {via}'s Settings → Labs to read threads on the machines it links to.",
@@ -169,7 +169,7 @@ export function linkedThreadFailure(
       };
     case "expired":
       return {
-        title: resolve(msg("The link from {via} to {label} expired", { via, label })),
+        title: resolve(msg("the link from {via} to {label} expired", { via, label })),
         detail: resolve(
           msg("Link it again in {via}'s Settings → Connections with a new pairing code.", { via }),
         ),
@@ -183,7 +183,7 @@ export function linkedThreadFailure(
       };
     case "thread_not_found":
       return {
-        title: resolve(msg("This thread is no longer on {label}", { label })),
+        title: resolve(msg("this thread is no longer on {label}", { label })),
         detail: resolve(msg("It may have been deleted there.")),
         retryable,
       };

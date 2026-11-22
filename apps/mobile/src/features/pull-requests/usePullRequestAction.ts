@@ -44,7 +44,7 @@ export function usePullRequestAction(params: PullRequestParams, pr: PullRequestD
       const cause = squashAtomCommandFailure(response);
       Dialog.alert(
         gt(
-          "Couldn't update this {term, select, mr {merge request} cr {change request} other {pull request}}",
+          "couldn't update this {term, select, mr {merge request} cr {change request} other {pull request}}",
           {
             term: changeRequestTermKind(sourceControlClients.get(pr?.provider).changeRequest),
           },

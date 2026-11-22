@@ -282,14 +282,14 @@ export function liveWorkEntryLabel(
     }
     return resolve(
       status === "inProgress"
-        ? msg("Running {program}", { program })
+        ? msg("running {program}", { program })
         : status === "failed"
-          ? msg("Failed {program}", { program })
+          ? msg("failed {program}", { program })
           : status === "declined"
-            ? msg("Declined {program}", { program })
+            ? msg("declined {program}", { program })
             : status === "stopped"
-              ? msg("Stopped {program}", { program })
-              : msg("Ran {program}", { program }),
+              ? msg("stopped {program}", { program })
+              : msg("ran {program}", { program }),
     );
   }
   return (
@@ -1851,7 +1851,7 @@ export function deriveMessagesTimelineRows(
     const reason = compactionRuns.get(runId);
     if (reason !== undefined) return resolve(IDLE_COMPACTION_TITLES[reason]);
     const age = resumeCompactionAgeByEntryId.get(entryId);
-    return age ? resolve(msg("Context compacted after {age} idle", { age })) : undefined;
+    return age ? resolve(msg("context compacted after {age} idle", { age })) : undefined;
   };
   const activeCompactionEntry = timelineEntries.find(
     (entry): entry is Extract<TimelineEntry, { kind: "work" }> =>

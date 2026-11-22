@@ -89,8 +89,8 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
           const cause = squashAtomCommandFailure(response);
           Dialog.alert(
             applied
-              ? gt("Couldn't add {labels}", { labels: names.join(", ") })
-              : gt("Couldn't remove {labels}", { labels: names.join(", ") }),
+              ? gt("couldn't add {labels}", { labels: names.join(", ") })
+              : gt("couldn't remove {labels}", { labels: names.join(", ") }),
             cause instanceof Error
               ? (errorDisplayMessage(cause, m) ?? cause.message)
               : gt("The provider refused the change."),

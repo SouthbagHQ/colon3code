@@ -218,7 +218,7 @@ export function createPendingTurnAppender() {
     ) {
       return feed;
     }
-    const label = last.acknowledged ? resolve(msg("Starting…")) : resolve(msg("Sending…"));
+    const label = last.acknowledged ? resolve(msg("Starting…")) : resolve(msg("sending…"));
     if (activity?.createdAt !== last.createdAt || activity.label !== label) {
       activity = {
         type: "thinking",

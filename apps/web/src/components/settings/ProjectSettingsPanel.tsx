@@ -562,12 +562,12 @@ function ProjectDetail({
             resetAction={
               canResetScratchTitle ? (
                 <SettingResetButton
-                  ariaLabel={gt("Reset project name to default")}
+                  ariaLabel={gt("reset project name to default")}
                   disabled={!canEditGroup}
                   onClick={() =>
                     void updateAllMembers(
                       { title: SCRATCH_PROJECT_TITLE },
-                      gt("Failed to rename project"),
+                      gt("failed to rename project"),
                     )
                   }
                 />
@@ -610,7 +610,7 @@ function ProjectDetail({
             resetAction={
               group.memberProjects.some((member) => !hasDefaultProjectIcon(member)) ? (
                 <SettingResetButton
-                  ariaLabel={gt("Reset project icon to default")}
+                  ariaLabel={gt("reset project icon to default")}
                   disabled={isSavingFavicon || !canEditGroup}
                   onClick={() => void setProjectIcon(defaultProjectIcon)}
                 />
@@ -678,7 +678,7 @@ function ProjectDetail({
                         { archived: !group.archived },
                         group.archived
                           ? gt("Failed to unarchive project")
-                          : gt("Failed to archive project"),
+                          : gt("failed to archive project"),
                       )
                     }
                   >
@@ -699,10 +699,10 @@ function ProjectDetail({
           <SettingsRow
             title={
               hasOtherMembers
-                ? gt("Remove checkout")
+                ? gt("remove checkout")
                 : group.memberProjects.length > 1
-                  ? gt("Remove this project everywhere")
-                  : gt("Remove project")
+                  ? gt("remove this project everywhere")
+                  : gt("remove project")
             }
             description={
               hasOtherMembers
@@ -727,7 +727,7 @@ function ProjectDetail({
               >
                 <Trash2Icon />
                 {hasOtherMembers
-                  ? gt("Remove checkout")
+                  ? gt("remove checkout")
                   : group.memberProjects.length > 1
                     ? gt("remove all entries")
                     : gt("remove project")}

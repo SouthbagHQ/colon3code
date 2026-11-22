@@ -1281,7 +1281,7 @@ function CheckoutGitActionsControl({
     const createdPullRequest = actionResult.pr.status === "created";
     setInlineSuccess({
       title: createdPullRequest
-        ? gt("Created {term, select, mr {MR} cr {change request} other {PR}}", {
+        ? gt("created {term, select, mr {MR} cr {change request} other {PR}}", {
             term: changeRequestTermKind(changeRequestTerminology),
           })
         : actionResult.toast.title,
@@ -1366,11 +1366,11 @@ function CheckoutGitActionsControl({
         const description =
           pullResult.status === "pulled"
             ? pullResult.upstreamRef
-              ? gt("Updated {ref} from {upstream}", {
+              ? gt("updated {ref} from {upstream}", {
                   ref: pullResult.refName,
                   upstream: pullResult.upstreamRef,
                 })
-              : gt("Updated {ref} from upstream", { ref: pullResult.refName })
+              : gt("updated {ref} from upstream", { ref: pullResult.refName })
             : gt("{ref} is already synchronized.", { ref: pullResult.refName });
         setInlineSuccess({
           title,
@@ -1808,7 +1808,7 @@ function CheckoutGitActionsControl({
             <div className="space-y-3 rounded-xl bg-zinc-25 p-3 text-sm ring-1 ring-black/5 dark:bg-white/[0.035] dark:ring-white/5">
               <div className="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1">
                 <span className="text-muted-foreground">
-                  <T context="the folder Git actions run in">Folder</T>
+                  <T context="the folder Git actions run in">folder</T>
                 </span>
                 <span className="min-w-0 truncate font-medium">{target?.name}</span>
                 <span className="text-muted-foreground">
@@ -1830,7 +1830,7 @@ function CheckoutGitActionsControl({
                   <div className="flex items-center gap-2">
                     {isEditingFiles && allFiles.length > 0 && (
                       <Checkbox
-                        aria-label={gt("Include all files")}
+                        aria-label={gt("include all files")}
                         checked={allSelected}
                         indeterminate={!allSelected && !noneSelected}
                         onCheckedChange={() => {
@@ -1884,7 +1884,7 @@ function CheckoutGitActionsControl({
                               >
                                 {isEditingFiles && (
                                   <Checkbox
-                                    aria-label={gt("Include {path}", { path: file.path })}
+                                    aria-label={gt("include {path}", { path: file.path })}
                                     checked={!excludedFiles.has(file.path)}
                                     onCheckedChange={() => {
                                       setExcludedFiles((prev) => {

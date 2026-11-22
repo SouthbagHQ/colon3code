@@ -737,7 +737,7 @@ function ThreadDetailBody(
       await props.onSendCommand(command);
     } catch (error) {
       Dialog.alert(
-        gt("Could not update goal"),
+        gt("could not update goal"),
         error instanceof Error ? error.message : gt("Try again."),
       );
     }
@@ -772,7 +772,7 @@ function ThreadDetailBody(
       },
       action: {
         label: statusPending ? gt("Stopping...") : gt("Stop", { $context: "verb, button" }),
-        accessibilityLabel: gt("Stop background work"),
+        accessibilityLabel: gt("stop background work"),
         disabled: !props.canOperateThread || statusPending,
         onPress: () => void runStatusAction("stop"),
       },
@@ -797,7 +797,7 @@ function ThreadDetailBody(
       label: lifecycleSnoozed
         ? wake === null
           ? gt("Snoozed", { $context: "thread state" })
-          : gt("Snoozed, {time} left", { time: wake })
+          : gt("snoozed, {time} left", { time: wake })
         : settled
           ? gt("Settled", { $context: "thread state" })
           : gt("Woke from snooze"),
@@ -875,8 +875,8 @@ function ThreadDetailBody(
         kind: "child-input",
         label: childThreadInputsTitle(childThreadInputs, messages),
         accessibilityLabel: childInput.hasPendingApprovals
-          ? gt("Open approval from {title}", { title: childInput.title })
-          : gt("Open question from {title}", { title: childInput.title }),
+          ? gt("open approval from {title}", { title: childInput.title })
+          : gt("open question from {title}", { title: childInput.title }),
         onPress: () => {
           Keyboard.dismiss();
           openLinkedThread({ environmentId: childInput.environmentId, threadId: childInput.id });
@@ -905,9 +905,9 @@ function ThreadDetailBody(
           ? []
           : [
               ...(goal.canResume && goalDriver !== "claudeAgent" && !props.activeThreadBusy
-                ? [goalAction(gt("Resume"), gt("Resume goal"), "/goal resume")]
+                ? [goalAction(gt("Resume"), gt("resume goal"), "/goal resume")]
                 : []),
-              goalAction(gt("Clear"), gt("Clear goal"), "/goal clear"),
+              goalAction(gt("Clear"), gt("clear goal"), "/goal clear"),
             ];
       return {
         kind: "goal",
@@ -1436,7 +1436,7 @@ function ThreadDetailBody(
     const text = target.text.slice(0, target.start) + value + target.text.slice(target.end);
     if (!assistantCitationDraftWithinLimit(text)) {
       Dialog.alert(
-        gt("Could not add quote"),
+        gt("could not add quote"),
         gt(
           "This quote would make the message too long to send. Shorten the draft or select less text.",
         ),

@@ -283,7 +283,7 @@ describe("ScheduledTasksSettings", () => {
   it("keeps a new task's draft when the user clicks outside the editor", async () => {
     setup();
     await using _screen = await render(<ScheduledTasksSettings />);
-    await userEvent.click(page.getByRole("button", { name: "New task" }));
+    await userEvent.click(page.getByRole("button", { name: "new task" }));
     const dialog = page.getByRole("dialog");
     const name = dialog.getByRole("textbox", { name: "Name" });
     await userEvent.fill(name, "My draft");

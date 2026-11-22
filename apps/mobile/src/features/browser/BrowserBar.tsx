@@ -180,7 +180,7 @@ function BrowserBar(
               : "flex-row items-center gap-2 px-3"
           }
         >
-          <RoundButton icon="xmark" label={gt("Close browser")} ink={ink} onPress={props.onClose} />
+          <RoundButton icon="xmark" label={gt("close browser")} ink={ink} onPress={props.onClose} />
           {props.canGoBack ? (
             <RoundButton
               icon="chevron.left"
@@ -221,7 +221,7 @@ function BrowserBar(
               />
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Reload page")}
+                accessibilityLabel={gt("reload page")}
                 disabled={!props.editable}
                 onPress={props.onReload}
                 className="h-11 w-9 items-center justify-center"
@@ -238,7 +238,7 @@ function BrowserBar(
           {props.onMaximize ? (
             <RoundButton
               icon="arrow.up.left.and.arrow.down.right"
-              label={gt("Maximize page")}
+              label={gt("maximize page")}
               ink={ink}
               onPress={props.onMaximize}
             />

@@ -131,13 +131,13 @@ export function getDesktopUpdateButtonTooltip(
   }
   if (state.status === "available") {
     return state.availableVersion === null
-      ? resolve(msg("Update available ready to download"))
+      ? resolve(msg("update available ready to download"))
       : resolve(msg("update {version} ready to download", { version: state.availableVersion }));
   }
   if (state.status === "downloading") {
     return typeof state.downloadPercent === "number"
       ? resolve(
-          msg("Downloading update ({percent}%)", { percent: Math.floor(state.downloadPercent) }),
+          msg("downloading update ({percent}%)", { percent: Math.floor(state.downloadPercent) }),
         )
       : resolve(msg("Downloading update"));
   }

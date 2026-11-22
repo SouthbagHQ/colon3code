@@ -3410,7 +3410,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 {threadSearch.isPending
                   ? gt("searching thread messages…")
                   : threadSearch.failed
-                    ? gt("Couldn't search thread messages")
+                    ? gt("couldn't search thread messages")
                     : gt("no threads found")}
               </p>
             )

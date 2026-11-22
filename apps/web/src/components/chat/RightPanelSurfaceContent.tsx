@@ -189,7 +189,7 @@ export function RightPanelSurfaceContent(props: {
       if (!props.issuesSupported) {
         return (
           <PullRequestsUnavailableState
-            title={gt("Issues unavailable")}
+            title={gt("issues unavailable")}
             error={gt("Update this environment's :3 Code server to browse issues.")}
           />
         );

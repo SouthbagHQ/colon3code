@@ -147,7 +147,7 @@ export function SettingsClientStorageRouteScreen() {
               icon="trash"
               label={
                 summary
-                  ? gt("Clear {size}", { size: formatBytes(summary.payloadBytes) })
+                  ? gt("clear {size}", { size: formatBytes(summary.payloadBytes) })
                   : gt("Clear caches")
               }
               tone="danger"

@@ -91,7 +91,7 @@ export function PullRequestSpeedActions<Entry extends PullRequestSpeedActionEntr
       busy={busy}
       pending={actionPending || closing}
       label={gt(
-        "Quick actions for {term, select, mr {merge request} cr {change request} other {pull request}} #{number}",
+        "quick actions for {term, select, mr {merge request} cr {change request} other {pull request}} #{number}",
         {
           term: changeRequestTermKind(terminology),
           number: entry.number,
@@ -125,7 +125,7 @@ export function PullRequestSpeedActions<Entry extends PullRequestSpeedActionEntr
             <TooltipPopup>
               {action === "merge" && entry.stack
                 ? gt(
-                    "Open this {term, select, mr {merge request} cr {change request} other {pull request}} to merge its stack",
+                    "open this {term, select, mr {merge request} cr {change request} other {pull request}} to merge its stack",
                     { term: changeRequestTermKind(terminology) },
                   )
                 : action === "close" && onCloseSweepStart
@@ -181,26 +181,26 @@ function SpeedModeGroup({
 const ACTIONS = {
   close: {
     label: msg("close", { $context: "verb, close a pull request" }),
-    numbered: msg("Close #{number}"),
-    immediate: msg("Close immediately"),
+    numbered: msg("close #{number}"),
+    immediate: msg("close immediately"),
     Icon: PullRequestGlyph.closed,
   },
   merge: {
     label: msg("merge", { $context: "verb, merge a pull request" }),
-    numbered: msg("Merge #{number}"),
-    immediate: msg("Merge immediately"),
+    numbered: msg("merge #{number}"),
+    immediate: msg("merge immediately"),
     Icon: PullRequestGlyph.merged,
   },
   ready: {
     label: msg("ready for review"),
-    numbered: msg("Ready for review #{number}"),
-    immediate: msg("Ready for review immediately"),
+    numbered: msg("ready for review #{number}"),
+    immediate: msg("ready for review immediately"),
     Icon: PullRequestGlyph.pullRequest,
   },
   reopen: {
     label: msg("reopen"),
-    numbered: msg("Reopen #{number}"),
-    immediate: msg("Reopen immediately"),
+    numbered: msg("reopen #{number}"),
+    immediate: msg("reopen immediately"),
     Icon: PullRequestGlyph.reopen,
   },
 } as const;

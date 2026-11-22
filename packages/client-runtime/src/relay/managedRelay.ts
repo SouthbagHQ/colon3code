@@ -186,63 +186,63 @@ const REQUEST_FAILED_TEXT: Record<
 > = {
   "exchange relay DPoP access token": {
     failed: msg("Could not exchange relay DPoP access token."),
-    failedWithDetail: msg("Could not exchange relay DPoP access token:"),
+    failedWithDetail: msg("could not exchange relay DPoP access token:"),
   },
   "list relay-managed environments": {
     failed: msg("Could not list relay-managed environments."),
-    failedWithDetail: msg("Could not list relay-managed environments:"),
+    failedWithDetail: msg("could not list relay-managed environments:"),
   },
   "list relay client devices": {
     failed: msg("Could not list relay client devices."),
-    failedWithDetail: msg("Could not list relay client devices:"),
+    failedWithDetail: msg("could not list relay client devices:"),
   },
   "create relay environment link challenge": {
     failed: msg("Could not create relay environment link challenge."),
-    failedWithDetail: msg("Could not create relay environment link challenge:"),
+    failedWithDetail: msg("could not create relay environment link challenge:"),
   },
   "link relay environment": {
     failed: msg("Could not link relay environment."),
-    failedWithDetail: msg("Could not link relay environment:"),
+    failedWithDetail: msg("could not link relay environment:"),
   },
   "unlink relay environment": {
     failed: msg("Could not unlink relay environment."),
-    failedWithDetail: msg("Could not unlink relay environment:"),
+    failedWithDetail: msg("could not unlink relay environment:"),
   },
   "get relay environment status": {
     failed: msg("Could not get relay environment status."),
-    failedWithDetail: msg("Could not get relay environment status:"),
+    failedWithDetail: msg("could not get relay environment status:"),
   },
   "connect relay environment": {
     failed: msg("Could not connect relay environment."),
-    failedWithDetail: msg("Could not connect relay environment:"),
+    failedWithDetail: msg("could not connect relay environment:"),
   },
   "register relay mobile device": {
     failed: msg("Could not register relay mobile device."),
-    failedWithDetail: msg("Could not register relay mobile device:"),
+    failedWithDetail: msg("could not register relay mobile device:"),
   },
   "unregister relay mobile device": {
     failed: msg("Could not unregister relay mobile device."),
-    failedWithDetail: msg("Could not unregister relay mobile device:"),
+    failedWithDetail: msg("could not unregister relay mobile device:"),
   },
   "register relay live activity": {
     failed: msg("Could not register relay live activity."),
-    failedWithDetail: msg("Could not register relay live activity:"),
+    failedWithDetail: msg("could not register relay live activity:"),
   },
   "read relay agent activity snapshot": {
     failed: msg("Could not read relay agent activity snapshot."),
-    failedWithDetail: msg("Could not read relay agent activity snapshot:"),
+    failedWithDetail: msg("could not read relay agent activity snapshot:"),
   },
   "read linked T3 Chat account": {
     failed: msg("Could not read linked T3 Chat account."),
-    failedWithDetail: msg("Could not read linked T3 Chat account:"),
+    failedWithDetail: msg("could not read linked T3 Chat account:"),
   },
   "start T3 Chat linking": {
     failed: msg("Could not start T3 Chat linking."),
-    failedWithDetail: msg("Could not start T3 Chat linking:"),
+    failedWithDetail: msg("could not start T3 Chat linking:"),
   },
   "unlink T3 Chat account": {
     failed: msg("Could not unlink T3 Chat account."),
-    failedWithDetail: msg("Could not unlink T3 Chat account:"),
+    failedWithDetail: msg("could not unlink T3 Chat account:"),
   },
 };
 

@@ -497,7 +497,7 @@ function AssistantChangedFilesSectionInner({
     (status) => AsyncResult.getOrElse(status, () => null)?.workingTree.rootPath,
   );
   const repositories = turnSummary.repositories;
-  const rootGroupName = activeProject?.title ?? gt("Project folder");
+  const rootGroupName = activeProject?.title ?? gt("project folder");
   const groups: ReadonlyArray<ChangedFilesGroup> | undefined =
     repositories === undefined
       ? undefined

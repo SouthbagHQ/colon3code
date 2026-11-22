@@ -46,8 +46,8 @@ export function PullRequestStackCard(props: {
         value={gt("{position} of {total}", { position, total: stack.layers.length })}
         accessibilityLabel={
           props.state.isFresh
-            ? gt("Stack, {position} of {total}", { position, total: stack.layers.length })
-            : gt("Stack, {position} of {total}, showing saved stack", {
+            ? gt("stack, {position} of {total}", { position, total: stack.layers.length })
+            : gt("stack, {position} of {total}, showing saved stack", {
                 position,
                 total: stack.layers.length,
               })

@@ -635,7 +635,7 @@ function useUpdateSettingsTarget(environmentId: EnvironmentId | null) {
         type: "error",
         title: m(msg("setting not saved")),
         description: m(
-          msg("Could not save on {label}: {error}", {
+          msg("could not save on {label}: {error}", {
             label,
             error:
               (error instanceof Error ? thrownErrorMessage(error, m) : null) ??
@@ -756,7 +756,7 @@ function useUpdateSettingsTarget(environmentId: EnvironmentId | null) {
               const error = squashAtomCommandFailure(result);
               return [
                 m(
-                  msg("Could not save on {label}: {error}", {
+                  msg("could not save on {label}: {error}", {
                     label,
                     error:
                       (error instanceof Error ? thrownErrorMessage(error, m) : null) ??

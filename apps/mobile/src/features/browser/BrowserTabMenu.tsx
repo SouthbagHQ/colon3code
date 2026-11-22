@@ -44,10 +44,10 @@ const VIEWPORTS = [
     };
     const title =
       category === "Phone"
-        ? msg("Phone ({device})", { device: preset.label })
+        ? msg("phone ({device})", { device: preset.label })
         : category === "Tablet"
-          ? msg("Tablet ({device})", { device: preset.label })
-          : msg("Desktop ({device})", { device: preset.label });
+          ? msg("tablet ({device})", { device: preset.label })
+          : msg("desktop ({device})", { device: preset.label });
     return [{ id: `preset:${preset.id}`, title, setting }];
   }),
 ];
@@ -97,7 +97,7 @@ export function BrowserTabMenu({
   const deviceUrl = tunnelOff ? null : loopbackUrlForDevice(browserTabUrl(tab));
   // The device preview has its own webview and tunnel, so it doesn't wait for the stream.
   const openOnDevice: MenuAction[] = deviceUrl
-    ? [{ id: "open-on-device", title: gt("Open on this device"), image: "iphone" }]
+    ? [{ id: "open-on-device", title: gt("open on this device"), image: "iphone" }]
     : [];
   const actions: MenuAction[] = [
     ...openOnDevice,
@@ -105,7 +105,7 @@ export function BrowserTabMenu({
       ? [{ id: "paste", title: gt("paste", { $context: "verb" }), image: "doc.on.clipboard" }]
       : []),
     ...(onReleaseControl
-      ? [{ id: "release-control", title: gt("Release control"), image: "hand.raised" }]
+      ? [{ id: "release-control", title: gt("release control"), image: "hand.raised" }]
       : []),
     { id: "hard-reload", title: gt("hard reload"), image: "arrow.clockwise.circle" },
     {

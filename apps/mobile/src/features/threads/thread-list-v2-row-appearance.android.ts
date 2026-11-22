@@ -27,7 +27,7 @@ export const selectedThreadRowColors = {
 };
 
 export function getThreadListV2NewBranchMenuTitle(branch: string, resolve: MessageResolver = m) {
-  return resolve(msg("New thread on {branch}", { branch }));
+  return resolve(msg("new thread on {branch}", { branch }));
 }
 
 export function getThreadListV2RowAppearance(

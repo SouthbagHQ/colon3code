@@ -138,8 +138,8 @@ export function DeviceControlsRail(props: {
               tooltipSide={popupSide}
               label={
                 nextAppearance === "light"
-                  ? gt("Switch device to light mode")
-                  : gt("Switch device to dark mode")
+                  ? gt("switch device to light mode")
+                  : gt("switch device to dark mode")
               }
               disabled={controls.disabled || !settings?.appearance}
               onClick={() => void controls.act({ type: "setAppearance", value: nextAppearance })}

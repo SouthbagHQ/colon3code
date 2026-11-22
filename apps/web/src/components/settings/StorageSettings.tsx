@@ -80,7 +80,7 @@ export function WorktreesDirectoryRow() {
       resetAction={
         mixed || settings.worktreesDirectory !== "" ? (
           <SettingResetButton
-            ariaLabel={gt("Reset worktree location to default")}
+            ariaLabel={gt("reset worktree location to default")}
             onClick={() => updateSettings({ worktreesDirectory: "" })}
           />
         ) : null
@@ -209,7 +209,7 @@ function RetentionControl({
           }}
         >
           <NumberFieldGroup>
-            <NumberFieldDecrement aria-label={gt("Decrease {label}", { label })} />
+            <NumberFieldDecrement aria-label={gt("decrease {label}", { label })} />
             <NumberFieldInput
               aria-label={gt("{label} in days", { label })}
               autoFocus={value === null}
@@ -242,7 +242,7 @@ function RetentionControl({
             <span aria-hidden="true" className="self-center pr-2 text-xs">
               days
             </span>
-            <NumberFieldIncrement aria-label={gt("Increase {label}", { label })} />
+            <NumberFieldIncrement aria-label={gt("increase {label}", { label })} />
           </NumberFieldGroup>
         </NumberField>
       ) : (
@@ -473,7 +473,7 @@ function CleanupSection() {
         : query?.failed
           ? gt("Could not load the last run.")
           : query?.loading
-            ? gt("Loading last run…")
+            ? gt("loading last run…")
             : gt("Cleanup hasn't run yet."),
     };
   });
@@ -687,7 +687,7 @@ export function WorktreeCleanupSection() {
                     {mixedModes
                       ? gt("mixed")
                       : mode === "inherit"
-                        ? gt("Inherit")
+                        ? gt("inherit")
                         : mode === "off"
                           ? gt("Off")
                           : gt("Custom")}
@@ -695,7 +695,7 @@ export function WorktreeCleanupSection() {
                 </SelectTrigger>
                 <SelectPopup align="end" alignItemWithTrigger={false}>
                   <SelectItem value="inherit">
-                    <T>Inherit</T>
+                    <T>inherit</T>
                   </SelectItem>
                   <SelectItem value="off">
                     <T>Off</T>
@@ -776,7 +776,7 @@ export function WorktreeCleanupSection() {
                     status={[
                       ruleStatus("worktreeSettledAfterDays"),
                       environments.length > connectedEnvironments.length
-                        ? gt("Offline machines will not get this setting")
+                        ? gt("offline machines will not get this setting")
                         : undefined,
                     ]
                       .filter(Boolean)

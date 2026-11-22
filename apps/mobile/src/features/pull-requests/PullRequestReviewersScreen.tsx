@@ -55,7 +55,7 @@ const TRUNCATED_LABELS: Record<
     resolve(msg("The provider has more reviewers than are listed here. Search to find them.")),
   "search-failed": (error, resolve) =>
     resolve(
-      msg("Only listed reviewers are matched: the provider search failed. {error}", {
+      msg("only listed reviewers are matched: the provider search failed. {error}", {
         error: error ?? "",
       }),
     ),
@@ -188,8 +188,8 @@ export function PullRequestReviewersScreen({ route }: StaticScreenProps<PullRequ
           const logins = people.map((person) => person.login).join(", ");
           Dialog.alert(
             requested
-              ? gt("Couldn't request a review from {logins}", { logins })
-              : gt("Couldn't remove the review request from {logins}", { logins }),
+              ? gt("couldn't request a review from {logins}", { logins })
+              : gt("couldn't remove the review request from {logins}", { logins }),
             cause instanceof Error
               ? (errorDisplayMessage(cause, resolveMessage) ?? cause.message)
               : gt("The provider refused the change."),
@@ -271,11 +271,11 @@ export function PullRequestReviewersScreen({ route }: StaticScreenProps<PullRequ
                 accessibilityLabel={
                   item.kind === "team"
                     ? requested
-                      ? gt("Remove review request from {login} team", { login: item.login })
-                      : gt("Request review from {login} team", { login: item.login })
+                      ? gt("remove review request from {login} team", { login: item.login })
+                      : gt("request review from {login} team", { login: item.login })
                     : requested
-                      ? gt("Remove review request from {login}", { login: item.login })
-                      : gt("Request review from {login}", { login: item.login })
+                      ? gt("remove review request from {login}", { login: item.login })
+                      : gt("request review from {login}", { login: item.login })
                 }
                 accessibilityState={{ disabled: !allowed }}
                 disabled={!allowed}

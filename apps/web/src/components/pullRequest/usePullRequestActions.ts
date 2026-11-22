@@ -110,7 +110,7 @@ const actionSuccessLabels = (term: ChangeRequestTermKind): Record<PullRequestAct
 const actionFailureLabels = (term: ChangeRequestTermKind): Record<PullRequestAction, string> => ({
   merge: m(
     msg(
-      "Could not merge this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not merge this {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
@@ -118,13 +118,13 @@ const actionFailureLabels = (term: ChangeRequestTermKind): Record<PullRequestAct
   draft: m(msg("couldn't convert this to a draft 3:")),
   close: m(
     msg(
-      "Could not close this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not close this {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
   reopen: m(
     msg(
-      "Could not reopen this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not reopen this {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
@@ -133,7 +133,7 @@ const actionFailureLabels = (term: ChangeRequestTermKind): Record<PullRequestAct
   "disable-auto-merge": m(msg("couldn't disable auto-merge 3:")),
   revert: m(
     msg(
-      "Could not open a revert {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not open a revert {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
@@ -462,7 +462,7 @@ export function usePullRequestHandoffs({
         type: "error",
         title: m(
           msg(
-            "Could not prepare the {term, select, mr {merge request} cr {change request} other {pull request}} checkout",
+            "could not prepare the {term, select, mr {merge request} cr {change request} other {pull request}} checkout",
             { term: changeRequestTermKind(terminology) },
           ),
         ),

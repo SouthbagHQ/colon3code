@@ -401,7 +401,7 @@ function RightPanelEmptyState(props: {
       onClick: props.onAddPullRequest,
     },
     {
-      label: msg("Linked items"),
+      label: msg("linked items"),
       icon: PullRequestGlyph.link,
       shortcut: "L",
       available: props.pullRequestsAvailable,
@@ -1244,7 +1244,7 @@ export function RightPanelTabs(props: RightPanelTabsProps) {
       onClick: props.onAddPullRequest,
     },
     {
-      label: msg("Linked items"),
+      label: msg("linked items"),
       icon: PullRequestGlyph.link,
       shortcut: "L",
       available: props.pullRequestsAvailable,
@@ -1295,7 +1295,7 @@ export function RightPanelTabs(props: RightPanelTabsProps) {
 
     const items: ContextMenuItem<TabContextMenuAction>[] = [];
     if ((surface.kind === "thread" || surface.kind === "linked-thread") && props.onOpenInMainView) {
-      items.push({ id: "open-in-main-view", label: gt("Open in main view") });
+      items.push({ id: "open-in-main-view", label: gt("open in main view") });
     }
     if (surface.kind === "device" && props.onRenameDevice)
       items.push({ id: "rename", label: gt("rename") });

@@ -135,8 +135,8 @@ export function V2LifecycleRow(props: {
             variant="outline"
             aria-label={
               item.title != null
-                ? gt("Open {title}", { title: item.title })
-                : gt("Open created thread")
+                ? gt("open {title}", { title: item.title })
+                : gt("open created thread")
             }
             onClick={() => props.onOpenThread(item.targetThreadId)}
           >
@@ -162,8 +162,8 @@ export function V2LifecycleRow(props: {
           <InlineButton
             aria-label={
               item.title != null
-                ? gt("Open {title}", { title: item.title })
-                : gt("Open created thread")
+                ? gt("open {title}", { title: item.title })
+                : gt("open created thread")
             }
             onClick={() => props.onOpenThread(item.targetThreadId)}
           >

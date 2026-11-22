@@ -365,8 +365,8 @@ export function CommandPalette(props: {
         // Mobile has no triage hero, so name the machine before it starts.
         detail:
           triageEnvironmentLabel !== undefined
-            ? gt("On {environment}", { environment: triageEnvironmentLabel })
-            : gt("On this machine"),
+            ? gt("on {environment}", { environment: triageEnvironmentLabel })
+            : gt("on this machine"),
         searchTerms: ["triage", "bug", "issue", "report", "broken", "debug", "help", "support"],
         run: () => void startTriage(triageEnvironmentId),
       });
@@ -721,7 +721,7 @@ export function CommandPalette(props: {
                     {search.isPending
                       ? gt("searching…")
                       : search.failed
-                        ? gt("Couldn't search messages")
+                        ? gt("couldn't search messages")
                         : gt("no results")}
                   </Text>
                 }

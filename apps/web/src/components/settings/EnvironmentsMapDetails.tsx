@@ -56,7 +56,7 @@ export function healthLabel(health: PeerLinkHealth, gt: GT): string {
     case "expired":
       return gt("Expired", { $context: "status of a link between two machines" });
     case "unreachable":
-      return gt("Not answering");
+      return gt("not answering");
     case "failing":
       return gt("Failing", { $context: "status of a link between two machines" });
     case "reachable":
@@ -165,7 +165,7 @@ export function FleetDetails(props: FleetDetailsProps) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-border/60 px-3 py-2 sm:px-4">
           <p className="min-w-0 flex-1 text-muted-foreground">
             <span className="font-medium text-destructive">
-              <T>Could not load T3 Connect environments</T>
+              <T>could not load T3 Connect environments</T>
             </span>{" "}
             {connectProblem.message}
           </p>
@@ -250,7 +250,7 @@ function FleetSummary({
       <Heading
         detail={
           summary.loading
-            ? gt("Loading links…")
+            ? gt("loading links…")
             : attention > 0
               ? gt("{count, plural, one {# needs attention} other {# need attention}}", {
                   count: attention,
@@ -307,7 +307,7 @@ function LinkButton({
           <HealthGlyph health={edge.health} />
           {attention
             ? healthLabel(edge.health, gt)
-            : gt("Expires {date}", {
+            : gt("expires {date}", {
                 date: formatAccessTimestamp(DateTime.formatIso(edge.link.expiresAt)),
                 $context: "the date a link between two machines stops working",
               })}
@@ -420,7 +420,7 @@ function StackDetails({
                 gt("{count, plural, one {# environment} other {# environments}}", {
                   count: members.length,
                 }),
-                gt("No links", { $context: "these environments take part in no link" }),
+                gt("no links", { $context: "these environments take part in no link" }),
               ]
             : [
                 gt("{machines, plural, one {# machine} other {# machines}}", {
@@ -443,7 +443,7 @@ function StackDetails({
         <Button size="xs" variant="outline" onClick={onToggle}>
           {stack.expanded
             ? gt("Collapse", { $context: "button: folds a group of machines back into one card" })
-            : gt("Show on map")}
+            : gt("show on map")}
         </Button>
       </div>
       {members.length > MEMBER_LIST_ROWS ? (
@@ -453,8 +453,8 @@ function StackDetails({
               size="compact"
               type="search"
               value={query}
-              aria-label={gt("Filter these machines by name")}
-              placeholder={gt("Filter by name")}
+              aria-label={gt("filter these machines by name")}
+              placeholder={gt("filter by name")}
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
@@ -574,12 +574,12 @@ function linksNote(node: FleetEnvironmentNode, gt: GT): string | null {
     case "unknown":
       return gt("This app may not read the links {label} holds.", { label: node.label });
     case "error":
-      return gt("Could not load the links {label} holds: {error}", {
+      return gt("could not load the links {label} holds: {error}", {
         label: node.label,
         error: node.outgoingError ?? "",
       });
     case "loading":
-      return gt("Loading linked environments…");
+      return gt("loading linked environments…");
     case "loaded":
       return null;
   }
@@ -681,14 +681,14 @@ function NodeDetails({
     return (
       <div className={SECTION}>
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <Heading detail={gt("Known only through a link")}>{node.label}</Heading>
+          <Heading detail={gt("known only through a link")}>{node.label}</Heading>
           <Button
             size="xs"
             variant="outline"
             onClick={() => onAddEnvironment(node.address ?? undefined)}
           >
             <PlusIcon className="size-3" />
-            {gt("Add environment")}
+            {gt("add environment")}
           </Button>
         </div>
         {/* A machine known only through its links is its links, so each one is shown in full. */}
@@ -808,7 +808,7 @@ function LinkDetails({
         <div className="flex items-center gap-2">
           {onLinkBack ? (
             <Button size="xs" variant="outline" onClick={onLinkBack}>
-              {gt("Link back…", {
+              {gt("link back…", {
                 $context: "button: also link the second machine to the first one",
               })}
             </Button>
@@ -820,7 +820,7 @@ function LinkDetails({
               disabled={busy}
               onClick={() => void forget()}
             >
-              {busy ? gt("Forgetting…") : gt("Forget")}
+              {busy ? gt("forgetting…") : gt("forget")}
             </Button>
           ) : null}
         </div>
@@ -835,7 +835,7 @@ function LinkDetails({
           <span className="text-muted-foreground">{m(access.description)}</span>
         </dd>
         <dt className={term}>
-          {gt("Status", { $context: "state of a link between two machines" })}
+          {gt("status", { $context: "state of a link between two machines" })}
         </dt>
         <dd
           className={cn(
@@ -847,10 +847,10 @@ function LinkDetails({
           {peerLinkStatusText(health, gt)}
         </dd>
         <dt className={term}>
-          {gt("Expires", { $context: "label before the date a link expires" })}
+          {gt("expires", { $context: "label before the date a link expires" })}
         </dt>
         <dd className="text-foreground">{when(link.expiresAt)}</dd>
-        <dt className={term}>{gt("Addresses")}</dt>
+        <dt className={term}>{gt("addresses")}</dt>
         <dd className="min-w-0 font-mono text-2xs break-all text-foreground">
           {link.urls.map((url) => (
             <span key={url} className="block">
@@ -864,7 +864,7 @@ function LinkDetails({
         <dd className="text-foreground">{when(link.linkedAt)}</dd>
         {link.lastReachedAt ? (
           <>
-            <dt className={term}>{gt("Last reached")}</dt>
+            <dt className={term}>{gt("last reached")}</dt>
             <dd className="text-foreground">{when(link.lastReachedAt)}</dd>
           </>
         ) : null}

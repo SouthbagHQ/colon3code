@@ -379,7 +379,7 @@ it("keeps a linked test file expanded when a refresh changes the rest of the dif
   const container = document.createElement("div");
   container.className = "flex h-[700px] w-[900px]";
   await using screen = await render(tab(0), { container });
-  await screen.getByRole("button", { name: "Hide test files" }).click();
+  await screen.getByRole("button", { name: "hide test files" }).click();
 
   const path = "early-1.test.ts";
   const url = `${detail.url}/files#diff-${bytesToHex(sha256(new TextEncoder().encode(path)))}`;
@@ -436,7 +436,7 @@ async function renderShortPages(stack: AsyncDisposableStack) {
     const { host } = header.getRootNode() as ShadowRoot;
     return page.elementLocator(host).getByRole("button", { name: /^(Expand|Collapse) diff$/ });
   };
-  const filter = screen.getByRole("button", { name: "Hide test files" });
+  const filter = screen.getByRole("button", { name: "hide test files" });
   return { screen, loadNextPage, diffToggle, filter };
 }
 

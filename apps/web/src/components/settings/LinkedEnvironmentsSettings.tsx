@@ -451,12 +451,12 @@ export function LinkEnvironmentDialog({
         type: "success",
         title:
           back?.kind === "linked"
-            ? gt("Linked {source} and {target} both ways", names)
+            ? gt("linked {source} and {target} both ways", names)
             : gt("linked {label} :3", { label: result.value.label }),
       });
       if (back?.kind === "failed") {
         failureToast(
-          gt("Could not link {target} back to {source}", names),
+          gt("could not link {target} back to {source}", names),
           back.detail ?? linkBatchFailureLabel(back.failure, m),
         );
       }
@@ -483,11 +483,11 @@ export function LinkEnvironmentDialog({
             {source === null ? (
               <T>link an environment</T>
             ) : through !== null ? (
-              gt("Link {source} to {target}", { source: source.label, target: through.label })
+              gt("link {source} to {target}", { source: source.label, target: through.label })
             ) : machine === null ? (
-              gt("Link {label} to another machine", { label: source.label })
+              gt("link {label} to another machine", { label: source.label })
             ) : (
-              gt("Link {source} to {target}", { source: source.label, target: machine.label })
+              gt("link {source} to {target}", { source: source.label, target: machine.label })
             )}
           </DialogTitle>
           <DialogDescription>
@@ -601,7 +601,7 @@ export function LinkEnvironmentDialog({
                 />
                 <span className="min-w-0 space-y-0.5">
                   <span className="block font-medium text-foreground">
-                    {gt("Also link {target} back to {source}", {
+                    {gt("also link {target} back to {source}", {
                       source: source.label,
                       target: machine.label,
                     })}
@@ -672,7 +672,7 @@ export function useForgetPeerLink(environmentId: EnvironmentId, link: PeerLinkSu
     const result = await unlink({ environmentId, input: { environmentId: link.environmentId } });
     setBusy(false);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      failureToast(gt("Could not forget the link"), String(squashAtomCommandFailure(result)));
+      failureToast(gt("could not forget the link"), String(squashAtomCommandFailure(result)));
     }
   };
   return { busy, forget };

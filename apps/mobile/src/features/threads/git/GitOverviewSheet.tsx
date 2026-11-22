@@ -149,7 +149,7 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
         ? // A task folder's plain project folder has no branch; its repositories are on the thread's.
           ((taskFolder === null ? null : selectedThread?.branch) ??
           selectedThreadProject?.title ??
-          gt("Repositories"))
+          gt("repositories"))
         : (gitStatus.data?.refName ?? selectedThread?.branch ?? gt("detached HEAD"));
   const currentStatusSummary =
     repository !== undefined
@@ -415,7 +415,7 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
                 label={gt("review changes")}
                 description={
                   trackedRepositoryCount > 0
-                    ? gt("Inspect turn diffs")
+                    ? gt("inspect turn diffs")
                     : gt("inspect changes, uncommitted edits, and turn diffs")
                 }
                 disabled={busy || !(isRepo || trackedRepositoryCount > 0)}
@@ -466,8 +466,8 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
           ) : isPinnedRepository ? (
             <ListRow
               icon="pin.slash"
-              label={gt("Remove from this thread")}
-              description={gt("The repository stays tracked by the project")}
+              label={gt("remove from this thread")}
+              description={gt("the repository stays tracked by the project")}
               disabled={busy}
               onPress={() => {
                 unpinRepositoryFromThread(threadRef, repository.key);

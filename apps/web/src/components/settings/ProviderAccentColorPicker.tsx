@@ -130,8 +130,8 @@ function ProviderCustomColorPicker(props: {
             style={normalized ? { backgroundColor: normalized } : undefined}
             aria-label={
               normalized
-                ? gt("Change accent color for {provider}", { provider: props.displayName })
-                : gt("Add accent color for {provider}", { provider: props.displayName })
+                ? gt("change accent color for {provider}", { provider: props.displayName })
+                : gt("add accent color for {provider}", { provider: props.displayName })
             }
           >
             {normalized ? (

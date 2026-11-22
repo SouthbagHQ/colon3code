@@ -102,7 +102,7 @@ export function IssueCommentComposer(props: {
   const sendButton = (
     <ComposerActionButton
       size={chrome.controlSize}
-      accessibilityLabel={props.posting ? gt("Posting comment") : gt("Post comment")}
+      accessibilityLabel={props.posting ? gt("posting comment") : gt("post comment")}
       icon="arrow.up"
       variant="primary"
       disabled={!canSend}
@@ -186,7 +186,7 @@ export function IssueCommentComposer(props: {
                         if (!locked) changeDraft(text);
                       }}
                       onSelectionChange={setSelection}
-                      placeholder={gt("Leave a comment")}
+                      placeholder={gt("leave a comment")}
                       onFocus={() => {
                         setFocused(true);
                         props.onFocusChange(true);

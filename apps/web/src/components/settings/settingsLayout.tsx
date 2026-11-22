@@ -414,7 +414,7 @@ export function SettingsRow({
           ariaLabel={
             typeof title === "string"
               ? gt("reset {title} to default", { title })
-              : gt("Reset override to default")
+              : gt("reset override to default")
           }
           tooltip={gt("reset to inherited value")}
           onClick={() => (onResetOverride ? onResetOverride() : clearOverrides(scopedKeys))}
@@ -498,7 +498,7 @@ export function SettingsRow({
               state: "inherited",
               summary:
                 inheritedFrom === null
-                  ? gt("Inherited from environment")
+                  ? gt("inherited from environment")
                   : gt("inherited from {environment}", { environment: inheritedFrom }),
             }
           : customized
@@ -617,7 +617,7 @@ export function SettingResetButton({
           </Button>
         }
       />
-      <TooltipPopup side="top">{tooltip ?? gt("Reset to default")}</TooltipPopup>
+      <TooltipPopup side="top">{tooltip ?? gt("reset to default")}</TooltipPopup>
     </Tooltip>
   );
 }

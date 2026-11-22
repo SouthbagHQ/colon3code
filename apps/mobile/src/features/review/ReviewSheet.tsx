@@ -112,7 +112,7 @@ function ReviewHeader(
         ...(props.showSectionToolbar
           ? [
               {
-                title: gt("Select diff"),
+                title: gt("select diff"),
                 icon: presentation.menuIcon,
                 items: [
                   {
@@ -136,7 +136,7 @@ function ReviewHeader(
                     items: [
                       {
                         id: "hide-tests",
-                        title: gt("Hide test files"),
+                        title: gt("hide test files"),
                         icon: "line.3.horizontal.decrease",
                         selected: props.fileFilter.hideTestFiles,
                         onPress: props.fileFilter.toggle,
@@ -166,7 +166,7 @@ function ReviewHeader(
                           items: [
                             {
                               id: "repository:all",
-                              title: gt("All repositories"),
+                              title: gt("all repositories"),
                               selected: props.selectedRepositoryKey === null,
                               onPress: () => props.onSelectRepository(null),
                             },
@@ -669,10 +669,10 @@ export function ReviewSheet(props: ReviewSheetProps) {
       children.push(
         <EmptyState
           key="review-tests-hidden"
-          title={gt("Only test files changed")}
+          title={gt("only test files changed")}
           detail={gt("Test files are hidden from this review.")}
           action={
-            <Button label={gt("Show test files")} tone="contrast" onPress={fileFilter.showAll} />
+            <Button label={gt("show test files")} tone="contrast" onPress={fileFilter.showAll} />
           }
           variant="plain"
         />,

@@ -80,7 +80,7 @@ const decodeLeaseEnd = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Struct({ reason: Schema.String })),
 );
 const leaseEnded = (reason: string, resolve: MFunctionType) =>
-  resolve(msg("Device lease ended: {reason}", { reason }));
+  resolve(msg("device lease ended: {reason}", { reason }));
 const decodeTransportLocked = Schema.decodeUnknownOption(
   Schema.Struct({
     error: Schema.Literal("stream_transport_locked"),

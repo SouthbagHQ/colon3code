@@ -111,7 +111,7 @@ function expandableMarkdownImageProps(
     tabIndex: 0,
     "aria-label": previewName
       ? resolve(msg("preview {name}", { name: previewName }))
-      : resolve(msg("Preview image")),
+      : resolve(msg("preview image")),
     onClick: expand,
     onKeyDown: (event: ReactKeyboardEvent) => {
       if (event.key === "Enter" || event.key === " ") expand(event);

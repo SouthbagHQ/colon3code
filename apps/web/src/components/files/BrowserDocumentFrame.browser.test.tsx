@@ -56,7 +56,7 @@ describe("HtmlRenderDocument", () => {
 
     await page.frameLocator(screen.getByTitle("Swatches")).getByAltText("Green").click();
 
-    const viewer = page.getByRole("dialog", { name: "Expanded image preview" });
+    const viewer = page.getByRole("dialog", { name: "expanded image preview" });
     await expect.element(viewer.getByAltText("Green")).toBeVisible();
     await expect.element(viewer.getByRole("button", { name: "next media" })).toBeVisible();
     await expect.element(viewer.getByRole("button", { name: "previous media" })).toBeVisible();

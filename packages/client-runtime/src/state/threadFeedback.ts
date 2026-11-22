@@ -43,7 +43,7 @@ export function codexFeedbackNotice(
     case "sent":
       return {
         title: resolve(msg("feedback sent to OpenAI")),
-        description: resolve(msg("Thread ID: {feedbackId}", { feedbackId: submission.feedbackId })),
+        description: resolve(msg("thread ID: {feedbackId}", { feedbackId: submission.feedbackId })),
       };
     case "failed":
       return {

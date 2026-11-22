@@ -29,7 +29,7 @@ describe("secretRequestDisplay", () => {
 });
 
 describe("secretRequestAnswerInput", () => {
-  const single = { id: "item", threadId: "thread", label: "Token" } as const;
+  const single = { id: "item", threadId: "thread", label: "token" } as const;
   const login = {
     ...single,
     delivery: "file",

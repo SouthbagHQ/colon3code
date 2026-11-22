@@ -814,9 +814,9 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
       ? {
           label:
             status === "preparing"
-              ? gt("Setting up")
+              ? gt("setting up")
               : thread.goal?.status === "active"
-                ? gt("Goal", { $context: "thread status: working on a goal" })
+                ? gt("goal", { $context: "thread status: working on a goal" })
                 : gt("Working", { $context: "thread status" }),
           icon: "working" as const,
           className: "text-info-foreground",
@@ -847,7 +847,7 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
                 }
               : status === "limited"
                 ? {
-                    label: gt("Limited", { $context: "thread status: usage limited" }),
+                    label: gt("limited", { $context: "thread status: usage limited" }),
                     icon: "failed" as const,
                     className: "text-warning-foreground",
                   }
@@ -1169,12 +1169,12 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
   const issueLabel =
     issueCount === 1 && firstIssue
       ? issueStatus
-        ? gt("Issue {key}: {title}, {state}", {
+        ? gt("issue {key}: {title}, {state}", {
             key: firstIssue.displayKey,
             title: firstIssue.title,
             state: issueStatus.label,
           })
-        : gt("Issue {key}: {title}", { key: firstIssue.displayKey, title: firstIssue.title })
+        : gt("issue {key}: {title}", { key: firstIssue.displayKey, title: firstIssue.title })
       : gt("{count, plural, one {{count} linked issue} other {{count} linked issues}}", {
           count: issueCount,
         });

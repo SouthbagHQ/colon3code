@@ -55,11 +55,11 @@ export function SubagentStopButton(props: {
         accessibilityLabel={
           workflow
             ? stopping
-              ? gt("Stopping workflow {label}", { label })
-              : gt("Stop workflow {label}", { label })
+              ? gt("stopping workflow {label}", { label })
+              : gt("stop workflow {label}", { label })
             : stopping
-              ? gt("Stopping agent {label}", { label })
-              : gt("Stop agent {label}", { label })
+              ? gt("stopping agent {label}", { label })
+              : gt("stop agent {label}", { label })
         }
         disabled={stopping}
         onPress={() =>

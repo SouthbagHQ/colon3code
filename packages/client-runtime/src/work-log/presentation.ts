@@ -82,7 +82,7 @@ export function contextCompactionLabel(
   if (isOrchestrationV2WorkActive(item.status)) return resolve(msg("Compacting context"));
   const tokens = contextCompactionTokenCounts(item);
   return tokens
-    ? resolve(msg("Context compacted {before} → {after} tokens", tokens))
+    ? resolve(msg("context compacted {before} → {after} tokens", tokens))
     : resolve(msg("Context compacted"));
 }
 

@@ -242,7 +242,7 @@ const preparedEndpoint = (target: CloudLinkTarget) =>
     Effect.mapError(
       environmentApiError({
         message: msg("Could not reach the environment."),
-        withDetail: msg("Could not reach the environment: {detail}"),
+        withDetail: msg("could not reach the environment: {detail}"),
       }),
     ),
     Effect.flatMap(
@@ -280,7 +280,7 @@ export const readCloudLinkState: (input: {
       },
       {
         message: msg("Could not read environment cloud link state."),
-        withDetail: msg("Could not read environment cloud link state: {detail}"),
+        withDetail: msg("could not read environment cloud link state: {detail}"),
       },
     );
   });
@@ -301,7 +301,7 @@ export const checkCloudReachability: (input: {
       },
       {
         message: msg("Could not check T3 Connect."),
-        withDetail: msg("Could not check T3 Connect: {detail}"),
+        withDetail: msg("could not check T3 Connect: {detail}"),
       },
     );
   });
@@ -327,7 +327,7 @@ export const updateCloudPreferences: (input: {
     },
     {
       message: msg("Could not update environment cloud preferences."),
-      withDetail: msg("Could not update environment cloud preferences: {detail}"),
+      withDetail: msg("could not update environment cloud preferences: {detail}"),
     },
   );
 });
@@ -352,7 +352,7 @@ export const unlinkEnvironmentFromCloud: (input: {
     },
     {
       message: msg("Could not unlink the environment from cloud."),
-      withDetail: msg("Could not unlink the environment from cloud: {detail}"),
+      withDetail: msg("could not unlink the environment from cloud: {detail}"),
     },
   );
 
@@ -450,7 +450,7 @@ export const linkEnvironmentToCloud: (input: {
     },
     {
       message: msg("Could not obtain environment link proof."),
-      withDetail: msg("Could not obtain environment link proof: {detail}"),
+      withDetail: msg("could not obtain environment link proof: {detail}"),
     },
   );
   const link = yield* relayClient
@@ -496,7 +496,7 @@ export const linkEnvironmentToCloud: (input: {
     },
     {
       message: msg("Could not configure environment relay access."),
-      withDetail: msg("Could not configure environment relay access: {detail}"),
+      withDetail: msg("could not configure environment relay access: {detail}"),
     },
   );
 });

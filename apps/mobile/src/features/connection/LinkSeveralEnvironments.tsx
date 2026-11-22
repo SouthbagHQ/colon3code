@@ -54,7 +54,7 @@ export function LinkSeveralEnvironmentsAction(props: {
   return (
     <View className="mt-3">
       <Button
-        label={gt("Link several machines to {environment}…", {
+        label={gt("link several machines to {environment}…", {
           environment: props.environmentLabel,
         })}
         onPress={() => setOpen(true)}
@@ -153,7 +153,7 @@ function LinkSeveralSheet(props: {
 
   return (
     <Sheet
-      title={gt("Link several environments")}
+      title={gt("link several environments")}
       onClose={props.onClose}
       // A batch that lands after a close would still link.
       dismissDisabled={busy}
@@ -183,7 +183,7 @@ function LinkSeveralSheet(props: {
                 accessibilityLiveRegion="polite"
                 className="font-sans text-sm leading-5 text-foreground-muted"
               >
-                <T>Checking which machines are already linked…</T>
+                <T>checking which machines are already linked…</T>
               </Text>
             ) : linksState === "failed" ? (
               <View className="gap-2">
@@ -192,7 +192,7 @@ function LinkSeveralSheet(props: {
                   className="font-sans text-sm leading-5 text-danger-foreground"
                 >
                   {gt(
-                    "Could not check which machines are already linked, so none can be picked: {error}",
+                    "could not check which machines are already linked, so none can be picked: {error}",
                     { error: links.error ?? "" },
                   )}
                 </Text>
@@ -204,14 +204,14 @@ function LinkSeveralSheet(props: {
                 />
               </View>
             ) : null}
-            <SettingsSection title={gt("Machines")}>
+            <SettingsSection title={gt("machines")}>
               {candidates.map(({ machine, blocked }, index) => {
                 const id = machine.environmentId;
                 const outcome = outcomes.get(id);
                 const available = blocked === null && outcome?.kind !== "linked";
                 const checked = available && selected.has(id);
                 const status = linking.has(id)
-                  ? gt("Linking…")
+                  ? gt("linking…")
                   : outcome?.kind === "linked"
                     ? gt("Linked", { $context: "status of a machine that was just linked" })
                     : outcome?.kind === "failed"
@@ -276,7 +276,7 @@ function LinkSeveralSheet(props: {
               })}
             </SettingsSection>
             <Button
-              label={allChosen ? gt("Select none") : gt("Select all")}
+              label={allChosen ? gt("select none") : gt("select all")}
               tone="text"
               size="compact"
               disabled={busy || selectable.length === 0}
@@ -290,7 +290,7 @@ function LinkSeveralSheet(props: {
             />
           </>
         )}
-        <SettingsSection title={gt("What agents here may do there")}>
+        <SettingsSection title={gt("what agents here may do there")}>
           {LINK_ACCESS_CHOICES.map((choice, index) => (
             <ListChoiceRow
               key={choice.access}
@@ -321,7 +321,7 @@ function LinkSeveralSheet(props: {
         <Button
           label={
             busy
-              ? gt("Linking…")
+              ? gt("linking…")
               : gt("{count, plural, one {Link # machine} other {Link # machines}}", {
                   count: chosen.length,
                 })

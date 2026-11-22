@@ -71,15 +71,15 @@ export const linkBatchBlockLabel = (
 ): string => {
   switch (blocked) {
     case "links_unknown":
-      return resolve(msg("Not known yet whether it is linked"));
+      return resolve(msg("not known yet whether it is linked"));
     case "linked":
-      return resolve(msg("Already linked"));
+      return resolve(msg("already linked"));
     case "not_connected":
-      return resolve(msg("This app is not connected to it"));
+      return resolve(msg("this app is not connected to it"));
     case "no_access":
-      return resolve(msg("Your session there cannot create pairing codes"));
+      return resolve(msg("your session there cannot create pairing codes"));
     case "no_address":
-      return resolve(msg("No address another machine can reach"));
+      return resolve(msg("no address another machine can reach"));
   }
 };
 
@@ -195,13 +195,13 @@ export const linkBatchFailureLabel = (
     case "unreachable":
       return resolve(msg("Unreachable"));
     case "code_refused":
-      return resolve(msg("Pairing code refused"));
+      return resolve(msg("pairing code refused"));
     case "wrong_environment":
-      return resolve(msg("Another environment answered"));
+      return resolve(msg("another environment answered"));
     case "no_code":
-      return resolve(msg("Could not get a pairing code there"));
+      return resolve(msg("could not get a pairing code there"));
     case "other":
-      return resolve(msg("Could not link"));
+      return resolve(msg("could not link"));
   }
 };
 

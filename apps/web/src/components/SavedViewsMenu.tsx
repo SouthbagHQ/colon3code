@@ -129,7 +129,7 @@ export function SavedViewsMenu<Preferences extends Stored, Stored, Encoded>({
       setEditor((current) => (current ? { name: current.name } : null));
       toastManager.add({
         type: "error",
-        title: gt("This saved view was removed"),
+        title: gt("this saved view was removed"),
         description: gt("Your name has been kept. Save it as a new view or cancel."),
       });
       return;
@@ -150,9 +150,9 @@ export function SavedViewsMenu<Preferences extends Stored, Stored, Encoded>({
           >
             <BookmarkIcon aria-hidden className="size-4" />
             <span className="max-w-40 truncate">
-              {selectedView?.name ?? gt("Views", { $context: "saved filter views menu" })}
+              {selectedView?.name ?? gt("views", { $context: "saved filter views menu" })}
             </span>
-            {modified ? <span aria-label={gt("Modified view")}>*</span> : null}
+            {modified ? <span aria-label={gt("modified view")}>*</span> : null}
             <ChevronDownIcon aria-hidden className="size-3 shrink-0" />
           </TooltipTrigger>
           <TooltipPopup>{selectedView?.name ?? savedViewsLabel}</TooltipPopup>
@@ -183,7 +183,7 @@ export function SavedViewsMenu<Preferences extends Stored, Stored, Encoded>({
           {views.length > 0 ? <MenuSeparator /> : null}
           <MenuItem onClick={() => setEditor({ name: messages(kind.suggestedName(preferences)) })}>
             <PlusIcon aria-hidden />
-            <T>Save current view…</T>
+            <T>save current view…</T>
           </MenuItem>
           {selectedView ? (
             <>
@@ -199,11 +199,11 @@ export function SavedViewsMenu<Preferences extends Stored, Stored, Encoded>({
                     )
                   }
                 >
-                  <T>Update saved view</T>
+                  <T>update saved view</T>
                 </MenuItem>
               ) : null}
               <MenuItem onClick={() => setEditor({ id: selectedView.id, name: selectedView.name })}>
-                <T>Rename view…</T>
+                <T>rename view…</T>
               </MenuItem>
               <MenuItem
                 variant="destructive"
@@ -212,7 +212,7 @@ export function SavedViewsMenu<Preferences extends Stored, Stored, Encoded>({
                     setSelectedId(null);
                 }}
               >
-                <T>Delete view</T>
+                <T>delete view</T>
               </MenuItem>
             </>
           ) : null}
@@ -249,7 +249,7 @@ export function SavedViewsMenu<Preferences extends Stored, Stored, Encoded>({
             <DialogPanel>
               <div className="flex flex-col gap-2">
                 <Label htmlFor={inputId}>
-                  <T>View name</T>
+                  <T>view name</T>
                 </Label>
                 <Input
                   id={inputId}

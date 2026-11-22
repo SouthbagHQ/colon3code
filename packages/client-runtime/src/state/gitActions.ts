@@ -448,7 +448,7 @@ export function resolveDefaultBranchActionDialogCopy(
             { branch: branchLabel },
           ),
         ),
-        continueLabel: resolve(msg("Commit & push to {branch}", { branch: branchLabel })),
+        continueLabel: resolve(msg("commit & push to {branch}", { branch: branchLabel })),
       };
     }
     return {
@@ -459,7 +459,7 @@ export function resolveDefaultBranchActionDialogCopy(
           { branch: branchLabel },
         ),
       ),
-      continueLabel: resolve(msg("Push to {branch}", { branch: branchLabel })),
+      continueLabel: resolve(msg("push to {branch}", { branch: branchLabel })),
     };
   }
 
@@ -478,7 +478,7 @@ export function resolveDefaultBranchActionDialogCopy(
           },
         ),
       ),
-      continueLabel: resolve(msg("Commit, push & create {shortLabel}", { shortLabel })),
+      continueLabel: resolve(msg("commit, push & create {shortLabel}", { shortLabel })),
     };
   }
   return {

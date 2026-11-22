@@ -692,7 +692,7 @@ export function AddEnvironmentDialog({
             {routeTarget
               ? gt("add a route to {environment}", { environment: routeTarget.label })
               : prefill
-                ? gt("Connect to {environment}", { environment: prefill.label })
+                ? gt("connect to {environment}", { environment: prefill.label })
                 : gt("add environment")}
           </DialogTitle>
           <DialogDescription>

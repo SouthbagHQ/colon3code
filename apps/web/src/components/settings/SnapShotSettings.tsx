@@ -272,7 +272,7 @@ export function SnapShotSettings() {
           command: commandLabel(candidateConflict, messages),
         })
       : shortcutCheck.status === "checking"
-        ? gt("Checking shortcut…")
+        ? gt("checking shortcut…")
         : shortcutCheck.availability
           ? shortcutCheck.availability.available
             ? gt("Ready to save.")
@@ -373,7 +373,7 @@ export function SnapShotSettings() {
             status={
               bridge
                 ? setupBusy && !wizard
-                  ? gt("Updating capture settings…")
+                  ? gt("updating capture settings…")
                   : refreshError
                     ? `${refreshError.title}. ${refreshError.message}`
                     : snapShotStatus(state, settings.snapShotEnabled, messages)
@@ -492,7 +492,7 @@ export function SnapShotSettings() {
                 control={
                   <Menu>
                     <MenuTrigger
-                      aria-label={gt("Snapshot sound: {sound}", { sound: soundLabel })}
+                      aria-label={gt("snapshot sound: {sound}", { sound: soundLabel })}
                       render={<SelectButton size="sm" />}
                       className="w-auto min-w-0"
                       disabled={!captureAvailable}

@@ -465,11 +465,11 @@ export function ThemeSearchSection({
                       aria-label={
                         isInstalled
                           ? isInstalling
-                            ? gt("Updating {name}", { name: extension.name })
-                            : gt("Update {name}", { name: extension.name })
+                            ? gt("updating {name}", { name: extension.name })
+                            : gt("update {name}", { name: extension.name })
                           : isInstalling
-                            ? gt("Installing {name}", { name: extension.name })
-                            : gt("Install {name}", { name: extension.name })
+                            ? gt("installing {name}", { name: extension.name })
+                            : gt("install {name}", { name: extension.name })
                       }
                       disabled={installingId !== null}
                       size="xs"

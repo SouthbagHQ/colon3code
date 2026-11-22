@@ -874,7 +874,7 @@ export function NewTaskDraftScreen(props: {
       <View className="min-w-0 shrink">
         <ComposerInlineControl
           accessibilityHint={gt("Opens the project picker")}
-          accessibilityLabel={gt("Project: {project}", { project: contextProjectLabel })}
+          accessibilityLabel={gt("project: {project}", { project: contextProjectLabel })}
           chevronDirection="right"
           disabled={isComposerInteractionLocked}
           icon="folder"
@@ -887,8 +887,8 @@ export function NewTaskDraftScreen(props: {
         <ComposerInlineControl
           accessibilityLabel={
             connectionState === "connected"
-              ? gt("Choose environment, {label}, Connected", { label: selectedEnvironmentLabel })
-              : gt("Choose environment, {label}, Offline", { label: selectedEnvironmentLabel })
+              ? gt("choose environment, {label}, Connected", { label: selectedEnvironmentLabel })
+              : gt("choose environment, {label}, Offline", { label: selectedEnvironmentLabel })
           }
           chevronDirection="right"
           disabled={isComposerInteractionLocked}
@@ -920,8 +920,8 @@ export function NewTaskDraftScreen(props: {
       <ComposerInlineControl
         accessibilityHint={
           flow.workspaceMode === "local"
-            ? gt("Switches to a new worktree")
-            : gt("Switches to the current checkout")
+            ? gt("switches to a new worktree")
+            : gt("switches to the current checkout")
         }
         accessibilityLabel={workspaceLabel}
         disabled={isComposerInteractionLocked || !(flow.isGitRepo || flow.tracksGitRepositories)}
@@ -941,8 +941,8 @@ export function NewTaskDraftScreen(props: {
       {offersRepositoryChoice ? (
         <View className="min-w-0 shrink">
           <ComposerInlineControl
-            accessibilityHint={gt("Chooses the repositories the new worktree holds")}
-            accessibilityLabel={gt("Repositories in the new worktree: {selection}", {
+            accessibilityHint={gt("chooses the repositories the new worktree holds")}
+            accessibilityLabel={gt("repositories in the new worktree: {selection}", {
               selection: flow.worktreeRepositorySelection.label,
             })}
             chevronDirection="right"
@@ -958,7 +958,7 @@ export function NewTaskDraftScreen(props: {
       {startsNewWorktree && !flow.isGitRepo ? (
         <View className="min-h-8 min-w-0 shrink justify-center px-2">
           <Text className="text-sm text-foreground-muted" numberOfLines={1}>
-            <T>Each repository starts from its own default branch</T>
+            <T>each repository starts from its own default branch</T>
           </Text>
         </View>
       ) : (

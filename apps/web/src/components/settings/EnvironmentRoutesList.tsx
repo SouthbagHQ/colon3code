@@ -187,7 +187,7 @@ function SortableRouteRow({
           ) : null}
           {refused ? (
             <span className="rounded-sm bg-destructive/8 px-1 text-2xs font-normal text-destructive-foreground">
-              <T>Sign-in refused</T>
+              <T>sign-in refused</T>
             </span>
           ) : null}
         </p>

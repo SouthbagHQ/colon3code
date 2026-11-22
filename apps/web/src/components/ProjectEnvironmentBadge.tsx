@@ -25,7 +25,7 @@ export function ProjectEnvironmentBadge(props: {
     .filter((label, index, all) => all.indexOf(label) === index)
     .join(", ");
   const alsoHere = remoteMembers.length < props.group.memberProjects.length;
-  const description = alsoHere ? gt("Also on {labels}", { labels }) : gt("On {labels}", { labels });
+  const description = alsoHere ? gt("also on {labels}", { labels }) : gt("on {labels}", { labels });
   return (
     <Tooltip>
       <TooltipTrigger

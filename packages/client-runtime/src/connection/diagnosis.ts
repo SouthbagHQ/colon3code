@@ -126,13 +126,13 @@ function headline(
     case "tunnel_down":
       return resolve(msg("{host}'s tunnel is offline", { host }));
     case "origin_unreachable":
-      return resolve(msg("Tunnel works, but :3 Code on {host} did not answer", { host }));
+      return resolve(msg("tunnel works, but :3 Code on {host} did not answer", { host }));
     case "invalid_response":
       return resolve(msg(":3 Code on {host} sent an unexpected answer", { host }));
     case "dns":
       return resolve(msg("{host}'s tunnel address did not resolve", { host }));
     case "tls":
-      return resolve(msg("Secure connection to {host}'s tunnel failed", { host }));
+      return resolve(msg("secure connection to {host}'s tunnel failed", { host }));
     case "refused":
       return resolve(msg("{host}'s tunnel refused the connection", { host }));
     case "timeout":
@@ -153,7 +153,7 @@ function headline(
       return failure?.reason === "network" ||
         failure?.reason === "transport" ||
         failure?.reason === "timeout"
-        ? resolve(msg("This device can't reach {host}'s tunnel", { host }))
+        ? resolve(msg("this device can't reach {host}'s tunnel", { host }))
         : resolve(msg("T3 Connect could not reach {host}'s tunnel", { host }));
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"

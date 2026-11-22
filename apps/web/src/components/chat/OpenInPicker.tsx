@@ -303,7 +303,7 @@ export const OpenInPicker = memo(function OpenInPicker({
   const primaryOption = options.find(({ value }) => value === preferredEditor) ?? null;
   const primaryLabel = isPanel
     ? primaryOption
-      ? gt("Open in {editor}", { editor: primaryOption.label })
+      ? gt("open in {editor}", { editor: primaryOption.label })
       : gt("Open in editor")
     : gt("Open", { $context: "verb, opens the project in the preferred editor" });
 
@@ -311,11 +311,11 @@ export const OpenInPicker = memo(function OpenInPicker({
     remote.mode === "remote-unavailable"
       ? environmentLabel !== null
         ? gt("no SSH route to {environment}", { environment: environmentLabel })
-        : gt("No SSH route to this machine")
+        : gt("no SSH route to this machine")
       : remote.mode === "remote-links" && options.length === 0
         ? environmentLabel !== null
           ? gt("open from a computer to edit on {environment}", { environment: environmentLabel })
-          : gt("Open from a computer to edit on this machine")
+          : gt("open from a computer to edit on this machine")
         : null;
 
   const editorItems = (

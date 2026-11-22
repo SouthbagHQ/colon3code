@@ -156,7 +156,7 @@ function CloudEnvironmentRowsContent(
       !controller.relayDiscovery.isRefreshing ? (
         <View collapsable={false} className="gap-3 rounded-[24px] bg-grouped-card p-5">
           <Text className="text-base font-t3-bold text-foreground">
-            {gt("Could not load {product} environments", { product: "T3 Connect" })}
+            {gt("could not load {product} environments", { product: "T3 Connect" })}
           </Text>
           <Text className="text-sm text-foreground-muted">{controller.relayDiscovery.error}</Text>
           {controller.relayDiscovery.errorTraceId ? (
@@ -344,9 +344,9 @@ function CloudEnvironmentRowShell(props: {
     );
   };
   const rowActionLabel = props.onOpen
-    ? gt("Manage {environment}", { environment: props.label })
+    ? gt("manage {environment}", { environment: props.label })
     : props.onRemove
-      ? gt("Remove {environment} from this device", { environment: props.label })
+      ? gt("remove {environment} from this device", { environment: props.label })
       : undefined;
   return (
     <View collapsable={false} className="flex-row items-center gap-3 bg-grouped-card px-4 py-3.5">
@@ -420,7 +420,7 @@ function CloudEnvironmentRowShell(props: {
         </StatusContainer>
       </ContentContainer>
       <ThemedSwitch
-        accessibilityLabel={gt("Enable {environment}", { environment: props.label })}
+        accessibilityLabel={gt("enable {environment}", { environment: props.label })}
         style={{ alignSelf: "center" }}
         disabled={props.disabled}
         onValueChange={props.onValueChange}

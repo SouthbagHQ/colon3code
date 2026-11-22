@@ -142,7 +142,7 @@ export function PullRequestDetailGhost({
     <div
       role="status"
       aria-label={gt(
-        "Loading {term, select, mr {merge request} cr {change request} other {pull request}}",
+        "loading {term, select, mr {merge request} cr {change request} other {pull request}}",
         { term: changeRequestTermKind(terminology) },
       )}
       className={cn(
@@ -173,7 +173,7 @@ export function PullRequestDetailGhost({
                     if (event.button === 1) void openLink(seed.url, { event }).catch(console.error);
                   }}
                   aria-label={gt(
-                    "Open {term, select, mr {merge request} cr {change request} other {pull request}} #{number} on host",
+                    "open {term, select, mr {merge request} cr {change request} other {pull request}} #{number} on host",
                     {
                       term: changeRequestTermKind(terminology),
                       number: seed.number,
@@ -212,7 +212,7 @@ export function PullRequestDetailGhost({
               size="icon-xs"
               variant="ghost"
               aria-label={gt(
-                "Collapse {term, select, mr {merge request} cr {change request} other {pull request}} panel",
+                "collapse {term, select, mr {merge request} cr {change request} other {pull request}} panel",
                 { term: changeRequestTermKind(terminology) },
               )}
               onClick={onClose}
@@ -306,7 +306,7 @@ export function PullRequestDetailGhost({
                       failureMessage: msg("Failed to copy branch name to the clipboard."),
                     }}
                     copyLabel={gt(
-                      "Copy {term, select, mr {merge request} cr {change request} other {pull request}} branch",
+                      "copy {term, select, mr {merge request} cr {change request} other {pull request}} branch",
                       { term: changeRequestTermKind(terminology) },
                     )}
                     copiedLabel={gt("branch name copied")}
@@ -494,7 +494,7 @@ export function PullRequestConversationGhost({
     <div
       role="status"
       aria-label={gt(
-        "Loading {term, select, mr {merge request} cr {change request} other {pull request}} conversation",
+        "loading {term, select, mr {merge request} cr {change request} other {pull request}} conversation",
         { term: changeRequestTermKind(terminology) },
       )}
       className="motion-safe:animate-skeleton space-y-4 py-2"

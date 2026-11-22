@@ -282,7 +282,7 @@ export function RevertConfirmHost(props: {
             onClick={() => confirm(true)}
           >
             {fileRestore === "repositories" ? (
-              <T>Revert repositories too</T>
+              <T>revert repositories too</T>
             ) : (
               <T>revert files too</T>
             )}

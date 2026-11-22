@@ -31,7 +31,7 @@ export const secretRequestPrivacyNote = (
           msg("Kept out of chat, in a private file this agent's commands can read for 24 hours"),
         )
       : resolve(
-          msg("Kept out of chat, in private files this agent's commands can read for 24 hours"),
+          msg("kept out of chat, in private files this agent's commands can read for 24 hours"),
         );
 const SECRET_REQUEST_DEFAULT_PLACEHOLDER = msg("paste the secret");
 
@@ -145,18 +145,18 @@ export function secretRequestDisplay(
         ? PENDING_DISPLAY
         : {
             kind: "pending-elsewhere",
-            label: resolve(msg("Waiting for an answer in the original thread")),
+            label: resolve(msg("waiting for an answer in the original thread")),
           };
     case "saved":
       return {
         kind: "answered",
         outcome: "saved",
-        label: resolve(msg("Saved securely and kept private")),
+        label: resolve(msg("saved securely and kept private")),
       };
     case "declined":
-      return { kind: "answered", outcome: "declined", label: resolve(msg("Declined")) };
+      return { kind: "answered", outcome: "declined", label: resolve(msg("declined")) };
     case "cancelled":
-      return { kind: "answered", outcome: "ended", label: resolve(msg("Request ended")) };
+      return { kind: "answered", outcome: "ended", label: resolve(msg("request ended")) };
   }
 }
 

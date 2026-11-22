@@ -691,7 +691,7 @@ export async function prepareRevertedMessageAttachments(input: {
         throw new Error(m(msg("The environment returned an invalid attachment URL.")));
       const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
       if (!response.ok)
-        throw new Error(m(msg("Could not restore attachment: {name}", { name: attachment.name })));
+        throw new Error(m(msg("could not restore attachment: {name}", { name: attachment.name })));
       const file = new File([await response.blob()], attachment.name, {
         type: attachment.mimeType,
       });
@@ -1576,7 +1576,7 @@ export function sendTitleFallbackLabels(
     terminalContext ? formatTerminalContextLabel(terminalContext) : undefined,
     reviewComment
       ? resolve(
-          msg("Review: {label}", {
+          msg("review: {label}", {
             label: reviewCommentContextLabel(reviewComment, resolve),
             $context: "title seed for a new thread started from a review comment",
           }),

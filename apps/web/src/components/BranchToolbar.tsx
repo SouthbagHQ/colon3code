@@ -289,7 +289,7 @@ const RunContextSelector = memo(function RunContextSelector({
         onContextMenu={handleContextMenu}
         aria-label={
           isPanel
-            ? gt("Run context: {context}", {
+            ? gt("run context: {context}", {
                 context: [autoEnvironmentLabel ?? activeEnvironment?.label, workspaceLabel]
                   .filter(Boolean)
                   .join(", "),
@@ -318,7 +318,7 @@ const RunContextSelector = memo(function RunContextSelector({
         }
         aria-label={
           isPanel
-            ? gt("Run context: {context}", {
+            ? gt("run context: {context}", {
                 context: [autoEnvironmentLabel ?? activeEnvironment?.label, workspaceLabel]
                   .filter(Boolean)
                   .join(", "),
@@ -867,9 +867,9 @@ export const BranchToolbar = memo(function BranchToolbar({
             data-composer-context-control
           >
             {plainProjectBaseBranch === ""
-              ? m(msg("Each repository starts from its own default branch"))
+              ? m(msg("each repository starts from its own default branch"))
               : m(
-                  msg("Repositories start from {branch} where they have it", {
+                  msg("repositories start from {branch} where they have it", {
                     branch: plainProjectBaseBranch,
                   }),
                 )}

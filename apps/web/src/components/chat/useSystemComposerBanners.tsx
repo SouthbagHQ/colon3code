@@ -254,13 +254,13 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         title:
           versionMismatchServerName !== null
             ? updateFailed
-              ? gt("Could not update {environment} server", {
+              ? gt("could not update {environment} server", {
                   environment: versionMismatchServerName,
                 })
-              : gt("Updating {environment} server", { environment: versionMismatchServerName })
+              : gt("updating {environment} server", { environment: versionMismatchServerName })
             : updateFailed
-              ? gt("Could not update server")
-              : gt("Updating server"),
+              ? gt("could not update server")
+              : gt("updating server"),
         description:
           serverUpdateState.status === "failed"
             ? serverUpdateState.message

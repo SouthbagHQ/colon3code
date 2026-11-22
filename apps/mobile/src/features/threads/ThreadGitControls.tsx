@@ -375,7 +375,7 @@ export function useThreadGitMenuDefinition(props: ThreadGitMenuProps): AppBarMen
                 title: compactMenuBranchLabel(props.currentBranch),
                 icon: "point.topleft.down.curvedto.point.bottomright.up",
                 disabled: true,
-                subtitle: gt("Repository worktrees"),
+                subtitle: gt("repository worktrees"),
                 onPress: () => {},
               },
             ]
@@ -408,7 +408,7 @@ export function useThreadGitMenuDefinition(props: ThreadGitMenuProps): AppBarMen
           props.hasThread === false
             ? gt("available after the first message")
             : repositoriesOnly
-              ? gt("Turn diffs")
+              ? gt("turn diffs")
               : gt("turn diffs and worktree changes"),
         onPress: model.openReview,
       },
@@ -432,9 +432,9 @@ export function useThreadGitMenuDefinition(props: ThreadGitMenuProps): AppBarMen
           props.hasThread === false
             ? gt("available after the first message")
             : repositoriesOnly
-              ? gt("Repositories")
+              ? gt("repositories")
               : props.tracksRepositories === true
-                ? gt("Commit, branches, repositories")
+                ? gt("commit, branches, repositories")
                 : gt("commit, files, branches"),
         onPress: model.openGitInspector,
       },

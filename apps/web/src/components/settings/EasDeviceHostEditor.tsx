@@ -286,7 +286,7 @@ export function EasDeviceHostEditor(props: {
                 disabled={props.busy || !tokenValid || account.status === "checking"}
                 onClick={() => void checkAccount()}
               >
-                {account.status === "checking" ? <Spinner size="xs" /> : null} <T>Check account</T>
+                {account.status === "checking" ? <Spinner size="xs" /> : null} <T>check account</T>
               </Button>
             </div>
             <div className="space-y-1.5 text-sm">
@@ -363,7 +363,7 @@ export function EasDeviceHostEditor(props: {
               <T>cancel</T>
             </Button>
             <Button type="submit" disabled={props.busy || !valid}>
-              {props.busy ? <Spinner size="xs" /> : null} <T>Save host</T>
+              {props.busy ? <Spinner size="xs" /> : null} <T>save host</T>
             </Button>
           </DialogFooter>
         </form>

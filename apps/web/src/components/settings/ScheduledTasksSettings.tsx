@@ -175,10 +175,10 @@ const WORKSPACE_MODE_LABELS: Record<WorkspaceMode, string> = {
 };
 
 const SCOPE_SUMMARY_TEMPLATES: Record<string, string> = {
-  "not connected:": msg("Not connected: {environments}"),
-  "loading scheduled tasks on": msg("Loading scheduled tasks on {environments}"),
-  "couldn't load scheduled tasks:": msg("Could not load scheduled tasks: {environments}"),
-  "no tasks on": msg("No tasks on {environments}"),
+  "not connected:": msg("not connected: {environments}"),
+  "loading scheduled tasks on": msg("loading scheduled tasks on {environments}"),
+  "couldn't load scheduled tasks:": msg("could not load scheduled tasks: {environments}"),
+  "no tasks on": msg("no tasks on {environments}"),
 };
 
 const EMPTY_DRAFT: DraftState = {
@@ -391,9 +391,9 @@ function deliveryOutcomeVariant(outcome: string) {
 }
 
 const RUN_STATUS_LABELS: Record<ScheduledTask["lastRunStatus"], string> = {
-  never: msg("Never run"),
+  never: msg("never run"),
   running: msg("Running", { $context: "scheduled task run status" }),
-  succeeded: msg("Succeeded"),
+  succeeded: msg("succeeded"),
   failed: msg("Failed", { $context: "scheduled task run status" }),
 };
 
@@ -1057,7 +1057,7 @@ function WebhookDeliveriesDialog({
               </DeliveryBlock>
               {selected.missingFields.length > 0 ? (
                 <p className="text-sm text-muted-foreground">
-                  {gt("Empty placeholders: {fields}", {
+                  {gt("empty placeholders: {fields}", {
                     fields: selected.missingFields.join(", "),
                   })}
                 </p>

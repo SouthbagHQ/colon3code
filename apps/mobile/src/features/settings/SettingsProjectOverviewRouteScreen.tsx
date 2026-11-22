@@ -204,7 +204,7 @@ function ProjectOverviewContent(props: {
         if (!isAtomCommandInterrupted(result)) {
           const error = squashAtomCommandFailure(result);
           Dialog.alert(
-            gt('Failed to update "{project}"', { project: member.title }),
+            gt('failed to update "{project}"', { project: member.title }),
             error instanceof Error
               ? (errorDisplayMessage(error, m) ?? error.message)
               : gt("An error occurred."),
@@ -276,7 +276,7 @@ function ProjectOverviewContent(props: {
               if (!isAtomCommandInterrupted(result)) {
                 const error = squashAtomCommandFailure(result);
                 Dialog.alert(
-                  gt('Failed to remove "{project}"', { project: member.title }),
+                  gt('failed to remove "{project}"', { project: member.title }),
                   error instanceof Error
                     ? (errorDisplayMessage(error, m) ?? error.message)
                     : gt("An error occurred."),
@@ -450,8 +450,8 @@ function ProjectOverviewContent(props: {
             member={member}
             title={
               props.members.length === 1
-                ? gt("Repositories")
-                : gt("Repositories · {environment}", {
+                ? gt("repositories")
+                : gt("repositories · {environment}", {
                     environment: environment ?? gt("Environment"),
                   })
             }

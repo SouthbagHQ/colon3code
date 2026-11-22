@@ -78,8 +78,8 @@ export function SettingsNavigationRouteScreen() {
                 icon={hidden.includes(tab) ? "eye.slash" : "eye"}
                 accessibilityLabel={
                   hidden.includes(tab)
-                    ? gt("Show {tab}", { tab: m(WORKSPACE_TAB_LABELS[tab]) })
-                    : gt("Hide {tab}", { tab: m(WORKSPACE_TAB_LABELS[tab]) })
+                    ? gt("show {tab}", { tab: m(WORKSPACE_TAB_LABELS[tab]) })
+                    : gt("hide {tab}", { tab: m(WORKSPACE_TAB_LABELS[tab]) })
                 }
                 disabled={!ready}
                 onPress={() => {

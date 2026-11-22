@@ -23,7 +23,7 @@ const SECTIONS = [
     title: "Server settings",
     rows: [
       { id: "SettingsProviderAccounts", label: "Provider accounts" },
-      { id: "SettingsEnvironmentSourceControl", label: "Source control & issues" },
+      { id: "SettingsEnvironmentSourceControl", label: "source control & issues" },
     ],
   },
 ];
@@ -49,10 +49,10 @@ describe("filterSettingsSections", () => {
     { query: "KEYBOARD", expected: [["Interface", ["Keyboard"]]] },
     { query: "dark mode", expected: [["Interface", ["Appearance"]]] },
     { query: "microphone", expected: [["Interface", ["Voice"]]] },
-    { query: "agent credits", expected: [["Server settings", ["Source control & issues"]]] },
+    { query: "agent credits", expected: [["Server settings", ["source control & issues"]]] },
     {
       query: "server settings",
-      expected: [["Server settings", ["Provider accounts", "Source control & issues"]]],
+      expected: [["Server settings", ["Provider accounts", "source control & issues"]]],
     },
     {
       query: "accounts",

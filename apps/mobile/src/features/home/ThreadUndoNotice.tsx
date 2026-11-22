@@ -86,10 +86,10 @@ export function ThreadUndoNotice(props: { readonly visible: boolean }) {
       <Toast
         message={
           notice.action === "Settled"
-            ? gt("Settled thread")
+            ? gt("settled thread")
             : notice.action === "Snoozed"
-              ? gt("Snoozed thread")
-              : gt("Unpinned thread")
+              ? gt("snoozed thread")
+              : gt("unpinned thread")
         }
         action={{
           label: gt("undo"),

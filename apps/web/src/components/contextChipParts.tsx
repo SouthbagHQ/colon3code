@@ -119,7 +119,7 @@ export function PullRequestChip(props: {
     <ContextChip
       kind={props.kind}
       render={<button type="button" />}
-      aria-label={gt("Open {kind} {label}: {title}", {
+      aria-label={gt("open {kind} {label}: {title}", {
         kind: props.kindLabel,
         label: props.label,
         title: props.metadata.title,
@@ -355,7 +355,7 @@ export function UnresolvedChip(props: { label: string; tooltip: string; copyMark
       icon={<CircleDashedIcon />}
       label={props.label}
       state="unresolved"
-      aria-label={gt("Unavailable context, {label}", { label: props.label })}
+      aria-label={gt("unavailable context, {label}", { label: props.label })}
       data-markdown-copy={props.copyMarkdown}
       tooltip={props.tooltip}
     />

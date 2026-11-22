@@ -72,7 +72,7 @@ export function IssueEditScreen({ route }: StaticScreenProps<IssueEditParams>) {
         multiline={!isTitle}
         editable={!busy && original !== null}
         autoFocus
-        accessibilityLabel={isTitle ? gt("Issue title") : gt("Issue description")}
+        accessibilityLabel={isTitle ? gt("issue title") : gt("issue description")}
         placeholder={
           isTitle ? gt("Title", { $context: "issue title field" }) : gt("Write in Markdown…")
         }

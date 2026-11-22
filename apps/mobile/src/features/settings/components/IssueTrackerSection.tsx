@@ -59,8 +59,8 @@ export function IssueTrackerSection(props: { readonly environments: readonly Set
             environment={environment}
             title={
               props.environments.length > 1
-                ? gt("Issue trackers · {environment}", { environment: environment.label })
-                : gt("Issue trackers")
+                ? gt("issue trackers · {environment}", { environment: environment.label })
+                : gt("issue trackers")
             }
           />
         ) : null,
@@ -178,7 +178,7 @@ export function IssueTrackerCredentialForm(props: {
       <View className="flex-row flex-wrap justify-end gap-2">
         {helpUrl ? (
           <Button
-            label={gt("Create one")}
+            label={gt("create one")}
             tone="text"
             size="compact"
             onPress={() => void tryOpenExternalUrl(helpUrl)}
@@ -186,7 +186,7 @@ export function IssueTrackerCredentialForm(props: {
         ) : null}
         {tracker.connected ? (
           <Button
-            label={gt("Disconnect")}
+            label={gt("disconnect")}
             tone="secondary"
             size="compact"
             disabled={locked}
@@ -197,7 +197,7 @@ export function IssueTrackerCredentialForm(props: {
           label={
             tracker.connected
               ? gt("Replace", { $context: "verb, replaces a saved credential" })
-              : gt("Connect", { $context: "verb, connects an issue tracker" })
+              : gt("connect", { $context: "verb, connects an issue tracker" })
           }
           tone="primary"
           size="compact"
@@ -267,7 +267,7 @@ export function IssueTrackerProjectRows(props: {
         actions={[
           {
             id: UNBOUND,
-            title: gt("Not bound"),
+            title: gt("not bound"),
             state: value.length === 0 ? "on" : "off",
             attributes: { disabled: locked },
           },
@@ -286,7 +286,7 @@ export function IssueTrackerProjectRows(props: {
           valuePosition="trailing"
           value={
             value.length === 0
-              ? gt("Not bound")
+              ? gt("not bound")
               : value
                   .map((key) => tracker.scopes.find((scope) => scope.key === key)?.name ?? key)
                   .join(", ")

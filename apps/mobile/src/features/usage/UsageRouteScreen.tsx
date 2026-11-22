@@ -374,11 +374,11 @@ function UsageScreen(props: {
                                 title={
                                   isPast24Hours
                                     ? metric === "cost"
-                                      ? gt("Hourly cost")
-                                      : gt("Hourly processed tokens")
+                                      ? gt("hourly cost")
+                                      : gt("hourly processed tokens")
                                     : metric === "cost"
-                                      ? gt("Daily cost")
-                                      : gt("Daily processed tokens")
+                                      ? gt("daily cost")
+                                      : gt("daily processed tokens")
                                 }
                               />
                             </View>

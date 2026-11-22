@@ -462,7 +462,7 @@ function PreviewStreamDocumentView({
           <View className="flex-row justify-end gap-3">
             <Button label={gt("cancel")} tone="text" onPress={() => answerFileChooser(false)} />
             <Button
-              label={fileChooser.multiple ? gt("Choose files") : gt("Choose file")}
+              label={fileChooser.multiple ? gt("choose files") : gt("choose file")}
               tone="secondary"
               onPress={() => answerFileChooser(true)}
             />

@@ -47,14 +47,14 @@ export function connectionRetryLabel(
   resolve: MessageResolver = m,
 ): string | null {
   if (input.connectionState === "reconnecting" && input.connectionAwaitingApproval) {
-    return resolve(msg("Awaiting device approval"));
+    return resolve(msg("awaiting device approval"));
   }
   if (input.connectionState !== "connecting" && input.connectionState !== "reconnecting") {
     return null;
   }
   return input.connectionError === null
-    ? resolve(msg("Reconnecting…"))
-    : resolve(msg("Retrying connection…"));
+    ? resolve(msg("reconnecting…"))
+    : resolve(msg("retrying connection…"));
 }
 
 export function connectionFloatingStatus(

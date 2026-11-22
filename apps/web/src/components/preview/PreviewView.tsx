@@ -474,8 +474,8 @@ export function PreviewView({
   const moveLabel =
     moveTarget === "server"
       ? environmentLabel === null
-        ? gt("Open in the environment's browser")
-        : gt("Open in {environment}''s browser", { environment: environmentLabel })
+        ? gt("open in the environment's browser")
+        : gt("open in {environment}''s browser", { environment: environmentLabel })
       : gt("open on this computer");
   const handleMoveTab = async () => {
     if (!moveTarget || !tabId || !snapshot) return;

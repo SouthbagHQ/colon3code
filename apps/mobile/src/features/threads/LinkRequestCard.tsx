@@ -139,7 +139,7 @@ function PendingLinkRequest(props: {
         <Text className="font-t3-bold text-base text-foreground">
           {item.url === undefined
             ? gt("link a machine to this environment")
-            : gt("Link {target} to this environment", { target: linkDestination(item.url) })}
+            : gt("link {target} to this environment", { target: linkDestination(item.url) })}
         </Text>
         {item.reason.trim() ? (
           <Text className="font-sans text-sm leading-5 text-foreground-muted">{item.reason}</Text>

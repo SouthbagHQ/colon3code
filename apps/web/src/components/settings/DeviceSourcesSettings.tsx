@@ -131,7 +131,7 @@ function hostStatus(
       if (incomplete.length === 0) return undefined;
       const label =
         incomplete.length > 1
-          ? resolve(msg("Device list may be incomplete"))
+          ? resolve(msg("device list may be incomplete"))
           : incomplete[0] === "ios"
             ? resolve(msg("iOS list may be incomplete"))
             : resolve(msg("Android list may be incomplete"));
@@ -255,7 +255,7 @@ export function DeviceSourcesSettings(props: {
               ),
             },
           })),
-        remove ? gt("Device host not removed everywhere") : gt("Device host not saved everywhere"),
+        remove ? gt("device host not removed everywhere") : gt("device host not saved everywhere"),
       );
       if (saved) setEditing(null);
     } catch (error) {
@@ -309,7 +309,7 @@ export function DeviceSourcesSettings(props: {
         environmentId: patch.environmentId,
         patch: { simlockDeviceHosts: patch.hosts },
       })),
-      gt("Simlock host not saved everywhere"),
+      gt("simlock host not saved everywhere"),
     );
     if (saved) setEditing(null);
   };
@@ -321,7 +321,7 @@ export function DeviceSourcesSettings(props: {
           environmentId: environment.environmentId,
           patch: { simlockDeviceHosts: updateSimlockDeviceHosts(environment.hosts, host, true) },
         })),
-      gt("Simlock host not removed everywhere"),
+      gt("simlock host not removed everywhere"),
     );
 
   const [testingHosts, setTestingHosts] = useState<ReadonlySet<string>>(new Set());
@@ -394,7 +394,7 @@ export function DeviceSourcesSettings(props: {
   rows.push({
     key: "local",
     shared: false,
-    title: gt("Local simulators"),
+    title: gt("local simulators"),
     description:
       members.length > 1
         ? gt("Simulators and emulators installed on each environment's own machine.")
@@ -414,7 +414,7 @@ export function DeviceSourcesSettings(props: {
             ? {
                 ...status,
                 action: {
-                  label: gt("Refresh"),
+                  label: gt("refresh"),
                   run: () => void list({ environmentId: member.environmentId, input: {} }),
                 },
               }

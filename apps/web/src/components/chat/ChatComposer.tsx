@@ -1305,7 +1305,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     environmentUnavailable !== null ||
     (!hasMessageToSend && !showResumeAction);
   const collapsedComposerPrimaryActionLabel = composerSendHeld
-    ? gt("Sending when ready")
+    ? gt("sending when ready")
     : showResumeAction
       ? gt("resume thread")
       : props.resumeCompactionTokens !== null && !props.keepFullHistory
@@ -2896,7 +2896,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       if (path === null) {
         toastManager.add({
           type: "error",
-          title: gt('Couldn\'t get the path of "{name}"', { name: folder.name }),
+          title: gt('couldn\'t get the path of "{name}"', { name: folder.name }),
           description: gt("type the folder path with @ instead."),
         });
         continue;
@@ -3912,7 +3912,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                         <button
                           type="button"
                           tabIndex={-1}
-                          aria-label={gt("Use suggested prompt")}
+                          aria-label={gt("use suggested prompt")}
                           className="pointer-events-auto ml-2 inline-flex cursor-pointer rounded align-[1px] [&:hover_kbd]:text-foreground"
                           onPointerDown={(event) => event.preventDefault()}
                           onClick={() => {

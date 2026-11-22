@@ -59,16 +59,16 @@ const DEFAULT_ISSUE_LIST_INPUT = { state: "open", involvement: "all", limit: 50 
 const STATES = {
   open: msg("Open", { $context: "issue state" }),
   closed: msg("Closed", { $context: "issue state" }),
-  all: msg("All states"),
+  all: msg("all states"),
 } as const satisfies Record<IssueListState, string>;
 const INVOLVEMENT = {
-  all: msg("Everyone", { $context: "issue filter" }),
-  assigned: msg("Assigned to you"),
-  authored: msg("Opened by you"),
-  mentioned: msg("Mentioning you"),
+  all: msg("everyone", { $context: "issue filter" }),
+  assigned: msg("assigned to you"),
+  authored: msg("opened by you"),
+  mentioned: msg("mentioning you"),
 } as const satisfies Record<IssueInvolvement, string>;
 const SORTS = {
-  updated: msg("Recently updated"),
+  updated: msg("recently updated"),
   created: msg("Newest", { $context: "sort order" }),
 } as const satisfies Record<IssueListSort, string>;
 // A 12dp inset keeps 16dp chips concentric with Android's 28dp ScreenContent corner.
@@ -245,36 +245,36 @@ export function IssuesScreen(
           actions: [
             {
               id: "state",
-              title: gt("State", { $context: "issue state filter" }),
+              title: gt("state", { $context: "issue state filter" }),
               subactions: choices(STATES, state, messages, "state"),
             },
             {
               id: "involvement",
-              title: gt("Involvement"),
+              title: gt("involvement"),
               subactions: choices(INVOLVEMENT, involvement, messages, "involvement"),
             },
             {
               id: "labels",
               title:
                 labels.length === 0
-                  ? gt("Labels…")
-                  : gt("Labels ({count})…", { count: labels.length }),
+                  ? gt("labels…")
+                  : gt("labels ({count})…", { count: labels.length }),
             },
             {
               id: "assignee",
               title:
                 assignee === null
-                  ? gt("Assignee…")
-                  : gt("Assignee: {name}…", { name: assignee.name ?? assignee.login }),
+                  ? gt("assignee…")
+                  : gt("assignee: {name}…", { name: assignee.name ?? assignee.login }),
             },
             {
               id: "sort",
-              title: gt("Sort", { $context: "noun, sort order menu" }),
+              title: gt("sort", { $context: "noun, sort order menu" }),
               subactions: choices(SORTS, sort, messages, "sort"),
             },
             {
               id: "reset",
-              title: gt("Reset filters"),
+              title: gt("reset filters"),
               attributes: { disabled: !customized },
             },
           ],
@@ -361,7 +361,7 @@ export function IssuesScreen(
                 read={(preferences) => preferences.issueSavedViews}
                 write={(issueSavedViews) => ({ issueSavedViews })}
                 list="issue"
-                suggestedName={involvement === "assigned" ? gt("Issues Assigned to Me") : ""}
+                suggestedName={involvement === "assigned" ? gt("issues Assigned to Me") : ""}
                 matches={issueViewMatches}
                 scope={{
                   query: tab.searchMode === "resting" ? "" : tab.query,
@@ -389,7 +389,7 @@ export function IssuesScreen(
               <ListFilterMenu
                 label={messages(STATES[state])}
                 active={state !== "open"}
-                accessibilityLabel={gt("Filter by state")}
+                accessibilityLabel={gt("filter by state")}
                 actions={choices(STATES, state, messages)}
                 onSelect={(id) => {
                   setState(id as IssueListState);
@@ -399,7 +399,7 @@ export function IssuesScreen(
               <ListFilterMenu
                 label={messages(INVOLVEMENT[involvement])}
                 active={involvement !== "all"}
-                accessibilityLabel={gt("Filter by involvement")}
+                accessibilityLabel={gt("filter by involvement")}
                 actions={choices(INVOLVEMENT, involvement, messages)}
                 onSelect={(id) => {
                   setInvolvement(id as IssueInvolvement);
@@ -412,7 +412,7 @@ export function IssuesScreen(
                     ? gt("Labels")
                     : labels.length === 1
                       ? labels[0]!
-                      : gt("Labels {count}", { count: labels.length })
+                      : gt("labels {count}", { count: labels.length })
                 }
                 selected={labels.length > 0}
                 trailingIcon="chevron.down"
@@ -424,12 +424,12 @@ export function IssuesScreen(
                 }
               />
               <Chip
-                label={assignee === null ? gt("Assignee") : (assignee.name ?? assignee.login)}
+                label={assignee === null ? gt("assignee") : (assignee.name ?? assignee.login)}
                 selected={assignee !== null}
                 trailingIcon="chevron.down"
                 glass
                 colorScheme={themeAppearance}
-                accessibilityLabel={gt("Filter by assignee")}
+                accessibilityLabel={gt("filter by assignee")}
                 onPress={() =>
                   navigation.navigate("IssueFilterSearch", {
                     kind: "assignee",
@@ -440,7 +440,7 @@ export function IssuesScreen(
               <ListFilterMenu
                 label={messages(SORTS[sort])}
                 active={sort !== "updated"}
-                accessibilityLabel={gt("Sort issues")}
+                accessibilityLabel={gt("sort issues")}
                 actions={choices(SORTS, sort, messages)}
                 onSelect={(id) => {
                   setSort(id as IssueListSort);
@@ -460,7 +460,7 @@ export function IssuesScreen(
             <View className="items-center py-5">
               <AppActivityIndicator
                 colorClassName="accent-icon"
-                accessibilityLabel={gt("Loading more issues")}
+                accessibilityLabel={gt("loading more issues")}
               />
             </View>
           ) : moreFailure ? (
@@ -468,7 +468,7 @@ export function IssuesScreen(
               <Text className="text-xs text-foreground-muted">{moreFailure}</Text>
               <Button
                 label={gt("Try again")}
-                accessibilityLabel={gt("Retry loading more issues")}
+                accessibilityLabel={gt("retry loading more issues")}
                 onPress={() => void loadMore(true)}
               />
             </View>
@@ -477,7 +477,7 @@ export function IssuesScreen(
             <View className="items-center py-4">
               <Button
                 label={gt("Load more")}
-                accessibilityLabel={gt("Load more issues")}
+                accessibilityLabel={gt("load more issues")}
                 onPress={() => void loadMore()}
               />
             </View>
@@ -493,16 +493,16 @@ export function IssuesScreen(
               <EmptyState
                 title={
                   list.error
-                    ? gt("Couldn't load issues")
+                    ? gt("couldn't load issues")
                     : connected.length > 0
                       ? query
-                        ? gt("No results")
-                        : gt("No matching issues")
+                        ? gt("no results")
+                        : gt("no matching issues")
                       : capable.length > 0
-                        ? gt("Environment offline")
+                        ? gt("environment offline")
                         : environments.length > 0
-                          ? gt("Issues unavailable")
-                          : gt("Connect an environment")
+                          ? gt("issues unavailable")
+                          : gt("connect an environment")
                 }
                 detail={
                   list.error ??

@@ -832,7 +832,7 @@ export function buildPullRequestTimeline(
       id: commit.oid,
       at: commit.committedDate,
       kind: "commit" as const,
-      title: resolve(msg("Commit {sha}", { sha: commit.oid.slice(0, 7) })),
+      title: resolve(msg("commit {sha}", { sha: commit.oid.slice(0, 7) })),
       body: commit.messageHeadline || null,
       markdown: false,
       url: null,

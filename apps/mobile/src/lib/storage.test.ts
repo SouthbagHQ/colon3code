@@ -162,7 +162,7 @@ describe("mobile connection storage", () => {
     } as const;
     const validIssueView = {
       id: "assigned",
-      name: "Assigned",
+      name: "assigned",
       query: "",
       state: "open",
       involvement: "assigned",

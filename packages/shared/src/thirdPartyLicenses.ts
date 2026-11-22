@@ -82,7 +82,7 @@ export function decodeThirdPartyLicenseManifest(
     const key = thirdPartyLicenseEntryKey(entry);
     if (entryKeys.has(key)) {
       throw new Error(
-        resolve(msg("The open-source license manifest contains a duplicate entry: {key}", { key })),
+        resolve(msg("the open-source license manifest contains a duplicate entry: {key}", { key })),
       );
     }
     entryKeys.add(key);

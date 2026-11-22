@@ -203,7 +203,7 @@ export function UsageLimitRecoveryCard({
                     scheduled
                       ? gt("cancel auto-resume")
                       : resetPassed
-                        ? gt("Resume now")
+                        ? gt("resume now")
                         : gt("resume at reset")
                   }
                   disabled={pending}

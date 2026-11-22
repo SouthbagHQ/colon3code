@@ -466,8 +466,8 @@ export function DeviceStreamView(props: {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-2">
             <span className="rounded-md bg-background/85 px-2 py-1 text-xs text-muted-foreground">
               {inputState.detail
-                ? gt("Input disconnected ({detail}), reconnecting…", { detail: inputState.detail })
-                : gt("Input disconnected, reconnecting…")}
+                ? gt("input disconnected ({detail}), reconnecting…", { detail: inputState.detail })
+                : gt("input disconnected, reconnecting…")}
             </span>
           </div>
         ) : null}

@@ -86,7 +86,7 @@ export function MarkdownThreadLink(props: {
   const resolved = target ?? (remoteRef && remote ? { ref: remoteRef, metadata: remote } : null);
   if (linked && linkedLabel !== undefined) {
     const knownTitle = props.label ?? written?.title ?? null;
-    const title = knownTitle ?? gt("Thread on {label}", { label: linkedLabel });
+    const title = knownTitle ?? gt("thread on {label}", { label: linkedLabel });
     return (
       <Tooltip>
         <TooltipTrigger
@@ -114,7 +114,7 @@ export function MarkdownThreadLink(props: {
                   )}
                 />
               }
-              aria-label={gt("Thread, {title}", { title })}
+              aria-label={gt("thread, {title}", { title })}
             >
               <MessagesSquareIcon />
               <ContextChipLabel>{title}</ContextChipLabel>
@@ -122,7 +122,7 @@ export function MarkdownThreadLink(props: {
           }
         />
         <TooltipPopup side="top">
-          {gt("Read the thread on {label}", { label: linkedLabel })}
+          {gt("read the thread on {label}", { label: linkedLabel })}
         </TooltipPopup>
       </Tooltip>
     );

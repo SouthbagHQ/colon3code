@@ -184,7 +184,7 @@ it.each([{ cpu: null, accelerated: 2.1 }, { cpu: 5, accelerated: null }, { accel
         await using screen = await render(panel());
         await expect.element(screen.getByText(cpuBenchmark)).toBeVisible();
         await userEvent.click(screen.getByRole("button", { name: "Advanced", exact: true }));
-        const streaming = screen.getByRole("switch", { name: "Streaming transcription" });
+        const streaming = screen.getByRole("switch", { name: "streaming transcription" });
         await expect.element(streaming).toBeEnabled();
         await expect.element(streaming).toBeChecked();
         streaming.element().focus();

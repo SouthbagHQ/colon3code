@@ -387,7 +387,7 @@ function BrowserViewportSetting({ disabled }: { readonly disabled: boolean }) {
       resetAction={
         !disabled && viewport._tag !== DEFAULT_BROWSER_VIEWPORT._tag ? (
           <SettingResetButton
-            ariaLabel={gt("Reset default browser viewport to default")}
+            ariaLabel={gt("reset default browser viewport to default")}
             onClick={() => updateSettings({ browserDefaultViewport: DEFAULT_BROWSER_VIEWPORT })}
           />
         ) : null
@@ -471,8 +471,8 @@ function BrowserViewportSetting({ disabled }: { readonly disabled: boolean }) {
                       disabled={disabled}
                       aria-label={
                         presentedSize.height >= presentedSize.width
-                          ? gt("Rotate to landscape")
-                          : gt("Rotate to portrait")
+                          ? gt("rotate to landscape")
+                          : gt("rotate to portrait")
                       }
                       onClick={() =>
                         updateSettings({ browserDefaultViewport: rotateViewport(sized) })
@@ -508,7 +508,7 @@ function BrowserZoomSetting({ disabled }: { readonly disabled: boolean }) {
       resetAction={
         !disabled && zoomFactor !== DEFAULT_PREVIEW_ZOOM_FACTOR ? (
           <SettingResetButton
-            ariaLabel={gt("Reset default browser zoom to default")}
+            ariaLabel={gt("reset default browser zoom to default")}
             onClick={() =>
               updateSettings({ browserDefaultZoomFactor: DEFAULT_PREVIEW_ZOOM_FACTOR })
             }
@@ -561,7 +561,7 @@ function BrowserAppearanceSetting({ disabled }: { readonly disabled: boolean }) 
       resetAction={
         !disabled && appearance !== DEFAULT_PREVIEW_APPEARANCE ? (
           <SettingResetButton
-            ariaLabel={gt("Reset default browser appearance to default")}
+            ariaLabel={gt("reset default browser appearance to default")}
             onClick={() => updateSettings({ browserDefaultAppearance: DEFAULT_PREVIEW_APPEARANCE })}
           />
         ) : null
@@ -656,7 +656,7 @@ function BrowserRecordingFrameRateSetting({ disabled }: { readonly disabled: boo
       resetAction={
         !disabled && frameRate !== DEFAULT_BROWSER_RECORDING_FRAME_RATE ? (
           <SettingResetButton
-            ariaLabel={gt("Reset browser recording frame rate to default")}
+            ariaLabel={gt("reset browser recording frame rate to default")}
             onClick={() =>
               updateSettings({ browserRecordingFrameRate: DEFAULT_BROWSER_RECORDING_FRAME_RATE })
             }
@@ -716,7 +716,7 @@ function BrowserLinkTargetSetting({ disabled }: { readonly disabled: boolean }) 
       resetAction={
         !disabled && linkTarget !== DEFAULT_BROWSER_LINK_TARGET ? (
           <SettingResetButton
-            ariaLabel={gt("Reset link target to default")}
+            ariaLabel={gt("reset link target to default")}
             onClick={() => updateSettings({ browserLinkTarget: DEFAULT_BROWSER_LINK_TARGET })}
           />
         ) : null
@@ -774,7 +774,7 @@ function BrowserSearchEngineSetting() {
         resetAction={
           engine !== DEFAULT_BROWSER_SEARCH_ENGINE || customUrl !== "" ? (
             <SettingResetButton
-              ariaLabel={gt("Reset search engine to default")}
+              ariaLabel={gt("reset search engine to default")}
               onClick={() =>
                 updateSettings({
                   browserSearchEngine: DEFAULT_BROWSER_SEARCH_ENGINE,
@@ -852,7 +852,7 @@ export function PullRequestLinksOpenInAppSetting() {
       resetAction={
         openInApp ? null : (
           <SettingResetButton
-            ariaLabel={gt("Reset open pull requests in :3 Code to default")}
+            ariaLabel={gt("reset open pull requests in :3 Code to default")}
             onClick={() => updateSettings({ pullRequestLinksOpenInApp: true })}
           />
         )
@@ -1124,7 +1124,7 @@ function AgentBrowserAccessSetting() {
       resetAction={
         settings.enableAgentBrowserAccess !== DEFAULT_SERVER_SETTINGS.enableAgentBrowserAccess ? (
           <SettingResetButton
-            ariaLabel={gt("Reset default browser access to default")}
+            ariaLabel={gt("reset default browser access to default")}
             onClick={() =>
               updateSettings({
                 enableAgentBrowserAccess: DEFAULT_SERVER_SETTINGS.enableAgentBrowserAccess,
@@ -1161,7 +1161,7 @@ function BrowserAutoShowFloatingPreviewSetting({ disabled }: { readonly disabled
       resetAction={
         !disabled && autoShow !== DEFAULT_BROWSER_AUTO_SHOW_FLOATING_PREVIEW ? (
           <SettingResetButton
-            ariaLabel={gt("Reset auto-show floating preview to default")}
+            ariaLabel={gt("reset auto-show floating preview to default")}
             onClick={() =>
               updateSettings({
                 browserAutoShowFloatingPreview: DEFAULT_BROWSER_AUTO_SHOW_FLOATING_PREVIEW,
@@ -1277,7 +1277,7 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
     if (!removalAvailable) {
       toastManager.add({
         type: "error",
-        title: gt("Could not clear {name}''s data", { name }),
+        title: gt("could not clear {name}''s data", { name }),
         description: gt("you're not connected to a server yet ^w^"),
       });
       return;
@@ -1295,7 +1295,7 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
         });
       })
       .catch(() => {
-        toastManager.add({ type: "error", title: gt("Could not clear {name}''s data", { name }) });
+        toastManager.add({ type: "error", title: gt("could not clear {name}''s data", { name }) });
       });
   };
 

@@ -123,8 +123,8 @@ function FileRow(props: {
       accessibilityRole="button"
       accessibilityLabel={
         props.viewed
-          ? gt("View diff for {path}, {additions} additions, {deletions} deletions, viewed", values)
-          : gt("View diff for {path}, {additions} additions, {deletions} deletions", values)
+          ? gt("view diff for {path}, {additions} additions, {deletions} deletions, viewed", values)
+          : gt("view diff for {path}, {additions} additions, {deletions} deletions", values)
       }
       onPress={props.onPress}
       className="min-h-14 flex-row items-center gap-3 border-b border-border-subtle py-3 active:opacity-70"

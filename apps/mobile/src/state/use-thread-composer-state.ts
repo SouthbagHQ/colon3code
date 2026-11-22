@@ -682,7 +682,7 @@ export function useThreadComposerState(input: {
     // Recovery preserves over-cap attachments; require trimming or outbox delivery would reject indefinitely.
     if (attachments.length > PROVIDER_SEND_TURN_MAX_ATTACHMENTS) {
       Dialog.alert(
-        m(msg("Too many attachments")),
+        m(msg("too many attachments")),
         m(
           msg("Remove attachments until there are at most {max}.", {
             max: PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -694,7 +694,7 @@ export function useThreadComposerState(input: {
 
     const contextBlockReason = composerContextSendBlockReason(draft.context);
     if (contextBlockReason) {
-      Dialog.alert(m(msg("Too much context")), contextBlockReason);
+      Dialog.alert(m(msg("too much context")), contextBlockReason);
       return null;
     }
 
@@ -766,7 +766,7 @@ export function useThreadComposerState(input: {
           if (AsyncResult.isFailure(started)) {
             const error = squashAtomCommandFailure(started);
             Dialog.alert(
-              m(msg("Side chat not started")),
+              m(msg("side chat not started")),
               error instanceof Error ? error.message : m(msg("Could not start a side chat.")),
             );
           }
@@ -806,7 +806,7 @@ export function useThreadComposerState(input: {
         return null;
       if (thread.activeProviderThreadId === null) {
         Dialog.alert(
-          m(msg("Start a {provider} thread first", { provider: "Codex" })),
+          m(msg("start a {provider} thread first", { provider: "Codex" })),
           m(msg("send a message before you submit feedback.")),
         );
         return null;

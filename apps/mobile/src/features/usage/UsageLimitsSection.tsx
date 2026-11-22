@@ -390,7 +390,7 @@ export function resetLabels(
     return { full, compact: full };
   }
   if (countdown.kind === "momentarily") {
-    const momentarily = resolve(msg("Resets momentarily"));
+    const momentarily = resolve(msg("resets momentarily"));
     return { full: momentarily, compact: momentarily };
   }
   const duration = formatDuration(countdown.ms, resolve);

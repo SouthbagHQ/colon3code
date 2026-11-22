@@ -260,7 +260,7 @@ export function SimlockDeviceHostEditor(props: {
               <T>cancel</T>
             </Button>
             <Button type="submit" disabled={props.busy || problem !== null}>
-              {props.busy ? <Spinner size="xs" /> : null} <T>Save host</T>
+              {props.busy ? <Spinner size="xs" /> : null} <T>save host</T>
             </Button>
           </DialogFooter>
         </form>

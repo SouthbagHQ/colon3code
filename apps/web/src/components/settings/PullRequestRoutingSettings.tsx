@@ -111,7 +111,7 @@ export function PullRequestRoutingSettings({
                   if (result._tag === "Failure")
                     toastManager.add({
                       type: "error",
-                      title: gt("Could not save pull request routing permission"),
+                      title: gt("could not save pull request routing permission"),
                     });
                 },
               );

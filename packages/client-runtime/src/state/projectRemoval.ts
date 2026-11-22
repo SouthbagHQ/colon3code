@@ -55,11 +55,11 @@ export function planProjectRemoval<
         : resolve(msg('Remove project "{label}"?', { label: targetLabel })),
     ...(singleMember
       ? [
-          resolve(msg("Path: {path}", { path: singleMember.workspaceRoot })),
+          resolve(msg("path: {path}", { path: singleMember.workspaceRoot })),
           ...(singleMember.environmentLabel
             ? [
                 resolve(
-                  msg("Environment: {environment}", {
+                  msg("environment: {environment}", {
                     environment: singleMember.environmentLabel,
                   }),
                 ),

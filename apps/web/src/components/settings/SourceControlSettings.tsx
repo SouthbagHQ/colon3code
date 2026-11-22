@@ -204,7 +204,7 @@ function itemSummary({
             </span>
           ) : (
             <span>
-              <T>Authenticated</T>
+              <T>authenticated</T>
             </span>
           )}
           {authDetail ? <span>· {authDetail}</span> : null}

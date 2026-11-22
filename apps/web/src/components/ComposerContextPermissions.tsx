@@ -58,7 +58,7 @@ export function ComposerContextPermissions(props: {
           <ComposerContextLabel>{label}</ComposerContextLabel>
         </TooltipTrigger>
         <TooltipPopup>
-          <T>Permissions</T>
+          <T>permissions</T>
           {shortcutLabel ? ` · ${shortcutLabel}` : null}
         </TooltipPopup>
       </Tooltip>

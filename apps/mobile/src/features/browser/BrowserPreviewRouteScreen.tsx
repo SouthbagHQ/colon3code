@@ -181,7 +181,7 @@ function BrowserPreviewScreen({
                 >
                   <ControlPill
                     icon="square.on.square"
-                    accessibilityLabel={gt("Tabs", { $context: "browser tabs menu" })}
+                    accessibilityLabel={gt("tabs", { $context: "browser tabs menu" })}
                   />
                 </Menu>
               ) : null}

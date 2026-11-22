@@ -146,10 +146,10 @@ export function NewProjectSummary(props: {
             {props.name.length > 0
               ? environment === null
                 ? gt("creates {path}", { path: props.pathPreview })
-                : gt("Creates {path} on {environment}", { path: props.pathPreview, environment })
+                : gt("creates {path} on {environment}", { path: props.pathPreview, environment })
               : environment === null
                 ? gt("goes in {root}", { root: String(props.projectsRoot) })
-                : gt("Goes in {root} on {environment}", {
+                : gt("goes in {root} on {environment}", {
                     root: String(props.projectsRoot),
                     environment,
                   })}

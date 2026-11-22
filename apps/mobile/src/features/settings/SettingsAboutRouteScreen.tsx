@@ -143,7 +143,7 @@ function AppSettingsSection() {
       <SettingsRow icon="doc.text" label={gt("legal")} fullScreenTarget="SettingsLegal" />
       {updateCheckAvailable ? (
         <Pressable
-          accessibilityLabel={gt("Version {version}", { version: versionLabel })}
+          accessibilityLabel={gt("version {version}", { version: versionLabel })}
           accessibilityRole="text"
           disabled={busy}
           onPress={handleVersionPress}

@@ -36,7 +36,7 @@ function summarize(
   resolve: MessageResolver,
 ): { ok: true; value: LinkSummary } | { ok: false; error: string } {
   const PROMPT_HEADER = {
-    title: resolve(msg("Open this prompt")),
+    title: resolve(msg("open this prompt")),
     description: resolve(msg("It opens as a draft. Nothing runs until you press Send.")),
   };
   const url = new URL(appPath, window.location.origin);
@@ -72,7 +72,7 @@ function summarize(
         ...PROMPT_HEADER,
         prompt: link.value.prompt,
         details: [
-          resolve(msg("Pull request {pullRequest}", { pullRequest: `${owner}/${name}#${number}` })),
+          resolve(msg("pull request {pullRequest}", { pullRequest: `${owner}/${name}#${number}` })),
         ],
       },
     };

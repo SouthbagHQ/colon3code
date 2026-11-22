@@ -240,7 +240,7 @@ export async function rewindToMessage(input: {
     if (unrestored.length > 0) {
       toastManager.add({
         type: "warning",
-        title: m(msg("Some repositories were not rewound")),
+        title: m(msg("some repositories were not rewound")),
         description: m(
           msg(
             "{count, plural, one {{repositories} had no snapshot from before these turns, so it keeps the changes. Check the uncommitted changes there.} other {{repositories} had no snapshot from before these turns, so they keep the changes. Check the uncommitted changes there.}}",

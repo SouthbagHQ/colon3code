@@ -217,7 +217,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
       commit();
     } catch {
       Dialog.alert(
-        gt("Could not enable cloud dictation"),
+        gt("could not enable cloud dictation"),
         gt("Check device storage and choose the provider again."),
       );
     }
@@ -254,7 +254,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
     } catch {
       setSaving(false);
       Dialog.alert(
-        gt("Could not update the API key"),
+        gt("could not update the API key"),
         gt("Check the environment connection and your settings permissions."),
       );
       return;
@@ -272,10 +272,10 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
           <ListActionRow
             label={
               !connection
-                ? gt("Environment not connected")
+                ? gt("environment not connected")
                 : keys._tag === "Failure"
-                  ? gt("Could not load keys · Retry")
-                  : gt("Checking API keys…")
+                  ? gt("could not load keys · retry")
+                  : gt("checking API keys…")
             }
             disabled={!connection || keys._tag !== "Failure"}
             onPress={reload}
@@ -312,20 +312,20 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                 disabled={key === undefined || (!key && !canManage) || saving}
                 description={
                   key === undefined
-                    ? gt("Update the environment to use this provider")
+                    ? gt("update the environment to use this provider")
                     : isActive && routed
                       ? canManage
                         ? gt("{model} · Tap to change model or key", { model: activeModel })
                         : gt("{model} · Tap to change model", { model: activeModel })
                       : isActive && key && canManage
-                        ? gt("Tap to manage key")
+                        ? gt("tap to manage key")
                         : key
                           ? routed
                             ? gt("API key saved · choose a model to use it")
                             : gt("API key saved")
                           : canManage
-                            ? gt("Add an API key to use this provider")
-                            : gt("Ask an environment administrator to add an API key")
+                            ? gt("add an API key to use this provider")
+                            : gt("ask an environment administrator to add an API key")
                 }
                 onPress={() => {
                   if (routed) return edit(provider, !isActive);
@@ -420,8 +420,8 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
               <ListActionRow
                 label={
                   AsyncResult.isFailure(models)
-                    ? gt("Could not load models · Retry")
-                    : gt("Loading transcription models…")
+                    ? gt("could not load models · retry")
+                    : gt("loading transcription models…")
                 }
                 disabled={!AsyncResult.isFailure(models)}
                 onPress={reloadModels}
@@ -490,7 +490,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
           <ListSection>
             {routed && !key && !canManage ? (
               <ListActionRow
-                label={gt("Ask an administrator to add an {provider} key", {
+                label={gt("ask an administrator to add an {provider} key", {
                   provider: "OpenRouter",
                 })}
                 disabled
@@ -502,10 +502,10 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                   routed
                     ? isActive
                       ? gt("Save")
-                      : gt("Save and enable")
+                      : gt("save and enable")
                     : editing.enable
-                      ? gt("Save and enable")
-                      : gt("Save key")
+                      ? gt("save and enable")
+                      : gt("save key")
                 }
                 loading={saving}
                 disabled={routed ? !routedReady : !credential}

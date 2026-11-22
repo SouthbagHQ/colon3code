@@ -69,14 +69,14 @@ export function IssueAssigneesScreen({ route }: StaticScreenProps<IssueParams>) 
           if (failure === null) return refreshIssueLists(target.environmentId);
           // Picks made after this write was sent are kept.
           setStored((latest) => issuePicksAfterFailedWrite(latest, sent));
-          Dialog.alert(m(msg("Couldn't change assignees")), failure);
+          Dialog.alert(m(msg("couldn't change assignees")), failure);
         });
       }),
     [navigation, detail, draft, current, setStored, update, target],
   );
   return (
     <IssueCandidatesSheet
-      title={gt("Assignees")}
+      title={gt("assignees")}
       noun="people"
       query={query}
       onQueryChange={setQuery}

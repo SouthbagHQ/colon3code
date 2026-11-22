@@ -134,7 +134,7 @@ export function PullRequestGuideStopScreen({ route }: StaticScreenProps<GuideSto
   return (
     <View className="flex-1 bg-screen">
       <AppBar
-        title={gt("Stop {position} of {total}", {
+        title={gt("stop {position} of {total}", {
           position: route.params.position + 1,
           total: guide?.stops.length ?? "…",
         })}

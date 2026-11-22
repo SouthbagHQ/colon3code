@@ -623,7 +623,7 @@ export function PullRequestRouteScreen({ route }: StaticScreenProps<PullRequestP
         ? [
             {
               id: "submit-review",
-              title: gt("Submit review"),
+              title: gt("submit review"),
               icon: "text.bubble",
               onPress: () =>
                 navigation.navigate("PullRequestReview", { ...params, mode: "review" }),
@@ -634,7 +634,7 @@ export function PullRequestRouteScreen({ route }: StaticScreenProps<PullRequestP
         ? [
             {
               id: "add-comment",
-              title: gt("Add comment"),
+              title: gt("add comment"),
               icon: "plus.bubble",
               onPress: () =>
                 navigation.navigate("PullRequestReview", { ...params, mode: "comment" }),
@@ -663,7 +663,7 @@ export function PullRequestRouteScreen({ route }: StaticScreenProps<PullRequestP
         ? [
             {
               id: "maintainer-edits",
-              title: gt("Allow edits from maintainers"),
+              title: gt("allow edits from maintainers"),
               icon: "pencil",
               selected: maintainerEdits.value,
               disabled: maintainerEdits.saving,
@@ -682,13 +682,13 @@ export function PullRequestRouteScreen({ route }: StaticScreenProps<PullRequestP
             },
             {
               id: "copy-link",
-              title: gt("Copy link"),
+              title: gt("copy link"),
               icon: "link",
               onPress: () => copyPullRequestLink(identity),
             },
             {
               id: "share",
-              title: gt("Share…"),
+              title: gt("share…"),
               icon: "square.and.arrow.up",
               onPress: () => sharePullRequestLink(identity),
             },
@@ -714,7 +714,7 @@ export function PullRequestRouteScreen({ route }: StaticScreenProps<PullRequestP
               destructive: true,
               disabled: !action.available("delete-branch"),
               subtitle: action.busy
-                ? gt("Deleting…")
+                ? gt("deleting…")
                 : connected
                   ? pr.headBranch
                   : gt("Reconnect to delete this branch."),
@@ -1258,14 +1258,14 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
   const loadingDiff = (result.isPending && !data.rows.length) || (seekingFile && !result.error);
   const verticalControls = usePullRequestVerticalControls();
   const diffMenu: AppBarMenu = {
-    title: gt("Diff options"),
+    title: gt("diff options"),
     icon: "ellipsis",
     items: [
       ...(permissions.verdicts.length
         ? [
             {
               id: "submit-review",
-              title: gt("Submit review"),
+              title: gt("submit review"),
               icon: "text.bubble",
               onPress: () =>
                 navigation.navigate("PullRequestReview", {
@@ -1279,7 +1279,7 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
         ? [
             {
               id: "comment-on-pr",
-              title: gt("Add comment"),
+              title: gt("add comment"),
               icon: "plus.bubble",
               onPress: () =>
                 navigation.navigate("PullRequestReview", {
@@ -1291,14 +1291,14 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
         : []),
       {
         id: "word-wrap",
-        title: gt("Word wrap"),
+        title: gt("word wrap"),
         icon: "text.alignleft",
         selected: appearance.codeWordBreak,
         onPress: () => setCodeWordBreak(!appearance.codeWordBreak),
       },
       {
         id: "hide-tests",
-        title: gt("Hide test files"),
+        title: gt("hide test files"),
         icon: "line.3.horizontal.decrease",
         selected: filter.hideTestFiles,
         onPress: toggleTestFiles,
@@ -1308,8 +1308,8 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
             {
               id: "comment",
               title: route.params.replacingDraftId
-                ? gt("Move draft to this line")
-                : gt("Add review comment"),
+                ? gt("move draft to this line")
+                : gt("add review comment"),
               icon: "bubble.left",
               onPress: () => commentOnLine(),
             },
@@ -1319,7 +1319,7 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
         ? [
             {
               id: "copy",
-              title: gt("Copy line"),
+              title: gt("copy line"),
               icon: "document.on.document",
               onPress: () => void Clipboard.setStringAsync(selectedRow.content ?? ""),
             },

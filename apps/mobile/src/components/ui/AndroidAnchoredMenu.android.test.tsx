@@ -77,7 +77,7 @@ it("lifts trigger accessibility props onto the single outer button and hides inn
         <View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Filter by state"
+            accessibilityLabel="filter by state"
             accessibilityState={{ selected: true }}
           >
             <span>Open</span>
@@ -89,7 +89,7 @@ it("lifts trigger accessibility props onto the single outer button and hides inn
 
   const outer = container.firstElementChild as HTMLElement | null;
   expect(outer?.getAttribute("data-role")).toBe("button");
-  expect(outer?.getAttribute("data-label")).toBe("Filter by state");
+  expect(outer?.getAttribute("data-label")).toBe("filter by state");
   expect(outer?.getAttribute("data-selected")).toBe("true");
   const innerHidden = outer?.firstElementChild as HTMLElement | null;
   expect(innerHidden?.getAttribute("data-important")).toBe("no-hide-descendants");
@@ -113,7 +113,7 @@ it("resolves missing accessibility fields past hitSlop wrappers and across sibli
           <span>Icon</span>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Filter by state"
+            accessibilityLabel="filter by state"
             accessibilityState={{ selected: true }}
           >
             <span>Open</span>
@@ -124,7 +124,7 @@ it("resolves missing accessibility fields past hitSlop wrappers and across sibli
   );
 
   const outer = container.firstElementChild as HTMLElement | null;
-  expect(outer?.getAttribute("data-label")).toBe("Filter by state");
+  expect(outer?.getAttribute("data-label")).toBe("filter by state");
   expect(outer?.getAttribute("data-selected")).toBe("true");
   expect(outer?.getAttribute("data-hitslop")).toBe("8");
   const innerButton = outer?.firstElementChild?.querySelector("button");

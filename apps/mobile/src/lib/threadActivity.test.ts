@@ -776,7 +776,7 @@ describe("buildThreadFeed", () => {
     const activity = feed.flatMap((entry) =>
       entry.type === "activity-group" ? entry.activities : [],
     )[0]!;
-    expect(workEntryRowLabel(activity.workEntry)).toBe("Running command");
+    expect(workEntryRowLabel(activity.workEntry)).toBe("running command");
     const presented = deriveThreadFeedPresentation(
       feed,
       null,
@@ -786,7 +786,7 @@ describe("buildThreadFeed", () => {
       true,
     );
     expect(presented.find((entry) => entry.type === "activity-group")).toMatchObject({
-      activities: [{ live: true, groupStandIn: { label: "Running command" } }],
+      activities: [{ live: true, groupStandIn: { label: "running command" } }],
     });
   });
 

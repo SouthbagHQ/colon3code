@@ -134,12 +134,12 @@ export function ColorSaturationValuePlane({
           [
             "s",
             gt("{label} saturation", { label }),
-            gt("Saturation {value}%", { value: Math.round(value.s * 100) }),
+            gt("saturation {value}%", { value: Math.round(value.s * 100) }),
           ],
           [
             "v",
             gt("{label} brightness", { label }),
-            gt("Brightness {value}%", { value: Math.round(value.v * 100) }),
+            gt("brightness {value}%", { value: Math.round(value.v * 100) }),
           ],
         ] as const
       ).map(([axis, axisLabel, axisValueText]) => (

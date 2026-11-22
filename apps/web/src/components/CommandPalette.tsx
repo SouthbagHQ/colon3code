@@ -1523,7 +1523,7 @@ function OpenCommandPaletteDialog(props: {
       kind: "action",
       value: "action:open-thread-pull-requests",
       searchTerms: ["pull requests", "issues", "linked", "stack", "prs"],
-      title: gt("Show linked items"),
+      title: gt("show linked items"),
       disabled:
         visibleThreadPullRequests(activeThread.pullRequests).length === 0 &&
         !activeThread.issues?.length,
@@ -1713,7 +1713,7 @@ function OpenCommandPaletteDialog(props: {
       kind: "action",
       value: "action:issues",
       searchTerms: ["issues", "issue", "bugs", "tracker", "github", "triage"],
-      title: gt("Open issues"),
+      title: gt("open issues"),
       icon: <IssueGlyph.issue className={ITEM_ICON_CLASS} />,
       run: async () => {
         await navigate({ to: "/issues", search: readIssueListPreferences() });
@@ -1859,7 +1859,7 @@ function OpenCommandPaletteDialog(props: {
       ...(item.searchTerms ?? []),
     ].flatMap((term) => [messages(term), decodeMsg(term)]),
     title: messages(item.title),
-    description: gt("Settings · {section}", {
+    description: gt("settings · {section}", {
       section: messages(SETTINGS_SECTION_LABELS[item.to]),
     }),
     ...(item.secondary ? { secondary: true } : {}),

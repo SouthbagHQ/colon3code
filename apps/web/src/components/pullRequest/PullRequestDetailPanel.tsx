@@ -174,7 +174,7 @@ import { changeRequestTermKind, type ChangeRequestTermKind } from "./changeReque
 const actionFailureLabels = (term: ChangeRequestTermKind): Record<PullRequestAction, string> => ({
   merge: m(
     msg(
-      "Could not merge this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not merge this {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
@@ -182,13 +182,13 @@ const actionFailureLabels = (term: ChangeRequestTermKind): Record<PullRequestAct
   draft: m(msg("hmm, couldn't convert this to a draft 3:")),
   close: m(
     msg(
-      "Could not close this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not close this {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
   reopen: m(
     msg(
-      "Could not reopen this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not reopen this {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
@@ -197,7 +197,7 @@ const actionFailureLabels = (term: ChangeRequestTermKind): Record<PullRequestAct
   "disable-auto-merge": m(msg("oops, couldn't turn off auto-merge 3:")),
   revert: m(
     msg(
-      "Could not open a revert {term, select, mr {merge request} cr {change request} other {pull request}}",
+      "could not open a revert {term, select, mr {merge request} cr {change request} other {pull request}}",
       { term },
     ),
   ),
@@ -255,10 +255,10 @@ const actionFailureHints = (term: ChangeRequestTermKind): Record<PullRequestActi
 });
 
 const AUTO_MERGE_LABELS: Record<PullRequestMergeMethod, string> = {
-  merge: msg("Auto-merge (merge)"),
-  squash: msg("Auto-merge (squash and merge)"),
-  rebase: msg("Auto-merge (rebase and merge)"),
-  "fast-forward": msg("Auto-merge (fast-forward merge)"),
+  merge: msg("auto-merge (merge)"),
+  squash: msg("auto-merge (squash and merge)"),
+  rebase: msg("auto-merge (rebase and merge)"),
+  "fast-forward": msg("auto-merge (fast-forward merge)"),
 };
 
 const UPDATE_BRANCH_REBASE_FAILURE_HINT = msg(
@@ -633,7 +633,7 @@ export function PullRequestDetailPanel({
       copyReference(
         `#${reference.number}`,
         m(
-          msg("Failed to copy {term, select, mr {MR} cr {change request} other {PR}} number", {
+          msg("failed to copy {term, select, mr {MR} cr {change request} other {PR}} number", {
             term: changeRequestTermKind(terminology),
           }),
         ),
@@ -896,7 +896,7 @@ export function PullRequestDetailPanel({
         type: "success",
         title: m(
           msg(
-            "Revert {term, select, mr {merge request} cr {change request} other {pull request}} opened",
+            "revert {term, select, mr {merge request} cr {change request} other {pull request}} opened",
             { term: changeRequestTermKind(terminology) },
           ),
         ),
@@ -1117,7 +1117,7 @@ export function PullRequestDetailPanel({
         type: "error",
         title: m(
           msg(
-            "Could not prepare the {term, select, mr {merge request} cr {change request} other {pull request}} checkout",
+            "could not prepare the {term, select, mr {merge request} cr {change request} other {pull request}} checkout",
             { term: changeRequestTermKind(terminology) },
           ),
         ),
@@ -1690,7 +1690,7 @@ export function PullRequestDetailPanel({
               size="icon-xs"
               variant="ghost"
               aria-label={gt(
-                "Collapse {term, select, mr {merge request} cr {change request} other {pull request}} panel",
+                "collapse {term, select, mr {merge request} cr {change request} other {pull request}} panel",
                 { term: changeRequestTermKind(terminology) },
               )}
               onClick={onClose}
@@ -1878,7 +1878,7 @@ export function PullRequestDetailPanel({
                       failureMessage: msg("Failed to copy branch name to the clipboard."),
                     }}
                     copyLabel={gt(
-                      "Copy {term, select, mr {merge request} cr {change request} other {pull request}} branch",
+                      "copy {term, select, mr {merge request} cr {change request} other {pull request}} branch",
                       { term: changeRequestTermKind(terminology) },
                     )}
                     copiedLabel={gt("branch name copied")}

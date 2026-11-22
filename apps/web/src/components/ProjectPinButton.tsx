@@ -34,8 +34,8 @@ export function ProjectPinButton(props: {
 }) {
   const gt = useGT();
   const action = props.pinned
-    ? gt("Unpin {name}", { name: props.name })
-    : gt("Pin {name}", { name: props.name });
+    ? gt("unpin {name}", { name: props.name })
+    : gt("pin {name}", { name: props.name });
   return (
     <span
       className={cn(

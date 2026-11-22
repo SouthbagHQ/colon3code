@@ -22,7 +22,7 @@ const preferences = {
   assignee: "octocat",
   order: "created",
 } as const;
-const view = { id: "mine", name: "Issues Assigned to Me", preferences };
+const view = { id: "mine", name: "issues Assigned to Me", preferences };
 
 describe("saved issue views", () => {
   it("matches regardless of label order", () => {

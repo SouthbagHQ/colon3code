@@ -106,7 +106,7 @@ export function SavedViewsMenu<Scope extends object>({
       onConfirm: (value) => {
         const error = savedViewNameError(value, views, view?.id, messages);
         if (error) {
-          Alert.alert(gt("Could not save view"), error);
+          Alert.alert(gt("could not save view"), error);
           return;
         }
         const id = view?.id ?? uuidv4();
@@ -128,12 +128,12 @@ export function SavedViewsMenu<Scope extends object>({
       title: view.name,
       state: selectedView?.id === view.id && !modified ? ("on" as const) : ("off" as const),
     })),
-    { id: "save", title: gt("Save current view…") },
+    { id: "save", title: gt("save current view…") },
     ...(selectedView
       ? [
-          ...(modified ? [{ id: "update", title: gt("Update saved view") }] : []),
-          { id: "rename", title: gt("Rename view…") },
-          { id: "delete", title: gt("Delete view"), attributes: { destructive: true } },
+          ...(modified ? [{ id: "update", title: gt("update saved view") }] : []),
+          { id: "rename", title: gt("rename view…") },
+          { id: "delete", title: gt("delete view"), attributes: { destructive: true } },
         ]
       : []),
   ];
@@ -143,7 +143,7 @@ export function SavedViewsMenu<Scope extends object>({
       label={
         selectedView
           ? `${selectedView.name}${modified ? " *" : ""}`
-          : gt("Views", { $context: "saved filter views menu" })
+          : gt("views", { $context: "saved filter views menu" })
       }
       active={selectedView !== undefined}
       accessibilityLabel={gt(

@@ -168,7 +168,7 @@ export function T3ConnectProfilePage() {
       {environmentsState.error ? (
         <>
           <ClerkRow
-            title={gt("Could not load {product} environments", { product: "T3 Connect" })}
+            title={gt("could not load {product} environments", { product: "T3 Connect" })}
             subtitle={environmentsState.error}
           />
           {errorTraceId ? (
@@ -209,7 +209,7 @@ export function T3ConnectProfilePage() {
                     }
                   >
                     <Pressable
-                      accessibilityLabel={gt("Actions for {environment}", {
+                      accessibilityLabel={gt("actions for {environment}", {
                         environment: environment.label,
                       })}
                       accessibilityRole="button"

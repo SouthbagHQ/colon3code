@@ -508,8 +508,8 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
   const deleteAction = useMemo(
     () => ({
       accessibilityLabel: isDraft
-        ? gt("Discard {title}", { title: pendingTask.title })
-        : gt("Delete {title}", { title: pendingTask.title }),
+        ? gt("discard {title}", { title: pendingTask.title })
+        : gt("delete {title}", { title: pendingTask.title }),
       destructive: true,
       icon: "trash" as const,
       label: deleteLabel,
@@ -1089,7 +1089,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         },
         m,
       ),
-      { id: "mark-unread", title: gt("Mark unread"), image: "envelope.badge" },
+      { id: "mark-unread", title: gt("mark unread"), image: "envelope.badge" },
       ...(canTurnIntoProject
         ? [
             {

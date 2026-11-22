@@ -108,7 +108,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/browser": msg("browser"),
   "/settings/devices": msg("devices"),
   "/settings/scheduled-tasks": msg("scheduled tasks"),
-  "/settings/source-control": msg("Source control & issues"),
+  "/settings/source-control": msg("source control & issues"),
   "/settings/worktrees": msg("worktrees"),
   "/settings/connections": msg("environments"),
   "/settings/access": msg("sharing & access"),
@@ -123,7 +123,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
 /** Sidebar labels; an entry of its own lets a translator shorten one below its page title. */
 export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string>> = {
   ...SETTINGS_SECTION_LABELS,
-  "/settings/source-control": msg("Source control & issues", {
+  "/settings/source-control": msg("source control & issues", {
     $context: "settings navigation item",
   }),
   "/settings/access": msg("Sharing & access", { $context: "settings navigation item" }),
@@ -673,7 +673,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "speech-streaming",
-    title: msg("Streaming transcription"),
+    title: msg("streaming transcription"),
     to: "/settings/voice",
     searchTerms: [
       msg("speech voice stt advanced native live preview batch after stopping slow lag"),
@@ -819,7 +819,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "side-thread-open-target",
-    title: msg("Open subagents and side chats in"),
+    title: msg("open subagents and side chats in"),
     to: "/settings/chat",
     searchTerms: [
       msg(
@@ -1234,7 +1234,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "issue-trackers",
-    title: msg("Issue trackers"),
+    title: msg("issue trackers"),
     to: "/settings/source-control",
     scope: "environment-defaults",
     searchTerms: [msg("linear jira issues tracker team api key connect bind project")],
@@ -1332,7 +1332,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "project-repositories",
-    title: msg("Repositories"),
+    title: msg("repositories"),
     to: "/settings/projects",
     searchTerms: [msg("tracked folders multi repo workspace code-workspace rescan add folder")],
   },
@@ -1423,7 +1423,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "preview-tunnel",
-    title: msg("Preview tunnel"),
+    title: msg("preview tunnel"),
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [

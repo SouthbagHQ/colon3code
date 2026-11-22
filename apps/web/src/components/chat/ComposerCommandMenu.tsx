@@ -331,27 +331,27 @@ const SKILL_SOURCE_LABEL_BY_KIND: Record<
 > = {
   app: {
     label: msg("app", { $context: "skill source badge" }),
-    skillLabel: msg("App Skill"),
+    skillLabel: msg("app Skill"),
   },
   repo: {
     label: msg("repo", { $context: "skill source badge" }),
-    skillLabel: msg("Repo Skill"),
+    skillLabel: msg("repo Skill"),
   },
   project: {
     label: msg("project", { $context: "skill source badge" }),
-    skillLabel: msg("Project Skill"),
+    skillLabel: msg("project Skill"),
   },
   personal: {
     label: msg("personal", { $context: "skill source badge" }),
-    skillLabel: msg("Personal Skill"),
+    skillLabel: msg("personal Skill"),
   },
   system: {
     label: msg("system", { $context: "skill source badge" }),
-    skillLabel: msg("System Skill"),
+    skillLabel: msg("system Skill"),
   },
   other: {
     label: msg("provider", { $context: "skill source badge" }),
-    skillLabel: msg("Provider Skill"),
+    skillLabel: msg("provider Skill"),
   },
 };
 

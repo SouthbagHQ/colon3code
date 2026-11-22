@@ -82,13 +82,13 @@ export function IssueFiltersMenu(props: {
       </MenuTrigger>
       <MenuPopup align="end" side="bottom">
         <PullRequestFilterRadioSubmenu
-          label={gt("State", { $context: "issue state filter" })}
+          label={gt("state", { $context: "issue state filter" })}
           value={props.state}
           options={props.stateOptions}
           onChange={props.onState}
         />
         <PullRequestFilterRadioSubmenu
-          label={gt("Involvement")}
+          label={gt("involvement")}
           value={props.involvement}
           options={props.involvementOptions}
           onChange={props.onInvolvement}
@@ -122,7 +122,7 @@ export function IssueFiltersMenu(props: {
             </span>
             <span className="min-w-0 max-w-32 truncate text-xs text-muted-foreground">
               {props.labels.length === 0
-                ? gt("Any", { $context: "no label filter" })
+                ? gt("any", { $context: "no label filter" })
                 : props.labels.length === 1
                   ? props.labels[0]
                   : gt("{count, plural, one {{count} label} other {{count} labels}}", {
@@ -138,10 +138,10 @@ export function IssueFiltersMenu(props: {
           <MenuSubTrigger>
             <UserIcon aria-hidden className="size-3.5" />
             <span className="flex-1">
-              <T>Assignee</T>
+              <T>assignee</T>
             </span>
             <span className="min-w-0 max-w-32 truncate text-xs text-muted-foreground">
-              {props.assignee ?? gt("Anyone", { $context: "no assignee filter" })}
+              {props.assignee ?? gt("anyone", { $context: "no assignee filter" })}
             </span>
           </MenuSubTrigger>
           <MenuSubPopup>
@@ -172,8 +172,8 @@ function ProjectChoices(props: {
           autoFocus
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
-          placeholder={gt("Search projects")}
-          aria-label={gt("Search projects")}
+          placeholder={gt("search projects")}
+          aria-label={gt("search projects")}
         />
       ) : null}
       <MenuCheckboxItem
@@ -244,7 +244,7 @@ function LabelChoices(props: {
       />
       {visible.length === 0 && !known.isPending ? (
         <MenuItem disabled>
-          {known.error === null ? <T>No labels found</T> : <T>The labels could not be read</T>}
+          {known.error === null ? <T>no labels found</T> : <T>the labels could not be read</T>}
         </MenuItem>
       ) : null}
       {visible.map((label) => {
@@ -304,8 +304,8 @@ function AssigneeChoices(props: {
         busy={known.isPending}
         value={query}
         onChange={(event) => setQuery(event.currentTarget.value)}
-        placeholder={gt("Search people")}
-        aria-label={gt("Search people")}
+        placeholder={gt("search people")}
+        aria-label={gt("search people")}
       />
       <MenuRadioGroup
         value={props.value ?? ""}
@@ -314,7 +314,7 @@ function AssigneeChoices(props: {
         <MenuRadioItem value="">
           <span className="flex min-w-0 items-center gap-2">
             <LayersIcon aria-hidden className="size-3.5" />
-            <T context="no assignee filter">Anyone</T>
+            <T context="no assignee filter">anyone</T>
           </span>
         </MenuRadioItem>
         {visible.map((actor) => (
@@ -328,7 +328,7 @@ function AssigneeChoices(props: {
       </MenuRadioGroup>
       {visible.length === 0 && !known.isPending && known.error !== null ? (
         <MenuItem disabled>
-          <T>The people could not be read</T>
+          <T>the people could not be read</T>
         </MenuItem>
       ) : null}
       {known.truncated ? (

@@ -20,11 +20,11 @@ import type { MFunctionType } from "gt-i18n/types";
 
 // Contracts decides each stage's English label; this table only makes that text translatable.
 const WORKTREE_SETUP_STAGE_LABELS: Readonly<Record<string, string>> = {
-  "Fetch base branch": msg("Fetch base branch"),
-  "Check out files": msg("Check out files"),
-  "Init submodules": msg("Init submodules"),
-  "Run setup script": msg("Run setup script"),
-  "Start agent": msg("Start agent"),
+  "Fetch base branch": msg("fetch base branch"),
+  "Check out files": msg("check out files"),
+  "Init submodules": msg("init submodules"),
+  "Run setup script": msg("run setup script"),
+  "Start agent": msg("start agent"),
 };
 
 /** @public */
@@ -38,10 +38,10 @@ export function worktreeSetupStageLabel(
 
 const PROJECT_CLONE_STAGE_LABELS: Record<ProjectCloneStage, string> = {
   connecting: msg("Connecting", { $context: "git clone stage" }),
-  counting: msg("Counting objects"),
-  receiving: msg("Receiving objects"),
-  resolving: msg("Resolving deltas"),
-  checkout: msg("Checking out files"),
+  counting: msg("counting objects"),
+  receiving: msg("receiving objects"),
+  resolving: msg("resolving deltas"),
+  checkout: msg("checking out files"),
 };
 
 /** @public */
@@ -60,7 +60,7 @@ export function projectCloneProgressSummary(
   const parts = [projectCloneStageLabel(snapshot.stage, resolve)];
   if (snapshot.percent !== null) parts.push(`${snapshot.percent}%`);
   // The detail carries git's last transfer speed, which a stall makes a lie.
-  if (snapshot.stalled) parts.push(resolve(msg("Stalled", { $context: "git clone progress" })));
+  if (snapshot.stalled) parts.push(resolve(msg("stalled", { $context: "git clone progress" })));
   else if (snapshot.detail) parts.push(snapshot.detail);
   return parts.join(" · ");
 }
@@ -179,9 +179,9 @@ export function managedCapabilityDenial(
 }
 
 const IDLE_COMPACTION_MODE_LABELS: Record<IdleCompactionMode | "default", string> = {
-  default: msg("Use default"),
+  default: msg("use default"),
   onReturn: msg("When you return"),
-  beforeCacheExpires: msg("Before the cache expires (beta)"),
+  beforeCacheExpires: msg("before the cache expires (beta)"),
   off: msg("Never", { $context: "idle compaction mode" }),
 };
 

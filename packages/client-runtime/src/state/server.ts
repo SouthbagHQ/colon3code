@@ -410,7 +410,7 @@ export function localizeServerSelfUpdateError<E>(error: E): E {
   if (!isServerSelfUpdateError(error) || error.trackMismatch === undefined) return error;
   return withI18nMessage(
     error,
-    msg("Server update failed:"),
+    msg("server update failed:"),
     desktopTrackMismatchText(error.trackMismatch),
   );
 }

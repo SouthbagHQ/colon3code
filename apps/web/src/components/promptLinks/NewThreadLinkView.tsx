@@ -273,7 +273,7 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
     if (link.kind === "pull-request") {
       setState({
         status: "failed",
-        title: gt("Cloning {repository}", {
+        title: gt("cloning {repository}", {
           repository: `${repository.owner}/${repository.name}`,
         }),
         message: gt("Open this link again when the clone finishes."),
@@ -394,7 +394,7 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
           description={gt("Clone it to work on it here, or start without a project.")}
         >
           <Button size="sm" onClick={() => void cloneRepository(state.repository)}>
-            {gt("Clone {repository}", { repository: name })}
+            {gt("clone {repository}", { repository: name })}
           </Button>
           <Button size="sm" variant="outline" onClick={openWithoutProject}>
             <T>use without project</T>

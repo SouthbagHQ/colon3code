@@ -190,8 +190,8 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
       ? gt("choose a project for what you shared")
       : incomingShare.attachments.length === 1
         ? incomingShare.attachments[0]?.type === "image"
-          ? gt("Choose a project for the image you shared")
-          : gt("Choose a project for the file you shared")
+          ? gt("choose a project for the image you shared")
+          : gt("choose a project for the file you shared")
         : incomingShare.attachments.every((attachment) => attachment.type === "image")
           ? gt("{count, plural, other {Choose a project for the {count} images you shared}}", {
               count: incomingShare.attachments.length,

@@ -81,7 +81,7 @@ export function matchComposerThreadItems(
           ? resolve(msg("Side chat"))
           : machine === undefined
             ? resolve(msg("Thread", { $context: "noun, search result type" }))
-            : resolve(msg("Thread on {machine}", { machine })),
+            : resolve(msg("thread on {machine}", { machine })),
       };
     });
 }

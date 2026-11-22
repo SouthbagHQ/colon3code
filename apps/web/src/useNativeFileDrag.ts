@@ -41,7 +41,7 @@ export function useNativeFileDrag(
         if (released) return;
         toastManager.add({
           type: "error",
-          title: m(msg("Unable to drag file")),
+          title: m(msg("unable to drag file")),
           description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
         });
       });

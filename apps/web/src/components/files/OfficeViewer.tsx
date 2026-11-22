@@ -187,12 +187,12 @@ function ExtendedOfficeViewer(props: {
   const navigation = workbook ? "sheet" : (previewDocument?.navigation ?? "slide");
   const documentCount = previewDocument?.pages.length ?? 0;
   const sheetName = (index: number) =>
-    workbook?.sheets[index]?.name ?? gt("Sheet {number}", { number: String(index + 1) });
+    workbook?.sheets[index]?.name ?? gt("sheet {number}", { number: String(index + 1) });
   const pageTitle = (index: number) =>
     previewDocument?.pages[index]?.title ??
     (navigation === "chapter"
-      ? gt("Chapter {number}", { number: String(index + 1) })
-      : gt("Page {number}", { number: String(index + 1) }));
+      ? gt("chapter {number}", { number: String(index + 1) })
+      : gt("page {number}", { number: String(index + 1) }));
   const documentDetails =
     navigation === "chapter"
       ? gt("chapter {page} of {count}", { page: String(page + 1), count: String(documentCount) })
@@ -208,16 +208,16 @@ function ExtendedOfficeViewer(props: {
               count: documentCount,
             });
   const previousLabel = {
-    sheet: gt("Previous sheet"),
-    page: gt("Previous page"),
-    slide: gt("Previous slide"),
-    chapter: gt("Previous chapter"),
+    sheet: gt("previous sheet"),
+    page: gt("previous page"),
+    slide: gt("previous slide"),
+    chapter: gt("previous chapter"),
   }[navigation];
   const nextLabel = {
-    sheet: gt("Next sheet"),
-    page: gt("Next page"),
-    slide: gt("Next slide"),
-    chapter: gt("Next chapter"),
+    sheet: gt("next sheet"),
+    page: gt("next page"),
+    slide: gt("next slide"),
+    chapter: gt("next chapter"),
   }[navigation];
   const sizeDetails =
     fileSize !== undefined
@@ -283,8 +283,8 @@ function ExtendedOfficeViewer(props: {
           ) : (
             <span className="flex-1 text-center tabular-nums" aria-live="polite">
               {navigation === "slide"
-                ? gt("Slide {page} of {count}", { page: String(page + 1), count: String(count) })
-                : gt("Page {page} of {count}", { page: String(page + 1), count: String(count) })}
+                ? gt("slide {page} of {count}", { page: String(page + 1), count: String(count) })
+                : gt("page {page} of {count}", { page: String(page + 1), count: String(count) })}
             </span>
           )}
           <FileSurfaceAction
@@ -301,7 +301,7 @@ function ExtendedOfficeViewer(props: {
           className="flex min-h-10 shrink-0 flex-wrap items-center gap-x-1 border-b border-border/60 px-3 py-2 text-xs text-muted-foreground tabular-nums"
           role="status"
         >
-          {gt("Sheet {page} of {count}", { page: String(page + 1), count: String(count) })} ·{" "}
+          {gt("sheet {page} of {count}", { page: String(page + 1), count: String(count) })} ·{" "}
           {gt("{count, plural, one {{formatted} row} other {{formatted} rows}}", {
             count: sheet.rowCount,
             formatted: sheet.rowCount.toLocaleString(),

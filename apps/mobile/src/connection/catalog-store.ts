@@ -19,12 +19,12 @@ export const CONNECTION_CATALOG_KEY = "colon3code.connection-catalog.v1";
 export const LEGACY_CONNECTIONS_KEY = "colon3code.connections";
 
 const CATALOG_ERROR_MESSAGES = {
-  decode: msg("Could not decode the local connection catalog: {cause}"),
-  encode: msg("Could not encode the local connection catalog: {cause}"),
-  load: msg("Could not load the local connection catalog: {cause}"),
-  save: msg("Could not save the local connection catalog: {cause}"),
-  delete: msg("Could not delete the local connection catalog: {cause}"),
-  migrate: msg("Could not migrate the local connection catalog: {cause}"),
+  decode: msg("could not decode the local connection catalog: {cause}"),
+  encode: msg("could not encode the local connection catalog: {cause}"),
+  load: msg("could not load the local connection catalog: {cause}"),
+  save: msg("could not save the local connection catalog: {cause}"),
+  delete: msg("could not delete the local connection catalog: {cause}"),
+  migrate: msg("could not migrate the local connection catalog: {cause}"),
 };
 
 function catalogError(operation: keyof typeof CATALOG_ERROR_MESSAGES, cause: unknown) {

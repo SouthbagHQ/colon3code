@@ -88,8 +88,8 @@ export function useCommandPaletteThemeItems() {
           description:
             previews.length === 1
               ? previews[0]!.mode === "light"
-                ? gt("For light mode")
-                : gt("For dark mode")
+                ? gt("for light mode")
+                : gt("for dark mode")
               : undefined,
           searchTerms: [label, "theme", "appearance"],
           icon: <PaletteIcon className={ITEM_ICON_CLASS} />,

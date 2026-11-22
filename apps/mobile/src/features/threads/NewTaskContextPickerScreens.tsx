@@ -109,8 +109,8 @@ function EnvironmentPickerRow(props: {
           accessibilityRole="button"
           accessibilityLabel={
             expanded
-              ? gt("Hide connection details for {title}", { title: props.title })
-              : gt("Show connection details for {title}", { title: props.title })
+              ? gt("hide connection details for {title}", { title: props.title })
+              : gt("show connection details for {title}", { title: props.title })
           }
           accessibilityState={{ expanded }}
           onPress={() => setExpanded(!expanded)}
@@ -374,7 +374,7 @@ export function NewTaskRepositoriesPickerRouteScreen() {
         </Text>
         <View className="flex-row gap-2">
           <Button
-            label={gt("Select all")}
+            label={gt("select all")}
             size="compact"
             disabled={selected.size === choices.length}
             onPress={() =>
@@ -382,7 +382,7 @@ export function NewTaskRepositoriesPickerRouteScreen() {
             }
           />
           <Button
-            label={gt("Select none")}
+            label={gt("select none")}
             size="compact"
             disabled={!selection.needsChoice && selected.size === 0}
             onPress={() => flow.setWorktreeRepositories([])}
@@ -392,15 +392,15 @@ export function NewTaskRepositoriesPickerRouteScreen() {
     );
   return (
     <View className="flex-1 bg-sheet" collapsable={false}>
-      <AppBar title={gt("Repositories")} hideBottomBorder onBack={() => navigation.goBack()} />
+      <AppBar title={gt("repositories")} hideBottomBorder onBack={() => navigation.goBack()} />
       <ScreenContent>
         {choices === null || choices.length === 0 ? (
           <View className="flex-1 items-center justify-center gap-3 px-4">
             {choices === null ? <AppActivityIndicator /> : null}
             <Text className="text-center text-sm text-foreground-muted">
               {choices === null
-                ? gt("Loading repositories…")
-                : gt("This project tracks no repositories")}
+                ? gt("loading repositories…")
+                : gt("this project tracks no repositories")}
             </Text>
           </View>
         ) : (

@@ -188,9 +188,9 @@ function BackgroundActivityAdvancedDialog({
               <div className="flex shrink-0 items-center gap-2">
                 <IntervalSecondsField
                   labels={{
-                    decrease: gt("Decrease Git fetch interval"),
+                    decrease: gt("decrease Git fetch interval"),
                     input: gt("Git fetch interval in seconds"),
-                    increase: gt("Increase Git fetch interval"),
+                    increase: gt("increase Git fetch interval"),
                   }}
                   value={automaticGitFetchIntervalSeconds}
                   min={0}
@@ -227,9 +227,9 @@ function BackgroundActivityAdvancedDialog({
               <div className="flex shrink-0 items-center gap-2">
                 <IntervalSecondsField
                   labels={{
-                    decrease: gt("Decrease provider health interval"),
-                    input: gt("Provider health interval in seconds"),
-                    increase: gt("Increase provider health interval"),
+                    decrease: gt("decrease provider health interval"),
+                    input: gt("provider health interval in seconds"),
+                    increase: gt("increase provider health interval"),
                   }}
                   value={providerHealthRefreshIntervalSeconds}
                   min={0}
@@ -263,9 +263,9 @@ function BackgroundActivityAdvancedDialog({
               <div className="flex shrink-0 items-center gap-2">
                 <IntervalSecondsField
                   labels={{
-                    decrease: gt("Decrease active host power interval"),
-                    input: gt("Active host power interval in seconds"),
-                    increase: gt("Increase active host power interval"),
+                    decrease: gt("decrease active host power interval"),
+                    input: gt("active host power interval in seconds"),
+                    increase: gt("increase active host power interval"),
                   }}
                   value={hostPowerMonitorActiveIntervalSeconds}
                   min={5}
@@ -299,9 +299,9 @@ function BackgroundActivityAdvancedDialog({
               <div className="flex shrink-0 items-center gap-2">
                 <IntervalSecondsField
                   labels={{
-                    decrease: gt("Decrease idle host power interval"),
-                    input: gt("Idle host power interval in seconds"),
-                    increase: gt("Increase idle host power interval"),
+                    decrease: gt("decrease idle host power interval"),
+                    input: gt("idle host power interval in seconds"),
+                    increase: gt("increase idle host power interval"),
                   }}
                   value={hostPowerMonitorIdleIntervalSeconds}
                   min={5}
@@ -411,7 +411,7 @@ export function BackgroundActivitySettingsRow() {
       resetAction={
         canResetBackgroundActivity ? (
           <SettingResetButton
-            ariaLabel={gt("Reset background activity to default")}
+            ariaLabel={gt("reset background activity to default")}
             onClick={() => updateSettings(resetBackgroundActivitySettings())}
           />
         ) : null
@@ -456,7 +456,7 @@ export function BackgroundActivitySettingsRow() {
               <SelectItem hideIndicator value="advanced" disabled={!isEnvironmentScope}>
                 {isEnvironmentScope
                   ? m(BACKGROUND_ACTIVITY_PROFILE_OPTION_LABELS.advanced)
-                  : gt("Advanced (one environment)")}
+                  : gt("advanced (one environment)")}
               </SelectItem>
             </SelectPopup>
           </Select>

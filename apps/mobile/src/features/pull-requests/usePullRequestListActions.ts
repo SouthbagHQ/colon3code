@@ -128,7 +128,7 @@ export function usePullRequestListActions(
       const cause = squashAtomCommandFailure(result);
       Dialog.alert(
         gt(
-          "Couldn't update this {term, select, mr {merge request} cr {change request} other {pull request}}",
+          "couldn't update this {term, select, mr {merge request} cr {change request} other {pull request}}",
           { term: changeRequestTermKind(terminology) },
         ),
         cause instanceof Error
@@ -182,7 +182,7 @@ export function usePullRequestListActions(
       {
         id: "open",
         title: gt(
-          "Open {term, select, mr {merge request} cr {change request} other {pull request}}",
+          "open {term, select, mr {merge request} cr {change request} other {pull request}}",
           { term: changeRequestTermKind(terminology) },
         ),
         image: "arrow.up.right",

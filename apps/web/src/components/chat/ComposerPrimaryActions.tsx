@@ -445,7 +445,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
   const submitStatus = isEnvironmentUnavailable
     ? gt("environment disconnected")
     : isSendHeld
-      ? gt("Sending when ready")
+      ? gt("sending when ready")
       : (sendDisabledReason ??
         (isPreparingWorktree
           ? gt("preparing worktree")
@@ -578,7 +578,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
               : gt("Next send compacts {tokens} tokens first.", { tokens: compactTokens })}
           </div>
           <div>
-            {keepFullHistory ? gt("Click to compact first") : gt("Click to keep full history")}
+            {keepFullHistory ? gt("click to compact first") : gt("click to keep full history")}
           </div>
         </TooltipPopup>
       </Tooltip>

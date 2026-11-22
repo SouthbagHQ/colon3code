@@ -220,11 +220,11 @@ export function PullRequestActionsMenu({
                   aria-label={
                     refreshing
                       ? gt(
-                          "Refreshing {term, select, mr {merge request} cr {change request} other {pull request}}",
+                          "refreshing {term, select, mr {merge request} cr {change request} other {pull request}}",
                           { term: changeRequestTermKind(terminology) },
                         )
                       : gt(
-                          "More {term, select, mr {merge request} cr {change request} other {pull request}} actions",
+                          "more {term, select, mr {merge request} cr {change request} other {pull request}} actions",
                           { term: changeRequestTermKind(terminology) },
                         )
                   }
@@ -244,11 +244,11 @@ export function PullRequestActionsMenu({
         <TooltipPopup>
           {refreshing
             ? gt(
-                "Refreshing {term, select, mr {merge request} cr {change request} other {pull request}}",
+                "refreshing {term, select, mr {merge request} cr {change request} other {pull request}}",
                 { term: changeRequestTermKind(terminology) },
               )
             : gt(
-                "More {term, select, mr {merge request} cr {change request} other {pull request}} actions",
+                "more {term, select, mr {merge request} cr {change request} other {pull request}} actions",
                 { term: changeRequestTermKind(terminology) },
               )}
         </TooltipPopup>
@@ -291,7 +291,7 @@ export function PullRequestActionsMenu({
             <span>
               {handoff === "explain"
                 ? gt("opening…")
-                : gt("Explain this {term, select, mr {MR} cr {change request} other {PR}}", {
+                : gt("explain this {term, select, mr {MR} cr {change request} other {PR}}", {
                     term: changeRequestTermKind(terminology),
                   })}
             </span>
@@ -446,7 +446,7 @@ export function PullRequestActionsMenu({
             copyReference(
               detail.url,
               resolve(
-                msg("Failed to copy {term, select, mr {MR} cr {change request} other {PR}} link", {
+                msg("failed to copy {term, select, mr {MR} cr {change request} other {PR}} link", {
                   term: changeRequestTermKind(terminology),
                 }),
               ),
@@ -465,7 +465,7 @@ export function PullRequestActionsMenu({
               `#${reference.number}`,
               resolve(
                 msg(
-                  "Failed to copy {term, select, mr {MR} cr {change request} other {PR}} number",
+                  "failed to copy {term, select, mr {MR} cr {change request} other {PR}} number",
                   { term: changeRequestTermKind(terminology) },
                 ),
               ),
@@ -493,7 +493,7 @@ export function PullRequestActionsMenu({
                 inlineConfirm.isArmed("close")
                   ? gt("confirm close?")
                   : gt(
-                      "Close {term, select, mr {merge request} cr {change request} other {pull request}}",
+                      "close {term, select, mr {merge request} cr {change request} other {pull request}}",
                       { term: changeRequestTermKind(terminology) },
                     )
               }
@@ -505,7 +505,7 @@ export function PullRequestActionsMenu({
               {inlineConfirm.isArmed("close")
                 ? gt("confirm close?")
                 : gt(
-                    "Close {term, select, mr {merge request} cr {change request} other {pull request}}",
+                    "close {term, select, mr {merge request} cr {change request} other {pull request}}",
                     { term: changeRequestTermKind(terminology) },
                   )}
             </MenuItem>

@@ -224,7 +224,7 @@ function PdfPage(props: {
               <a
                 key={key}
                 href={`#page=${link.page + 1}`}
-                aria-label={gt("Page {number}", { number: String(link.page + 1) })}
+                aria-label={gt("page {number}", { number: String(link.page + 1) })}
                 className="pointer-events-auto absolute"
                 style={style}
                 onClick={(event) => {

@@ -441,7 +441,7 @@ describe("worktree repository selection", () => {
   it("takes every repository by default and sends nothing until the user chooses", () => {
     expect(resolveWorktreeRepositorySelection({ choices, chosen: undefined })).toEqual({
       selected: ["/work/wrapper/web", "/work/wrapper/services/api", "/work/shared"],
-      label: "All repositories",
+      label: "all repositories",
       needsChoice: false,
       strategyRepositories: undefined,
     });
@@ -458,7 +458,7 @@ describe("worktree repository selection", () => {
       strategyRepositories: [{ path: "/work/wrapper/web" }, { path: "/work/shared" }],
     });
     expect(resolveWorktreeRepositorySelection({ choices, chosen: [] })).toMatchObject({
-      label: "No repositories",
+      label: "no repositories",
       needsChoice: false,
       strategyRepositories: [],
     });
@@ -471,7 +471,7 @@ describe("worktree repository selection", () => {
     }));
     expect(resolveWorktreeRepositorySelection({ choices: many, chosen: undefined })).toEqual({
       selected: [],
-      label: "Choose repositories",
+      label: "choose repositories",
       needsChoice: true,
       strategyRepositories: undefined,
     });

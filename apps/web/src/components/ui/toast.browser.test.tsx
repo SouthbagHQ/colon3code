@@ -20,7 +20,7 @@ describe("toastManager", () => {
       </ToastProvider>,
     );
 
-    const notifications = page.getByRole("region", { name: "Notifications" });
+    const notifications = page.getByRole("region", { name: "notifications" });
     await expect.element(notifications.first()).toBeInTheDocument();
     expect(
       notifications.elements(),

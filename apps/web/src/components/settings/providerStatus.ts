@@ -32,7 +32,7 @@ export function providerAuthLabel(
   auth: Pick<ServerProvider["auth"], "label" | "type">,
   resolve: MessageResolver = m,
 ): string | undefined {
-  if (auth.type === "customEndpoint") return resolve(msg("Custom API endpoint"));
+  if (auth.type === "customEndpoint") return resolve(msg("custom API endpoint"));
   return auth.label ?? auth.type;
 }
 
@@ -141,7 +141,7 @@ export function getProviderVersionLabel(version: string | null | undefined) {
 
 const COMPATIBILITY_TITLES = {
   graceful: msg("Limited support"),
-  unsupported: msg("Unsupported version"),
+  unsupported: msg("unsupported version"),
   broken: msg("Known broken version"),
 } as const;
 

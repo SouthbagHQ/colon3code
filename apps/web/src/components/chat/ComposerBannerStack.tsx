@@ -189,7 +189,7 @@ function NoticeCard({
           <NoticeText
             detailsLabel={
               typeof item.title === "string"
-                ? gt("Show full title: {title}", { title: item.title })
+                ? gt("show full title: {title}", { title: item.title })
                 : gt("Show title details")
             }
             className="min-w-0 truncate font-medium leading-7 sm:leading-6"
@@ -200,7 +200,7 @@ function NoticeCard({
             <NoticeText
               detailsLabel={
                 typeof item.title === "string"
-                  ? gt("Show details: {title}", { title: item.title })
+                  ? gt("show details: {title}", { title: item.title })
                   : gt("show notice details")
               }
               className="w-0 min-w-0 grow truncate text-muted-foreground @max-[400px]:sr-only"

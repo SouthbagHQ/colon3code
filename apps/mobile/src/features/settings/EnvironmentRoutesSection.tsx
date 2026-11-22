@@ -303,7 +303,7 @@ function RouteRow(props: {
           address,
           isLearned(route) ? gt("found automatically") : null,
           props.inUse ? gt("in use") : null,
-          props.refused ? gt("Sign-in refused") : null,
+          props.refused ? gt("sign-in refused") : null,
           gt("route {position} of {count}", { position: props.position, count: props.count }),
           refusedHint,
         ]
@@ -333,7 +333,7 @@ function RouteRow(props: {
             {props.refused ? (
               <StatusPill
                 {...connectionTone("error")}
-                label={gt("Sign-in refused")}
+                label={gt("sign-in refused")}
                 size="compact"
               />
             ) : null}

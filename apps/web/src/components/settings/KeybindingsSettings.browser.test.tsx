@@ -121,7 +121,7 @@ it("unassigns a default shortcut and restores its condition when one is assigned
       await using screen = await render(<KeybindingsSettingsPanel />);
 
       await screen.getByRole("button", { name: "Actions for Sidebar: Toggle" }).click();
-      await screen.getByRole("menuitem", { name: "Unassign" }).click();
+      await screen.getByRole("menuitem", { name: "unassign" }).click();
       expect(mutate).toHaveBeenLastCalledWith({
         environmentId: "env",
         input: {
@@ -210,7 +210,7 @@ it("filters actions and allows additional shortcuts for assigned commands", asyn
   await vi.waitFor(() => expect(page.getByRole("option").elements()).toHaveLength(1));
   await assigned.click();
   const command = screen.getByRole("combobox", { name: "Command", exact: true });
-  await expect.element(command).toHaveTextContent("Sidebar: Toggle");
+  await expect.element(command).toHaveTextContent("sidebar: toggle");
   await command.click();
   await search.fill("Opposite Queue");
   await expect
@@ -220,10 +220,10 @@ it("filters actions and allows additional shortcuts for assigned commands", asyn
   await search.fill("no-such-action");
   await expect.element(page.getByText("No results found.")).toBeVisible();
   await search.fill("composer.cycleHost");
-  const available = page.getByRole("option", { name: "Composer: Cycle Host" });
+  const available = page.getByRole("option", { name: "composer: cycle Host" });
   await expect.element(available).not.toHaveAttribute("aria-disabled", "true");
   await available.click();
   await expect
     .element(screen.getByRole("combobox", { name: "Command", exact: true }))
-    .toHaveTextContent("Composer: Cycle Host");
+    .toHaveTextContent("composer: cycle Host");
 });

@@ -123,7 +123,7 @@ export default function SideThreadPane(props: {
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: gt("Could not delete the side chat"),
+        title: gt("could not delete the side chat"),
         ...(error instanceof Error ? { description: error.message } : {}),
       });
     }
@@ -156,7 +156,7 @@ export default function SideThreadPane(props: {
                   aria-disabled={!canAddToChat || undefined}
                   onClick={addToChat}
                 >
-                  <T>Add to chat</T>
+                  <T>add to chat</T>
                 </Button>
               }
             />
@@ -169,7 +169,7 @@ export default function SideThreadPane(props: {
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label={gt("Delete side chat")}
+            aria-label={gt("delete side chat")}
             disabled={!canOperate || shell === null || deleting}
             onClick={() => void deleteSideChat()}
           >
@@ -178,7 +178,7 @@ export default function SideThreadPane(props: {
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label={gt("Close side chat")}
+            aria-label={gt("close side chat")}
             onClick={props.onClose}
           >
             <XIcon />

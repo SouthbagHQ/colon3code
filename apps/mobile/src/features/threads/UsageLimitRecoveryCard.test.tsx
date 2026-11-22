@@ -163,7 +163,7 @@ describe("UsageLimitRecoveryCard", () => {
     expect(snooze()?.disabled).toBe(true);
     expect(container.textContent).toContain("Usage limit reached. Reset ");
     expect([...container.querySelectorAll("button")].map((button) => button.textContent)).toEqual([
-      "Resume now",
+      "resume now",
       "Snooze until reset",
     ]);
   });

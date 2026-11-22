@@ -59,7 +59,7 @@ export function WorkspaceEmptyDetail(props: {
                 : pullRequests
                   ? gt("pick a pull request")
                   : issues
-                    ? gt("Select an issue")
+                    ? gt("select an issue")
                     : gt("pick a thread and let's keep going :3")}
             </Text>
             <Text className="text-center text-base text-foreground-muted">

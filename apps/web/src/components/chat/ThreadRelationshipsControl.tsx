@@ -230,16 +230,16 @@ function relationshipHint(
   sideChat: boolean,
   resolve: MessageResolver,
 ) {
-  if (sideChat) return resolve(msg("Open side chat"));
-  if (edge.kind === "transfer") return resolve(msg("Open context transfer in this chat"));
+  if (sideChat) return resolve(msg("open side chat"));
+  if (edge.kind === "transfer") return resolve(msg("open context transfer in this chat"));
   if (edge.kind === "subagent") {
     return edge.sourceThreadId === currentThreadId
-      ? resolve(msg("Open subagent"))
-      : resolve(msg("Open parent agent in this chat"));
+      ? resolve(msg("open subagent"))
+      : resolve(msg("open parent agent in this chat"));
   }
   return edge.sourceThreadId === currentThreadId
-    ? resolve(msg("Open fork in this chat"))
-    : resolve(msg("Open parent thread in this chat"));
+    ? resolve(msg("open fork in this chat"))
+    : resolve(msg("open parent thread in this chat"));
 }
 
 function relationshipThreadTitle(input: {
@@ -356,7 +356,7 @@ function RemoteSubagentRow(props: {
             title={title}
             hint={
               opener?.mode === "linked"
-                ? gt("Read the thread on {label}", { label: remoteChild.label })
+                ? gt("read the thread on {label}", { label: remoteChild.label })
                 : gt("open on {label}", { label: remoteChild.label })
             }
           />

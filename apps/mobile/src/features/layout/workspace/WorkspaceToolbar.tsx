@@ -26,7 +26,7 @@ import { useWorkspaceCompose } from "./useWorkspaceCompose";
 const SEARCH_LABELS = {
   threads: msg("search threads"),
   pullRequests: msg("search pull requests"),
-  issues: msg("Search issues"),
+  issues: msg("search issues"),
   settings: msg("search settings"),
 } as const;
 

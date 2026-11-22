@@ -75,8 +75,8 @@ export function AssistantCitationSheet(props: {
         {props.onCommentChange ? (
           <ListSection title={gt("Comment", { $context: "noun" })}>
             <TextInput
-              accessibilityLabel={gt("Comment on quote")}
-              placeholder={gt("Add an optional comment…")}
+              accessibilityLabel={gt("comment on quote")}
+              placeholder={gt("add an optional comment…")}
               placeholderTextColorClassName="accent-foreground-muted"
               multiline
               maxLength={ASSISTANT_CITATION_MAX_COMMENT_LENGTH}
@@ -103,7 +103,7 @@ export function AssistantCitationSheet(props: {
         <ListSection>
           <ListActionRow
             icon="arrow.up.right"
-            label={gt("Go to message")}
+            label={gt("go to message")}
             onPress={() => {
               if (commentTooLong) return;
               close();
@@ -113,13 +113,13 @@ export function AssistantCitationSheet(props: {
           />
           <ListActionRow
             icon="doc.on.doc"
-            label={gt("Copy quote")}
+            label={gt("copy quote")}
             onPress={() => copyTextWithHaptic(citation.text)}
           />
           {props.onRemove ? (
             <ListActionRow
               icon="trash"
-              label={gt("Remove from draft")}
+              label={gt("remove from draft")}
               tone="danger"
               onPress={props.onRemove}
             />

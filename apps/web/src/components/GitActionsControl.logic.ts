@@ -183,7 +183,7 @@ export function buildMenuItems(
     {
       id: "pr",
       label: resolve(
-        msg("Create {term, select, mr {MR} cr {change request} other {PR}}", {
+        msg("create {term, select, mr {MR} cr {change request} other {PR}}", {
           term: changeRequestTermKind(terminology),
         }),
       ),
@@ -362,7 +362,7 @@ export function resolveQuickAction(
     }
     return {
       label: resolve(
-        msg("Commit, push & {term, select, mr {MR} cr {change request} other {PR}}", {
+        msg("commit, push & {term, select, mr {MR} cr {change request} other {PR}}", {
           term: changeRequestTermKind(terminology),
         }),
       ),
@@ -406,7 +406,7 @@ export function resolveQuickAction(
     }
     return {
       label: resolve(
-        msg("Push & create {term, select, mr {MR} cr {change request} other {PR}}", {
+        msg("push & create {term, select, mr {MR} cr {change request} other {PR}}", {
           term: changeRequestTermKind(terminology),
         }),
       ),
@@ -444,7 +444,7 @@ export function resolveQuickAction(
     }
     return {
       label: resolve(
-        msg("Push & create {term, select, mr {MR} cr {change request} other {PR}}", {
+        msg("push & create {term, select, mr {MR} cr {change request} other {PR}}", {
           term: changeRequestTermKind(terminology),
         }),
       ),
@@ -466,7 +466,7 @@ export function resolveQuickAction(
   if (hasDefaultBranchDelta && !isDefaultRef) {
     return {
       label: resolve(
-        msg("Create {term, select, mr {MR} cr {change request} other {PR}}", {
+        msg("create {term, select, mr {MR} cr {change request} other {PR}}", {
           term: changeRequestTermKind(terminology),
         }),
       ),
@@ -536,7 +536,7 @@ export function resolveDefaultBranchActionDialogCopy(
         ),
       ),
       continueLabel: resolve(
-        msg("Commit, push & create {term, select, mr {MR} cr {change request} other {PR}}", {
+        msg("commit, push & create {term, select, mr {MR} cr {change request} other {PR}}", {
           term,
         }),
       ),
@@ -556,7 +556,7 @@ export function resolveDefaultBranchActionDialogCopy(
       ),
     ),
     continueLabel: resolve(
-      msg("Push & create {term, select, mr {MR} cr {change request} other {PR}}", { term }),
+      msg("push & create {term, select, mr {MR} cr {change request} other {PR}}", { term }),
     ),
   };
 }

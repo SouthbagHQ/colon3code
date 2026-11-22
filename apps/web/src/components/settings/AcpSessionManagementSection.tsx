@@ -708,7 +708,7 @@ function InstanceSessionManagement(
                       aria-label={gt("{provider} write-only headers JSON", {
                         provider: provider.providerId,
                       })}
-                      placeholder={gt("Write-only headers JSON, e.g. {example}", {
+                      placeholder={gt("write-only headers JSON, e.g. {example}", {
                         example: '{"Authorization":"Bearer …"}',
                       })}
                       value={draft.headers}

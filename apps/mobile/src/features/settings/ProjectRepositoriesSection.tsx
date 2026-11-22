@@ -31,8 +31,8 @@ import { SettingsSection } from "./components/SettingsSection";
 
 const FOLDER_STATE_LABELS: Record<WorkspaceFolderState, string> = {
   git: msg("Git repository"),
-  plain: msg("Folder", { $context: "a plain folder that is not a Git repository" }),
-  missing: msg("Missing", { $context: "folder state: not found on disk" }),
+  plain: msg("folder", { $context: "a plain folder that is not a Git repository" }),
+  missing: msg("missing", { $context: "folder state: not found on disk" }),
 };
 
 /** Tracked folders are paths on one environment, so each checkout gets its own section. */
@@ -93,7 +93,7 @@ export function ProjectRepositoriesSection(props: {
       if (!isAtomCommandInterrupted(result)) {
         const error = squashAtomCommandFailure(result);
         Dialog.alert(
-          gt("Failed to update repositories"),
+          gt("failed to update repositories"),
           error instanceof Error ? error.message : gt("An error occurred."),
         );
       }
@@ -104,7 +104,7 @@ export function ProjectRepositoriesSection(props: {
 
   const remove = (folder: ProjectTrackedFolder) =>
     Dialog.confirm({
-      title: gt("Remove folder"),
+      title: gt("remove folder"),
       message: gt("Agents in this project stop working in {name}. Files on disk are not touched.", {
         name: folder.name,
       }),
@@ -117,7 +117,7 @@ export function ProjectRepositoriesSection(props: {
     const next = appendTrackedFolders(added, [folder]);
     if (next === null) {
       Dialog.alert(
-        gt("Too many folders"),
+        gt("too many folders"),
         gt("A project can cover up to {max} folders.", { max: PROJECT_TRACKED_FOLDERS_MAX }),
       );
       return;
@@ -163,7 +163,7 @@ export function ProjectRepositoriesSection(props: {
             folder.discovered === true ? undefined : (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Remove {name} from the project", { name: folder.name })}
+                accessibilityLabel={gt("remove {name} from the project", { name: folder.name })}
                 disabled={!canEdit || isBusy}
                 onPress={() => remove(folder)}
                 className="rounded-full border border-border bg-card px-3 py-1.5 disabled:opacity-40"
@@ -180,8 +180,8 @@ export function ProjectRepositoriesSection(props: {
         <ListActionRow
           key={folder.path}
           icon="plus"
-          label={gt("Add {name}", { name: folder.name })}
-          description={gt("Listed in the workspace file · {path}", { path: folder.path })}
+          label={gt("add {name}", { name: folder.name })}
+          description={gt("listed in the workspace file · {path}", { path: folder.path })}
           disabled={!canEdit || isBusy}
           onPress={() => add(folder)}
         />

@@ -49,7 +49,7 @@ const TRACKER_ICONS: Partial<Record<string, TrackerIcon>> = {
 export function IssueTrackerSettings({ environmentId }: { readonly environmentId: EnvironmentId }) {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
-  const title = gt("Issue trackers");
+  const title = gt("issue trackers");
   const query = useEnvironmentQuery(
     issueTrackerEnvironment.connections({ environmentId, input: {} }),
   );
@@ -68,7 +68,7 @@ export function IssueTrackerSettings({ environmentId }: { readonly environmentId
     return (
       <SettingsSection id={searchableSetting("issue-trackers").id} title={title}>
         <SettingsRow
-          title={gt("Could not load issue trackers")}
+          title={gt("could not load issue trackers")}
           description={query.error}
           control={
             <Button size="xs" variant="outline" onClick={query.refresh}>
@@ -158,7 +158,7 @@ function TrackerRow({
             </span>
             {tracker.connected && tracker.account === null ? (
               <Badge variant="destructive" size="sm">
-                <T>Credential rejected</T>
+                <T>credential rejected</T>
               </Badge>
             ) : null}
           </div>
@@ -169,7 +169,7 @@ function TrackerRow({
           variant="ghost-muted"
           onClick={() => setIsExpanded((open) => !open)}
           aria-expanded={isExpanded}
-          aria-label={gt("Toggle {tracker} details", { tracker: tracker.displayName })}
+          aria-label={gt("toggle {tracker} details", { tracker: tracker.displayName })}
         >
           <ChevronDownIcon
             className={cn("size-3.5 transition-transform", isExpanded && "rotate-180")}
@@ -199,7 +199,7 @@ function TrackerRow({
                             />
                           }
                         >
-                          <T>Create one</T>
+                          <T>create one</T>
                           <ExternalLinkIcon aria-hidden className="size-3" />
                         </InlineButton>
                       </>
@@ -225,7 +225,7 @@ function TrackerRow({
                         size="icon-sm"
                         variant="ghost-destructive"
                         onClick={() => void submit(null)}
-                        aria-label={gt("Disconnect {tracker}", { tracker: tracker.displayName })}
+                        aria-label={gt("disconnect {tracker}", { tracker: tracker.displayName })}
                       >
                         <XIcon className="size-3.5" />
                       </Button>
@@ -327,7 +327,7 @@ function ProjectBindings({
                 >
                   <SelectValue>
                     {value.length === 0
-                      ? gt("Not bound")
+                      ? gt("not bound")
                       : value
                           .map(
                             (key) => tracker.scopes.find((scope) => scope.key === key)?.name ?? key,

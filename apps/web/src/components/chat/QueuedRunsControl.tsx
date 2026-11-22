@@ -198,7 +198,7 @@ export function QueuedRunsControl({
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: m(msg("Could not send queued message")),
+        title: m(msg("could not send queued message")),
         description:
           error instanceof Error
             ? (thrownErrorMessage(error, m) ?? error.message)
@@ -324,18 +324,18 @@ export function QueuedRunsControl({
                       <TooltipPopup>
                         {item.serverIndex === 0 && props.steerShortcutLabel
                           ? workflow?.canSendNow
-                            ? gt("Start a turn with this message ({shortcut})", {
+                            ? gt("start a turn with this message ({shortcut})", {
                                 shortcut: props.steerShortcutLabel,
                               })
                             : workflow?.promoteSkipsCompaction
-                              ? gt("Skip compaction and send this message ({shortcut})", {
+                              ? gt("skip compaction and send this message ({shortcut})", {
                                   shortcut: props.steerShortcutLabel,
                                 })
                               : movesCommandFirst
-                                ? gt("Move this command to the front of the queue ({shortcut})", {
+                                ? gt("move this command to the front of the queue ({shortcut})", {
                                     shortcut: props.steerShortcutLabel,
                                   })
-                                : gt("Send into the current turn ({shortcut})", {
+                                : gt("send into the current turn ({shortcut})", {
                                     shortcut: props.steerShortcutLabel,
                                   })
                           : workflow?.canSendNow
@@ -343,7 +343,7 @@ export function QueuedRunsControl({
                             : workflow?.promoteSkipsCompaction
                               ? gt("skip compaction and send this message")
                               : movesCommandFirst
-                                ? gt("Move this command to the front of the queue")
+                                ? gt("move this command to the front of the queue")
                                 : gt("send into the current turn")}
                       </TooltipPopup>
                     </Tooltip>
@@ -352,7 +352,7 @@ export function QueuedRunsControl({
                 {item.pending ? (
                   <span className="flex items-center gap-1 px-1">
                     <Clock3Icon aria-hidden className="size-3" />
-                    <T>Saving</T>
+                    <T>saving</T>
                   </span>
                 ) : null}
                 {isEditing ? (

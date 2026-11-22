@@ -60,7 +60,7 @@ export function threadSyncStatusLabel(
 ): string | null {
   if (status !== "empty" && status !== "cached" && status !== "synchronizing") return null;
   if (presentation === "ready") {
-    return hasError ? resolve(msg("Could not sync messages")) : resolve(msg("syncing messages…"));
+    return hasError ? resolve(msg("could not sync messages")) : resolve(msg("syncing messages…"));
   }
   return presentation === "loading" ? resolve(msg("loading messages…")) : null;
 }

@@ -32,8 +32,8 @@ export function reviewPositionLabel(
     position.kind === "deleted" || (position.kind === "context" && position.side === "left");
   const line = reviewLine(position);
   return oldSide
-    ? resolve(msg("Old line {line}", { line }))
-    : resolve(msg("Line {line}", { line }));
+    ? resolve(msg("old line {line}", { line }))
+    : resolve(msg("line {line}", { line }));
 }
 function reviewLine(position: PullRequestReviewPosition) {
   if (position.kind === "deleted" || (position.kind === "context" && position.side === "left"))
@@ -92,7 +92,7 @@ export function annotatePullRequestDiff(
     attach(
       anchor,
       `discussion:${thread.id}`,
-      `${first?.author?.login ?? resolve(msg("Discussion"))}${
+      `${first?.author?.login ?? resolve(msg("discussion"))}${
         thread.isResolved
           ? ` · ${resolve(msg("Resolved", { $context: "review thread state" }))}`
           : ""
@@ -117,7 +117,7 @@ export function annotatePullRequestDiff(
     attach(
       lines.get(JSON.stringify([draft.path, side, line])),
       `draft:${draft.id}`,
-      `${resolve(msg("Pending review · Tap to edit"))}\n${draft.body}`,
+      `${resolve(msg("pending review · tap to edit"))}\n${draft.body}`,
       String(line),
     );
   }

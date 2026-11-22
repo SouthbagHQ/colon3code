@@ -99,10 +99,10 @@ function AudioChip(props: AudioPreviewProps) {
       ? gt("Audio unavailable. Open {name}", { name: props.name })
       : gt("Audio unavailable. Retry {name}", { name: props.name })
     : loading
-      ? gt("Loading {name}", { name: props.name })
+      ? gt("loading {name}", { name: props.name })
       : playing
-        ? gt("Pause {name}", { name: props.name })
-        : gt("Play {name}", { name: props.name });
+        ? gt("pause {name}", { name: props.name })
+        : gt("play {name}", { name: props.name });
   const Icon = props.failed
     ? TriangleAlertIcon
     : loading
@@ -153,8 +153,8 @@ function AudioChip(props: AudioPreviewProps) {
             onClick={open}
             aria-label={
               props.failed && !props.onOpen
-                ? gt("Retry {name}", { name: props.name })
-                : gt("Preview {name}", { name: props.name })
+                ? gt("retry {name}", { name: props.name })
+                : gt("preview {name}", { name: props.name })
             }
           >
             {middleTruncateAttachmentName(props.name)}

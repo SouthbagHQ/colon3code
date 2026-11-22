@@ -92,7 +92,7 @@ const RepositorySection = memo(function RepositorySection(props: {
   return (
     <div
       role="group"
-      aria-label={gt("Repository {name}", { name: props.name })}
+      aria-label={gt("repository {name}", { name: props.name })}
       className="flex flex-col"
     >
       <ThreadDetailsControl
@@ -110,8 +110,8 @@ const RepositorySection = memo(function RepositorySection(props: {
             {summary === null
               ? (status.error ?? "")
               : !summary.isRepository
-                ? gt("Not a Git repository")
-                : (summary.branch ?? gt("Detached HEAD"))}
+                ? gt("not a Git repository")
+                : (summary.branch ?? gt("detached HEAD"))}
           </span>
           {summary?.isRepository ? (
             <span className="ml-auto flex shrink-0 items-baseline gap-2 ps-2 font-mono tabular-nums">
@@ -153,7 +153,7 @@ const RepositorySection = memo(function RepositorySection(props: {
             >
               <PinOffIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} aria-hidden />
               <span className={THREAD_DETAILS_PANEL_LABEL_CLASS}>
-                <T>Remove from this thread</T>
+                <T>remove from this thread</T>
               </span>
             </ThreadDetailsControl>
           ) : null}
@@ -201,7 +201,7 @@ function OtherRepositoryItems(props: {
     return (
       <MenuItem disabled>
         <MenuItemLabel>
-          <T>No other repositories</T>
+          <T>no other repositories</T>
         </MenuItemLabel>
       </MenuItem>
     );
@@ -264,7 +264,7 @@ export function ThreadRepositorySections(props: ThreadRepositorySectionsProps) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("Could not add {name}", { name: repository.name })),
+          title: m(msg("could not add {name}", { name: repository.name })),
           description: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -317,8 +317,8 @@ export function ThreadRepositorySections(props: ThreadRepositorySectionsProps) {
         >
           <span className={cn("ms-6.5", THREAD_DETAILS_PANEL_LABEL_CLASS)}>
             {showAll
-              ? gt("Show fewer")
-              : gt("Show {count} more", { count: sections.hidden.length })}
+              ? gt("show fewer")
+              : gt("show {count} more", { count: sections.hidden.length })}
           </span>
         </ThreadDetailsControl>
       ) : null}

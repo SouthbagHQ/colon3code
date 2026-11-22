@@ -112,11 +112,11 @@ export function ModelRowContent(
         <Pressable
           accessibilityLabel={
             props.option.isHidden
-              ? gt("Show model: {provider}, {model}", {
+              ? gt("show model: {provider}, {model}", {
                   provider: props.option.providerLabel,
                   model: props.option.label,
                 })
-              : gt("Hide model: {provider}, {model}", {
+              : gt("hide model: {provider}, {model}", {
                   provider: props.option.providerLabel,
                   model: props.option.label,
                 })
@@ -138,11 +138,11 @@ export function ModelRowContent(
       <Pressable
         accessibilityLabel={
           props.isFavorite
-            ? gt("Remove from favorites: {provider}, {model}", {
+            ? gt("remove from favorites: {provider}, {model}", {
                 provider: props.option.providerLabel,
                 model: props.option.label,
               })
-            : gt("Add to favorites: {provider}, {model}", {
+            : gt("add to favorites: {provider}, {model}", {
                 provider: props.option.providerLabel,
                 model: props.option.label,
               })

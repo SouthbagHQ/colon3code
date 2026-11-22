@@ -78,7 +78,7 @@ export function MarkdownTable({ children, ...props }: ComponentProps<"table">) {
               <T>copy as CSV</T>
             </MenuItem>
             <MenuItem onClick={() => handleCopy("html")}>
-              <T>Copy as HTML</T>
+              <T>copy as HTML</T>
             </MenuItem>
           </MenuPopup>
         </Menu>

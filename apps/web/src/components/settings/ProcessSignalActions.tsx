@@ -21,7 +21,7 @@ export function ProcessSignalActions({
           render={
             <InlineButton
               disabled={disabled}
-              aria-label={gt("Send {signal}", { signal: "SIGINT" })}
+              aria-label={gt("send {signal}", { signal: "SIGINT" })}
               tone="muted"
               onClick={() => onSignal("SIGINT")}
             >
@@ -40,7 +40,7 @@ export function ProcessSignalActions({
           render={
             <InlineButton
               disabled={disabled}
-              aria-label={gt("Send {signal}", { signal: "SIGKILL" })}
+              aria-label={gt("send {signal}", { signal: "SIGKILL" })}
               tone="destructive"
               onClick={() => onSignal("SIGKILL")}
             >

@@ -187,7 +187,7 @@ export function AddClaudeAccount({ environment }: { readonly environment: Settin
       ) : (
         <ListActionRow
           icon="plus"
-          label={gt("Add {provider} account", { provider: "Claude" })}
+          label={gt("add {provider} account", { provider: "Claude" })}
           description={gt(
             "Use a {provider} config folder that is already signed in on this server.",
             { provider: "Claude" },
@@ -260,7 +260,7 @@ function ClaudeAccountForm({
       {field(
         "configDir",
         gt("{provider} config folder", { provider: "Claude" }),
-        gt("Config folder, e.g. {path}", { path: "~/.claude-work" }),
+        gt("config folder, e.g. {path}", { path: "~/.claude-work" }),
       )}
       {error ? (
         <Text accessibilityRole="alert" className="text-danger-foreground">

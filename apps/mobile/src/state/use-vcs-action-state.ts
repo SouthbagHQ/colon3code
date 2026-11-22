@@ -107,7 +107,7 @@ function formatElapsedSeconds(
   if (ms === null) return null;
   const elapsed = Math.max(0, Math.floor((nowMs - ms) / 1000));
   if (elapsed < 2) return null;
-  return resolve(msg("Running for {elapsed}s", { elapsed: String(elapsed) }));
+  return resolve(msg("running for {elapsed}s", { elapsed: String(elapsed) }));
 }
 
 /** Progress in the thread's own folder, or in the repository the thread last acted on. */

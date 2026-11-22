@@ -96,16 +96,16 @@ const decodeStoredVcsRefs = Schema.decodeUnknownEffect(StoredVcsRefsJson);
 const encodeStoredVcsRefs = Schema.encodeEffect(StoredVcsRefsJson);
 
 const CATALOG_FAILURE = {
-  open: msg("Could not open the local connection catalog: {cause}"),
-  read: msg("Could not read the local connection catalog: {cause}"),
-  write: msg("Could not write the local connection catalog: {cause}"),
-  remove: msg("Could not remove the local connection catalog: {cause}"),
-  decode: msg("Could not decode the local connection catalog: {cause}"),
-  encode: msg("Could not encode the local connection catalog: {cause}"),
-  load: msg("Could not load the local connection catalog: {cause}"),
-  save: msg("Could not save the local connection catalog: {cause}"),
+  open: msg("could not open the local connection catalog: {cause}"),
+  read: msg("could not read the local connection catalog: {cause}"),
+  write: msg("could not write the local connection catalog: {cause}"),
+  remove: msg("could not remove the local connection catalog: {cause}"),
+  decode: msg("could not decode the local connection catalog: {cause}"),
+  encode: msg("could not encode the local connection catalog: {cause}"),
+  load: msg("could not load the local connection catalog: {cause}"),
+  save: msg("could not save the local connection catalog: {cause}"),
   "save pull request routing permissions in": msg(
-    "Could not save pull request routing permissions in the local connection catalog: {cause}",
+    "could not save pull request routing permissions in the local connection catalog: {cause}",
   ),
 };
 
@@ -117,24 +117,24 @@ function catalogError(operation: keyof typeof CATALOG_FAILURE, cause: unknown) {
 }
 
 const PERSISTENCE_FAILURE = {
-  "list-targets": msg("Could not list targets: {cause}"),
-  "list-disabled-targets": msg("Could not list disabled targets: {cause}"),
-  "register-connection": msg("Could not register connection: {cause}"),
-  "set-connection-routes": msg("Could not set connection routes: {cause}"),
-  "remove-connection": msg("Could not remove connection: {cause}"),
-  "set-connection-enabled": msg("Could not set connection enabled: {cause}"),
-  "load-shell": msg("Could not load shell: {cause}"),
-  "save-shell": msg("Could not save shell: {cause}"),
-  "load-thread": msg("Could not load thread: {cause}"),
-  "save-thread": msg("Could not save thread: {cause}"),
-  "remove-thread": msg("Could not remove thread: {cause}"),
-  "load-server-config": msg("Could not load server config: {cause}"),
-  "save-server-config": msg("Could not save server config: {cause}"),
-  "load-vcs-refs": msg("Could not load vcs refs: {cause}"),
-  "save-vcs-refs": msg("Could not save vcs refs: {cause}"),
-  "remove-vcs-refs": msg("Could not remove vcs refs: {cause}"),
-  "clear-vcs-refs": msg("Could not clear vcs refs: {cause}"),
-  "clear-environment": msg("Could not clear environment: {cause}"),
+  "list-targets": msg("could not list targets: {cause}"),
+  "list-disabled-targets": msg("could not list disabled targets: {cause}"),
+  "register-connection": msg("could not register connection: {cause}"),
+  "set-connection-routes": msg("could not set connection routes: {cause}"),
+  "remove-connection": msg("could not remove connection: {cause}"),
+  "set-connection-enabled": msg("could not set connection enabled: {cause}"),
+  "load-shell": msg("could not load shell: {cause}"),
+  "save-shell": msg("could not save shell: {cause}"),
+  "load-thread": msg("could not load thread: {cause}"),
+  "save-thread": msg("could not save thread: {cause}"),
+  "remove-thread": msg("could not remove thread: {cause}"),
+  "load-server-config": msg("could not load server config: {cause}"),
+  "save-server-config": msg("could not save server config: {cause}"),
+  "load-vcs-refs": msg("could not load vcs refs: {cause}"),
+  "save-vcs-refs": msg("could not save vcs refs: {cause}"),
+  "remove-vcs-refs": msg("could not remove vcs refs: {cause}"),
+  "clear-vcs-refs": msg("could not clear vcs refs: {cause}"),
+  "clear-environment": msg("could not clear environment: {cause}"),
 };
 
 function persistenceError(operation: keyof typeof PERSISTENCE_FAILURE, cause: unknown) {

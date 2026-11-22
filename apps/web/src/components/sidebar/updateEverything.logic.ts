@@ -751,13 +751,13 @@ function updateTargetsSentence(
     return update
       ? resolve(
           msg(
-            "Update this app, {servers, plural, one {{servers} server} other {{servers} servers}}, and {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "update this app, {servers, plural, one {{servers} server} other {{servers} servers}}, and {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         )
       : resolve(
           msg(
-            "Updated this app, {servers, plural, one {{servers} server} other {{servers} servers}}, and {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "updated this app, {servers, plural, one {{servers} server} other {{servers} servers}}, and {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         );
@@ -766,13 +766,13 @@ function updateTargetsSentence(
     return update
       ? resolve(
           msg(
-            "Update this app and {servers, plural, one {{servers} server} other {{servers} servers}}",
+            "update this app and {servers, plural, one {{servers} server} other {{servers} servers}}",
             values,
           ),
         )
       : resolve(
           msg(
-            "Updated this app and {servers, plural, one {{servers} server} other {{servers} servers}}",
+            "updated this app and {servers, plural, one {{servers} server} other {{servers} servers}}",
             values,
           ),
         );
@@ -781,13 +781,13 @@ function updateTargetsSentence(
     return update
       ? resolve(
           msg(
-            "Update this app and {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "update this app and {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         )
       : resolve(
           msg(
-            "Updated this app and {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "updated this app and {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         );
@@ -796,26 +796,26 @@ function updateTargetsSentence(
     return update
       ? resolve(
           msg(
-            "Update {servers, plural, one {{servers} server} other {{servers} servers}} and {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "update {servers, plural, one {{servers} server} other {{servers} servers}} and {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         )
       : resolve(
           msg(
-            "Updated {servers, plural, one {{servers} server} other {{servers} servers}} and {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "updated {servers, plural, one {{servers} server} other {{servers} servers}} and {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         );
   }
-  if (app) return update ? resolve(msg("Update this app")) : resolve(msg("Updated this app"));
+  if (app) return update ? resolve(msg("update this app")) : resolve(msg("updated this app"));
   if (servers > 0) {
     return update
       ? resolve(
-          msg("Update {servers, plural, one {{servers} server} other {{servers} servers}}", values),
+          msg("update {servers, plural, one {{servers} server} other {{servers} servers}}", values),
         )
       : resolve(
           msg(
-            "Updated {servers, plural, one {{servers} server} other {{servers} servers}}",
+            "updated {servers, plural, one {{servers} server} other {{servers} servers}}",
             values,
           ),
         );
@@ -824,13 +824,13 @@ function updateTargetsSentence(
     return update
       ? resolve(
           msg(
-            "Update {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "update {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         )
       : resolve(
           msg(
-            "Updated {providers, plural, one {{providers} provider} other {{providers} providers}}",
+            "updated {providers, plural, one {{providers} provider} other {{providers} providers}}",
             values,
           ),
         );

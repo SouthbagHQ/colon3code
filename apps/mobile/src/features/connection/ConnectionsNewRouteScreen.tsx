@@ -198,7 +198,7 @@ function PairingForm({
     <SettingsScreen
       title={
         linked
-          ? gt("Connect to {environment}", { environment: linked.label })
+          ? gt("connect to {environment}", { environment: linked.label })
           : gt("add environment")
       }
       actions={[
@@ -379,7 +379,7 @@ function PairingScanCard(props: {
           )}
         </View>
         <Text className={cn("text-center text-sm", light ? "text-black/70" : "text-white/80")}>
-          {gt("Scan the code from {command} or desktop Connections settings", {
+          {gt("scan the code from {command} or desktop Connections settings", {
             command: "t3 pair",
           })}
         </Text>
@@ -413,7 +413,7 @@ function T3ConnectSection() {
         />
       ) : (
         <ListRow
-          label={gt("Sign in to {product}", { product: "T3 Connect" })}
+          label={gt("sign in to {product}", { product: "T3 Connect" })}
           description={gt("Reach your machines from anywhere, no network setup.")}
           disabled={!isLoaded}
           onPress={() => navigation.navigate("SettingsAuth")}

@@ -134,7 +134,7 @@ function describeSchedule(
   if (task.schedule.type === "once") {
     const runAt = new Date(task.schedule.runAt);
     return resolve(
-      msg("Once, {date} at {time}", { date: formatRunAtDate(runAt), time: formatRunAtTime(runAt) }),
+      msg("once, {date} at {time}", { date: formatRunAtDate(runAt), time: formatRunAtTime(runAt) }),
     );
   }
   if (task.schedule.type === "interval")
@@ -189,7 +189,7 @@ function repeatLabel(
 ): string {
   const days = new Set(weekdays);
   if (days.size === 7) return resolve(msg("every day"));
-  if (isWeekdays(weekdays)) return resolve(msg("Weekdays"));
+  if (isWeekdays(weekdays)) return resolve(msg("weekdays"));
   return (
     DAYS.filter((day) => days.has(day.index))
       .map((day) => weekdayLabel(day.index, locale))
@@ -352,7 +352,7 @@ function WebhookFilterRows(props: {
           />
           {filter.op === "exists" ? null : (
             <FormField
-              label={filter.op === "in" ? gt("Values, comma-separated") : gt("Value")}
+              label={filter.op === "in" ? gt("values, comma-separated") : gt("Value")}
               value={filter.value}
               // oxlint-disable-next-line colon3code/no-untranslated-copy -- webhook action values
               placeholder={filter.op === "in" ? "opened, reopened" : "opened"}
@@ -471,7 +471,7 @@ export function SettingsScheduledTasksRouteScreen() {
       title={gt("scheduled tasks")}
       actions={[
         {
-          accessibilityLabel: gt("New task"),
+          accessibilityLabel: gt("new task"),
           icon: "plus",
           disabled: visibleEnvironments.length === 0,
           onPress: newTask,
@@ -603,7 +603,7 @@ function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }
     Dialog.alert(gt("discard changes?"), gt("Your unsaved changes will be lost."), [
       { text: gt("keep editing"), style: "cancel" },
       {
-        text: gt("Discard changes"),
+        text: gt("discard changes"),
         style: "destructive",
         onPress: () => {
           if (voiceInput.isBusy) voiceInput.cancel();
@@ -835,7 +835,7 @@ function TaskForm({
     }
     if (draft.schedule.mode === "once" && !offersOnce) {
       Dialog.alert(
-        gt("Once is not available here"),
+        gt("once is not available here"),
         gt(
           "This environment runs an older {product}. Update it to schedule a one-time task, or pick another schedule.",
           { product: ":3 Code" },
@@ -850,7 +850,7 @@ function TaskForm({
     }
     if (draft.schedule.mode === "webhook" && schedule === null) {
       Dialog.alert(
-        gt("Invalid webhook settings"),
+        gt("invalid webhook settings"),
         gt(
           "Each dedupe key must contain a valid request placeholder. The coalesce window must be whole seconds from 10 to 3600, or blank.",
         ),
@@ -866,7 +866,7 @@ function TaskForm({
       (draft.workspace === "existing_worktree" && !draft.checkoutPath.trim())
     ) {
       Dialog.alert(
-        gt("Incomplete task"),
+        gt("incomplete task"),
         gt("Add a name, prompt, project, model, valid schedule, and checkout path if needed."),
       );
       return;
@@ -1074,7 +1074,7 @@ function TaskForm({
               borderTop={offersThreadModes}
               value={
                 draft.threadId === null && draft.threadMode !== "new_thread"
-                  ? gt("Started by the first run")
+                  ? gt("started by the first run")
                   : destinationLabel
               }
               onPress={() => navigation.navigate("SettingsScheduledTaskThread")}
@@ -1088,25 +1088,25 @@ function TaskForm({
             label={gt("run in")}
             value={
               draft.workspace === "worktree"
-                ? gt("New worktree")
+                ? gt("new worktree")
                 : draft.workspace === "root"
-                  ? gt("Project checkout")
-                  : gt("Specific checkout")
+                  ? gt("project checkout")
+                  : gt("specific checkout")
             }
             actions={[
               {
                 id: "worktree",
-                title: gt("New worktree"),
+                title: gt("new worktree"),
                 state: draft.workspace === "worktree" ? "on" : undefined,
               },
               {
                 id: "root",
-                title: gt("Project checkout"),
+                title: gt("project checkout"),
                 state: draft.workspace === "root" ? "on" : undefined,
               },
               {
                 id: "existing_worktree",
-                title: gt("Specific checkout"),
+                title: gt("specific checkout"),
                 state: draft.workspace === "existing_worktree" ? "on" : undefined,
               },
             ]}
@@ -1296,8 +1296,8 @@ function TaskForm({
                     accessibilityRole="button"
                     accessibilityLabel={
                       field === "date"
-                        ? gt("Date, {date}", { date: label })
-                        : gt("Time, {time}", { time: label })
+                        ? gt("date, {date}", { date: label })
+                        : gt("time, {time}", { time: label })
                     }
                     onPress={() => setRunAtPicker((open) => (open === field ? null : field))}
                     className="min-h-14 flex-row items-center gap-3 border-t border-border-subtle px-4 py-3 active:opacity-70"
@@ -1456,7 +1456,7 @@ function TaskForm({
           )}
           <View className="min-h-14 flex-row items-center gap-3 border-t border-border-subtle px-4 py-3">
             <Text textRole="body" className="min-w-0 flex-1 text-foreground">
-              {gt("Enabled", { $context: "switch label, whether the task runs" })}
+              {gt("enabled", { $context: "switch label, whether the task runs" })}
             </Text>
             <ThemedSwitch
               accessibilityLabel={gt("task enabled")}
@@ -1553,14 +1553,14 @@ function WebhookScheduleDetails({
             <Text className="text-sm text-foreground-muted">{resolved.note}</Text>
           ) : null}
           <Button
-            label={rotating ? gt("Rotating…") : gt("Rotate URL")}
+            label={rotating ? gt("rotating…") : gt("rotate URL")}
             tone="danger"
             disabled={disabled || rotating}
             onPress={() =>
               Dialog.alert(gt("Rotate URL?"), gt("The current URL stops working immediately."), [
                 { text: gt("Cancel"), style: "cancel" },
                 {
-                  text: gt("Rotate", { $context: "verb, replace the webhook URL" }),
+                  text: gt("rotate", { $context: "verb, replace the webhook URL" }),
                   style: "destructive",
                   onPress: () => {
                     setRotating(true);
@@ -1568,7 +1568,7 @@ function WebhookScheduleDetails({
                       setRotating(false);
                       if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
                         Dialog.alert(
-                          gt("Could not rotate URL"),
+                          gt("could not rotate URL"),
                           String(squashAtomCommandFailure(result)),
                         );
                       }
@@ -1643,10 +1643,10 @@ function EnvironmentTasks({
           : await remove({ environmentId, input: { id: task.id } });
     failure(
       action === "run"
-        ? gt("Could not run task")
+        ? gt("could not run task")
         : action === "toggle"
-          ? gt("Could not update task")
-          : gt("Could not delete task"),
+          ? gt("could not update task")
+          : gt("could not delete task"),
       result,
     );
   };

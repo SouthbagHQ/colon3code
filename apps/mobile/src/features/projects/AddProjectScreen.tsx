@@ -1335,17 +1335,17 @@ export function AddProjectNewScreen(props: { readonly environmentId?: string | s
             <Text className="px-1 text-sm leading-snug text-foreground-muted" numberOfLines={2}>
               {trimmedName.length > 0
                 ? showMachines
-                  ? gt("Creates {path} on {environment}", {
+                  ? gt("creates {path} on {environment}", {
                       path: pathPreview,
                       environment: environment.label,
                     })
-                  : gt("Creates {path}", { path: pathPreview })
+                  : gt("creates {path}", { path: pathPreview })
                 : showMachines
-                  ? gt("Goes in {path} on {environment}", {
+                  ? gt("goes in {path} on {environment}", {
                       path: environment.newProjectsRoot,
                       environment: environment.label,
                     })
-                  : gt("Goes in {path}", { path: environment.newProjectsRoot })}
+                  : gt("goes in {path}", { path: environment.newProjectsRoot })}
             </Text>
           ) : null}
           {machineRows}

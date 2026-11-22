@@ -73,7 +73,7 @@ export function AppSignInRow(props: {
           },
         },
         {
-          text: gt("Open {host}", { host: "GitHub" }),
+          text: gt("open {host}", { host: "GitHub" }),
           onPress: () => openUrl(prompt.verificationUri),
         },
       ],

@@ -415,7 +415,7 @@ export function threadFeedCompactionLabels(
           (age === undefined
             ? undefined
             : {
-                title: resolve(msg("Context compacted after {age} idle", { age })),
+                title: resolve(msg("context compacted after {age} idle", { age })),
                 compacting: resolve(msg("Compacting…")),
               });
         if (labels) labelsByEntryId.set(entry.id, labels);
@@ -667,7 +667,7 @@ function itemSummary(
               count: item.changes.length,
             }),
           )
-        : resolve(msg("Changed {fileName}", { fileName: item.fileName }));
+        : resolve(msg("changed {fileName}", { fileName: item.fileName }));
     case "file_search":
       return (
         item.title?.trim() || formatSearchToolLabel(item, resolve) || resolve(msg("Searched files"))
@@ -697,7 +697,7 @@ function itemSummary(
     case "secret_request":
       return item.label;
     case "link_request":
-      return resolve(msg("Link {target}", { target: linkRequestTargetName(item, resolve) }));
+      return resolve(msg("link {target}", { target: linkRequestTargetName(item, resolve) }));
     case "dynamic_tool": {
       const classified = classifyToolActivity({
         itemType: "dynamic_tool_call",
@@ -1375,7 +1375,7 @@ function deriveThreadFeedRunFolds(
           label:
             segmentMs !== null
               ? resolve(
-                  msg("Continued for {duration}", { duration: formatDuration(segmentMs, resolve) }),
+                  msg("continued for {duration}", { duration: formatDuration(segmentMs, resolve) }),
                 )
               : resolve(msg("Continued")),
         };
@@ -2417,24 +2417,24 @@ function liveToolActivitySummary(
     const program = commandProgramName(command);
     if (program === null || program === undefined) {
       return status === "inProgress"
-        ? resolve(msg("Running command"))
+        ? resolve(msg("running command"))
         : status === "failed"
-          ? resolve(msg("Failed command"))
+          ? resolve(msg("failed command"))
           : status === "declined"
-            ? resolve(msg("Declined command"))
+            ? resolve(msg("declined command"))
             : status === "stopped"
-              ? resolve(msg("Stopped command"))
+              ? resolve(msg("stopped command"))
               : resolve(msg("Ran command"));
     }
     return status === "inProgress"
-      ? resolve(msg("Running {program}", { program }))
+      ? resolve(msg("running {program}", { program }))
       : status === "failed"
-        ? resolve(msg("Failed {program}", { program }))
+        ? resolve(msg("failed {program}", { program }))
         : status === "declined"
-          ? resolve(msg("Declined {program}", { program }))
+          ? resolve(msg("declined {program}", { program }))
           : status === "stopped"
-            ? resolve(msg("Stopped {program}", { program }))
-            : resolve(msg("Ran {program}", { program }));
+            ? resolve(msg("stopped {program}", { program }))
+            : resolve(msg("ran {program}", { program }));
   }
   return (
     commandlessCommandLabel(activity.workEntry, status, resolve) ??

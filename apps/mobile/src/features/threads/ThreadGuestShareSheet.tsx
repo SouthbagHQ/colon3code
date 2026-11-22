@@ -84,7 +84,7 @@ export function ThreadGuestShareSheet({ route }: StaticScreenProps<GuestShareTar
 
   const create = async () => {
     if (hasPendingMessages) {
-      Dialog.alert(gt("Guest messages are waiting"), m(PENDING_MESSAGES_NOTICE));
+      Dialog.alert(gt("guest messages are waiting"), m(PENDING_MESSAGES_NOTICE));
       return;
     }
     setState({ status: "creating" });
@@ -116,7 +116,7 @@ export function ThreadGuestShareSheet({ route }: StaticScreenProps<GuestShareTar
     // Android ignores `url`; iOS turns a `message` URL into plain text instead of a link preview.
     Share.share(Platform.OS === "ios" ? { url } : { message: url }).catch((cause: unknown) => {
       console.error("Failed to share guest link.", cause);
-      Dialog.alert(gt("Could not share the link"), gt("Copy it instead."));
+      Dialog.alert(gt("could not share the link"), gt("Copy it instead."));
     });
   };
 
@@ -165,7 +165,7 @@ export function ThreadGuestShareSheet({ route }: StaticScreenProps<GuestShareTar
             </View>
             <View className="flex-1">
               <Button
-                label={gt("Share")}
+                label={gt("share")}
                 icon="square.and.arrow.up"
                 tone="primary"
                 fullWidth
@@ -196,7 +196,7 @@ export function ThreadGuestShareSheet({ route }: StaticScreenProps<GuestShareTar
               <Text className="text-sm text-foreground-muted">
                 {threadDeleted
                   ? gt("This thread was deleted.")
-                  : (threadLoadError ?? gt("Checking for an active link…"))}
+                  : (threadLoadError ?? gt("checking for an active link…"))}
               </Text>
             ) : activeShare !== null ? (
               <Text className="text-sm text-foreground">
@@ -223,12 +223,12 @@ export function ThreadGuestShareSheet({ route }: StaticScreenProps<GuestShareTar
           <Button
             label={
               creating
-                ? gt("Creating link…")
+                ? gt("creating link…")
                 : state.status === "failed"
                   ? gt("Try again")
                   : activeShare !== null
-                    ? gt("Create new link")
-                    : gt("Create link")
+                    ? gt("create new link")
+                    : gt("create link")
             }
             tone="primary"
             fullWidth

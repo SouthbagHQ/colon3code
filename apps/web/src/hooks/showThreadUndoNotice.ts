@@ -32,19 +32,19 @@ type UndoNotice = {
 export const useThreadUndoNotice = create<{ notice: UndoNotice | null }>(() => ({ notice: null }));
 
 const SUMMARY = {
-  Settled: msg("Settled {count, plural, one {{count} thread} other {{count} threads}}"),
-  Snoozed: msg("Snoozed {count, plural, one {{count} thread} other {{count} threads}}"),
-  Unpinned: msg("Unpinned {count, plural, one {{count} thread} other {{count} threads}}"),
-  Archived: msg("Archived {count, plural, one {{count} thread} other {{count} threads}}"),
-  Discarded: msg("Discarded {count, plural, one {{count} draft} other {{count} drafts}}"),
+  Settled: msg("settled {count, plural, one {{count} thread} other {{count} threads}}"),
+  Snoozed: msg("snoozed {count, plural, one {{count} thread} other {{count} threads}}"),
+  Unpinned: msg("unpinned {count, plural, one {{count} thread} other {{count} threads}}"),
+  Archived: msg("archived {count, plural, one {{count} thread} other {{count} threads}}"),
+  Discarded: msg("discarded {count, plural, one {{count} draft} other {{count} drafts}}"),
 } satisfies Record<UndoOptions["action"], string>;
 
 const UNDONE = {
-  Settled: msg("Undid settle of {count, plural, one {{count} thread} other {{count} threads}}"),
-  Snoozed: msg("Undid snooze of {count, plural, one {{count} thread} other {{count} threads}}"),
-  Unpinned: msg("Undid unpin of {count, plural, one {{count} thread} other {{count} threads}}"),
-  Archived: msg("Undid archive of {count, plural, one {{count} thread} other {{count} threads}}"),
-  Discarded: msg("Undid discard of {count, plural, one {{count} draft} other {{count} drafts}}"),
+  Settled: msg("undid settle of {count, plural, one {{count} thread} other {{count} threads}}"),
+  Snoozed: msg("undid snooze of {count, plural, one {{count} thread} other {{count} threads}}"),
+  Unpinned: msg("undid unpin of {count, plural, one {{count} thread} other {{count} threads}}"),
+  Archived: msg("undid archive of {count, plural, one {{count} thread} other {{count} threads}}"),
+  Discarded: msg("undid discard of {count, plural, one {{count} draft} other {{count} drafts}}"),
 } satisfies Record<UndoOptions["action"], string>;
 
 function threadUndoNoticeSummary(notice: Pick<UndoNotice, "action" | "count">): string {

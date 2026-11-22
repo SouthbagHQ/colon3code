@@ -781,8 +781,8 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       if (count === 1) {
         label = done
-          ? resolve(msg("Checked linked issues"))
-          : resolve(msg("Tried to check linked issues"));
+          ? resolve(msg("checked linked issues"))
+          : resolve(msg("tried to check linked issues"));
       } else {
         label = done
           ? resolve(
@@ -1450,8 +1450,8 @@ export function summarizeT3ToolCalls(
       const count = pullRequestCount(selected, "linkedCount");
       if (count === null) {
         label = done
-          ? resolve(msg("Linked pull requests"))
-          : resolve(msg("Tried to link pull requests"));
+          ? resolve(msg("linked pull requests"))
+          : resolve(msg("tried to link pull requests"));
       } else {
         label = done
           ? resolve(
@@ -1473,8 +1473,8 @@ export function summarizeT3ToolCalls(
       const count = pullRequestCount(selected, "unlinkedCount");
       if (count === null) {
         label = done
-          ? resolve(msg("Unlinked pull requests"))
-          : resolve(msg("Tried to unlink pull requests"));
+          ? resolve(msg("unlinked pull requests"))
+          : resolve(msg("tried to unlink pull requests"));
       } else {
         label = done
           ? resolve(
@@ -1496,8 +1496,8 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       if (count === 1) {
         label = done
-          ? resolve(msg("Checked linked pull requests"))
-          : resolve(msg("Tried to check linked pull requests"));
+          ? resolve(msg("checked linked pull requests"))
+          : resolve(msg("tried to check linked pull requests"));
       } else {
         label = done
           ? resolve(
@@ -1530,8 +1530,8 @@ export function summarizeT3ToolCalls(
         label =
           count === 1
             ? done
-              ? resolve(msg("Started writing review guides"))
-              : resolve(msg("Tried to start writing review guides"))
+              ? resolve(msg("started writing review guides"))
+              : resolve(msg("tried to start writing review guides"))
             : done
               ? resolve(
                   msg(
@@ -1758,7 +1758,7 @@ export function summarizeT3ToolCalls(
       } else if (outcomes.length === 0) {
         // An empty list means no check had failed, so nothing was asked of the host.
         label = selected.some((call) => Array.isArray(call.output?.checks))
-          ? resolve(msg("Found no failed checks to re-run"))
+          ? resolve(msg("found no failed checks to re-run"))
           : resolve(
               msg("{count, plural, one {Re-ran CI {count} time} other {Re-ran CI {count} times}}", {
                 count: selected.length,

@@ -40,8 +40,8 @@ export function IssueCandidatesSheet(props: {
   return (
     <PullRequestSearchSheet
       title={props.title}
-      placeholder={labels ? gt("Search labels") : gt("Search people")}
-      closeAccessibilityLabel={gt("Close {title}", { title: props.title.toLowerCase() })}
+      placeholder={labels ? gt("Search labels") : gt("search people")}
+      closeAccessibilityLabel={gt("close {title}", { title: props.title.toLowerCase() })}
       clearAccessibilityLabel={gt("Clear search")}
       query={props.query}
       onQueryChange={props.onQueryChange}
@@ -94,14 +94,14 @@ export function IssueCandidatesSheet(props: {
                     props.loadError
                       ? labels
                         ? gt("Couldn't load labels")
-                        : gt("Couldn't load people")
+                        : gt("couldn't load people")
                       : searching
                         ? labels
                           ? gt("No matching labels")
-                          : gt("No matching people")
+                          : gt("no matching people")
                         : labels
-                          ? gt("This tracker has no labels")
-                          : gt("Nobody can be assigned here")
+                          ? gt("this tracker has no labels")
+                          : gt("nobody can be assigned here")
                   }
                   detail={
                     props.loadError ??

@@ -294,7 +294,7 @@ export function deriveWorkflowGroups(
         member.phaseIndex,
         member.phaseTitle ??
           phaseTitles.get(member.phaseIndex) ??
-          resolve(msg("Phase {number}", { number: member.phaseIndex + 1 })),
+          resolve(msg("phase {number}", { number: member.phaseIndex + 1 })),
       );
     }
     for (const phase of workflow.phases) phaseTitles.set(phase.index, phase.title);

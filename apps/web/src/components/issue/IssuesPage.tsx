@@ -118,14 +118,14 @@ const STATE_TABS = [
 ] as const satisfies ReadonlyArray<PullRequestFilterOption<IssueListState>>;
 
 const INVOLVEMENT_TABS = [
-  { value: "all", label: msg("Everyone", { $context: "issue filter" }), Icon: UsersIcon },
-  { value: "assigned", label: msg("Assigned to me"), Icon: UserCheckIcon },
-  { value: "authored", label: msg("Opened by me"), Icon: PenLineIcon },
-  { value: "mentioned", label: msg("Mentioning me"), Icon: AtSignIcon },
+  { value: "all", label: msg("everyone", { $context: "issue filter" }), Icon: UsersIcon },
+  { value: "assigned", label: msg("assigned to me"), Icon: UserCheckIcon },
+  { value: "authored", label: msg("opened by me"), Icon: PenLineIcon },
+  { value: "mentioned", label: msg("mentioning me"), Icon: AtSignIcon },
 ] as const satisfies ReadonlyArray<PullRequestFilterOption<IssueInvolvement>>;
 
 const SORT_OPTIONS = [
-  { value: "updated", label: msg("Recently updated"), Icon: ClockIcon },
+  { value: "updated", label: msg("recently updated"), Icon: ClockIcon },
   {
     value: "created",
     label: msg("Newest", { $context: "sort order" }),
@@ -506,7 +506,7 @@ export function IssuesPage() {
 
   const listBody: ReactNode = !issuesSupported ? (
     <PullRequestsUnavailableState
-      title={gt("Issues unavailable")}
+      title={gt("issues unavailable")}
       error={gt("Update this environment's :3 Code server to browse issues.")}
     />
   ) : noneAnswered && list.isPending ? (
@@ -524,7 +524,7 @@ export function IssuesPage() {
       </EmptyMedia>
       <EmptyHeader>
         <EmptyTitle>
-          <T>Every project is hidden</T>
+          <T>every project is hidden</T>
         </EmptyTitle>
       </EmptyHeader>
       <EmptyContent>
@@ -540,7 +540,7 @@ export function IssuesPage() {
       </EmptyMedia>
       <EmptyHeader>
         <EmptyTitle>
-          <T>No trackers to read</T>
+          <T>no trackers to read</T>
         </EmptyTitle>
         <EmptyDescription>
           <T>Add a project whose remote is on a supported tracker.</T>
@@ -667,7 +667,7 @@ export function IssuesPage() {
             reserveNativeControls={!rightPanelState.isOpen}
             className="relative bg-background"
           >
-            <WorkspaceBreadcrumb ariaLabel={gt("Issues breadcrumb")}>
+            <WorkspaceBreadcrumb ariaLabel={gt("issues breadcrumb")}>
               <WorkspaceBreadcrumbItem current>
                 <h1 className="truncate">
                   <T context="page title, list of issues">Issues</T>
@@ -692,7 +692,7 @@ export function IssuesPage() {
                 rightPanelAvailable={panelSurface !== null}
                 rightPanelOpen={rightPanelState.isOpen}
                 rightPanelShortcutLabel={shortcutLabelForCommand(keybindings, "rightPanel.toggle")}
-                rightPanelUnavailableLabel={gt("Select an issue first")}
+                rightPanelUnavailableLabel={gt("select an issue first")}
                 onToggleTerminal={() => undefined}
                 onToggleRightPanel={toggleRightPanel}
               />
@@ -705,8 +705,8 @@ export function IssuesPage() {
                 <div className="min-w-0 basis-full @lg/issue-list:min-w-48 @lg/issue-list:basis-0 @lg/issue-list:flex-1">
                   <PullRequestSearchInput
                     value={search.q ?? ""}
-                    label={gt("Search issues")}
-                    placeholder={gt("Search issues")}
+                    label={gt("search issues")}
+                    placeholder={gt("search issues")}
                     busy={
                       (search.q ?? "") !== debouncedQuery ||
                       (debouncedQuery.length > 0 && list.isPending)
@@ -716,9 +716,9 @@ export function IssuesPage() {
                   />
                 </div>
                 <PullRequestCompactFilterMenu
-                  label={gt("Sort issues")}
+                  label={gt("sort issues")}
                   triggerIcon={<ArrowDownUpIcon aria-hidden className="size-4" />}
-                  triggerLabel={gt("Sort", { $context: "verb, button that sorts a list" })}
+                  triggerLabel={gt("sort", { $context: "verb, button that sorts a list" })}
                   outlined
                   value={search.order ?? "updated"}
                   options={resolveFilterOptions(SORT_OPTIONS, resolve)}
@@ -761,7 +761,7 @@ export function IssuesPage() {
                 />
                 {hostOptions.length > 1 ? (
                   <FilterMenu
-                    label={gt("Filter by tracker")}
+                    label={gt("filter by tracker")}
                     value={search.host ?? ""}
                     options={hostOptions}
                     onChange={(host) => updateSearch({ host: host || undefined })}
@@ -770,7 +770,7 @@ export function IssuesPage() {
                 <Button
                   size="icon"
                   variant="outline"
-                  aria-label={gt("Refresh issues")}
+                  aria-label={gt("refresh issues")}
                   onClick={list.refresh}
                   disabled={list.isPending}
                 >

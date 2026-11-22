@@ -335,7 +335,7 @@ export function LocalModelChoice(props: {
             ? gt("local model · {size}", { size: formatBytes(active.size) })
             : voice.canManage
               ? gt("no model installed · choose one to download")
-              : gt("No model installed · Add one using {product} on {environment}", {
+              : gt("no model installed · add one using {product} on {environment}", {
                   product: ":3 Code",
                   environment: props.label,
                 })

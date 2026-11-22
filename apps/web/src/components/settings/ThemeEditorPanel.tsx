@@ -1319,7 +1319,7 @@ export function ThemeEditorPanel({
               ) : mergeTarget ? (
                 <>
                   <PlusIcon />
-                  {activeAppearance === "light" ? gt("Add light palette") : gt("Add dark palette")}
+                  {activeAppearance === "light" ? gt("add light palette") : gt("add dark palette")}
                 </>
               ) : (
                 <>

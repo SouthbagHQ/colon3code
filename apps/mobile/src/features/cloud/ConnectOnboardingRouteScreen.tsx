@@ -62,7 +62,7 @@ function ConfiguredConnectOnboardingRouteScreen() {
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
       <AppBar
-        title={gt("Set up {product}", { product: "T3 Connect" })}
+        title={gt("set up {product}", { product: "T3 Connect" })}
         onClose={handleClose}
         refresh={{
           accessibilityLabel: gt("refresh environments"),

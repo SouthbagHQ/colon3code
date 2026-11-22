@@ -1187,7 +1187,7 @@ export function EnvironmentProviderSettings({
                 className={!canWriteSettings ? "opacity-50" : undefined}
               >
                 <SettingResetButton
-                  ariaLabel={gt("Reset provider health check interval to default")}
+                  ariaLabel={gt("reset provider health check interval to default")}
                   onClick={() =>
                     updateSettings(
                       backgroundActivityOverrideSettings(
@@ -1212,9 +1212,9 @@ export function EnvironmentProviderSettings({
             >
               <IntervalSecondsField
                 labels={{
-                  decrease: gt("Decrease provider health check interval"),
+                  decrease: gt("decrease provider health check interval"),
                   input: gt("Provider health check interval in seconds"),
-                  increase: gt("Increase provider health check interval"),
+                  increase: gt("increase provider health check interval"),
                 }}
                 value={providerHealthRefreshIntervalSeconds}
                 min={0}
@@ -1464,7 +1464,7 @@ function ProviderInstanceRow({
       headerAction={
         mode === "editor" && isDefault && isDirty ? (
           <SettingResetButton
-            ariaLabel={gt("Reset {provider} provider settings to default", {
+            ariaLabel={gt("reset {provider} provider settings to default", {
               provider: resetLabel,
             })}
             onClick={() => actions.resetDefaultInstance(driver)}

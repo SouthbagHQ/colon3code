@@ -34,6 +34,6 @@ export function threadSyncLabel(phase: ThreadSyncPhase, resolve: MessageResolver
     case "syncing":
       return resolve(msg("syncing messages…"));
     case "failed":
-      return resolve(msg("Could not sync messages"));
+      return resolve(msg("could not sync messages"));
   }
 }

@@ -423,7 +423,7 @@ function ProjectScriptEditorForm({
         <DialogTitle>{isEditing ? <T>edit action</T> : <T>add action</T>}</DialogTitle>
         <DialogDescription>
           <T>
-            Actions are little project-scoped commands you can run from the top bar or a keybinding
+            actions are little project-scoped commands you can run from the top bar or a keybinding
             ^w^
           </T>
         </DialogDescription>

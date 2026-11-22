@@ -103,12 +103,12 @@ it("stops treating a retained guest link as active when it expires", async () =>
   try {
     await act(renderSheet);
     expect(container.textContent).toContain("A guest link is active.");
-    expect(container.querySelector("button")?.textContent).toBe("Create new link");
+    expect(container.querySelector("button")?.textContent).toBe("create new link");
 
     await act(() => vi.advanceTimersByTimeAsync(1000));
 
     expect(container.textContent).not.toContain("A guest link is active.");
-    expect(container.querySelector("button")?.textContent).toBe("Create link");
+    expect(container.querySelector("button")?.textContent).toBe("create link");
     sharing.messages = [{ status: "pending" }];
     await act(renderSheet);
     expect(container.querySelector("button")?.disabled).toBe(true);
@@ -178,7 +178,7 @@ it.each(["expired", "stopped", "replaced", "redeemed"] as const)(
       }
       expect(container.textContent).not.toContain(url);
       expect(container.textContent).not.toContain("Copy");
-      expect(container.textContent).not.toContain("Share");
+      expect(container.textContent).not.toContain("share");
     } finally {
       act(() => root.unmount());
       vi.useRealTimers();

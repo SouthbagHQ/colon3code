@@ -541,12 +541,12 @@ function ReviewThreadEvent({
         ) : null}
         {dismissed ? (
           <span className="shrink-0 font-medium">
-            <T>Review dismissed</T>
+            <T>review dismissed</T>
           </span>
         ) : null}
         {thread.isOutdated ? (
           <span className="shrink-0 font-medium">
-            <T context="review thread state">Outdated</T>
+            <T context="review thread state">outdated</T>
           </span>
         ) : null}
         {expanded ? null : (
@@ -713,11 +713,11 @@ function staleReviewOutcomeLabel(
 ): string {
   switch (outcome) {
     case "approved":
-      return gt("Approved, before the latest commits");
+      return gt("approved, before the latest commits");
     case "changes-requested":
-      return gt("Changes requested, before the latest commits");
+      return gt("changes requested, before the latest commits");
     case "dismissed":
-      return gt("Review dismissed, before the latest commits");
+      return gt("review dismissed, before the latest commits");
   }
 }
 

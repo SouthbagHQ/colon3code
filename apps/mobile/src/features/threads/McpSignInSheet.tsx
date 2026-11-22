@@ -112,7 +112,7 @@ export function McpSignInSheet(props: {
   };
 
   return (
-    <Sheet title={gt("Sign in to {server}", { server })} onClose={close}>
+    <Sheet title={gt("sign in to {server}", { server })} onClose={close}>
       <ScrollView
         className="flex-1 bg-sheet-solid"
         contentInsetAdjustmentBehavior="automatic"
@@ -127,7 +127,7 @@ export function McpSignInSheet(props: {
           </T>
         </Text>
         <Button
-          label={gt("Open sign-in page")}
+          label={gt("open sign-in page")}
           icon="globe"
           tone="secondary"
           disabled={busy}
@@ -136,7 +136,7 @@ export function McpSignInSheet(props: {
         />
         {url !== null ? (
           <TextInput
-            accessibilityLabel={gt("Address of the page your browser opened")}
+            accessibilityLabel={gt("address of the page your browser opened")}
             placeholder="http://127.0.0.1:…/callback?code=…"
             value={callbackUrl}
             onChangeText={setCallbackUrl}

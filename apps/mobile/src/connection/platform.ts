@@ -203,7 +203,7 @@ const layerCapabilities = Layer.effectContext(
                 new ConnectionTransientError({
                   reason: "remote-unavailable",
                   detail: m(
-                    msg("Could not load the mobile device identity: {cause}", {
+                    msg("could not load the mobile device identity: {cause}", {
                       cause: String(cause),
                     }),
                   ),

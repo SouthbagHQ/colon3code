@@ -412,7 +412,7 @@ export function ThreadDetailsPrRow({
             destructive: false,
             suffix: null,
             tooltip: gt(
-              "Mark this {term, select, mr {merge request} cr {change request} other {pull request}} as ready for review",
+              "mark this {term, select, mr {merge request} cr {change request} other {pull request}} as ready for review",
               { term },
             ),
             onClick: () => void perform("ready"),
@@ -443,7 +443,7 @@ export function ThreadDetailsPrRow({
                 destructive: false,
                 suffix: null,
                 tooltip: gt(
-                  "Merge this {term, select, mr {merge request} cr {change request} other {pull request}} ({method, select, merge {merge} squash {squash} rebase {rebase} fastForward {fast-forward} other {merge}})",
+                  "merge this {term, select, mr {merge request} cr {change request} other {pull request}} ({method, select, merge {merge} squash {squash} rebase {rebase} fastForward {fast-forward} other {merge}})",
                   {
                     term,
                     method: mergeMethodKey,

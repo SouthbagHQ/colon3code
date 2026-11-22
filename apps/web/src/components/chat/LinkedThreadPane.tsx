@@ -56,8 +56,8 @@ function LinkedThreadComposer(props: {
               </ReadOnlyComposerLead>
               <ReadOnlyComposerStatus role="status">
                 {props.working
-                  ? gt("On {label} via {via} · Working", { label, via })
-                  : gt("On {label} via {via}", { label, via })}
+                  ? gt("on {label} via {via} · working", { label, via })
+                  : gt("on {label} via {via}", { label, via })}
               </ReadOnlyComposerStatus>
             </ReadOnlyComposerBar>
           </div>
@@ -101,7 +101,7 @@ export function LinkedThread(props: {
     if (outcome.type === "connected") {
       toastManager.add({
         type: "success",
-        title: gt("Connected to {label}", { label }),
+        title: gt("connected to {label}", { label }),
         description: gt("This device is paired with it and can use its threads."),
       });
     }
@@ -112,7 +112,7 @@ export function LinkedThread(props: {
           id: "connecting",
           variant: "info",
           icon: <Spinner size="sm" />,
-          title: gt("Connecting to {label}…", { label }),
+          title: gt("connecting to {label}…", { label }),
         }
       : connectState.phase === "unreachable"
         ? {
@@ -146,7 +146,7 @@ export function LinkedThread(props: {
     <Button size="sm" variant="outline" disabled={connecting} onClick={() => void connect()}>
       <PlugIcon aria-hidden />
       <span className="@max-[320px]/composer-surface:sr-only">
-        <T>Connect to interact</T>
+        <T>connect to interact</T>
       </span>
     </Button>
   );
@@ -183,7 +183,7 @@ export function LinkedThread(props: {
       {props.renderHeader?.(
         linkedThreadTitle(
           { title: projection?.thread.title || surface.title },
-          gt("Thread on {label}", { label }),
+          gt("thread on {label}", { label }),
         ),
       )}
       {projection === null ? (

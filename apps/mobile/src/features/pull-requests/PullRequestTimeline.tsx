@@ -296,11 +296,11 @@ export function pullRequestTimelineRows(
             accessibilityLabel={
               thread.path === null
                 ? thread.isResolved
-                  ? resolve(msg("Open resolved discussion in the overview"))
-                  : resolve(msg("Open unresolved discussion in the overview"))
+                  ? resolve(msg("open resolved discussion in the overview"))
+                  : resolve(msg("open unresolved discussion in the overview"))
                 : thread.isResolved
-                  ? resolve(msg("Open resolved discussion in {path}", { path: thread.path }))
-                  : resolve(msg("Open unresolved discussion in {path}", { path: thread.path }))
+                  ? resolve(msg("open resolved discussion in {path}", { path: thread.path }))
+                  : resolve(msg("open unresolved discussion in {path}", { path: thread.path }))
             }
             onPress={() =>
               navigation.navigate("PullRequestDiscussion", { ...params, discussionId: thread.id })

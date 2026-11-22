@@ -49,8 +49,8 @@ export function DeviceToolVersions({
               ? gt("Not installed")
               : gt("Version unknown")
           : error
-            ? gt("Versions unavailable")
-            : gt("Versions")}
+            ? gt("versions unavailable")
+            : gt("versions")}
       </PopoverTrigger>
       <PopoverPopup align="end" width="md">
         <PopoverTitle>{kind ? m(label) : gt("device tools")}</PopoverTitle>
@@ -71,14 +71,14 @@ export function DeviceToolVersions({
                       <T context="running tool version">Running</T>
                     </dt>
                     <dd className="text-right font-mono">
-                      {tool.runningVersion ?? gt("Not running")}
+                      {tool.runningVersion ?? gt("not running")}
                     </dd>
                     <dt className="text-muted-foreground">
-                      <T context="required tool version">Required</T>
+                      <T context="required tool version">required</T>
                     </dt>
                     <dd className="text-right font-mono">{tool.requiredVersion}</dd>
                     <dt className="text-muted-foreground">
-                      <T context="installed tool versions">Installed</T>
+                      <T context="installed tool versions">installed</T>
                     </dt>
                     <dd className="text-right font-mono break-words">
                       {tool.installedVersions.join(", ") || gt("None", { $context: "no versions" })}

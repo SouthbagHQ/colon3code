@@ -106,10 +106,10 @@ export function usageLimitRecoveryBannerItem(
   const resetDescription =
     formattedTime !== null
       ? resumesUpcoming
-        ? resolve(msg("Resumes {time}", { time: formattedTime }))
+        ? resolve(msg("resumes {time}", { time: formattedTime }))
         : resetPassed
-          ? resolve(msg("Reset {time}", { time: formattedTime }))
-          : resolve(msg("Resets {time}", { time: formattedTime }))
+          ? resolve(msg("reset {time}", { time: formattedTime }))
+          : resolve(msg("resets {time}", { time: formattedTime }))
       : resolve(msg("reset time unavailable; retry manually"));
   if (!chatGptLimit) {
     return {
@@ -200,7 +200,7 @@ function RecoveryActions({ runId, resetAt, recovery, snoozedUntil, onChange }: R
           : scheduled
             ? gt("cancel auto-resume")
             : resetPassed
-              ? gt("Resume now")
+              ? gt("resume now")
               : gt("resume at reset")}
       </InlineButton>
       <InlineButton

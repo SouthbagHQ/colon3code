@@ -185,7 +185,7 @@ function AgentRow(props: {
         accessibilityHint={
           target.linked === undefined
             ? gt("opens this agent's thread")
-            : gt("Opens a read-only view of this agent's thread on {label}", {
+            : gt("opens a read-only view of this agent's thread on {label}", {
                 label: target.linked.label,
               })
         }

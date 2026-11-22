@@ -49,7 +49,7 @@ function FileCardHeader(props: PreviewProps) {
         </Text>
         <Text className="text-xs text-foreground-muted" numberOfLines={1}>
           {props.sizeBytes !== undefined
-            ? gt("Audio · {size}", { size: formatAttachmentSize(props.sizeBytes, messages) })
+            ? gt("audio · {size}", { size: formatAttachmentSize(props.sizeBytes, messages) })
             : gt("Audio")}
         </Text>
       </View>

@@ -1268,7 +1268,7 @@ export function ProviderInstanceCard({
                 deviceEnabled={resolveProviderInstanceEnabled(instance)}
               />
               <SettingResetButton
-                ariaLabel={gt("Reset {provider} enablement to default", { provider: displayName })}
+                ariaLabel={gt("reset {provider} enablement to default", { provider: displayName })}
                 tooltip={gt("reset to the device setting")}
                 disabled={readOnly || !canWriteSettings}
                 onClick={projectOverride.onReset}

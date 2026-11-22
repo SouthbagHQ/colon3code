@@ -238,7 +238,7 @@ describe("pending timeline messages", () => {
     expect(held.map((entry) => [entry.id, "label" in entry ? entry.label : null])).toEqual([
       ["sent", null],
       ["pending-fold:sent", null],
-      ["live-activity-row", "Sending…"],
+      ["live-activity-row", "sending…"],
     ]);
     expect(appendTurn(sent, { zen: false })[1]).toBe(held[1]);
     const delivered = sent.map((entry) => ({ ...entry, acknowledged: true }));

@@ -50,7 +50,7 @@ type SettingsPage = "threads" | "source-control" | "worktrees" | "maintenance";
 
 const PAGE_TITLES: Record<SettingsPage, string> = {
   threads: msg("Threads", { $context: "settings page title" }),
-  "source-control": msg("Source control & issues"),
+  "source-control": msg("source control & issues"),
   worktrees: msg("Worktrees"),
   maintenance: msg("Maintenance"),
 };

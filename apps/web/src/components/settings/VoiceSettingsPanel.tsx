@@ -247,8 +247,8 @@ function ModelCard(props: ModelCardProps) {
                   props.recommendation === "recommended"
                     ? gt("recommended")
                     : props.recommendation === "faster"
-                      ? gt("Faster", { $context: "speech model badge, quicker than Recommended" })
-                      : gt("More accurate")
+                      ? gt("faster", { $context: "speech model badge, quicker than Recommended" })
+                      : gt("more accurate")
                 }
                 tooltip={
                   props.recommendation === "recommended"
@@ -808,7 +808,7 @@ function AdvancedSpeechSettings({
     <AdvancedSettings targetIds={[setting("speech-streaming").id, setting("speech-hardware").id]}>
       <SettingsRow
         {...setting("speech-streaming")}
-        title={gt("Streaming transcription")}
+        title={gt("streaming transcription")}
         description={
           supported.supportsStreaming
             ? gt(
@@ -818,7 +818,7 @@ function AdvancedSpeechSettings({
         }
         control={
           <Switch
-            aria-label={gt("Streaming transcription")}
+            aria-label={gt("streaming transcription")}
             disabled={!supported.supportsStreaming}
             checked={settings.speechStreaming}
             onCheckedChange={(checked) => void updateClientSettings({ speechStreaming: checked })}
@@ -1062,8 +1062,8 @@ function SpeechModelBrowser(props: {
             render={<Button variant="outline" />}
             aria-label={
               downloadedOnly
-                ? gt("Sort and filter models: {sort}, downloaded only", { sort: sortLabels[sort] })
-                : gt("Sort and filter models: {sort}", { sort: sortLabels[sort] })
+                ? gt("sort and filter models: {sort}, downloaded only", { sort: sortLabels[sort] })
+                : gt("sort and filter models: {sort}", { sort: sortLabels[sort] })
             }
           >
             <ArrowDownUpIcon />
@@ -1582,7 +1582,7 @@ export function VoiceSettingsPanel() {
                   {(appleSpeechAvailable || destination.device) && (
                     <SelectGroup>
                       <SelectGroupLabel>
-                        <T>On this Mac</T>
+                        <T>on this Mac</T>
                       </SelectGroupLabel>
                       <SelectItem value={DEVICE}>
                         <span className="flex items-center gap-2">

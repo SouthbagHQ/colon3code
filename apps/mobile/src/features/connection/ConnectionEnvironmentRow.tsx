@@ -108,12 +108,12 @@ export function ConnectionEnvironmentRow(props: {
   };
 
   const toggleLabel = props.opensDetails
-    ? gt("Manage {environment}", { environment: props.environment.environmentLabel })
+    ? gt("manage {environment}", { environment: props.environment.environmentLabel })
     : props.expanded
-      ? gt("Collapse details for {environment}", {
+      ? gt("collapse details for {environment}", {
           environment: props.environment.environmentLabel,
         })
-      : gt("Expand details for {environment}", {
+      : gt("expand details for {environment}", {
           environment: props.environment.environmentLabel,
         });
 
@@ -154,7 +154,7 @@ export function ConnectionEnvironmentRow(props: {
               <Text className="text-xs text-danger-foreground">{diagnosis.headline}</Text>
               {connectionState.attempt > 0 ? (
                 <Text className="text-xs text-foreground-muted">
-                  {gt("Retrying · attempt {attempt}", { attempt: connectionState.attempt })}
+                  {gt("retrying · attempt {attempt}", { attempt: connectionState.attempt })}
                 </Text>
               ) : null}
             </>
@@ -188,7 +188,7 @@ export function ConnectionEnvironmentRow(props: {
         </Pressable>
 
         <ThemedSwitch
-          accessibilityLabel={gt("Enable {environment}", {
+          accessibilityLabel={gt("enable {environment}", {
             environment: props.environment.environmentLabel,
           })}
           style={{ alignSelf: "center" }}

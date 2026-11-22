@@ -338,7 +338,7 @@ function followHandedOffServers(servers: ReadonlyArray<HandedOffServer>): void {
     const timer = setTimeout(
       () =>
         settle(
-          m(msg("Not back after {minutes} minutes", { minutes: HANDOFF_TIMEOUT_MS / 60_000 })),
+          m(msg("not back after {minutes} minutes", { minutes: HANDOFF_TIMEOUT_MS / 60_000 })),
         ),
       server.startedAt + HANDOFF_TIMEOUT_MS - Date.now(),
     );

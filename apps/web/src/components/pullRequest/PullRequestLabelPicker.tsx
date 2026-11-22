@@ -70,8 +70,8 @@ export function PullRequestLabelPicker({
     toastManager.add({
       type: "error",
       title: applied
-        ? m(msg("Could not put {names} on", { names: names.join(", ") }))
-        : m(msg("Could not take {names} off", { names: names.join(", ") })),
+        ? m(msg("could not put {names} on", { names: names.join(", ") }))
+        : m(msg("could not take {names} off", { names: names.join(", ") })),
       description: readableFailure(
         squashAtomCommandFailure(result),
         m(msg("The host refused it. Check that you have triage access on this repository.")),

@@ -98,7 +98,7 @@ describe("summarizeT3ToolCalls", () => {
       failedCount: 1,
     });
     expect(summarizeT3ToolCalls("ci-rerun", [rerun()]).label).toBe(
-      "Found no failed checks to re-run",
+      "found no failed checks to re-run",
     );
   });
 

@@ -109,7 +109,7 @@ export function createBrowserVoiceInputPlatform(input: {
     if (status.state === "missing-model")
       throw new VoiceTranscriptionError({
         code: "unavailable",
-        message: m(msg("Could not start voice input")),
+        message: m(msg("could not start voice input")),
       });
     const language = status.languages
       ? effectiveSpeechLanguage(

@@ -30,15 +30,15 @@ const ARCHIVE_ACTIONS = [
   {
     action: "unarchive",
     label: msg("unarchive"),
-    threadLabel: msg("Unarchive {title}"),
-    failureTitle: msg("Failed to unarchive thread"),
+    threadLabel: msg("unarchive {title}"),
+    failureTitle: msg("failed to unarchive thread"),
     Icon: ArchiveX,
   },
   {
     action: "delete",
     label: msg("delete", { $context: "verb, deletes a thread" }),
-    threadLabel: msg("Delete {title}"),
-    failureTitle: msg("Failed to delete thread"),
+    threadLabel: msg("delete {title}"),
+    failureTitle: msg("failed to delete thread"),
     Icon: Trash2Icon,
   },
 ] as const;

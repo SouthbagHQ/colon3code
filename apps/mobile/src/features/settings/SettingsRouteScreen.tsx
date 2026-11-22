@@ -287,7 +287,7 @@ function useSettingsIndexSections(): SettingsListSection[] {
         serverPage(
           "SettingsEnvironmentSourceControl",
           "arrow.triangle.branch",
-          gt("Source control & issues"),
+          gt("source control & issues"),
         ),
         serverPage("SettingsWorktrees", "square.on.square", gt("worktrees")),
       ],

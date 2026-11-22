@@ -24,7 +24,7 @@ export function ConnectionTraceId({
             ? gt("Long press to copy the trace ID")
             : gt("Copies the trace ID")
         }
-        accessibilityLabel={gt("Copy trace ID {traceId}", { traceId })}
+        accessibilityLabel={gt("copy trace ID {traceId}", { traceId })}
         accessibilityRole="button"
         accessibilityActions={[{ name: "activate", label: gt("copy trace ID") }]}
         onAccessibilityAction={(event) => {

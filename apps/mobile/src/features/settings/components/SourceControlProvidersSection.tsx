@@ -53,19 +53,19 @@ export function sourceControlProviderSummary(
 ): string {
   const installHint = sourceControlInstallHintText(item.installHint, resolve);
   if (item.status !== "available")
-    return resolve(msg("Not available on this server: {hint}", { hint: installHint }));
+    return resolve(msg("not available on this server: {hint}", { hint: installHint }));
   const { auth } = item;
   const detail = Option.getOrNull(auth.detail);
   if (auth.status === "authenticated") {
     const account = Option.getOrNull(auth.account);
     if (account && detail)
-      return resolve(msg("Authenticated as {account} · {detail}", { account, detail }));
-    if (account) return resolve(msg("Authenticated as {account}", { account }));
-    if (detail) return resolve(msg("Authenticated · {detail}", { detail }));
-    return resolve(msg("Authenticated"));
+      return resolve(msg("authenticated as {account} · {detail}", { account, detail }));
+    if (account) return resolve(msg("authenticated as {account}", { account }));
+    if (detail) return resolve(msg("authenticated · {detail}", { detail }));
+    return resolve(msg("authenticated"));
   }
   if (auth.status === "unauthenticated") {
-    if (!item.executable) return resolve(msg("Available. {hint}", { hint: installHint }));
+    if (!item.executable) return resolve(msg("available. {hint}", { hint: installHint }));
     if (auth.accounts?.some((entry) => entry.authenticated))
       return (
         detail ?? resolve(msg("Every {provider} host is turned off.", { provider: item.label }))
@@ -78,7 +78,7 @@ export function sourceControlProviderSummary(
     );
   }
   return resolve(
-    msg("Could not verify {provider}. {detail}", {
+    msg("could not verify {provider}. {detail}", {
       provider: item.label,
       detail: detail ?? installHint,
     }),
@@ -102,8 +102,8 @@ export function SourceControlProvidersSection(props: {
           environment={environment}
           title={
             props.environments.length > 1
-              ? gt("Source control providers · {environment}", { environment: environment.label })
-              : gt("Source control providers")
+              ? gt("source control providers · {environment}", { environment: environment.label })
+              : gt("source control providers")
           }
           disabled={!props.canWrite(environment.environmentId)}
         />
@@ -136,7 +136,7 @@ function EnvironmentProviders(props: {
     return discovery.error ? (
       <SettingsSection title={props.title} footer={discovery.error}>
         <View className="p-4">
-          <Button label={gt("Scan again")} tone="secondary" onPress={discovery.refresh} />
+          <Button label={gt("scan again")} tone="secondary" onPress={discovery.refresh} />
         </View>
       </SettingsSection>
     ) : null;
@@ -170,7 +170,7 @@ function EnvironmentProviders(props: {
                 }
               : {})}
             toggle={{
-              accessibilityLabel: gt("Offer {provider} when adding or publishing a project", {
+              accessibilityLabel: gt("offer {provider} when adding or publishing a project", {
                 provider: item.label,
               }),
               value: isSourceControlProviderOffered(offered, item.kind),
@@ -272,7 +272,7 @@ export function SourceControlTokenForm(props: {
         placeholder={
           saved
             ? gt("Saved. Enter a new token to replace it")
-            : gt("Token", { $context: "access token field" })
+            : gt("token", { $context: "access token field" })
         }
         value={draft}
         onChangeText={setDraft}
@@ -297,7 +297,7 @@ export function SourceControlTokenForm(props: {
       <View className="flex-row flex-wrap justify-end gap-2">
         {target || defaultHost ? (
           <Button
-            label={gt("Create a token")}
+            label={gt("create a token")}
             tone="text"
             size="compact"
             onPress={() =>

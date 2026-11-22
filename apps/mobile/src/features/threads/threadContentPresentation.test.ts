@@ -48,7 +48,7 @@ describe("thread content presentation", () => {
   });
 
   it("shows a sync failure over cached messages instead of syncing forever", () => {
-    expect(threadSyncStatusLabel("cached", "ready", true)).toBe("Could not sync messages");
+    expect(threadSyncStatusLabel("cached", "ready", true)).toBe("could not sync messages");
     expect(threadSyncStatusLabel("cached", "ready", false)).toBe("Syncing messages…");
   });
 });

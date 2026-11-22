@@ -497,7 +497,7 @@ function AssistantForkButton(props: {
             if (isAtomCommandInterrupted(result)) return;
             if (result._tag !== "Success") {
               Dialog.alert(
-                gt("Could not confirm fork"),
+                gt("could not confirm fork"),
                 gt("Reconnect and check the thread list before trying again."),
               );
               return;
@@ -1086,7 +1086,7 @@ function PendingMessageImage(props: {
       className={props.className}
       maxWidth={props.maxWidth}
       height={props.height}
-      accessibilityLabel={gt("Open {name}", { name: attachment.name })}
+      accessibilityLabel={gt("open {name}", { name: attachment.name })}
       {...handoffProps(handoff)}
       onLoad={(size) => {
         if (uri) props.onImageLoad?.({ uri, aspectRatio: size.width / size.height });
@@ -1377,7 +1377,7 @@ const AssistantMarkdownContent = memo(function AssistantMarkdownContent(props: {
                 if (!text.trim()) return;
                 if (text.length > ASSISTANT_CITATION_MAX_TEXT_LENGTH) {
                   Dialog.alert(
-                    gt("Quote is too long"),
+                    gt("quote is too long"),
                     gt("Select up to {max} characters to cite.", {
                       max: ASSISTANT_CITATION_MAX_TEXT_LENGTH.toLocaleString(),
                     }),
@@ -1387,7 +1387,7 @@ const AssistantMarkdownContent = memo(function AssistantMarkdownContent(props: {
                 const selectors = collectMobileAssistantTextSelectors(liveMarkdown, path, text);
                 if (selectors.length === 0) {
                   Dialog.alert(
-                    gt("Unable to locate quote"),
+                    gt("unable to locate quote"),
                     gt("Select more surrounding text to cite its source accurately."),
                   );
                   return;
@@ -1405,7 +1405,7 @@ const AssistantMarkdownContent = memo(function AssistantMarkdownContent(props: {
         models={models}
       />
       {quoteChoices.length > 0 && props.onCiteAssistantText ? (
-        <Sheet title={gt("Choose quote source")} onClose={() => setQuoteSelection(null)}>
+        <Sheet title={gt("choose quote source")} onClose={() => setQuoteSelection(null)}>
           <ScrollView
             contentInsetAdjustmentBehavior="automatic"
             contentContainerStyle={{ padding: 20 }}
@@ -1416,7 +1416,7 @@ const AssistantMarkdownContent = memo(function AssistantMarkdownContent(props: {
               {quoteChoices.map((choice) => (
                 <ListActionRow
                   key={choice.selector.start}
-                  label={gt("Occurrence {index} of {count}", {
+                  label={gt("occurrence {index} of {count}", {
                     index: choice.index + 1,
                     count: choice.count,
                   })}
@@ -1872,7 +1872,7 @@ function RunFoldWorking(props: {
         numberOfLines={1}
         className="shrink font-t3-medium text-sm tabular-nums text-foreground-muted"
       >
-        {gt("Working for {duration}", {
+        {gt("working for {duration}", {
           duration:
             seconds > 0
               ? formatDuration(seconds * 1_000, messages)
@@ -3586,7 +3586,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             gt("Thread"),
           actions: [
             { id: "open-thread", title: gt("Open thread") },
-            { id: "copy-thread-link", title: gt("Copy link") },
+            { id: "copy-thread-link", title: gt("copy link") },
           ],
         };
       }
@@ -3595,7 +3595,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
         return {
           title: href,
           actions: [
-            { id: "open-on-device", title: gt("Open on this device") },
+            { id: "open-on-device", title: gt("open on this device") },
             { id: "copy-link", title: gt("copy link") },
           ],
         };

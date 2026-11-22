@@ -1056,11 +1056,11 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
           ? (turnItemOutputText(fetchedItem) ??
             (outputImages.length > 0 || viewedImagePath ? null : gt("no output.")))
           : fetchedDetail.error
-            ? gt("Couldn't load output: {error}", { error: fetchedDetail.error })
+            ? gt("couldn't load output: {error}", { error: fetchedDetail.error })
             : row.fetchesDetail
               ? fetchedDetail.data
                 ? gt("Output is no longer available.")
-                : gt("Loading output…")
+                : gt("loading output…")
               : null;
   const exitLine =
     failedExitCode === null ? null : (

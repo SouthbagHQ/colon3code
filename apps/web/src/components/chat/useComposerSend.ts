@@ -599,7 +599,7 @@ export function useComposerSend(input: ComposerSendInput) {
       toastManager.add(
         stackedThreadToast({
           type: "warning",
-          title: m(msg("Attached thread is on another machine")),
+          title: m(msg("attached thread is on another machine")),
           description:
             owner === null
               ? m(
@@ -648,7 +648,7 @@ export function useComposerSend(input: ComposerSendInput) {
         toastManager.add(
           stackedThreadToast({
             type: "warning",
-            title: m(msg("Side chat not started")),
+            title: m(msg("side chat not started")),
             description: m(msg("Remove the attachments and context, then send it again.")),
           }),
         );

@@ -233,7 +233,7 @@ export class VoiceInputSession {
         const detail = isEnvironmentInternalError(error) ? error.detail : undefined;
         toastManager.add({
           type: "warning",
-          title: m(msg("Transcript cleanup failed")),
+          title: m(msg("transcript cleanup failed")),
           description: detail ? `${detail} ${added}` : added,
         });
       },

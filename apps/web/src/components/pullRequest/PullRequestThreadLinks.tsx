@@ -108,13 +108,13 @@ function EnabledPullRequestThreadLinks({
         title: remove
           ? m(
               msg(
-                "Could not unlink the {term, select, mr {merge request} cr {change request} other {pull request}}",
+                "could not unlink the {term, select, mr {merge request} cr {change request} other {pull request}}",
                 { term },
               ),
             )
           : m(
               msg(
-                "Could not link the {term, select, mr {merge request} cr {change request} other {pull request}}",
+                "could not link the {term, select, mr {merge request} cr {change request} other {pull request}}",
                 { term },
               ),
             ),

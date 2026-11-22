@@ -69,9 +69,9 @@ export function usageLimitsBannerItem(
     id,
     variant: "info",
     icon: <GaugeIcon />,
-    title: resolve(msg("Usage limits")),
+    title: resolve(msg("usage limits")),
     description: summary,
-    dismissLabel: resolve(msg("Dismiss usage limits")),
+    dismissLabel: resolve(msg("dismiss usage limits")),
     onDismiss,
     children: <UsageLimitsBannerBody report={report} environmentId={environmentId} />,
   };
@@ -118,7 +118,7 @@ export function modelFallbackBannerItem(
       : resolve(msg("{provider} is out of usage", { provider: defaultProviderName })),
     actions: (
       <Button size="xs" variant="ghost" onClick={onUseDefault}>
-        {resolve(msg("Use {model}", { model: defaultModelName }))}
+        {resolve(msg("use {model}", { model: defaultModelName }))}
       </Button>
     ),
     dismissLabel: resolve(msg("dismiss fallback model notice")),

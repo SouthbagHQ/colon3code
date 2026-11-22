@@ -809,7 +809,7 @@ function ZipEntryView(props: {
           <EmptyState
             variant="plain"
             title={
-              content.reason === "tooBig" ? gt("Too big to preview") : gt("Couldn't read this file")
+              content.reason === "tooBig" ? gt("too big to preview") : gt("couldn't read this file")
             }
             detail={
               content.reason === "tooBig"

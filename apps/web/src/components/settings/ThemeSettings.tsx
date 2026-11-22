@@ -195,21 +195,21 @@ function ThemeLibraryCard({
                               options.length > 1
                                 ? mode === "light"
                                   ? gt(
-                                      "Choose light variant, {length} options, currently {label}",
+                                      "choose light variant, {length} options, currently {label}",
                                       {
                                         length: options.length,
                                         label: selected.option.label,
                                       },
                                     )
-                                  : gt("Choose dark variant, {length} options, currently {label}", {
+                                  : gt("choose dark variant, {length} options, currently {label}", {
                                       length: options.length,
                                       label: selected.option.label,
                                     })
                                 : mode === "light"
-                                  ? gt("Use light variant, currently {label}", {
+                                  ? gt("use light variant, currently {label}", {
                                       label: selected.option.label,
                                     })
-                                  : gt("Use dark variant, currently {label}", {
+                                  : gt("use dark variant, currently {label}", {
                                       label: selected.option.label,
                                     })
                             }
@@ -269,25 +269,25 @@ function ThemeLibraryCard({
                                   key={option.label}
                                   label={
                                     mode === "light"
-                                      ? gt("Use {label} for light mode", { label: option.label })
-                                      : gt("Use {label} for dark mode", { label: option.label })
+                                      ? gt("use {label} for light mode", { label: option.label })
+                                      : gt("use {label} for dark mode", { label: option.label })
                                   }
                                 >
                                   <button
                                     aria-label={
                                       mode === "light"
                                         ? optionIsActive
-                                          ? gt("Use {label} for light mode, currently active", {
+                                          ? gt("use {label} for light mode, currently active", {
                                               label: option.label,
                                             })
-                                          : gt("Use {label} for light mode", {
+                                          : gt("use {label} for light mode", {
                                               label: option.label,
                                             })
                                         : optionIsActive
-                                          ? gt("Use {label} for dark mode, currently active", {
+                                          ? gt("use {label} for dark mode, currently active", {
                                               label: option.label,
                                             })
-                                          : gt("Use {label} for dark mode", { label: option.label })
+                                          : gt("use {label} for dark mode", { label: option.label })
                                     }
                                     aria-pressed={optionIsActive}
                                     className={cn(
@@ -469,12 +469,12 @@ function ThemeLibraryCard({
       />
       <TooltipPopup>
         {variantNavigation
-          ? gt("Use the first variants for light and dark")
+          ? gt("use the first variants for light and dark")
           : cardModes.length > 1
             ? gt("use for both light and dark")
             : cardModes[0] === "light"
-              ? gt("Use for light mode only")
-              : gt("Use for dark mode only")}
+              ? gt("use for light mode only")
+              : gt("use for dark mode only")}
       </TooltipPopup>
     </Tooltip>
   );
@@ -605,7 +605,7 @@ export function ThemeLibrary({
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: gt("Couldn’t save theme selection"),
+        title: gt("couldn’t save theme selection"),
         description: gt("Try again."),
       }),
     );
@@ -615,7 +615,7 @@ export function ThemeLibrary({
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: gt("Couldn’t remove theme"),
+        title: gt("couldn’t remove theme"),
         description: gt("Try again."),
       }),
     );
@@ -745,8 +745,8 @@ export function ThemeLibrary({
               mode === "system"
                 ? gt("follow the system appearance")
                 : mode === "light"
-                  ? gt("Use light mode")
-                  : gt("Use dark mode")
+                  ? gt("use light mode")
+                  : gt("use dark mode")
             }
             aria-pressed={isActive}
             className={cn(

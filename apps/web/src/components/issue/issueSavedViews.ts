@@ -31,9 +31,9 @@ export const ISSUE_SAVED_VIEWS = {
   ),
   empty: [],
   list: "issue",
-  placeholder: msg("Issues Assigned to Me"),
+  placeholder: msg("issues Assigned to Me"),
   suggestedName: (preferences) =>
-    preferences.who === "assigned" ? msg("Issues Assigned to Me") : "",
+    preferences.who === "assigned" ? msg("issues Assigned to Me") : "",
   normalize: issueListPreferences,
   matches: issueViewMatches,
 } as const satisfies SavedViewsKind<

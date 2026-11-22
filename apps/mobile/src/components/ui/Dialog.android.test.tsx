@@ -100,7 +100,7 @@ it.each([
     kind: "confirm",
     present: (onClose: () => void) =>
       Dialog.confirm({
-        title: "Remove project",
+        title: "remove project",
         confirmText: "Remove",
         onConfirm: () => {},
         onCancel: onClose,
@@ -134,7 +134,7 @@ it.each([
   const onConfirm = vi.fn();
   const onCancel = vi.fn();
   act(() =>
-    Dialog.confirm({ title: "Remove project", confirmText: "Remove", onConfirm, onCancel }),
+    Dialog.confirm({ title: "remove project", confirmText: "Remove", onConfirm, onCancel }),
   );
   const lateClick = renderedClicks.at(clickIndex)!;
   act(() => Dialog.alert("Newer", undefined, [{ text: "OK" }]));

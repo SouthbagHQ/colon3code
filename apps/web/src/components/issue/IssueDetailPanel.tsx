@@ -162,7 +162,7 @@ function IssueLabelPicker({
       setPicks((latest) => issuePicksAfterFailedWrite(latest, sent));
       toastManager.add({
         type: "error",
-        title: m(msg("Could not change labels")),
+        title: m(msg("could not change labels")),
         description: readableFailure(
           squashAtomCommandFailure(result),
           m(msg("The tracker refused it.")),
@@ -173,7 +173,7 @@ function IssueLabelPicker({
   return (
     <PullRequestCandidatePicker
       icon={<TagIcon className="size-3.5" />}
-      label={gt("Change labels")}
+      label={gt("change labels")}
       allowed={allowed}
       disabledReason={disabledReason}
       open={open}
@@ -214,7 +214,7 @@ function IssueLabelPicker({
             </span>
             {isSelected(draft, candidate.name, applied.has(candidate.name)) ? (
               <CheckIcon
-                aria-label={gt("Applied", { $context: "label is applied to the issue" })}
+                aria-label={gt("applied", { $context: "label is applied to the issue" })}
                 className="size-3.5 shrink-0"
               />
             ) : null}
@@ -278,7 +278,7 @@ function IssueAssigneePicker({
       setPicks((latest) => issuePicksAfterFailedWrite(latest, sent));
       toastManager.add({
         type: "error",
-        title: m(msg("Could not change assignees")),
+        title: m(msg("could not change assignees")),
         description: readableFailure(
           squashAtomCommandFailure(result),
           m(msg("The tracker refused it.")),
@@ -289,14 +289,14 @@ function IssueAssigneePicker({
   return (
     <PullRequestCandidatePicker
       icon={<UserPlusIcon className="size-3.5" />}
-      label={gt("Change assignees")}
+      label={gt("change assignees")}
       allowed={allowed}
       disabledReason={disabledReason}
       open={open}
       onOpenChange={onOpenChange}
       query={query}
       onQueryChange={setQuery}
-      searchLabel={gt("Search people")}
+      searchLabel={gt("search people")}
       isPending={candidatesQuery.isPending && candidatesQuery.data === null}
       error={candidatesQuery.data === null ? candidatesQuery.error : null}
       candidates={candidates}
@@ -323,7 +323,7 @@ function IssueAssigneePicker({
           <PullRequestActorLabel actor={candidate} tooltip={false} className="min-w-0 flex-1" />
           {isSelected(draft, candidate.id, issueAssigneeHeld(detail, candidate)) ? (
             <CheckIcon
-              aria-label={gt("Assigned", { $context: "person is assigned to the issue" })}
+              aria-label={gt("assigned", { $context: "person is assigned to the issue" })}
               className="size-3.5 shrink-0"
             />
           ) : null}
@@ -354,7 +354,7 @@ function LinkedPullRequestRow({
       <PullRequestMetaLine className="shrink-0 text-xs text-muted-foreground">
         {link.closesIssue ? (
           <span>
-            <T>Closes this issue</T>
+            <T>closes this issue</T>
           </span>
         ) : null}
         <span className="tabular-nums">
@@ -452,7 +452,7 @@ export function IssueDetailPanel({
     if (detailQuery.error !== null && !detailQuery.isPending) {
       return (
         <PullRequestsUnavailableState
-          title={gt("Could not load this issue")}
+          title={gt("could not load this issue")}
           error={detailQuery.error}
           onRetry={detailQuery.refresh}
         />
@@ -506,7 +506,7 @@ export function IssueDetailPanel({
       loadComments({ environmentId, input: { ...reference, cursor } }),
     );
     if (failure) {
-      toastManager.add({ type: "error", title: m(msg("Older comments could not be read")) });
+      toastManager.add({ type: "error", title: m(msg("older comments could not be read")) });
     }
   };
 
@@ -517,7 +517,7 @@ export function IssueDetailPanel({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: m(msg("The issue could not be updated")),
+        title: m(msg("the issue could not be updated")),
         description: readableFailure(
           squashAtomCommandFailure(result),
           m(msg("The tracker refused it.")),
@@ -540,7 +540,7 @@ export function IssueDetailPanel({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: m(msg("The state could not be changed")),
+        title: m(msg("the state could not be changed")),
         description: readableFailure(
           squashAtomCommandFailure(result),
           m(msg("The tracker refused it.")),
@@ -565,7 +565,7 @@ export function IssueDetailPanel({
             <Button
               size="xs"
               variant="outline"
-              aria-label={gt("Issue state, {state}", { state: currentState.label })}
+              aria-label={gt("issue state, {state}", { state: currentState.label })}
               disabled={changingState}
             />
           }
@@ -613,7 +613,7 @@ export function IssueDetailPanel({
             </span>
             <InlineButton
               className={cn("shrink-0 font-medium", currentState.toneClassName)}
-              aria-label={gt("Open {issue} on {provider}", {
+              aria-label={gt("open {issue} on {provider}", {
                 issue: detail.displayKey,
                 provider: tracker.providerName,
               })}
@@ -634,7 +634,7 @@ export function IssueDetailPanel({
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label={gt("Refresh issue")}
+              aria-label={gt("refresh issue")}
               disabled={detailQuery.isPending}
               onClick={() =>
                 void pager.refresh(registry, () =>
@@ -649,7 +649,7 @@ export function IssueDetailPanel({
           {detailQuery.error !== null && !detailQuery.isPending ? (
             <div className="mt-2">
               <Alert variant="error">
-                <AlertTitle>{gt("Could not refresh this issue")}</AlertTitle>
+                <AlertTitle>{gt("could not refresh this issue")}</AlertTitle>
                 <AlertDescription>{detailQuery.error}</AlertDescription>
               </Alert>
             </div>
@@ -667,7 +667,7 @@ export function IssueDetailPanel({
             >
               <Input
                 autoFocus
-                aria-label={gt("Issue title")}
+                aria-label={gt("issue title")}
                 value={titleDraft}
                 disabled={saving}
                 onChange={(event) => setTitleDraft(event.target.value)}
@@ -756,7 +756,7 @@ export function IssueDetailPanel({
                 ) : null}
               </span>
             </PullRequestMetaRow>
-            <PullRequestMetaRow icon={<UsersIcon className="size-3.5" />} label={gt("Assignees")}>
+            <PullRequestMetaRow icon={<UsersIcon className="size-3.5" />} label={gt("assignees")}>
               <span className="flex min-w-0 flex-wrap items-center gap-1.5">
                 {detail.assignees.length === 0 ? (
                   <span className="text-muted-foreground">
@@ -832,7 +832,7 @@ export function IssueDetailPanel({
         </PullRequestSection>
 
         {detail.linkedPullRequests.length > 0 ? (
-          <PullRequestSection key={`linked:${detail.url}`} title={gt("Linked pull requests")}>
+          <PullRequestSection key={`linked:${detail.url}`} title={gt("linked pull requests")}>
             <div className="flex flex-col gap-1">
               {detail.linkedPullRequests.map((link) => (
                 <LinkedPullRequestRow
@@ -860,8 +860,8 @@ export function IssueDetailPanel({
           key={`activity:${detail.url}`}
           title={
             detail.commentCount > 0
-              ? gt("Activity ({count})", { count: detail.commentCount })
-              : gt("Activity")
+              ? gt("activity ({count})", { count: detail.commentCount })
+              : gt("activity")
           }
         >
           <div className="flex flex-col gap-3">
@@ -873,7 +873,7 @@ export function IssueDetailPanel({
                 disabled={!canLoadOlder}
                 onClick={() => void loadOlder()}
               >
-                {loadingOlder ? <T>Loading…</T> : <T>Load older comments</T>}
+                {loadingOlder ? <T>Loading…</T> : <T>load older comments</T>}
               </Button>
             ) : null}
             {timeline.length === 0 ? (

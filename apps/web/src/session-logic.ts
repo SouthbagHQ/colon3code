@@ -326,7 +326,7 @@ export function providerErrorPresentation(
   const counts = { progress, attempt: item.retry.attempt };
   const label =
     item.status === "running"
-      ? resolve(msg("Retrying provider ({progress})", { progress }))
+      ? resolve(msg("retrying provider ({progress})", { progress }))
       : item.status === "completed"
         ? resolve(
             msg(
@@ -348,7 +348,7 @@ export function providerErrorPresentation(
                 ),
                 counts,
               )
-          : resolve(msg("Provider retry stopped ({progress})", { progress }));
+          : resolve(msg("provider retry stopped ({progress})", { progress }));
   const retryDelay =
     item.status === "running" && item.retry.retryDelayMs !== null && item.retry.retryDelayMs > 0
       ? item.retry.retryDelayMs < 1_000
@@ -421,7 +421,7 @@ function projectedWorkEntry(
                 msg("{count, plural, one {Changed {count} file} other {Changed {count} files}}"),
                 { count: item.changes.length },
               )
-            : resolve(msg("Changed {fileName}", { fileName: item.fileName }))),
+            : resolve(msg("changed {fileName}", { fileName: item.fileName }))),
         changedFiles: item.changes?.length
           ? item.changes.map((change) => change.path)
           : [item.fileName],
@@ -502,12 +502,12 @@ function projectedWorkEntry(
       return {
         ...common,
         label: current
-          ? resolve(msg("Tasks {done}/{total} · {current}"), {
+          ? resolve(msg("tasks {done}/{total} · {current}"), {
               done,
               total: item.steps.length,
               current: current.text,
             })
-          : resolve(msg("Tasks {done}/{total}"), { done, total: item.steps.length }),
+          : resolve(msg("tasks {done}/{total}"), { done, total: item.steps.length }),
       };
     }
     case "approval_request":
@@ -523,7 +523,7 @@ function projectedWorkEntry(
         label:
           title ??
           (item.questionAnswer
-            ? resolve(msg("Answered questions"))
+            ? resolve(msg("answered questions"))
             : resolve(msg("Input requested"))),
         ...(item.questionAnswer ? { questionAnswer: item.questionAnswer } : {}),
         toolData: item,

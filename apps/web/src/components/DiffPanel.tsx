@@ -515,7 +515,7 @@ export default function DiffPanel({
       : selectedGitScope === "unstaged"
         ? gt("Uncommitted")
         : gt("changes");
-  const selectedTurnLabel = gt("Turn {count}", { count: selectedCheckpointTurnCount ?? "?" });
+  const selectedTurnLabel = gt("turn {count}", { count: selectedCheckpointTurnCount ?? "?" });
   const selectedScopeLabel = toolCallSelection
     ? gt("tool call")
     : selectedRunId === null
@@ -547,7 +547,7 @@ export default function DiffPanel({
   const refreshPreviewQuery = branchDiffPreview.refresh;
   const refreshDiffFromUserAction = refreshPreviewQuery;
 
-  const threadFolderName = activeProject?.title ?? gt("Project folder");
+  const threadFolderName = activeProject?.title ?? gt("project folder");
   const preview = branchDiffPreview.data;
   const gitDiff = selectedGitSource?.diff;
 
@@ -989,7 +989,7 @@ export default function DiffPanel({
               headerCommitSha !== null && "min-w-0 shrink",
               repositorySections.length > 0 && "min-w-14 shrink",
             )}
-            aria-label={gt("Diff scope: {scope}", { scope: selectedScopeLabel })}
+            aria-label={gt("diff scope: {scope}", { scope: selectedScopeLabel })}
             data-workspace-focus-default
           >
             <span className="truncate">{selectedScopeLabel}</span>
@@ -1181,7 +1181,7 @@ export default function DiffPanel({
             <DropdownMenuTrigger
               render={<Button size="xs" variant="ghost-muted" />}
               className="min-w-14 max-w-48 shrink"
-              aria-label={gt("Repository: {name}", {
+              aria-label={gt("repository: {name}", {
                 name: gitRepository?.name ?? threadFolderName,
               })}
             >
@@ -1216,11 +1216,11 @@ export default function DiffPanel({
             <DropdownMenuTrigger
               render={<Button size="xs" variant="ghost-muted" />}
               className="min-w-14 max-w-48 shrink"
-              aria-label={gt("Repository: {name}", {
-                name: selectedSection?.name ?? gt("All repositories"),
+              aria-label={gt("repository: {name}", {
+                name: selectedSection?.name ?? gt("all repositories"),
               })}
             >
-              <span className="truncate">{selectedSection?.name ?? gt("All repositories")}</span>
+              <span className="truncate">{selectedSection?.name ?? gt("all repositories")}</span>
               <ChevronDownIcon className="size-3.5 shrink-0 opacity-70" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="max-h-80 max-w-72">
@@ -1230,7 +1230,7 @@ export default function DiffPanel({
               >
                 <DropdownMenuRadioItem value={ALL_REPOSITORIES} closeOnClick>
                   <span>
-                    <T>All repositories</T>
+                    <T>all repositories</T>
                   </span>
                 </DropdownMenuRadioItem>
                 {repositorySections.map((section) => (

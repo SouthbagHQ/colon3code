@@ -237,7 +237,7 @@ export default function LargeTextViewer(props: {
             })}
         {meta.complete && meta.sizeBytes !== undefined
           ? ` · ${meta.sizeBytes === 0 ? gt("0 bytes") : formatAttachmentSize(meta.sizeBytes, messages)}`
-          : ` · ${gt("Indexing…")}`}
+          : ` · ${gt("indexing…")}`}
       </div>
       {!meta.complete ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">

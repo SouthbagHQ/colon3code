@@ -443,7 +443,7 @@ export function SettingInheritance({
                       )}
                       {onClearOverrides ? (
                         <InlineButton onClick={() => onClearOverrides(overriding)}>
-                          {overriding.length === 1 ? gt("Reset it") : gt("Reset all")}
+                          {overriding.length === 1 ? gt("reset it") : gt("reset all")}
                         </InlineButton>
                       ) : null}
                     </div>

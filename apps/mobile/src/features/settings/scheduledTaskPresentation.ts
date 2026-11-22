@@ -7,22 +7,22 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 const INTERVAL_UNITS = [
-  [7 * DAY, msg("Every week"), msg("{count, plural, one {{count} week} other {{count} weeks}}")],
-  [DAY, msg("Every day"), msg("{count, plural, one {{count} day} other {{count} days}}")],
-  [HOUR, msg("Every hour"), msg("{count, plural, one {{count} hour} other {{count} hours}}")],
+  [7 * DAY, msg("every week"), msg("{count, plural, one {{count} week} other {{count} weeks}}")],
+  [DAY, msg("every day"), msg("{count, plural, one {{count} day} other {{count} days}}")],
+  [HOUR, msg("every hour"), msg("{count, plural, one {{count} hour} other {{count} hours}}")],
   [
     MINUTE,
-    msg("Every minute"),
+    msg("every minute"),
     msg("{count, plural, one {{count} minute} other {{count} minutes}}"),
   ],
   [
     1_000,
-    msg("Every second"),
+    msg("every second"),
     msg("{count, plural, one {{count} second} other {{count} seconds}}"),
   ],
   [
     1,
-    msg("Every millisecond"),
+    msg("every millisecond"),
     msg("{count, plural, one {{count} millisecond} other {{count} milliseconds}}"),
   ],
 ] as const;
@@ -37,7 +37,7 @@ export function formatScheduledTaskInterval(everyMs: number, resolve: MessageRes
     parts.push(resolve(amount, { count }));
     remaining %= size;
   }
-  return resolve(msg("Every {duration}", { duration: parts.join(" ") }));
+  return resolve(msg("every {duration}", { duration: parts.join(" ") }));
 }
 
 function localCalendarDay(date: Date): number {
@@ -86,7 +86,7 @@ export function formatNextScheduledTaskRun(
   }
 
   const time = next.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  if (days === 1) return resolve(msg("Next run tomorrow at {time}", { time }));
+  if (days === 1) return resolve(msg("next run tomorrow at {time}", { time }));
   if (days <= 7) {
     return resolve(
       msg(
@@ -100,5 +100,5 @@ export function formatNextScheduledTaskRun(
     day: "numeric",
     ...(next.getFullYear() !== current.getFullYear() ? { year: "numeric" as const } : {}),
   });
-  return resolve(msg("Next run {date} at {time}", { date, time }));
+  return resolve(msg("next run {date} at {time}", { date, time }));
 }

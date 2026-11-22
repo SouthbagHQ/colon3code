@@ -738,7 +738,7 @@ function ConnectionsSettingsContent({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: enabled ? gt("Could not switch backend on") : gt("Could not switch backend off"),
+          title: enabled ? gt("could not switch backend on") : gt("could not switch backend off"),
           description: message,
         }),
       );
@@ -1422,7 +1422,7 @@ function ConnectionsSettingsContent({
                   <Switch
                     checked={allowsPreviewTunnel(accessServerConfig)}
                     disabled={!canWriteAccess}
-                    aria-label={gt("Allow the preview tunnel")}
+                    aria-label={gt("allow the preview tunnel")}
                     onCheckedChange={(enabled) =>
                       void updateAccessSettings({ enablePreviewTunnel: enabled })
                     }
@@ -1837,7 +1837,7 @@ function ConnectionsSettingsContent({
         titleAction={
           roomForMap ? (
             <ToggleGroup
-              aria-label={gt("Show environments as")}
+              aria-label={gt("show environments as")}
               value={[environmentsView]}
               onValueChange={(next) => {
                 const value = next[0];
@@ -1845,7 +1845,7 @@ function ConnectionsSettingsContent({
               }}
             >
               <Toggle value="map">
-                {gt("Map", { $context: "view switch: show machines as a diagram" })}
+                {gt("map", { $context: "view switch: show machines as a diagram" })}
               </Toggle>
               <Toggle value="list">
                 {gt("List", { $context: "view switch: show items as a list" })}

@@ -168,7 +168,7 @@ export function SavedBackendListRow({
       toastManager.add({
         type: "success",
         title: gt("copied the MCP URL for you :3"),
-        description: gt("Add it to an agent, e.g. claude mcp add --transport http t3 {url}", {
+        description: gt("add it to an agent, e.g. claude mcp add --transport http t3 {url}", {
           url,
         }),
       });

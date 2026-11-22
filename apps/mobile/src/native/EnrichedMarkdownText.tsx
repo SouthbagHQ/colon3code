@@ -240,18 +240,18 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
   const accessibilityLabels = useMemo<AccessibilityLabels>(
     () => ({
       list: {
-        bulletPoint: gt("Bullet point"),
-        nestedBulletPoint: gt("Nested bullet point"),
-        orderedItem: gt("List item {n}", { n: "{n}" }),
-        nestedOrderedItem: gt("Nested list item {n}", { n: "{n}" }),
+        bulletPoint: gt("bullet point"),
+        nestedBulletPoint: gt("nested bullet point"),
+        orderedItem: gt("list item {n}", { n: "{n}" }),
+        nestedOrderedItem: gt("nested list item {n}", { n: "{n}" }),
       },
-      blockquote: { quote: gt("Blockquote"), nestedQuote: gt("Nested blockquote") },
-      table: { row: gt("Row {n}: {content}", { n: "{n}", content: "{content}" }) },
-      math: { equation: gt("Math: {speech}", { speech: "{speech}" }) },
-      codeBlock: { wrap: gt("Wrap lines"), unwrap: gt("Disable line wrap") },
+      blockquote: { quote: gt("blockquote"), nestedQuote: gt("nested blockquote") },
+      table: { row: gt("row {n}: {content}", { n: "{n}", content: "{content}" }) },
+      math: { equation: gt("math: {speech}", { speech: "{speech}" }) },
+      codeBlock: { wrap: gt("wrap lines"), unwrap: gt("disable line wrap") },
       rotor: {
-        headings: gt("Headings", { $context: "screen reader rotor category" }),
-        links: gt("Links", { $context: "screen reader rotor category" }),
+        headings: gt("headings", { $context: "screen reader rotor category" }),
+        links: gt("links", { $context: "screen reader rotor category" }),
         images: gt("Images", { $context: "screen reader rotor category" }),
       },
     }),
@@ -261,10 +261,10 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
   const selectionMenuConfig = useMemo<TextSelectionMenuConfig>(
     () => ({
       copy: { label: gt("Copy", { $context: "verb" }) },
-      copyAsMarkdown: { label: gt("Copy as Markdown") },
+      copyAsMarkdown: { label: gt("copy as Markdown") },
       copyImageUrl: {
-        label: gt("Copy Image URL"),
-        pluralLabels: { other: gt("Copy {count} Image URLs", { count: "{count}" }) },
+        label: gt("copy Image URL"),
+        pluralLabels: { other: gt("copy {count} Image URLs", { count: "{count}" }) },
       },
     }),
     [gt],
@@ -480,7 +480,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
             props.onCiteText
               ? [
                   {
-                    text: gt("Cite", { $context: "verb, quote selected text" }),
+                    text: gt("cite", { $context: "verb, quote selected text" }),
                     icon: "quote.bubble",
                     onPress: ({ text }) => props.onCiteText?.(text),
                   },

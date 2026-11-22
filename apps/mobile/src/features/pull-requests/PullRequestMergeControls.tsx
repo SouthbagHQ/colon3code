@@ -210,7 +210,7 @@ export function PullRequestMergeControls(props: {
     if (AsyncResult.isFailure(response)) {
       const cause = squashAtomCommandFailure(response);
       Dialog.alert(
-        gt("Couldn't complete the merge action"),
+        gt("couldn't complete the merge action"),
         cause instanceof Error
           ? (errorDisplayMessage(cause, resolveMessage) ?? cause.message)
           : gt("Try again."),
@@ -272,8 +272,8 @@ export function PullRequestMergeControls(props: {
           action === "merge"
             ? label
             : action === "enable-auto-merge"
-              ? gt("Enable auto-merge")
-              : gt("Disable auto-merge"),
+              ? gt("enable auto-merge")
+              : gt("disable auto-merge"),
         onPress: () => void perform(action),
       },
     ]);
@@ -283,9 +283,9 @@ export function PullRequestMergeControls(props: {
       <SplitButton
         label={
           busy || stateAction.busy
-            ? gt("Working…")
+            ? gt("working…")
             : !permissions.connected
-              ? gt("Reconnect to merge")
+              ? gt("reconnect to merge")
               : (status?.label ?? label)
         }
         accessibilityLabel={

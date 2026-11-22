@@ -41,11 +41,11 @@ const statusLabels = {
 } as const satisfies Record<WorktreeSetupStage["status"], string>;
 
 const stageLabels = {
-  fetch: msg("Fetch base branch"),
-  checkout: msg("Check out files"),
-  submodules: msg("Init submodules"),
-  "setup-script": msg("Run setup script"),
-  agent: msg("Start agent"),
+  fetch: msg("fetch base branch"),
+  checkout: msg("check out files"),
+  submodules: msg("init submodules"),
+  "setup-script": msg("run setup script"),
+  agent: msg("start agent"),
 } as const satisfies Record<WorktreeSetupStage["id"], string>;
 
 const icons: Record<WorktreeSetupStage["status"], AppSymbolName> = {
@@ -170,7 +170,7 @@ export function WorktreeSetupFoldChip(props: WorktreeSetupCardProps & SetupDetai
         }}
       />
       <Text numberOfLines={1} className="shrink text-2xs text-foreground-secondary">
-        <T>Background setup</T>
+        <T>background setup</T>
       </Text>
     </Pressable>
   );
@@ -199,7 +199,7 @@ function WorktreeSetupSummaryRow(props: WorktreeSetupCardProps & SetupDetailsCon
       ? gt("Worktree setup failed")
       : snapshot.phase === "cancelled"
         ? gt("Worktree setup cancelled")
-        : gt("Worktree ready, setup script failed");
+        : gt("worktree ready, setup script failed");
   return (
     <Pressable
       accessibilityRole="button"

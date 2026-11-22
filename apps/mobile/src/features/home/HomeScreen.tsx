@@ -734,7 +734,7 @@ export function HomeScreen(props: HomeScreenProps) {
       />
     ) : hasSearchQuery && threadSearch.failed ? (
       <EmptyState
-        title={gt("Search failed")}
+        title={gt("search failed")}
         detail={gt('Couldn\'t search messages for "{query}". Change the search to try again.', {
           query: props.searchQuery,
         })}
@@ -748,13 +748,13 @@ export function HomeScreen(props: HomeScreenProps) {
       />
     ) : v2ScopedProjectGroup !== null ? (
       <EmptyState
-        title={gt("No threads in {name}", { name: v2ScopedProjectGroup.title })}
+        title={gt("no threads in {name}", { name: v2ScopedProjectGroup.title })}
         detail={gt("choose another project or create a new task.")}
         variant={Platform.OS === "android" ? "plain" : undefined}
       />
     ) : selectedEnvironmentLabel ? (
       <EmptyState
-        title={gt("No threads in {name}", { name: selectedEnvironmentLabel })}
+        title={gt("no threads in {name}", { name: selectedEnvironmentLabel })}
         detail={gt("choose another environment or create a new task.")}
         variant={Platform.OS === "android" ? "plain" : undefined}
       />

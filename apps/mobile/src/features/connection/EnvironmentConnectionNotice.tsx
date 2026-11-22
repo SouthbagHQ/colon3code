@@ -21,7 +21,7 @@ function noticeTitle(
 ): string {
   const environment = environmentLabel;
   if (awaitingApproval)
-    return resolve(msg("Waiting for {environment} to approve this device", { environment }));
+    return resolve(msg("waiting for {environment} to approve this device", { environment }));
   switch (phase) {
     case "offline":
       return resolve(msg("you are offline"));
@@ -74,7 +74,7 @@ function noticeDetail(
   if (error && awaitingApproval) return error;
   if (error) {
     return phase === "reconnecting"
-      ? resolve(msg("The app will keep retrying automatically. {error}", { error }))
+      ? resolve(msg("the app will keep retrying automatically. {error}", { error }))
       : error;
   }
 

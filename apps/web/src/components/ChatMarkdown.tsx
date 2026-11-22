@@ -380,13 +380,13 @@ const GITHUB_ALERT_PRESENTATIONS: Record<
     titleClassName: "text-blue-600 dark:text-blue-400",
   },
   tip: {
-    label: msg("Tip"),
+    label: msg("tip"),
     Icon: LightbulbIcon,
     borderClassName: "border-emerald-500/70",
     titleClassName: "text-emerald-600 dark:text-emerald-400",
   },
   important: {
-    label: msg("Important"),
+    label: msg("important"),
     Icon: MessageSquareWarningIcon,
     borderClassName: "border-purple-500/70",
     titleClassName: "text-purple-600 dark:text-purple-400",
@@ -398,7 +398,7 @@ const GITHUB_ALERT_PRESENTATIONS: Record<
     titleClassName: "text-amber-600 dark:text-amber-500",
   },
   caution: {
-    label: msg("Caution"),
+    label: msg("caution"),
     Icon: OctagonAlertIcon,
     borderClassName: "border-red-500/70",
     titleClassName: "text-red-600 dark:text-red-400",
@@ -714,7 +714,7 @@ function useChatMarkdownState(
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: gt("Media unavailable"),
+            title: gt("media unavailable"),
             description,
           }),
         );
@@ -837,7 +837,7 @@ function useChatMarkdownState(
           toastManager.add(
             stackedThreadToast({
               type: "error",
-              title: gt("Unable to open link in browser"),
+              title: gt("unable to open link in browser"),
               description: error.message,
             }),
           );
@@ -1486,8 +1486,8 @@ const CHAT_MARKDOWN_COMPONENTS = {
                       type: "error",
                       title:
                         operation === "link-pull-request-to-thread"
-                          ? gt("Unable to link pull request")
-                          : gt("Unable to unlink pull request"),
+                          ? gt("unable to link pull request")
+                          : gt("unable to unlink pull request"),
                       description: thrownErrorMessage(cause, m) ?? gt("The request failed."),
                     }),
                   );

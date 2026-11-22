@@ -312,7 +312,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
   const promptSignIn = () => {
     Dialog.alert(
-      gt("Sign in to {product}", { product: "T3 Connect" }),
+      gt("sign in to {product}", { product: "T3 Connect" }),
       gt("Live Activity updates require {product} so relay can deliver updates to this device.", {
         product: "T3 Connect",
       }),
@@ -421,7 +421,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     // Environment linking can precede device registration; only registered devices can receive Live Activities.
     if (updateResult.value) {
       Dialog.alert(
-        gt("Some environments need an update"),
+        gt("some environments need an update"),
         gt(
           "The device preference was saved. Update older environment servers to apply the setting there.",
         ),
@@ -510,7 +510,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     setLiveActivityStatus("disabled");
     if (updateResult.value) {
       Dialog.alert(
-        gt("Some environments need an update"),
+        gt("some environments need an update"),
         gt(
           "The device preference was saved. Update older environment servers to apply the setting there.",
         ),
@@ -522,7 +522,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
     if (!isLiveActivityEnvironmentUpdateError(error)) return false;
     refreshManagedRelayEnvironments();
     Dialog.alert(
-      gt("Some environments were updated"),
+      gt("some environments were updated"),
       gt("The device setting was not saved. The new setting was applied to: {environments}.", {
         environments: error.updatedEnvironments.join(", "),
       }),

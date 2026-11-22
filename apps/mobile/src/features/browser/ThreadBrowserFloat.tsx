@@ -103,7 +103,7 @@ function FloatingBrowserPlayer(props: {
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={gt("Open browser, {title}", {
+        accessibilityLabel={gt("open browser, {title}", {
           title: browserTabTitle(props.tab, resolveMessage),
         })}
         accessibilityHint={gt("Opens the browser tab full screen")}

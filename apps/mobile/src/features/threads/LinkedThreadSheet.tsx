@@ -96,10 +96,10 @@ function ActivityRow(props: {
       : fetchedItem
         ? (turnItemOutputText(fetchedItem) ?? gt("No output."))
         : fetched.error
-          ? gt("Couldn't load output: {error}", { error: fetched.error })
+          ? gt("couldn't load output: {error}", { error: fetched.error })
           : fetched.data
             ? gt("Output is no longer available.")
-            : gt("Loading output…");
+            : gt("loading output…");
   return (
     <Pressable
       accessibilityRole="button"
@@ -227,8 +227,8 @@ function LinkedThreadComposer(props: {
           </Text>
           <Text numberOfLines={1} className="font-sans text-xs text-foreground-secondary">
             {props.working
-              ? gt("On {label} via {via} · Working", { label, via })
-              : gt("On {label} via {via}", { label, via })}
+              ? gt("on {label} via {via} · working", { label, via })
+              : gt("on {label} via {via}", { label, via })}
           </Text>
         </View>
         {props.action}
@@ -317,7 +317,7 @@ export function LinkedThreadView(props: {
     <View collapsable={false} className={inInspector ? "flex-1 bg-screen" : "flex-1 bg-sheet"}>
       <ThreadInspectorHeader
         {...presentation}
-        title={projection?.thread.title || target.title || gt("Thread on {label}", { label })}
+        title={projection?.thread.title || target.title || gt("thread on {label}", { label })}
       />
       <ScreenContent>
         <ScrollView
@@ -342,7 +342,7 @@ export function LinkedThreadView(props: {
               <View className="flex-row items-center gap-2 pt-6">
                 <AppActivityIndicator size="small" />
                 <Text className="text-sm text-foreground-muted">
-                  {gt("Reading from {label}…", { label })}
+                  {gt("reading from {label}…", { label })}
                 </Text>
               </View>
             ) : (
@@ -355,7 +355,7 @@ export function LinkedThreadView(props: {
                   <Button
                     size="compact"
                     tone="text"
-                    label={gt("Load earlier")}
+                    label={gt("load earlier")}
                     loading={view.history.loading}
                     disabled={view.history.loading}
                     onPress={view.loadEarlier}
@@ -385,7 +385,7 @@ export function LinkedThreadView(props: {
             action={
               <Button
                 tone="secondary"
-                label={gt("Connect to interact")}
+                label={gt("connect to interact")}
                 loading={connectState.phase === "connecting"}
                 onPress={() => void connect()}
               />

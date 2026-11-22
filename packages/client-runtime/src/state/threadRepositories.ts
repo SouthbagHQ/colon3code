@@ -681,7 +681,7 @@ export function resolveWorktreeRepositorySelection(
     const selected = chosen ?? [];
     return {
       selected,
-      label: resolve(msg("Repositories")),
+      label: resolve(msg("repositories")),
       needsChoice: false,
       strategyRepositories: chosen?.map((path) => ({ path })),
     };
@@ -697,11 +697,11 @@ export function resolveWorktreeRepositorySelection(
   return {
     selected,
     label: needsChoice
-      ? resolve(msg("Choose repositories"))
+      ? resolve(msg("choose repositories"))
       : selected.length === 0
-        ? resolve(msg("No repositories"))
+        ? resolve(msg("no repositories"))
         : selected.length !== 1 && selected.length === choices.length
-          ? resolve(msg("All repositories"))
+          ? resolve(msg("all repositories"))
           : resolve(
               msg("{count, plural, one {{count} repository} other {{count} repositories}}", {
                 count: selected.length,

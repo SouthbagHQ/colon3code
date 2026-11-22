@@ -263,8 +263,8 @@ function BrowserMiniPlayer({ threadRef, tabId, miniPlayer }: Props & { readonly 
       toastManager.add({
         type: "error",
         title: serverTab
-          ? gt("Unable to pop out preview")
-          : gt("Unable to update popped-out preview"),
+          ? gt("unable to pop out preview")
+          : gt("unable to update popped-out preview"),
         description: thrownErrorMessage(error, m) ?? gt("An error occurred."),
       });
     }
@@ -299,8 +299,8 @@ function BrowserMiniPlayer({ threadRef, tabId, miniPlayer }: Props & { readonly 
                   size="icon-xs"
                   aria-label={
                     poppedOut
-                      ? gt("Close popped-out preview")
-                      : gt("Pop preview into separate window")
+                      ? gt("close popped-out preview")
+                      : gt("pop preview into separate window")
                   }
                   disabled={!serverTab && !desktopOverlay?.hasWebContents}
                   onPointerDown={(event) => event.stopPropagation()}

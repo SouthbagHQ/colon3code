@@ -217,24 +217,24 @@ function routeKindLabel(kind: ConnectionRouteKind, gt: GT): string {
     case "ssh":
       return "SSH";
     case "public":
-      return gt("Public", { $context: "kind of network route: a public internet address" });
+      return gt("public", { $context: "kind of network route: a public internet address" });
   }
 }
 
 function routeStateLabel(state: FleetRouteState, gt: GT): string {
   switch (state) {
     case "in-use":
-      return gt("In use");
+      return gt("in use");
     case "standby":
-      return gt("Standby", { $context: "a network route that is saved but not carrying traffic" });
+      return gt("standby", { $context: "a network route that is saved but not carrying traffic" });
     case "trying":
       return gt("Connecting");
     case "down":
-      return gt("Not connected");
+      return gt("not connected");
     case "idle":
-      return gt("Not in use");
+      return gt("not in use");
     case "refused":
-      return gt("Sign-in refused");
+      return gt("sign-in refused");
     case "offered":
       return gt("Not added");
   }
@@ -337,7 +337,7 @@ function useFleetGraph() {
     };
   });
   const graph = buildFleetGraph({
-    clientLabel: isElectron ? gt("This device") : gt("This browser"),
+    clientLabel: isElectron ? gt("This device") : gt("this browser"),
     environments: inputs,
     connectMachines: machines
       .filter((machine) => machine.connectOnly)
@@ -889,8 +889,8 @@ function FleetCanvas({
               size="sm"
               type="search"
               value={query}
-              aria-label={gt("Find a machine on the map")}
-              placeholder={gt("Find a machine")}
+              aria-label={gt("find a machine on the map")}
+              placeholder={gt("find a machine")}
               spellCheck={false}
               autoComplete="off"
               onChange={(event) => setQuery(event.target.value)}
@@ -910,7 +910,7 @@ function FleetCanvas({
           {matches === null
             ? null
             : matchIds.length === 0
-              ? gt("No machine by that name")
+              ? gt("no machine by that name")
               : gt("{count, plural, one {# match} other {# matches}}", {
                   count: matchIds.length,
                   $context: "how many machines a search by name found",
@@ -935,7 +935,7 @@ function FleetCanvas({
               <TooltipTrigger
                 render={
                   <Button size="xs" variant="outline" onClick={() => onLinkSeveral(source.id)}>
-                    {gt("Link several…")}
+                    {gt("link several…")}
                   </Button>
                 }
               />
@@ -949,7 +949,7 @@ function FleetCanvas({
                     <MenuTrigger
                       render={
                         <Button size="xs" variant="outline">
-                          {gt("Link several…")}
+                          {gt("link several…")}
                         </Button>
                       }
                     />
@@ -960,7 +960,7 @@ function FleetCanvas({
               <MenuPopup align="end">
                 {sources.map((node) => (
                   <MenuItem key={node.id} onClick={() => onLinkSeveral(node.id)}>
-                    {gt("From {source}", {
+                    {gt("from {source}", {
                       source: node.label,
                       $context: "menu item: link several machines from this environment",
                     })}
@@ -972,7 +972,7 @@ function FleetCanvas({
           <Popover>
             <PopoverTrigger
               render={
-                <Button size="icon-xs" variant="ghost" aria-label={gt("How to use the map")}>
+                <Button size="icon-xs" variant="ghost" aria-label={gt("how to use the map")}>
                   <CircleHelpIcon />
                 </Button>
               }
@@ -1050,7 +1050,7 @@ function FleetCanvas({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("Zoom out")}
+            aria-label={gt("zoom out")}
             onClick={() => zoom(0.8)}
           >
             <MinusIcon />
@@ -1058,7 +1058,7 @@ function FleetCanvas({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("Zoom in")}
+            aria-label={gt("zoom in")}
             onClick={() => zoom(1.25)}
           >
             <PlusIcon />
@@ -1066,7 +1066,7 @@ function FleetCanvas({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("Fit the map to view")}
+            aria-label={gt("fit the map to view")}
             disabled={held === null}
             onClick={fit}
           >
@@ -1093,7 +1093,7 @@ function FleetLegend({ twoWay }: { readonly twoWay: boolean }) {
   );
   return (
     <ul
-      aria-label={gt("How to read the lines")}
+      aria-label={gt("how to read the lines")}
       className="flex min-w-0 items-center gap-x-3 overflow-clip pb-1 text-2xs whitespace-nowrap text-muted-foreground"
     >
       <li className="flex items-center gap-1.5">
@@ -1120,7 +1120,7 @@ function FleetLegend({ twoWay }: { readonly twoWay: boolean }) {
             <path d="M5 4H17" stroke="currentColor" strokeWidth="1.75" />
             <path d="M0 4L6 0.5V7.5ZM22 4L16 0.5V7.5Z" fill="currentColor" />
           </svg>
-          {gt("Two-way", { $context: "in a map legend: a link that goes both ways" })}
+          {gt("two-way", { $context: "in a map legend: a link that goes both ways" })}
         </li>
       ) : null}
     </ul>
@@ -1137,16 +1137,16 @@ function connectionStateText(
   if (!node.enabled && node.phase !== "unsupported") {
     return gt("Off", { $context: "environment switched off" });
   }
-  if (refused) return gt("Sign-in refused");
+  if (refused) return gt("sign-in refused");
   switch (node.phase) {
     case "connected":
       return gt("Connected");
     case "connecting":
-      return gt("Connecting…");
+      return gt("connecting…");
     case "reconnecting":
       return environment?.connection.awaitingApproval
         ? gt("Waiting for approval")
-        : gt("Reconnecting…");
+        : gt("reconnecting…");
     case "unsupported":
       return gt("Client not supported");
     case "error":
@@ -1154,7 +1154,7 @@ function connectionStateText(
     case "offline":
       return gt("Offline");
     case "available":
-      return gt("Not connected");
+      return gt("not connected");
   }
 }
 
@@ -1168,13 +1168,13 @@ function environmentStatusText(
   if (node.phase !== "connected") return connectionStateText(node, environment, refused, gt);
   switch (node.outgoing) {
     case "loading":
-      return gt("Loading links…");
+      return gt("loading links…");
     case "error":
-      return gt("Links could not be loaded");
+      return gt("links could not be loaded");
     case "off":
-      return gt("Linked environments is off");
+      return gt("linked environments is off");
     case "unknown":
-      return gt("Links not readable from here");
+      return gt("links not readable from here");
     case "loaded":
       return gt("{count, plural, =0 {No links out} one {# link out} other {# links out}}", {
         count: linkCount,
@@ -1188,13 +1188,13 @@ function connectAvailabilityText(
 ): string {
   switch (availability) {
     case "online":
-      return gt("Relay online");
+      return gt("relay online");
     case "offline":
-      return gt("Relay offline");
+      return gt("relay offline");
     case "checking":
-      return gt("Checking relay status…");
+      return gt("checking relay status…");
     case "error":
-      return gt("Relay status unavailable");
+      return gt("relay status unavailable");
   }
 }
 
@@ -1213,13 +1213,13 @@ function linkName(
   const source = labelOf(edge.from);
   const target = labelOf(edge.to);
   return back === undefined
-    ? gt("Link from {source} to {target}: {summary}", {
+    ? gt("link from {source} to {target}: {summary}", {
         source,
         target,
         summary: linkSummary(edge, gt, m),
       })
     : gt(
-        "Two-way link between {source} and {target}, {access}. {source} to {target}: {forward}. {target} to {source}: {back}",
+        "two-way link between {source} and {target}, {access}. {source} to {target}: {forward}. {target} to {source}: {back}",
         {
           source,
           target,
@@ -1263,7 +1263,7 @@ function CodeOnlyNotice({
         <MenuTrigger
           render={
             <Button size="xs" variant="outline">
-              {gt("Link one with a code…")}
+              {gt("link one with a code…")}
             </Button>
           }
         />
@@ -1289,7 +1289,7 @@ const needsCodeText = (count: number, gt: GT) =>
   );
 
 function actionText(action: FleetLinkAction | null, target: string, gt: GT): string {
-  if (action === null) return gt("Cannot link to this");
+  if (action === null) return gt("cannot link to this");
   if (action.kind === "code-only") return needsCodeText(action.machineIds.length, gt);
   if (action.kind === "batch") {
     return gt("{count, plural, one {Link to # machine} other {Link to # machines}}", {
@@ -1297,20 +1297,20 @@ function actionText(action: FleetLinkAction | null, target: string, gt: GT): str
     });
   }
   const { offer } = action;
-  if (offer === null) return gt("Cannot link to this");
+  if (offer === null) return gt("cannot link to this");
   if (offer.path === "code-less") {
     return offer.renews
-      ? gt("Renew link to {target}", { target })
-      : gt("Link to {target}", { target });
+      ? gt("renew link to {target}", { target })
+      : gt("link to {target}", { target });
   }
   if (offer.path === "through-link") {
     return offer.renews
-      ? gt("Renew link to {target}", { target })
-      : gt("Link to {target}", { target });
+      ? gt("renew link to {target}", { target })
+      : gt("link to {target}", { target });
   }
   return offer.renews
-    ? gt("Renew link to {target} with a pairing code", { target })
-    : gt("Link to {target} with a pairing code", { target });
+    ? gt("renew link to {target} with a pairing code", { target })
+    : gt("link to {target} with a pairing code", { target });
 }
 
 function foldGroupLabel(group: FleetFoldGroup, gt: GT): string {
@@ -1318,9 +1318,9 @@ function foldGroupLabel(group: FleetFoldGroup, gt: GT): string {
     case "offline":
       return gt("Offline");
     case "off":
-      return gt("Switched off", { $context: "environments the user has switched off in this app" });
+      return gt("switched off", { $context: "environments the user has switched off in this app" });
     case "update":
-      return gt("Need an update", {
+      return gt("need an update", {
         $context: "environments running a version this app cannot talk to",
       });
     case "not-added":
@@ -1329,9 +1329,9 @@ function foldGroupLabel(group: FleetFoldGroup, gt: GT): string {
 }
 
 const COLUMN_TITLES = (gt: GT): Record<FleetColumn, string> => ({
-  client: gt("This app"),
+  client: gt("this app"),
   environments: gt("Environments"),
-  targets: gt("Linked machines"),
+  targets: gt("linked machines"),
 });
 
 interface LinkDrag {
@@ -1574,7 +1574,7 @@ const FleetScene = memo(function FleetScene({
   return (
     <div
       role="group"
-      aria-label={gt("Map of your machines")}
+      aria-label={gt("map of your machines")}
       aria-description={gt(
         "Arrow keys move between machines. Enter opens a machine's details, with its routes and links. Space selects a machine for linking several at once. Tab from an environment reaches its link button. Plus and minus zoom, zero fits the map.",
       )}
@@ -1943,12 +1943,12 @@ const FleetScene = memo(function FleetScene({
               tabIndex={stack.id === tabStop ? 0 : -1}
               aria-label={
                 stack.expanded
-                  ? gt("Collapse these machines")
+                  ? gt("collapse these machines")
                   : hidden > 0
-                    ? gt("Show the first {shown} machines on the map", {
+                    ? gt("show the first {shown} machines on the map", {
                         shown: stack.shownIds.length,
                       })
-                    : gt("Show each machine on the map")
+                    : gt("show each machine on the map")
               }
               aria-expanded={stack.expanded}
               style={{
@@ -2216,7 +2216,7 @@ const FleetScene = memo(function FleetScene({
                 type="button"
                 data-fleet-item=""
                 tabIndex={node.id === tabStop ? 0 : -1}
-                aria-label={gt("Link {label} to another machine", { label: node.label })}
+                aria-label={gt("link {label} to another machine", { label: node.label })}
                 style={{ left: handle.x - 9, top: handle.y - 9 }}
                 onFocus={(event) => {
                   // Its own bounds: it straddles the card's edge, so the card can be in view
@@ -2262,7 +2262,7 @@ const FleetScene = memo(function FleetScene({
         <DragHint x={linkDrag.x} y={linkDrag.y}>
           {dragOver !== null
             ? actionText(dragAction(dragOver), nodeById.get(dragOver)?.label ?? "", gt)
-            : gt("Drop on a machine to link")}
+            : gt("drop on a machine to link")}
         </DragHint>
       ) : null}
     </div>

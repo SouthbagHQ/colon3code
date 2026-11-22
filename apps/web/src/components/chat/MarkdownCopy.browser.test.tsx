@@ -123,7 +123,7 @@ describe("copying a table as HTML", () => {
 
     try {
       await userEvent.click(screen.getByRole("button", { name: "Copy table" }));
-      await userEvent.click(page.getByRole("menuitem", { name: "Copy as HTML" }));
+      await userEvent.click(page.getByRole("menuitem", { name: "copy as HTML" }));
       await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
 
       const [item] = items;

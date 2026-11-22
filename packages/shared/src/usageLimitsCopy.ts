@@ -157,9 +157,9 @@ export function resetCreditChoices(
         summary: expires
           ? resolve(msg("{label} · {count} left · expires in {expires}", { ...values, expires }))
           : resolve(msg("{label} · {count} left", values)),
-        actionLabel: resolve(msg("Use", { $context: "button that redeems a reset credit" })),
+        actionLabel: resolve(msg("use", { $context: "button that redeems a reset credit" })),
         confirmDescription: resolve(
-          msg("{label}: {description} This cannot be undone.", {
+          msg("{label}: {description} there's no undo for this one 3:", {
             label: option.label,
             description: option.description,
           }),
@@ -176,7 +176,7 @@ export function resetCreditChoices(
       key: "next",
       summary:
         count === 0
-          ? resolve(msg("No reset credits banked"))
+          ? resolve(msg("no reset credits tucked away ;3"))
           : compact
             ? expires
               ? resolve(msg("{count} banked · expires in {expires}", { count, expires }))
@@ -194,10 +194,10 @@ export function resetCreditChoices(
                     { count },
                   ),
                 ),
-      actionLabel: resolve(msg("Use reset")),
+      actionLabel: resolve(msg("use reset")),
       confirmDescription: resolve(
         msg(
-          "This redeems one credit on your account and clears the current rate-limit windows. It cannot be undone.",
+          "this spends one credit on your account and clears the current rate-limit windows. there's no undo for this one 3:",
         ),
       ),
       availableCount: count,
@@ -219,7 +219,7 @@ export function formatResetsIn(
   const countdown = resetCountdown(window, now);
   if (countdown === null) return null;
   if (countdown.kind === "now") return resolve(msg("resets now"));
-  if (countdown.kind === "momentarily") return resolve(msg("Resets momentarily"));
+  if (countdown.kind === "momentarily") return resolve(msg("resets momentarily"));
   const duration = formatDuration(countdown.ms, resolve);
   if (style === "in") {
     return resolve(

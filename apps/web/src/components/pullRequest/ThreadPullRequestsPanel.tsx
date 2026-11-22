@@ -221,7 +221,7 @@ function LinkRowImpl({
                     </TooltipTrigger>
                     <TooltipPopup>
                       <T>
-                        Watching: the agent wakes when checks finish, someone comments, or the
+                        watching: the agent wakes when checks finish, someone comments, or the
                         branch conflicts
                       </T>
                     </TooltipPopup>
@@ -343,7 +343,7 @@ function LinkRowImpl({
               <Button
                 variant="ghost"
                 size="icon-micro"
-                aria-label={gt("Actions for #{number}", { number: link.number })}
+                aria-label={gt("actions for #{number}", { number: link.number })}
                 className="relative"
               >
                 <MoreHorizontalIcon className="size-3.5" />
@@ -409,7 +409,7 @@ export function ThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
   if (configs.get(threadRef.environmentId) === undefined) {
     return (
       <PullRequestsUnavailableState
-        title={gt("Linked items unavailable")}
+        title={gt("linked items unavailable")}
         error={gt("The thread's environment is not available.")}
       />
     );
@@ -543,7 +543,7 @@ function EnabledThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
           ListHeaderComponent={
             issues.length > 0 ? (
               <>
-                <section aria-label={gt("Linked issues")} className="flex flex-col">
+                <section aria-label={gt("linked issues")} className="flex flex-col">
                   <h2 className="px-2 py-1 text-xs font-medium text-muted-foreground">
                     <T>Issues</T>
                   </h2>

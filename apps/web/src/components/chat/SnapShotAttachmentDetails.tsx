@@ -93,7 +93,7 @@ export function SnapShotCopyButton({
         render={
           <Button
             ref={ref}
-            aria-label={gt("Copy snapshot")}
+            aria-label={gt("copy snapshot")}
             disabled={copied}
             onClick={(event) => {
               event.stopPropagation();
@@ -121,7 +121,7 @@ export function SnapShotCopyButton({
         )}
       </TooltipTrigger>
       <TooltipPopup side={side}>
-        <T>Copy snapshot</T>
+        <T>copy snapshot</T>
       </TooltipPopup>
     </Tooltip>
   );

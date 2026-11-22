@@ -212,7 +212,7 @@ export function SourceControlWritingSettingsSection() {
         resetAction={
           isSourceControlWritingStyleDirty ? (
             <SettingResetButton
-              ariaLabel={gt("Reset commit and pull request writing to default")}
+              ariaLabel={gt("reset commit and pull request writing to default")}
               onClick={() =>
                 updateSettings({
                   sourceControlWritingStyle: {
@@ -375,7 +375,7 @@ export function SourceControlWritingSettingsSection() {
                         if (reason) {
                           toastManager.add({
                             type: "error",
-                            title: gt("Review guide model not saved"),
+                            title: gt("review guide model not saved"),
                             description: reason,
                           });
                           return;
@@ -429,7 +429,7 @@ export function SourceControlWritingSettingsSection() {
                       if (reason) {
                         toastManager.add({
                           type: "error",
-                          title: gt("Review guide model not saved"),
+                          title: gt("review guide model not saved"),
                           description: reason,
                         });
                         return;
@@ -459,7 +459,7 @@ export function SourceControlWritingSettingsSection() {
             resetAction={
               mixedReviewGuideInstructions || settings.reviewGuideInstructions !== "" ? (
                 <SettingResetButton
-                  ariaLabel={gt("Reset review guide instructions to default")}
+                  ariaLabel={gt("reset review guide instructions to default")}
                   onClick={() => updateSettings({ reviewGuideInstructions: "" })}
                 />
               ) : null
@@ -511,7 +511,7 @@ export function SourceControlWritingSettingsSection() {
             templatesMixed ||
             style.followChangeRequestTemplates !== defaults.followChangeRequestTemplates ? (
               <SettingResetButton
-                ariaLabel={gt("Reset pull request templates to default")}
+                ariaLabel={gt("reset pull request templates to default")}
                 onClick={() =>
                   updateSettings({
                     sourceControlWritingStyle: {

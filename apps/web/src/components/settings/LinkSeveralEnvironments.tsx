@@ -50,7 +50,7 @@ export function LinkSeveralEnvironmentsAction({
   return (
     <>
       <Button size="xs" variant="outline" onClick={() => setOpen(true)}>
-        <T>Link several…</T>
+        <T>link several…</T>
       </Button>
       <LinkSeveralEnvironmentsDialog
         environmentId={environmentId}
@@ -212,8 +212,8 @@ export function LinkSeveralEnvironmentsDialog({
         <DialogHeader>
           <DialogTitle>
             {sourceLabel === undefined
-              ? gt("Link several environments")
-              : gt("Link several machines from {source}", { source: sourceLabel })}
+              ? gt("link several environments")
+              : gt("link several machines from {source}", { source: sourceLabel })}
           </DialogTitle>
           <DialogDescription>
             <T>
@@ -244,7 +244,7 @@ export function LinkSeveralEnvironmentsDialog({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium text-foreground">
-                    <T>Machines</T>
+                    <T>machines</T>
                   </span>
                   <Button
                     type="button"
@@ -260,8 +260,8 @@ export function LinkSeveralEnvironmentsDialog({
                     }
                   >
                     {chosen.length === selectable.length && selectable.length > 0
-                      ? gt("Select none")
-                      : gt("Select all")}
+                      ? gt("select none")
+                      : gt("select all")}
                   </Button>
                 </div>
                 {linksState === "loaded" ? null : (
@@ -270,12 +270,12 @@ export function LinkSeveralEnvironmentsDialog({
                     className="flex items-center justify-between gap-2 text-xs text-muted-foreground"
                   >
                     {linksState === "loading" ? (
-                      <T>Checking which machines are already linked…</T>
+                      <T>checking which machines are already linked…</T>
                     ) : (
                       <>
                         <span className="text-destructive">
                           {gt(
-                            "Could not check which machines are already linked, so none can be picked: {error}",
+                            "could not check which machines are already linked, so none can be picked: {error}",
                             { error: links.error ?? "" },
                           )}
                         </span>
@@ -299,15 +299,15 @@ export function LinkSeveralEnvironmentsDialog({
                     const available = blocked === null && outcome?.kind !== "linked";
                     const back = outcome?.kind === "linked" ? outcome.back : undefined;
                     const status = linking.has(id)
-                      ? gt("Linking…")
+                      ? gt("linking…")
                       : outcome?.kind === "linked"
                         ? back?.kind === "linked"
-                          ? gt("Linked both ways", {
+                          ? gt("linked both ways", {
                               $context:
                                 "status of a machine that was just linked in both directions",
                             })
                           : back?.kind === "failed"
-                            ? gt("Linked one way", {
+                            ? gt("linked one way", {
                                 $context:
                                   "status of a machine: the link to it was made, the link back from it failed",
                               })
@@ -338,7 +338,7 @@ export function LinkSeveralEnvironmentsDialog({
                             ) : null}
                             {back?.kind === "failed" ? (
                               <span className="block text-xs text-destructive">
-                                {gt("Could not link back: {reason}", {
+                                {gt("could not link back: {reason}", {
                                   reason: back.detail ?? linkBatchFailureLabel(back.failure, m),
                                 })}
                               </span>
@@ -421,7 +421,7 @@ export function LinkSeveralEnvironmentsDialog({
           {outcomes.size > 0 && !busy && chosen.length === 0 ? null : (
             <Button form={formId} type="submit" disabled={busy || chosen.length === 0}>
               {busy
-                ? gt("Linking…")
+                ? gt("linking…")
                 : gt("{count, plural, one {Link # machine} other {Link # machines}}", {
                     count: chosen.length,
                   })}

@@ -139,7 +139,7 @@ export default function NotebookPreview(props: {
                     !outputView.mounted.has(`${index}-${outputIndex}`) ? null : (
                       <DocumentPages
                         html={output.text}
-                        name={gt("Cell {number} HTML output", { number: String(index + 1) })}
+                        name={gt("cell {number} HTML output", { number: String(index + 1) })}
                         output
                       />
                     )

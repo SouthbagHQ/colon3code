@@ -207,7 +207,7 @@ function LimitRow({
           ) : null}
           {window.resetsAt && resetsAt > now ? (
             <span className="text-muted-foreground">
-              {gt("Resets in {duration} · {time}", {
+              {gt("resets in {duration} · {time}", {
                 duration: formatDuration(resetsAt - now, m),
                 time: formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m),
               })}
@@ -226,7 +226,7 @@ function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly n
   const left = window.remainingPercent;
   const accounts = window.members.length;
   const from = poolSources(window);
-  const sourceLabels = [...from.hubs, ...(from.signedIn ? [gt("Signed-in accounts")] : [])];
+  const sourceLabels = [...from.hubs, ...(from.signedIn ? [gt("signed-in accounts")] : [])];
   const next = nextPoolReset(window, now);
   const resetsAt = next?.member.window.resetsAt;
   const reset =
@@ -265,12 +265,12 @@ function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly n
                     percent: next.restoresPercent,
                     ...reset,
                   })
-                : gt("Resets in {duration} · {time}", reset)}
+                : gt("resets in {duration} · {time}", reset)}
             </span>
           ) : null}
           {sourceLabels.length > 0 ? (
             <span className="text-muted-foreground">
-              {gt("From {sources}", { sources: sourceLabels.join(", ") })}
+              {gt("from {sources}", { sources: sourceLabels.join(", ") })}
             </span>
           ) : null}
         </>
@@ -370,7 +370,7 @@ function UsageRow({
       <TooltipPopup side="left" sideOffset={16}>
         <div className="flex flex-col gap-0.5">
           {tooltip}
-          {opensUsage ? <span className="text-muted-foreground">{gt("Open usage")}</span> : null}
+          {opensUsage ? <span className="text-muted-foreground">{gt("open usage")}</span> : null}
         </div>
       </TooltipPopup>
     </Tooltip>

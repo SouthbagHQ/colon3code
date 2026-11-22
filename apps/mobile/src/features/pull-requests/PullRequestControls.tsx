@@ -141,7 +141,7 @@ export function PullRequestActionToolbar(props: {
   );
   const threadLabel = agent.threads.length
     ? gt("continue thread")
-    : gt("Work on {term, select, mr {MR} cr {change request} other {PR}}", { term });
+    : gt("work on {term, select, mr {MR} cr {change request} other {PR}}", { term });
   const primaryLabel = pendingReview
     ? gt("submit review · {count}", { count: draft.comments.length })
     : threadLabel;

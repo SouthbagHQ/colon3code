@@ -35,8 +35,8 @@ export function updatingProvidersLabel(
   resolve: MFunctionType = mFallback,
 ) {
   return providers.length === 1
-    ? resolve(msg("Updating {provider}…", { provider: providerLabel(providers[0]!) }))
-    : resolve(msg("Updating {count} providers…", { count: providers.length }));
+    ? resolve(msg("updating {provider}…", { provider: providerLabel(providers[0]!) }))
+    : resolve(msg("updating {count} providers…", { count: providers.length }));
 }
 
 export function usageProgress(
@@ -69,8 +69,8 @@ export function usageProgress(
         : environments.length === 1
           ? resolve(msg("Updating…"))
           : waiting.length === 1
-            ? resolve(msg("Updating {environment}…", { environment: waiting[0]!.label }))
-            : resolve(msg("Updating {count} environments…", { count: waiting.length })),
+            ? resolve(msg("updating {environment}…", { environment: waiting[0]!.label }))
+            : resolve(msg("updating {count} environments…", { count: waiting.length })),
   };
 }
 

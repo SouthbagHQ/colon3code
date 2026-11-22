@@ -129,7 +129,7 @@ export function SettingsSourceControlProviderRouteScreen({
             </SettingsSection>
           ) : null}
           {!credentials && definition.settings ? (
-            <SettingsSection title={gt("Credentials")}>
+            <SettingsSection title={gt("credentials")}>
               <SourceControlHostFieldsForm
                 environment={environment}
                 definition={definition}
@@ -143,8 +143,8 @@ export function SettingsSourceControlProviderRouteScreen({
             <SettingsSection
               title={
                 appSignIn
-                  ? gt("Or use your own credentials")
-                  : gt("Token", { $context: "access token field" })
+                  ? gt("or use your own credentials")
+                  : gt("token", { $context: "access token field" })
               }
             >
               <SourceControlTokenForm
@@ -180,7 +180,7 @@ export function SettingsIssueTrackerRouteScreen({
   const disabled = !canWrite || !canEdit;
   const usable = tracker?.connected === true && tracker.account !== null;
   return (
-    <DetailPage title={tracker?.displayName ?? gt("Issue tracker")}>
+    <DetailPage title={tracker?.displayName ?? gt("issue tracker")}>
       {!environment || !tracker ? (
         <Unavailable />
       ) : (

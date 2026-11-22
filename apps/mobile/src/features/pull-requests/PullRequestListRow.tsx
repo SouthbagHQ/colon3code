@@ -93,9 +93,9 @@ export const PullRequestListRow = memo(
       : null;
     const checksLabel = item.checksState
       ? {
-          passing: gt("Checks passing"),
-          failing: gt("Checks failing"),
-          pending: gt("Checks pending"),
+          passing: gt("checks passing"),
+          failing: gt("checks failing"),
+          pending: gt("checks pending"),
         }[item.checksState]
       : undefined;
     const checks = item.checksState ? pullRequestChecksStatus(item.checksState) : null;

@@ -159,9 +159,9 @@ function subscriptionUsageText(
   maxHiddenWindows: number,
 ): SubscriptionUsageText {
   return {
-    refresh: resolve(msg("Open {app} to refresh", { app: "T3" })),
-    noSessionLimit: resolve(msg("No session limit reported")),
-    noWeeklyLimit: resolve(msg("No weekly limit reported")),
+    refresh: resolve(msg("open {app} to refresh", { app: "T3" })),
+    noSessionLimit: resolve(msg("no session limit reported")),
+    noWeeklyLimit: resolve(msg("no weekly limit reported")),
     subscriptionRemaining: resolve(msg("Subscription remaining")),
     percentLeft: resolve(msg("{remaining}% left", { remaining: "{remaining}" })),
     windowPercentLeft: resolve(
@@ -169,10 +169,10 @@ function subscriptionUsageText(
     ),
     left: resolve(msg("left", { $context: "follows a bold percentage, as in 40% left" })),
     notApplicable: resolve(msg("N/A", { $context: "no usage limit for the chosen period" })),
-    openApp: resolve(msg("Open {app}", { app: "T3" })),
+    openApp: resolve(msg("open {app}", { app: "T3" })),
     noLimits: resolve(msg("No subscription limits available.")),
-    asOf: resolve(msg("As of {time}", { time: "{time}" })),
-    tapToConnect: resolve(msg("Tap to connect in {app}", { app: "T3" })),
+    asOf: resolve(msg("as of {time}", { time: "{time}" })),
+    tapToConnect: resolve(msg("tap to connect in {app}", { app: "T3" })),
     providerAccessibility: resolve(
       // oxlint-disable-next-line colon3code/no-untranslated-copy -- placeholders the widget fills in
       msg("{provider}. {detail}.", { provider: "{provider}", detail: "{detail}" }),
@@ -258,7 +258,7 @@ function subscriptionUsageProps(
           name,
           colors,
           detail: !fresh
-            ? resolve(msg("Open {app} to refresh", { app: "T3" }))
+            ? resolve(msg("open {app} to refresh", { app: "T3" }))
             : pool.accounts.length > 1
               ? resolve(
                   msg(
@@ -278,8 +278,8 @@ function subscriptionUsageProps(
                 remaining: Math.round(window.remainingPercent),
                 reset: window.resets[0]
                   ? isUpcoming(window.resets[0])
-                    ? resolve(msg("Next reset {time}", { time: resetTime(window.resets[0].at) }))
-                    : resolve(msg("Reset {time}", { time: resetTime(window.resets[0].at) }))
+                    ? resolve(msg("next reset {time}", { time: resetTime(window.resets[0].at) }))
+                    : resolve(msg("reset {time}", { time: resetTime(window.resets[0].at) }))
                   : resolve(msg("Reset time unavailable")),
                 accounts: widgetAccounts(window, resolve),
               }))
@@ -338,7 +338,7 @@ export function subscriptionUsageTimeline(snapshot: SubscriptionUsageSnapshot, n
         provider.windows.length > 0 && provider.expiresAt <= date
           ? {
               ...provider,
-              detail: snapshot.text?.refresh ?? m(msg("Open {app} to refresh", { app: "T3" })),
+              detail: snapshot.text?.refresh ?? m(msg("open {app} to refresh", { app: "T3" })),
               windows: [],
               totalWindows: 0,
             }

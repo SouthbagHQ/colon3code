@@ -44,7 +44,7 @@ export function updateEasDeviceHosts(
 export function easSessionLimits(host: EasDeviceHostConfigType, resolve: MessageResolver = m) {
   return resolve(
     msg(
-      "Up to {sessions, plural, one {{sessions} session} other {{sessions} sessions}} at once, each stopped after {maxMinutes} min or {idleMinutes} idle min",
+      "up to {sessions, plural, one {{sessions} session} other {{sessions} sessions}} at once, each stopped after {maxMinutes} min or {idleMinutes} idle min",
       {
         sessions: host.maxConcurrentSessions,
         maxMinutes: host.maxSessionMinutes,

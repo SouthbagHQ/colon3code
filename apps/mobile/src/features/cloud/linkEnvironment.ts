@@ -207,7 +207,7 @@ export const updateLinkedEnvironmentLiveActivityPreference = Effect.fn(
       cloudEnvironmentLinkError(
         m(msg("Could not update the environment's Live Activity preference.")),
         (detail) =>
-          m(msg("Could not update the environment's Live Activity preference: {detail}"), {
+          m(msg("could not update the environment's Live Activity preference: {detail}"), {
             detail,
           }),
       ),
@@ -246,7 +246,7 @@ export const linkEnvironmentToCloudWithPreference = Effect.fn(
   }).pipe(
     Effect.mapError(
       cloudEnvironmentLinkError(m(msg("Could not turn on agent activity publishing.")), (detail) =>
-        m(msg("Could not turn on agent activity publishing: {detail}", { detail })),
+        m(msg("could not turn on agent activity publishing: {detail}", { detail })),
       ),
     ),
   );
@@ -255,7 +255,7 @@ export const linkEnvironmentToCloudWithPreference = Effect.fn(
   const deviceId = yield* storage.loadOrCreateAgentAwarenessDeviceId.pipe(
     Effect.mapError(
       cloudEnvironmentLinkError(m(msg("Could not load the mobile device id.")), (detail) =>
-        m(msg("Could not load the mobile device id: {detail}", { detail })),
+        m(msg("could not load the mobile device id: {detail}", { detail })),
       ),
     ),
   );
@@ -292,7 +292,7 @@ export const linkEnvironmentToCloudWithPreference = Effect.fn(
   }).pipe(
     Effect.mapError(
       cloudEnvironmentLinkError(m(msg("Could not obtain environment link proof.")), (detail) =>
-        m(msg("Could not obtain environment link proof: {detail}", { detail })),
+        m(msg("could not obtain environment link proof: {detail}", { detail })),
       ),
     ),
   );
@@ -337,7 +337,7 @@ export const linkEnvironmentToCloudWithPreference = Effect.fn(
     Effect.mapError(
       cloudEnvironmentLinkError(
         m(msg("Could not configure environment relay access.")),
-        (detail) => m(msg("Could not configure environment relay access: {detail}", { detail })),
+        (detail) => m(msg("could not configure environment relay access: {detail}", { detail })),
         { relayLinkCommitted: true },
       ),
     ),

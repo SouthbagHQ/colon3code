@@ -247,7 +247,7 @@ it("opens a linked Linear issue from an inactive thread's sidebar badge", async 
   expect(contextMenu.defaultPrevented).toBe(false);
   await userEvent.click(badge);
   const issueRow = page
-    .getByRole("region", { name: "Linked issues" })
+    .getByRole("region", { name: "linked issues" })
     .getByRole("link", { name: issueName });
   await expect.element(issueRow.getByRole("img", { name: "Open" })).toBeVisible();
   await expect.element(issueRow.getByRole("img", { name: "3 comments" })).toBeVisible();
@@ -508,7 +508,7 @@ it.each(["new", "existing"] as const)(
     // Enter arms the send and shows the banner plus a disabled spinner button.
     await userEvent.keyboard("check image{Enter}");
     await expect.element(page.getByText("Sending once image is ready")).toBeVisible();
-    const waitingButton = page.getByRole("button", { name: "Sending when ready", exact: true });
+    const waitingButton = page.getByRole("button", { name: "sending when ready", exact: true });
     await expect.element(waitingButton).toBeDisabled();
     await expect.element(waitingButton).toHaveAttribute("aria-busy", "true");
 
@@ -940,8 +940,8 @@ it("a subagent tab shows its read-only bar under no header of its own", async ()
   const pane = screen.getByTestId("side-thread-pane");
   // No header of its own: the tab names it, and only a side chat has actions to put in one.
   await expect.element(pane.getByRole("heading", { name: subagent.title })).not.toBeInTheDocument();
-  await expect.element(pane.getByText("Runs on its own")).toBeVisible();
-  await expect.element(pane.getByRole("button", { name: "Add to chat" })).not.toBeInTheDocument();
+  await expect.element(pane.getByText("runs on its own")).toBeVisible();
+  await expect.element(pane.getByRole("button", { name: "add to chat" })).not.toBeInTheDocument();
   await expect
     .element(screen.getByRole("textbox", { name: `Message ${subagent.title}`, exact: true }))
     .not.toBeInTheDocument();

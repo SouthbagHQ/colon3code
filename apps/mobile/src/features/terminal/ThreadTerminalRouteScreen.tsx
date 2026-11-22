@@ -125,7 +125,7 @@ function TerminalHeader(props: {
         Platform.OS === "android" && props.isEnvironmentReady
           ? [
               {
-                accessibilityLabel: gt("Close terminal"),
+                accessibilityLabel: gt("close terminal"),
                 icon: "trash",
                 // Tabler's trash is 18 units tall; the terminal glyph beside it is 16.
                 iconScale: 16 / 18,
@@ -152,7 +152,7 @@ function TerminalHeader(props: {
                     items: [
                       {
                         id: "font-decrease",
-                        title: gt("A- {size} pt", {
+                        title: gt("a- {size} pt", {
                           size: Math.max(
                             MIN_TERMINAL_FONT_SIZE,
                             props.fontSize - TERMINAL_FONT_SIZE_STEP,
@@ -163,7 +163,7 @@ function TerminalHeader(props: {
                       },
                       {
                         id: "font-increase",
-                        title: gt("A+ {size} pt", {
+                        title: gt("a+ {size} pt", {
                           size: Math.min(
                             MAX_TERMINAL_FONT_SIZE,
                             props.fontSize + TERMINAL_FONT_SIZE_STEP,
@@ -199,10 +199,10 @@ function TerminalHeader(props: {
                     title: gt("open new terminal"),
                     icon: "plus",
                     subtitle: basename(props.workspaceRoot)
-                      ? gt("Start another shell in {folder}", {
+                      ? gt("start another shell in {folder}", {
                           folder: basename(props.workspaceRoot),
                         })
-                      : gt("Start another shell in this workspace"),
+                      : gt("start another shell in this workspace"),
                     onPress: props.onOpenNewTerminal,
                   },
                 ],
@@ -768,7 +768,7 @@ function ThreadTerminal(props: {
           input: { threadId: selectedThread.id, terminalId, deleteHistory: true },
         });
         if (AsyncResult.isSuccess(result)) exitNavigation.exited();
-        else Dialog.alert(gt("Couldn't close terminal"), gt("Check the connection and try again."));
+        else Dialog.alert(gt("couldn't close terminal"), gt("Check the connection and try again."));
       },
     });
   };

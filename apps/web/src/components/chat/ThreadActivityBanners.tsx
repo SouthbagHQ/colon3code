@@ -71,8 +71,8 @@ export function childInputNowItem(
     ),
     title: childThreadInputsTitle(childThreadInputs, resolve),
     waitingLabel: childThreadInputs.every((child) => child.lineage.sideChat === true)
-      ? resolve(msg("Side chat waiting"))
-      : resolve(msg("Subagent waiting")),
+      ? resolve(msg("side chat waiting"))
+      : resolve(msg("subagent waiting")),
     description: childThreadInputs.map((child, index) => (
       <Fragment key={child.id}>
         {index > 0 ? " " : null}
@@ -168,7 +168,7 @@ export function runStopNowItem(input: {
       <CircleStopIcon />
     ),
     title: unresponsive ? (
-      <T>Agent not responding to Stop</T>
+      <T>agent not responding to Stop</T>
     ) : (
       <T context="run status">Stopping</T>
     ),

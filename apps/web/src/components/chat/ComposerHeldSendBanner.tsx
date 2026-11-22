@@ -18,7 +18,7 @@ function HeldComposerSendStatus({ draftTarget }: { readonly draftTarget: Compose
           "{count, plural, one {Sending once image is ready} other {Sending once {count} images are ready}}",
           { count: preparingCount },
         )
-      : gt("Sending message");
+      : gt("sending message");
   return <span aria-live="polite">{label}</span>;
 }
 
@@ -35,7 +35,7 @@ export function heldComposerSendBannerItem(
     variant: "info",
     icon: <Spinner size="xs" aria-hidden="true" />,
     title: <HeldComposerSendStatus draftTarget={input.draftTarget} />,
-    description: resolve(msg("Edit or press Esc to cancel")),
+    description: resolve(msg("edit or press Esc to cancel")),
     actions: (
       <Button
         size="xs"

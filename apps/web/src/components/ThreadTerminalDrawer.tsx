@@ -1448,11 +1448,11 @@ function TerminalSidebarGroup({
           const terminalLabel = terminalLabelById.get(terminalId) ?? gt("Terminal");
           const closeTerminalLabel =
             isActive && closeShortcutLabel
-              ? gt("Close {terminal} ({shortcut})", {
+              ? gt("close {terminal} ({shortcut})", {
                   terminal: terminalLabel,
                   shortcut: closeShortcutLabel,
                 })
-              : gt("Close {terminal}", { terminal: terminalLabel });
+              : gt("close {terminal}", { terminal: terminalLabel });
           return (
             <div
               key={terminalId}

@@ -38,7 +38,7 @@ export function ChangeBreakdownGrid({
         <>
           <div className="col-span-3 border-t border-border" />
           <BreakdownRow
-            label={gt("Total", { $context: "sum of changed lines" })}
+            label={gt("total", { $context: "sum of changed lines" })}
             additions={total.additions}
             deletions={total.deletions}
           />

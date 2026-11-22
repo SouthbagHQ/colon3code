@@ -717,14 +717,14 @@ function ManagedCodexSetup({
         ? gt("Finishing sign-in...")
         : handoffQuery.data?.phase === "finished"
           ? transferFailed
-            ? gt("Retry connection")
+            ? gt("retry connection")
             : gt("Finishing sign-in...")
           : auth?.phase === "waiting"
             ? remoteWeb
-              ? gt("Open ChatGPT sign-in")
-              : gt("Open sign-in page")
+              ? gt("open ChatGPT sign-in")
+              : gt("open sign-in page")
             : presentation === "onboarding"
-              ? gt("Open sign-in page")
+              ? gt("open sign-in page")
               : gt("Signing in...")}
     </Button>
   );
@@ -770,7 +770,7 @@ function ManagedCodexSetup({
             type="submit"
             disabled={pending || readOnly || !callbackUrl.trim()}
           >
-            <T>Connect</T>
+            <T>connect</T>
           </Button>
         </form>
         {!remoteWeb ? (
@@ -788,7 +788,7 @@ function ManagedCodexSetup({
         {handoffUrl ? (
           <details>
             <summary className="cursor-pointer">
-              <T>Other ways to connect</T>
+              <T>other ways to connect</T>
             </summary>
             <Button className="mt-2" size="sm" variant="outline" render={<a href={handoffUrl} />}>
               <T>use T3 desktop for automatic return</T>
@@ -1049,7 +1049,7 @@ function ManagedCodexSetup({
                   disabled={unavailable || busy}
                   onClick={() => void run(() => logoutAuth(target))}
                 >
-                  <T>Disconnect</T>
+                  <T>disconnect</T>
                 </Button>
               </>
             ) : (
@@ -1150,7 +1150,7 @@ export function CodexManagedRuntimeFields({
               value={executablePath}
               title={executablePath}
               placeholder={
-                installation.error ? gt("Could not read runtime path") : gt("Not installed")
+                installation.error ? gt("could not read runtime path") : gt("Not installed")
               }
               disabled
             />
@@ -1187,7 +1187,7 @@ export function CodexManagedRuntimeFields({
               title={provider?.runtimePaths?.shadowHomePath ?? undefined}
               placeholder={
                 provider?.runtimePaths
-                  ? gt("Not used")
+                  ? gt("not used")
                   : gt("Unavailable", { $context: "path cannot be read" })
               }
               disabled

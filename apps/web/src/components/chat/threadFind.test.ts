@@ -33,11 +33,11 @@ describe("nextThreadFindAnnouncement", () => {
   it("speaks a failure and the result of retrying it", () => {
     expect(
       replay([
-        { navigationId: 1, text: "Search failed", settled: true, provisional: true },
+        { navigationId: 1, text: "search failed", settled: true, provisional: true },
         { navigationId: 1, text: "1/3", settled: true },
         { navigationId: 1, text: "1/4", settled: true },
       ]),
-    ).toEqual(["Search failed", "1/3"]);
+    ).toEqual(["search failed", "1/3"]);
   });
 
   it("speaks a new search that ends on the same count as the last one", () => {

@@ -70,13 +70,13 @@ export function scheduleLabel(
   const zone = scheduleTimeZoneLabel(timeZone, runAt);
   if (weekdays.length === 0) {
     return zone === undefined
-      ? resolve(msg("Daily at {time}", { time }))
-      : resolve(msg("Daily at {time} {zone}", { time, zone }));
+      ? resolve(msg("daily at {time}", { time }))
+      : resolve(msg("daily at {time} {zone}", { time, zone }));
   }
   if (weekdays.length === 5 && weekdays.every((day) => day >= 1 && day <= 5)) {
     return zone === undefined
-      ? resolve(msg("Weekdays at {time}", { time }))
-      : resolve(msg("Weekdays at {time} {zone}", { time, zone }));
+      ? resolve(msg("weekdays at {time}", { time }))
+      : resolve(msg("weekdays at {time} {zone}", { time, zone }));
   }
   const days = weekdays
     .map((day) => (day >= 0 && day <= 6 ? weekdayShortLabel(day, locale) : ""))
@@ -170,7 +170,7 @@ export function toDateTimeLocalValue(date: Date): string {
 
 export function scheduleDraftErrors(draft: DraftState, resolve: MessageResolver = m) {
   const invalidRunTime = (description: string) => [
-    { title: resolve(msg("Invalid run time")), description },
+    { title: resolve(msg("invalid run time")), description },
   ];
   if (draft.scheduleMode === "once") {
     const runAt = new Date(draft.runAt);
@@ -208,7 +208,7 @@ export function scheduleDraftErrors(draft: DraftState, resolve: MessageResolver 
   const window = draft.coalesceWindowSeconds.trim();
   if (window && (!Number.isInteger(Number(window)) || Number(window) < 10 || Number(window) > 3600))
     errors.push({
-      title: resolve(msg("Invalid webhook settings")),
+      title: resolve(msg("invalid webhook settings")),
       description: resolve(msg("Coalesce window must be whole seconds from 10 to 3600.")),
     });
   return errors;

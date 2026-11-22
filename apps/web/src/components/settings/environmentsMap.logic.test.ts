@@ -93,7 +93,7 @@ const connectMachine = (name: string): FleetConnectMachineInput => ({
 const build = (
   environments: ReadonlyArray<FleetEnvironmentInput>,
   connectMachines: ReadonlyArray<FleetConnectMachineInput> = [],
-) => buildFleetGraph({ clientLabel: "This browser", environments, connectMachines, now });
+) => buildFleetGraph({ clientLabel: "this browser", environments, connectMachines, now });
 
 const vms = (count: number, prefix = "vm", overrides: Partial<PeerLinkSummary> = {}) =>
   Array.from({ length: count }, (_, index) => link(`${prefix}-${index + 1}`, overrides));

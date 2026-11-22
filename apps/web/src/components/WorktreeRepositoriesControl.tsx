@@ -89,7 +89,7 @@ export const WorktreeRepositoriesControl = memo(function WorktreeRepositoriesCon
           "min-w-0 flex-initial justify-start",
           selection.needsChoice && "text-warning-foreground dark:text-warning-foreground",
         )}
-        aria-label={gt("Repositories in the new worktree: {selection}", {
+        aria-label={gt("repositories in the new worktree: {selection}", {
           selection: selection.label,
         })}
         data-composer-context-control
@@ -103,19 +103,19 @@ export const WorktreeRepositoriesControl = memo(function WorktreeRepositoriesCon
             autoFocus
             value={filter}
             onChange={(event) => setFilter(event.currentTarget.value)}
-            placeholder={gt("Filter repositories")}
-            aria-label={gt("Filter repositories")}
+            placeholder={gt("filter repositories")}
+            aria-label={gt("filter repositories")}
           />
         ) : null}
         <MenuGroup>
           <MenuGroupLabel>
             {selection.needsChoice
-              ? gt("Choose the repositories this thread works on")
-              : gt("Each gets its own worktree on the thread's branch")}
+              ? gt("choose the repositories this thread works on")
+              : gt("each gets its own worktree on the thread's branch")}
           </MenuGroupLabel>
           {visible.length === 0 ? (
             <MenuItem disabled>
-              <T>No repositories match</T>
+              <T>no repositories match</T>
             </MenuItem>
           ) : null}
           {visible.map((choice) => (
@@ -151,15 +151,15 @@ export const WorktreeRepositoriesControl = memo(function WorktreeRepositoriesCon
             <MenuSeparator />
             <MenuGroup>
               <MenuGroupLabel>
-                <T>Start from this branch where a repository has it</T>
+                <T>start from this branch where a repository has it</T>
               </MenuGroupLabel>
               <MenuSearchInput
                 value={baseBranch}
                 onChange={(event) =>
                   setWorktreeBaseBranch(props.project, event.currentTarget.value.trim())
                 }
-                placeholder={gt("Each repository's default branch")}
-                aria-label={gt("Base branch")}
+                placeholder={gt("each repository's default branch")}
+                aria-label={gt("base branch")}
               />
             </MenuGroup>
           </>
@@ -170,14 +170,14 @@ export const WorktreeRepositoriesControl = memo(function WorktreeRepositoriesCon
           disabled={selected.size === choices.length}
           onClick={() => choose(choices.map((choice) => choice.repositoryPath))}
         >
-          <T>Select all</T>
+          <T>select all</T>
         </MenuItem>
         <MenuItem
           closeOnClick={false}
           disabled={chosen !== undefined && selected.size === 0}
           onClick={() => choose([])}
         >
-          <T>Select none</T>
+          <T>select none</T>
         </MenuItem>
       </MenuPopup>
     </Menu>

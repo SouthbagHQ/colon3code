@@ -49,7 +49,7 @@ function claudeInstance(usageLimits: ServerProviderUsageLimits): ServerProvider 
     auth: {
       status: "authenticated",
       type: "customEndpoint",
-      label: "Custom API endpoint",
+      label: "custom API endpoint",
       endpoint: "http://127.0.0.1:8317",
     },
     checkedAt,

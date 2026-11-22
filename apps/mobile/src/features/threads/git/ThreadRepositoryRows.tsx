@@ -47,9 +47,9 @@ function repositoryRowDescription(
   error: string | null,
   resolve: MessageResolver,
 ): string {
-  if (summary === null) return error ?? resolve(msg("Checking status"));
-  if (!summary.isRepository) return resolve(msg("Not a Git repository"));
-  const branch = summary.branch ?? resolve(msg("Detached HEAD"));
+  if (summary === null) return error ?? resolve(msg("checking status"));
+  if (!summary.isRepository) return resolve(msg("not a Git repository"));
+  const branch = summary.branch ?? resolve(msg("detached HEAD"));
   if (summary.changedFiles === 0) return resolve(msg("{branch} · Clean", { branch }));
   return resolve(
     msg(
@@ -111,7 +111,7 @@ function OtherRepositoryRows(props: {
   if (folders.data === null) {
     return (
       <Text textRole="footnote" className="px-4 py-3 text-foreground-muted">
-        {folders.error ?? gt("Loading repositories…")}
+        {folders.error ?? gt("loading repositories…")}
       </Text>
     );
   }
@@ -129,7 +129,7 @@ function OtherRepositoryRows(props: {
   if (repositories.length === 0) {
     return (
       <Text textRole="footnote" className="px-4 py-3 text-foreground-muted">
-        <T>No other repositories</T>
+        <T>no other repositories</T>
       </Text>
     );
   }
@@ -200,7 +200,7 @@ export function ThreadRepositoryRows(props: {
       if (isAtomCommandInterrupted(result)) return;
       const error = squashAtomCommandFailure(result);
       Dialog.alert(
-        gt("Could not add {name}", { name: repository.name }),
+        gt("could not add {name}", { name: repository.name }),
         error instanceof Error ? error.message : String(error),
       );
       return;
@@ -218,7 +218,7 @@ export function ThreadRepositoryRows(props: {
     (showAll && sections.visible.length > THREAD_REPOSITORY_SECTIONS_VISIBLE);
 
   return (
-    <ListSection title={gt("Repositories")}>
+    <ListSection title={gt("repositories")}>
       {explainsEmpty ? (
         <Text textRole="footnote" className="px-4 py-3 text-foreground-muted">
           {taskFolder === null
@@ -238,7 +238,7 @@ export function ThreadRepositoryRows(props: {
         <ListRow
           icon={showAll ? "chevron.up" : "chevron.down"}
           label={
-            showAll ? gt("Show fewer") : gt("Show {count} more", { count: sections.hidden.length })
+            showAll ? gt("show fewer") : gt("show {count} more", { count: sections.hidden.length })
           }
           onPress={() => setShowAll((current) => !current)}
         />
@@ -248,15 +248,15 @@ export function ThreadRepositoryRows(props: {
           icon="folder.badge.plus"
           label={
             addingName === null
-              ? gt("Other repositories…")
-              : gt("Adding a worktree of {name}…", { name: addingName })
+              ? gt("other repositories…")
+              : gt("adding a worktree of {name}…", { name: addingName })
           }
           description={
             isPickerOpen || addingName !== null
               ? undefined
               : taskFolder === null
-                ? gt("Add a tracked repository to this thread")
-                : gt("Add a worktree of a tracked repository")
+                ? gt("add a tracked repository to this thread")
+                : gt("add a worktree of a tracked repository")
           }
           disabled={addingName !== null}
           onPress={() => setIsPickerOpen((current) => !current)}

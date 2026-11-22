@@ -61,14 +61,14 @@ function appLabelledSearch(work: WorkLogEntry): boolean {
 
 // On screen these labels are a path or a query beside an icon.
 function withVerb(work: WorkLogEntry, label: string) {
-  if (work.itemType === "file_change") return m(msg("Editing {label}", { label }));
+  if (work.itemType === "file_change") return m(msg("editing {label}", { label }));
   if (work.itemType !== "file_search" && work.itemType !== "web_search") return label;
   if (appLabelledSearch(work)) return label;
   // Labels that did not come from the search parts are provider text, which stays English.
   if (/^search(?:ed|ing)?\s/i.test(label)) return label;
   return work.itemType === "web_search"
-    ? m(msg("Searching the web for {label}", { label }))
-    : m(msg("Searching for {label}", { label }));
+    ? m(msg("searching the web for {label}", { label }))
+    : m(msg("searching for {label}", { label }));
 }
 
 type MessageEntry = Extract<TimelineEntry, { kind: "message" }>;

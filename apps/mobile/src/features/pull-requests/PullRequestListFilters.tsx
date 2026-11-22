@@ -38,7 +38,7 @@ const CHECKS = {
   passing: msg("passing", { $context: "CI checks filter" }),
   failing: msg("failing", { $context: "CI checks filter" }),
 };
-const CHECKS_TITLES = { passing: msg("Passing checks"), failing: msg("Failing checks") };
+const CHECKS_TITLES = { passing: msg("passing checks"), failing: msg("failing checks") };
 const SORTS = {
   updated: msg("recently updated"),
   created: msg("newest created"),

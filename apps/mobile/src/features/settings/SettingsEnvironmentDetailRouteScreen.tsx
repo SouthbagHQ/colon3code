@@ -334,7 +334,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                   supportsEnvironmentUpdate(config.environment.capabilities) ? (
                     <SettingsActionRow
                       icon="arrow.up.circle"
-                      label={gt("Update to {version}", { version: checkedRelease.targetVersion })}
+                      label={gt("update to {version}", { version: checkedRelease.targetVersion })}
                       disabled={disabled}
                       loading={pending === "server" || running}
                       onPress={requestServerUpdate}
@@ -399,11 +399,11 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                             >
                               {provider.updateState.message ??
                                 {
-                                  queued: gt("Update queued"),
-                                  running: gt("Update running"),
-                                  succeeded: gt("Update succeeded"),
+                                  queued: gt("update queued"),
+                                  running: gt("update running"),
+                                  succeeded: gt("update succeeded"),
                                   failed: gt("Update failed"),
-                                  unchanged: gt("Update unchanged"),
+                                  unchanged: gt("update unchanged"),
                                 }[provider.updateState.status]}
                             </Text>
                           ) : null}
@@ -427,7 +427,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                         {canUpdateEnvironmentProvider(provider) ? (
                           <SettingsActionRow
                             icon="arrow.up.circle"
-                            label={gt("Update {provider}", {
+                            label={gt("update {provider}", {
                               provider: provider.displayName ?? provider.driver,
                             })}
                             disabled={busy || !canManageProviders}

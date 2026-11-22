@@ -587,7 +587,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
               ? threadSearch.isPending
                 ? gt("searching thread messages…")
                 : threadSearch.failed
-                  ? gt("Couldn't search thread messages")
+                  ? gt("couldn't search thread messages")
                   : gt("no matching threads")
               : selectedProjectScope !== null
                 ? gt("no threads in {project}", { project: selectedProjectScope.title })
