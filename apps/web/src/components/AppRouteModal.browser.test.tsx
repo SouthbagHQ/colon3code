@@ -30,7 +30,7 @@ describe("AppRouteModal", () => {
   it("returns focus to the opener when Esc closes it", async () => {
     const opener = <button type="button">Open usage</button>;
     await using screen = await render(opener, { router: "/" });
-    const openerButton = screen.getByRole("button", { name: "open usage" });
+    const openerButton = screen.getByRole("button", { name: "Open usage" });
     (openerButton.element() as HTMLElement).focus();
 
     await screen.rerender(

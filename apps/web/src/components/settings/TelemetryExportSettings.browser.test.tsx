@@ -154,7 +154,7 @@ describe("TelemetryExportSettings", () => {
     await using screen = await render(<TelemetryExportSettings />);
 
     const traces = screen.getByLabelText("traces endpoint");
-    const testTraces = screen.getByRole("button", { name: "Test" }).first();
+    const testTraces = screen.getByRole("button", { name: "test" }).first();
     await userEvent.fill(traces, "http://first/v1/traces");
     await userEvent.click(testTraces);
     await expect.element(testTraces).toBeDisabled();
@@ -172,6 +172,6 @@ describe("TelemetryExportSettings", () => {
     first.resolve({ _tag: "Success", value: { _tag: "Accepted", latencyMs: 11 } });
     latest.resolve({ _tag: "Success", value: { _tag: "Accepted", latencyMs: 33 } });
 
-    await expect.element(screen.getByText("Connected · 33 ms")).toBeInTheDocument();
+    await expect.element(screen.getByText("connected · 33 ms")).toBeInTheDocument();
   });
 });

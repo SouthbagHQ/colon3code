@@ -120,7 +120,7 @@ it("unassigns a default shortcut and restores its condition when one is assigned
     async () => {
       await using screen = await render(<KeybindingsSettingsPanel />);
 
-      await screen.getByRole("button", { name: "Actions for Sidebar: Toggle" }).click();
+      await screen.getByRole("button", { name: "actions for Sidebar: Toggle" }).click();
       await screen.getByRole("menuitem", { name: "unassign" }).click();
       expect(mutate).toHaveBeenLastCalledWith({
         environmentId: "env",
@@ -133,9 +133,9 @@ it("unassigns a default shortcut and restores its condition when one is assigned
       });
 
       const unassigned = screen.getByRole("button", {
-        name: "Edit shortcut for Composer: Start in Background: Unassigned",
+        name: "edit shortcut for Composer: Start in Background: unassigned",
       });
-      const save = screen.getByRole("button", { name: "Save" });
+      const save = screen.getByRole("button", { name: "save" });
       await unassigned.click();
       await userEvent.keyboard("{Control>}{Alt>}j{/Alt}{/Control}");
       await expect.element(save).toBeVisible();
@@ -199,8 +199,8 @@ it("re-enables Save when a When editor closes on an expression it could not pars
 
 it("filters actions and allows additional shortcuts for assigned commands", async () => {
   await using screen = await render(<KeybindingsSettingsPanel />);
-  await screen.getByRole("button", { name: "Add keybinding" }).click();
-  const dialog = page.getByRole("dialog", { name: "Command", exact: true });
+  await screen.getByRole("button", { name: "add keybinding" }).click();
+  const dialog = page.getByRole("dialog", { name: "command", exact: true });
   const search = dialog.getByRole("combobox", { name: "Search", exact: true });
   await expect.element(search).toHaveFocus();
   await userEvent.keyboard("sidebar.toggle");
@@ -209,8 +209,8 @@ it("filters actions and allows additional shortcuts for assigned commands", asyn
   await expect.element(assigned.element().querySelector("kbd")!).toBeVisible();
   await vi.waitFor(() => expect(page.getByRole("option").elements()).toHaveLength(1));
   await assigned.click();
-  const command = screen.getByRole("combobox", { name: "Command", exact: true });
-  await expect.element(command).toHaveTextContent("sidebar: toggle");
+  const command = screen.getByRole("combobox", { name: "command", exact: true });
+  await expect.element(command).toHaveTextContent("Sidebar: Toggle");
   await command.click();
   await search.fill("Opposite Queue");
   await expect
@@ -220,10 +220,10 @@ it("filters actions and allows additional shortcuts for assigned commands", asyn
   await search.fill("no-such-action");
   await expect.element(page.getByText("No results found.")).toBeVisible();
   await search.fill("composer.cycleHost");
-  const available = page.getByRole("option", { name: "composer: cycle Host" });
+  const available = page.getByRole("option", { name: "Composer: Cycle Host" });
   await expect.element(available).not.toHaveAttribute("aria-disabled", "true");
   await available.click();
   await expect
-    .element(screen.getByRole("combobox", { name: "Command", exact: true }))
-    .toHaveTextContent("composer: cycle Host");
+    .element(screen.getByRole("combobox", { name: "command", exact: true }))
+    .toHaveTextContent("Composer: Cycle Host");
 });

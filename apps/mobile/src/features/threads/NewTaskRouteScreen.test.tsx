@@ -149,7 +149,7 @@ it("keeps the project picked while No project was still opening", async () => {
   act(() => root.render(<NewTaskRouteScreen route={{ params: undefined } as never} />));
   const row = (label: string) => container.querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
 
-  act(() => row("No project").click());
+  act(() => row("no project").click());
   await act(async () => row("app").click());
   await act(async () => opening.resolve({ _tag: "Success", value: scratch }));
 
@@ -195,7 +195,7 @@ const appDraftSelection = [
 it("keeps the picked project after backing out and reopening while No project is pending", async () => {
   using screen = renderWithSavedDraft();
 
-  act(() => screen.row("No project").click());
+  act(() => screen.row("no project").click());
   act(() => screen.root.render(null));
   act(() => screen.root.render(<NewTaskRouteScreen key="second" route={screen.route} />));
   await act(async () => screen.row("app").click());
@@ -210,7 +210,7 @@ it("keeps the picked project after backing out and reopening while No project is
 it("cancels the No project draft retarget when another project is picked", async () => {
   using screen = renderWithSavedDraft();
 
-  act(() => screen.row("No project").click());
+  act(() => screen.row("no project").click());
   await act(async () => screen.opening.resolve({ _tag: "Success", value: scratch }));
   const scratchSignal = vi
     .mocked(retargetSavedNewTaskDraft)

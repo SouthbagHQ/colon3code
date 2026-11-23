@@ -186,12 +186,12 @@ it.each(["failed read", "batch install"])(
       input.dispatchEvent(new Event("change", { bubbles: true }));
       await readStarted.promise;
     });
-    await expect.element(page.getByRole("button", { name: "Reading…" })).toBeDisabled();
+    await expect.element(page.getByRole("button", { name: "reading…" })).toBeDisabled();
     await userEvent.upload(
       input,
       new File([" ".repeat(256 * 1024 + 1)], earlierFile.name, { type: "application/json" }),
     );
-    const warning = page.getByText(/^That file is/);
+    const warning = page.getByText(/^that file is/);
     await expect.element(warning).toBeVisible();
 
     await act(async () => {
@@ -204,7 +204,7 @@ it.each(["failed read", "batch install"])(
     });
 
     expect(getCustomThemes().map((theme) => theme.label)).toEqual([]);
-    expect(page.getByRole("alert").element().textContent).toMatch(/^That file is/);
+    expect(page.getByRole("alert").element().textContent).toMatch(/^that file is/);
     await expect.element(page.getByRole("button", { name: "choose files" })).toBeEnabled();
   },
 );
@@ -290,8 +290,8 @@ it("does not install a pending community theme after leaving Appearance", async 
       onImportedMany={() => {}}
     />,
   );
-  await userEvent.fill(page.getByLabelText("Search Open VSX themes"), "night");
-  await page.getByRole("button", { name: "Install Nightfall" }).click();
+  await userEvent.fill(page.getByLabelText("search Open VSX themes"), "night");
+  await page.getByRole("button", { name: "install Nightfall" }).click();
   await screen.unmount();
   await act(async () => {
     download.resolve([

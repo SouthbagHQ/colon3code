@@ -126,7 +126,7 @@ export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/source-control": msg("source control & issues", {
     $context: "settings navigation item",
   }),
-  "/settings/access": msg("Sharing & access", { $context: "settings navigation item" }),
+  "/settings/access": msg("sharing & access", { $context: "settings navigation item" }),
 };
 
 type SettingsNavGroup = {

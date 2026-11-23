@@ -342,7 +342,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
           )}
           {hiddenCount > 0 ? (
             <T>
-              Show <Var>{Math.min(hiddenCount, SERVER_PAGE_COUNT)}</Var> more
+              show <Var>{Math.min(hiddenCount, SERVER_PAGE_COUNT)}</Var> more
             </T>
           ) : (
             <T>show less</T>

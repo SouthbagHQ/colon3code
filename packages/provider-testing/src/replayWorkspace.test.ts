@@ -70,9 +70,10 @@ it.layer(NodeServices.layer)("checkpointWorkspace", (it) => {
       vi.unstubAllEnvs();
 
       assert.deepStrictEqual(yield* repositoryState(repo, worktree, worktreeIndex), before);
+      // Git drops the leading ":" of the ":3 Code Test" committer name.
       assert.strictEqual(
         yield* git(workspace, ["log", "--format=%s%x00%an", "-1"]),
-        "initial\u0000:3 Code Test\n",
+        "initial\u00003 Code Test\n",
       );
       assert.strictEqual(
         (yield* git(workspace, ["ls-files"])).trim().split("\n").join(","),

@@ -242,23 +242,25 @@ export function validateDraft(
   for (const [index, descriptor] of draft.descriptors.entries()) {
     const position = index + 1;
     const id = descriptor.id.trim();
-    if (!id) return resolve(msg("Option {position} needs an id.", { position }));
+    if (!id) return resolve(msg("option {position} still needs an id ;3", { position }));
     if (seenIds.has(id))
-      return resolve(msg('Option {position}: id "{id}" is used twice.', { position, id }));
+      return resolve(msg('option {position}: id "{id}" is used twice.', { position, id }));
     seenIds.add(id);
     if (!descriptor.label.trim())
-      return resolve(msg("Option {position} needs a label.", { position }));
+      return resolve(msg("option {position} needs a label.", { position }));
     if (descriptor.type !== "select") continue;
     if (descriptor.choices.length === 0)
-      return resolve(msg("Option {position} needs at least one choice.", { position }));
+      return resolve(
+        msg("option {position} needs at least one choice to pick from :3", { position }),
+      );
     const seenChoices = new Set<string>();
     for (const choice of descriptor.choices) {
       const choiceId = choice.id.trim();
       if (!choiceId)
-        return resolve(msg("Option {position} has a choice without a value.", { position }));
+        return resolve(msg("option {position} has a choice without a value.", { position }));
       if (seenChoices.has(choiceId)) {
         return resolve(
-          msg('Option {position}: choice "{choiceId}" is used twice.', { position, choiceId }),
+          msg('option {position}: choice "{choiceId}" is used twice.', { position, choiceId }),
         );
       }
       seenChoices.add(choiceId);

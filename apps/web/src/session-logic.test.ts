@@ -185,7 +185,7 @@ describe("V2 session presentation", () => {
     expect(recoveredEntry.entry.sourceActivityKind).not.toBe("runtime.warning");
     expect(workEntryDisplayIndicatesToolFailure(recoveredEntry.entry)).toBe(false);
     expect(providerErrorPresentation(retryItem)).toEqual({
-      label: "Retrying provider (2/10)",
+      label: "retrying provider (2/10)",
       detail: "Claude API overloaded. Retrying in 1.5s.",
     });
     expect(
@@ -712,7 +712,7 @@ describe("V2 session presentation", () => {
         {
           kind: "work",
           entry: {
-            label: stepStatus === "completed" ? "Tasks 1/1" : "Tasks 0/1 · Verify the change",
+            label: stepStatus === "completed" ? "tasks 1/1" : "tasks 0/1 · Verify the change",
           },
         },
       ]);

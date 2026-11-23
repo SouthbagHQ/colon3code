@@ -447,7 +447,7 @@ export function QueuedRunsControl({
             {showAll
               ? gt("show fewer")
               : gt(
-                  "{count, plural, one {Show all {count} queued} other {Show all {count} queued}}",
+                  "{count, plural, one {show all {count} queued} other {show all {count} queued}}",
                   { count: items.length },
                 )}
             <ChevronDownIcon

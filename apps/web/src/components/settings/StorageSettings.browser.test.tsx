@@ -222,7 +222,7 @@ it("saves a stepped first age only once it is committed", async () => {
   setup();
   await using screen = await render(panel());
   await userEvent.click(ruleSwitch(screen));
-  await userEvent.click(screen.getByRole("button", { name: `Increase ${rule}` }));
+  await userEvent.click(screen.getByRole("button", { name: `increase ${rule}` }));
   await userEvent.keyboard("{ArrowUp}");
   await expect.element(daysInput(screen)).toHaveValue("10");
   expect(state.update).not.toHaveBeenCalled();

@@ -35,7 +35,7 @@ describe("linkRequestDisplay", () => {
         "local",
         accessLabel,
       ),
-    ).toEqual({ kind: "answered", outcome: "linked", label: "Linked Box · <auto>" });
+    ).toEqual({ kind: "answered", outcome: "linked", label: "linked Box · <auto>" });
   });
 
   it("shows why a link failed, and never offers the actions outside the asking thread", () => {

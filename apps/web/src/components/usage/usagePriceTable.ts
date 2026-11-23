@@ -99,7 +99,7 @@ export function usagePriceTableChanges(
         errors.set(
           draft.id,
           resolve(
-            msg('{target} maps this model. Remove it from "Apply to" or clear its mapping first.', {
+            msg('{target} maps this model. Remove it from "apply to" or clear its mapping first.', {
               target: target.label,
             }),
           ),

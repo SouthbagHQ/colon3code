@@ -525,7 +525,7 @@ export function resolveDefaultBranchActionDialogCopy(
     return {
       title: resolve(
         msg(
-          "Commit, push & create {term, select, mr {MR} cr {change request} other {PR}} from default ref?",
+          "commit, push & create {term, select, mr {MR} cr {change request} other {PR}} from default ref?",
           { term },
         ),
       ),
@@ -545,7 +545,7 @@ export function resolveDefaultBranchActionDialogCopy(
   return {
     title: resolve(
       msg(
-        "Push & create {term, select, mr {MR} cr {change request} other {PR}} from default ref?",
+        "push & create {term, select, mr {MR} cr {change request} other {PR}} from default ref?",
         { term },
       ),
     ),

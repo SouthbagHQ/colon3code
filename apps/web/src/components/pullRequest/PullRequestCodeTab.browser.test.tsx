@@ -251,37 +251,37 @@ it("restores saved Viewed folds, follows cleared marks, and allows explicit expa
   const container = document.createElement("div");
   container.className = "flex h-[700px] w-[900px]";
   await using screen = await render(tab(0), { container });
-  await expect.element(screen.getByRole("checkbox", { name: "Viewed" })).toBeChecked();
+  await expect.element(screen.getByRole("checkbox", { name: "viewed" })).toBeChecked();
   await expect
-    .element(screen.getByRole("button", { name: "Expand diff", exact: true }))
+    .element(screen.getByRole("button", { name: "expand diff", exact: true }))
     .toHaveAttribute("aria-expanded", "false");
 
-  await screen.getByRole("button", { name: "Expand diff", exact: true }).click();
+  await screen.getByRole("button", { name: "expand diff", exact: true }).click();
   await expect.element(screen.getByText("three()", { exact: true })).toBeVisible();
-  screen.getByRole("checkbox", { name: "Viewed" }).element().focus();
+  screen.getByRole("checkbox", { name: "viewed" }).element().focus();
   await userEvent.keyboard(" ");
-  await expect.element(screen.getByRole("checkbox", { name: "Viewed" })).not.toBeChecked();
+  await expect.element(screen.getByRole("checkbox", { name: "viewed" })).not.toBeChecked();
   await expect.element(screen.getByText("three()", { exact: true })).toBeVisible();
-  screen.getByRole("checkbox", { name: "Viewed" }).element().focus();
+  screen.getByRole("checkbox", { name: "viewed" }).element().focus();
   await userEvent.keyboard(" ");
   await expect
-    .element(screen.getByRole("button", { name: "Expand diff", exact: true }))
+    .element(screen.getByRole("button", { name: "expand diff", exact: true }))
     .toHaveAttribute("aria-expanded", "false");
 
   deliverViewedPaths(new Set());
-  await expect.element(screen.getByRole("checkbox", { name: "Viewed" })).not.toBeChecked();
+  await expect.element(screen.getByRole("checkbox", { name: "viewed" })).not.toBeChecked();
   await expect.element(screen.getByText("three()", { exact: true })).toBeVisible();
   deliverViewedPaths(new Set(["a.ts"]));
   await expect
-    .element(screen.getByRole("button", { name: "Expand diff", exact: true }))
+    .element(screen.getByRole("button", { name: "expand diff", exact: true }))
     .toHaveAttribute("aria-expanded", "false");
-  await screen.getByRole("button", { name: "Expand all files", exact: true }).click();
+  await screen.getByRole("button", { name: "expand all files", exact: true }).click();
   await expect.element(screen.getByText("three()", { exact: true })).toBeVisible();
 
   await screen.rerender(<div />);
   await screen.rerender(tab(1));
   await expect
-    .element(screen.getByRole("button", { name: "Expand diff", exact: true }))
+    .element(screen.getByRole("button", { name: "expand diff", exact: true }))
     .toHaveAttribute("aria-expanded", "false");
 });
 
@@ -420,11 +420,11 @@ async function renderShortPages(stack: AsyncDisposableStack) {
   container.className = "flex h-[1000px] w-[900px]";
   const screen = stack.use(await render(tab(0), { container }));
   const loadNextPage = async () => {
-    await screen.getByRole("button", { name: "Show file tree", exact: true }).click();
-    const loadMore = screen.getByRole("button", { name: "Load more files", exact: true });
+    await screen.getByRole("button", { name: "show file tree", exact: true }).click();
+    const loadMore = screen.getByRole("button", { name: "load more files", exact: true });
     await loadMore.click();
     await expect.element(loadMore).not.toBeInTheDocument();
-    await screen.getByRole("button", { name: "Hide file tree", exact: true }).click();
+    await screen.getByRole("button", { name: "hide file tree", exact: true }).click();
   };
   // The later page sits at the bottom of the list, which grows as expanded files render.
   const diffToggle = async (path: string) => {
@@ -434,7 +434,7 @@ async function renderShortPages(stack: AsyncDisposableStack) {
       return screen.getByText(path, { exact: true }).element();
     });
     const { host } = header.getRootNode() as ShadowRoot;
-    return page.elementLocator(host).getByRole("button", { name: /^(Expand|Collapse) diff$/ });
+    return page.elementLocator(host).getByRole("button", { name: /^(expand|collapse) diff$/ });
   };
   const filter = screen.getByRole("button", { name: "hide test files" });
   return { screen, loadNextPage, diffToggle, filter };
@@ -452,8 +452,8 @@ it("keeps a later test file folded by hand through a refresh and bulk toggles wh
   // A refresh drops the loaded later page, so the bulk toggles below run without it.
   await screen.rerender(tab(1));
   await expect.element(screen.getByText("1 test file hidden", { exact: true })).toBeVisible();
-  await screen.getByRole("button", { name: "Collapse all files", exact: true }).click();
-  await screen.getByRole("button", { name: "Expand all files", exact: true }).click();
+  await screen.getByRole("button", { name: "collapse all files", exact: true }).click();
+  await screen.getByRole("button", { name: "expand all files", exact: true }).click();
   await loadNextPage();
   await filter.click();
 
@@ -598,7 +598,7 @@ it("hides a resolved conversation behind avatars on its line until they are clic
   await marker.click();
   await expect.element(marker).toHaveAttribute("aria-expanded", "true");
   await expect.element(card("resolved")).toHaveAttribute("aria-expanded", "true");
-  await screen.getByRole("button", { name: "Reply", exact: true }).click();
+  await screen.getByRole("button", { name: "reply", exact: true }).click();
   await reply().fill("Unsent");
 
   // Hidden conversations stay mounted, so the unsent reply is still there.
@@ -672,8 +672,8 @@ it("keeps an unsent reply when the appearance switches between light and dark", 
     />,
     { container },
   );
-  const reply = () => screen.getByRole("textbox", { name: "Reply to this conversation" });
-  await screen.getByRole("button", { name: "Reply", exact: true }).click();
+  const reply = () => screen.getByRole("textbox", { name: "reply to this conversation" });
+  await screen.getByRole("button", { name: "reply", exact: true }).click();
   await reply().fill("Unsent");
 
   setAppearanceMode("light");

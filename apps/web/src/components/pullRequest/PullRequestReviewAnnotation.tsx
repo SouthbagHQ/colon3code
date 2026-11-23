@@ -488,7 +488,7 @@ export function ReviewThreadCard({
               </SpeechTextField>
             ) : (
               <Button size="xs" variant="ghost" className="mt-2" onClick={() => setReplying(true)}>
-                <T context="verb, button">Reply</T>
+                <T context="verb, button">reply</T>
               </Button>
             )
           ) : null}

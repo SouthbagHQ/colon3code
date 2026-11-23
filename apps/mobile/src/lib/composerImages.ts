@@ -567,7 +567,7 @@ export async function pickComposerMedia(input: {
         };
       }
     } catch {
-      error = m(msg("Failed to read ''{name}''.", { name }));
+      error = m(msg("failed to read ''{name}''.", { name }));
       continue;
     }
 
@@ -587,7 +587,7 @@ export async function pickComposerMedia(input: {
         await ownedComposerImageAttachment({ fileUri, name: image.name, mimeType: image.mimeType }),
       );
     } catch (cause) {
-      error = errorDisplayMessage(cause, m) ?? m(msg("Failed to read ''{name}''.", { name }));
+      error = errorDisplayMessage(cause, m) ?? m(msg("failed to read ''{name}''.", { name }));
     }
   }
 

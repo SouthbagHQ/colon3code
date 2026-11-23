@@ -40,7 +40,7 @@ it.each([
       .mockReturnValueOnce(current.promise);
 
     await screen.rerender(wizard(true));
-    const picker = page.getByRole("combobox", { name: "Microphone", exact: true });
+    const picker = page.getByRole("combobox", { name: "microphone", exact: true });
     const alert = page.getByRole("alert").filter({ hasText: "Couldn’t list microphones" });
     await expect.element(picker).toBeDisabled();
 

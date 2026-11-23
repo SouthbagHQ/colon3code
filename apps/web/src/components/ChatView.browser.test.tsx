@@ -229,7 +229,7 @@ it("opens a linked Linear issue from an inactive thread's sidebar badge", async 
     router: false,
   });
   const badge = page.getByRole("button", {
-    name: `Issue ${issue.displayKey}: ${issue.title}, Open`,
+    name: `issue ${issue.displayKey}: ${issue.title}, Open`,
   });
   await expect.element(badge).toBeVisible();
   expect(badge.element().querySelector("svg")).toHaveClass(/text-emerald-600/);
@@ -238,7 +238,7 @@ it("opens a linked Linear issue from an inactive thread's sidebar badge", async 
     expect(groupedBadge.element().querySelector("svg")).toHaveClass(/text-emerald-600/),
   );
   await userEvent.hover(badge);
-  const issueName = `Issue ${issue.displayKey}: ${liveTitle}`;
+  const issueName = `issue ${issue.displayKey}: ${liveTitle}`;
   const previewLink = page.getByRole("link", { name: issueName });
   await userEvent.hover(previewLink.getByText("sam", { exact: true }));
   await expect.element(previewLink).toBeVisible();
@@ -451,7 +451,7 @@ it("a failed image-only first send of a new thread keeps the new draft", async (
   await expect.element(editor).toHaveTextContent("next draft");
   launch.release();
 
-  await expect.element(page.getByText("Message not sent")).toBeVisible();
+  await expect.element(page.getByText("aw, that message didn't send 3:")).toBeVisible();
   await expect.element(editor).toHaveTextContent("next draft");
   // With no text there is nothing to copy.
   expect(page.getByText("copy message", { exact: true }).query()).toBeNull();
@@ -654,7 +654,7 @@ it("a stashed prompt ending in a file chip restores with the chip", async () => 
     // AppRoot brings its own router.
     router: false,
   });
-  const chip = page.getByRole("button", { name: "Preview package.json" });
+  const chip = page.getByRole("button", { name: "preview package.json" });
   await expect.element(chip).toBeVisible();
   // The stash shortcut is a no-op until the shell snapshot lists the project.
   await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
@@ -943,10 +943,10 @@ it("a subagent tab shows its read-only bar under no header of its own", async ()
   await expect.element(pane.getByText("runs on its own")).toBeVisible();
   await expect.element(pane.getByRole("button", { name: "add to chat" })).not.toBeInTheDocument();
   await expect
-    .element(screen.getByRole("textbox", { name: `Message ${subagent.title}`, exact: true }))
+    .element(screen.getByRole("textbox", { name: `message ${subagent.title}`, exact: true }))
     .not.toBeInTheDocument();
   await expect
-    .element(screen.getByRole("textbox", { name: `Message ${parent.title}`, exact: true }))
+    .element(screen.getByRole("textbox", { name: `message ${parent.title}`, exact: true }))
     .toBeVisible();
 });
 
@@ -973,7 +973,7 @@ it("/side sends the draft's attachments and context, and keeps them when it does
   using _uploads = acceptAttachmentUploads();
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
 
-  const editor = page.getByRole("textbox", { name: `Message ${thread.title}`, exact: true });
+  const editor = page.getByRole("textbox", { name: `message ${thread.title}`, exact: true });
   const image = page.getByRole("img", { name: "shot.png" });
   const sendImageToSideChat = async () => {
     await userEvent.click(editor);
@@ -990,7 +990,7 @@ it("/side sends the draft's attachments and context, and keeps them when it does
     await expect.element(image).not.toBeInTheDocument();
   };
   // The tab opens once the start finished; until then `/side` refuses another side chat.
-  const sideChatTabs = page.getByRole("button", { name: "Side chat", exact: true });
+  const sideChatTabs = page.getByRole("button", { name: "side chat", exact: true });
   const sentMessage = async (fields: Record<string, unknown>, openTabs: number) => {
     await vi.waitFor(() =>
       expect(dispatchedCommands()).toContainEqual(
@@ -1014,7 +1014,7 @@ it("/side sends the draft's attachments and context, and keeps them when it does
   );
 
   // A reply alone is enough to send.
-  await page.getByRole("button", { name: "Reply to this response" }).first().click();
+  await page.getByRole("button", { name: "reply to this response" }).first().click();
   await userEvent.click(editor);
   await insertText("/side ");
   await userEvent.keyboard("{Enter}");

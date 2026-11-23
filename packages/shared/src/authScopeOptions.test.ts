@@ -24,6 +24,6 @@ describe("sessionPermissionsUnavailableMessage", () => {
   it("shows a pending message when the check has not failed", () => {
     expect(
       sessionPermissionsUnavailableMessage({ connected: true, failed: false, rejected: false }),
-    ).toContain("Checking permissions");
+    ).toContain("checking permissions");
   });
 });

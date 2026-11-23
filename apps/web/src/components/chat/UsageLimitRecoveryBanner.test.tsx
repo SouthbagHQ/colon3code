@@ -23,8 +23,8 @@ function bannerItem(resetAt: Date, timestampFormat: TimestampFormat = "24-hour")
 
 describe("usageLimitRecoveryBannerItem", () => {
   it.each([
-    ["12-hour", "Resets 5:30 PM"],
-    ["24-hour", "Resets 17:30"],
+    ["12-hour", "resets 5:30 PM"],
+    ["24-hour", "resets 17:30"],
   ] as const)("formats a same-day reset with the %s setting", (timestampFormat, expected) => {
     using _now = vi.spyOn(Date, "now").mockReturnValue(stoppedAt.getTime());
     expect(bannerItem(new Date(2026, 9, 20, 17, 30), timestampFormat).description).toBe(expected);
@@ -32,7 +32,7 @@ describe("usageLimitRecoveryBannerItem", () => {
 
   it("names the day when the reset is tomorrow", () => {
     using _now = vi.spyOn(Date, "now").mockReturnValue(stoppedAt.getTime());
-    expect(bannerItem(new Date(2026, 9, 21, 17, 30)).description).toBe("Resets tomorrow at 17:30");
+    expect(bannerItem(new Date(2026, 9, 21, 17, 30)).description).toBe("resets tomorrow at 17:30");
   });
 
   it("uses past-tense copy after the reset time has passed", () => {
@@ -41,11 +41,11 @@ describe("usageLimitRecoveryBannerItem", () => {
       using _before = vi
         .spyOn(Date, "now")
         .mockReturnValue(new Date(2026, 9, 20, 14, 57).getTime());
-      expect(bannerItem(resetAt).description).toBe("Resets 15:00");
+      expect(bannerItem(resetAt).description).toBe("resets 15:00");
     }
     {
       using _after = vi.spyOn(Date, "now").mockReturnValue(new Date(2026, 9, 20, 15, 14).getTime());
-      expect(bannerItem(resetAt).description).toBe("Reset 15:00");
+      expect(bannerItem(resetAt).description).toBe("reset 15:00");
     }
   });
 
@@ -74,13 +74,13 @@ describe("usageLimitRecoveryBannerItem", () => {
       using _between = vi
         .spyOn(Date, "now")
         .mockReturnValue(new Date(2026, 9, 20, 15, 14).getTime());
-      expect(makeScheduled().description).toBe("Resumes 16:00");
+      expect(makeScheduled().description).toBe("resumes 16:00");
     }
     {
       using _afterSnooze = vi
         .spyOn(Date, "now")
         .mockReturnValue(new Date(2026, 9, 20, 16, 5).getTime());
-      expect(makeScheduled().description).toBe("Reset 15:00");
+      expect(makeScheduled().description).toBe("reset 15:00");
     }
   });
 });

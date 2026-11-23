@@ -87,7 +87,7 @@ export function formatSamplingStatus(intervalMs: number, resolve: MessageResolve
   // The server reports 0 while the native monitor is idle and samples only on request.
   if (intervalMs <= 0) return resolve(msg("Sampling on demand"));
   if (intervalMs < 1_000) {
-    return resolve(msg("sampling every {ms} ms", { ms: Math.round(intervalMs) }));
+    return resolve(msg("Sampling every {ms} ms", { ms: Math.round(intervalMs) }));
   }
   const seconds = intervalMs / 1_000;
   return resolve(

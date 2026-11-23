@@ -1354,9 +1354,9 @@ describe("ThreadInlineFilePreview playback", () => {
       );
     await act(async () => render(true));
     const playButton = () =>
-      container.querySelector<HTMLButtonElement>('button[aria-label="Play audio"]');
+      container.querySelector<HTMLButtonElement>('button[aria-label="play audio"]');
     const pauseButton = () =>
-      container.querySelector<HTMLButtonElement>('button[aria-label="Pause audio"]');
+      container.querySelector<HTMLButtonElement>('button[aria-label="pause audio"]');
     expect(playButton()).not.toBeNull();
     // An idle preview still unmounts off-screen, so off-screen rows stay cheap.
     await act(async () => render(false));

@@ -216,7 +216,7 @@ export function WelcomePage({
           toastManager.add({
             type: "success",
             title: gt(
-              "{count, plural, one {Imported {count} thread} other {Imported {count} threads}}",
+              "{count, plural, one {imported {count} thread} other {imported {count} threads}}",
               { count: importedThreadCount },
             ),
           });
@@ -326,7 +326,7 @@ export function WelcomePage({
                       : gt("starting…")
                     : newCount > 0
                       ? gt(
-                          "{count, plural, one {Import {count} project and start} other {Import {count} projects and start}}",
+                          "{count, plural, one {import {count} project and start} other {import {count} projects and start}}",
                           { count: newCount },
                         )
                       : selected.length > 0
@@ -886,7 +886,7 @@ function ProjectsSection({
             <span className="block text-sm font-medium text-foreground">
               {canWrite && selected.length > 0
                 ? gt(
-                    "{count, plural, one {Import {count} project and their threads} other {Import {count} projects and their threads}}",
+                    "{count, plural, one {import {count} project and their threads} other {import {count} projects and their threads}}",
                     { count: selected.length },
                   )
                 : gt("import projects and their threads")}
@@ -907,7 +907,7 @@ function ProjectsSection({
           >
             {reviewing
               ? gt("hide")
-              : gt("{count, plural, one {Review all {count}} other {Review all {count}}}", {
+              : gt("{count, plural, one {review all {count}} other {review all {count}}}", {
                   count: candidates.length,
                 })}
             <ChevronDownIcon className={cn("size-3.5", reviewing && "rotate-180")} />

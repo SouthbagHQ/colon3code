@@ -327,7 +327,7 @@ function EnvironmentScopeMenu({
             ? gt("Unavailable environment")
             : singleEnvironment
               ? gt("No environments")
-              : gt("All environments")
+              : gt("all environments")
       }
       value={environmentValue}
       onChange={(next) => onChange(selectEnvironmentAxis(value, next))}
@@ -413,7 +413,7 @@ function ProjectScopeMenu({ value, groups, environments, onChange }: SettingsSco
       ariaLabel={gt("Project scope")}
       icon={selected ? <ProjectFavicon project={selected} className="size-3.5 shrink-0" /> : null}
       label={
-        selected?.displayName ?? (value.project ? gt("Unavailable project") : gt("All projects"))
+        selected?.displayName ?? (value.project ? gt("Unavailable project") : gt("all projects"))
       }
       value={projectAxisValue(value)}
       onChange={(next) => onChange(selectProjectAxis(value, next))}

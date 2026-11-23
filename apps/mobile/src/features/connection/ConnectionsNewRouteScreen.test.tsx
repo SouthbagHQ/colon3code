@@ -128,8 +128,8 @@ it("splits a pasted pairing link and preserves the code during address edits", (
 
   try {
     act(() => root.render(<ConnectionsNewRouteScreen route={{ params: undefined }} />));
-    const address = container.querySelector<HTMLInputElement>('input[aria-label="Address"]')!;
-    const code = container.querySelector<HTMLInputElement>('input[aria-label="Code"]')!;
+    const address = container.querySelector<HTMLInputElement>('input[aria-label="address"]')!;
+    const code = container.querySelector<HTMLInputElement>('input[aria-label="code"]')!;
     const enter = (input: HTMLInputElement, value: string) => {
       act(() => {
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(

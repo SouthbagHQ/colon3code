@@ -417,13 +417,13 @@ it("shows a turn's repositories in a folder that is not a Git repository", async
       </div>
     </RegistryContext.Provider>,
   );
-  const api = screen.getByRole("button", { name: "Collapse api/README.md", exact: true });
-  const web = screen.getByRole("button", { name: "Collapse web/README.md", exact: true });
+  const api = screen.getByRole("button", { name: "collapse api/README.md", exact: true });
+  const web = screen.getByRole("button", { name: "collapse web/README.md", exact: true });
   await expect.element(api).toBeVisible();
   await expect.element(web).toBeVisible();
   // Both pickers keep their labels in a phone-width panel.
-  await expect.element(screen.getByText("Latest turn", { exact: true })).toBeVisible();
-  const picker = screen.getByRole("button", { name: "Repository: All repositories" });
+  await expect.element(screen.getByText("latest turn", { exact: true })).toBeVisible();
+  const picker = screen.getByRole("button", { name: "repository: all repositories" });
   await expect.element(picker.getByText("all repositories")).toBeVisible();
   await userEvent.click(picker);
   await userEvent.click(page.getByRole("menuitemradio", { name: "web" }));

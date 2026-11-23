@@ -154,8 +154,8 @@ describe("UsageLimitRecoveryCard", () => {
     expect(snooze()?.disabled).toBe(false);
     expect(container.textContent).toContain("Usage limit reached. Resets ");
     expect([...container.querySelectorAll("button")].map((button) => button.textContent)).toEqual([
-      "Resume at reset",
-      "Snooze until reset",
+      "resume at reset",
+      "snooze until reset",
     ]);
 
     act(() => vi.advanceTimersByTime(30 * DAY_MS));
@@ -164,7 +164,7 @@ describe("UsageLimitRecoveryCard", () => {
     expect(container.textContent).toContain("Usage limit reached. Reset ");
     expect([...container.querySelectorAll("button")].map((button) => button.textContent)).toEqual([
       "resume now",
-      "Snooze until reset",
+      "snooze until reset",
     ]);
   });
 });

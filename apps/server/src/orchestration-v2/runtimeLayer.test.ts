@@ -4089,9 +4089,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           },
           branchPullRequest: {
             projectId,
-            repository: "SouthbagHQ/colon3code",
+            repository: "southbaghq/colon3code",
             number: 1,
-            url: "https://github.com/SouthbagHQ/colon3code/pull/1",
+            url: "https://github.com/southbaghq/colon3code/pull/1",
           },
         });
         yield* orchestrator.dispatch({
@@ -4110,15 +4110,15 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
 
       assert.deepEqual(
         yield* linkedNumbers("repository-pr-other", { repository: "pingdotgg/api", number: 7 }),
-        ["SouthbagHQ/colon3code#1", "pingdotgg/api#7"],
+        ["southbaghq/colon3code#1", "pingdotgg/api#7"],
       );
       // A branch that moved on to a new pull request does not drag the old one along.
       assert.deepEqual(
         yield* linkedNumbers("repository-pr-same", {
-          repository: "SouthbagHQ/colon3code",
+          repository: "southbaghq/colon3code",
           number: 2,
         }),
-        ["SouthbagHQ/colon3code#2"],
+        ["southbaghq/colon3code#2"],
       );
     }),
   );

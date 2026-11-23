@@ -54,28 +54,28 @@ describe("summarizeT3ToolCalls", () => {
 
   it("tells opened and merged pull requests from found ones and auto-merges", () => {
     const create = (created: boolean) => completed({ title: "t" }, { number: 1, created });
-    expect(summarizeT3ToolCalls("create-pr", [create(true)]).label).toBe("Opened 1 pull request");
+    expect(summarizeT3ToolCalls("create-pr", [create(true)]).label).toBe("opened 1 pull request");
     expect(summarizeT3ToolCalls("create-pr", [create(false)]).label).toBe(
-      "Found 1 open pull request",
+      "found 1 open pull request",
     );
     expect(summarizeT3ToolCalls("create-pr", [create(true), create(false)]).label).toBe(
-      "Opened 1 pull request, found 1 open",
+      "opened 1 pull request, found 1 open",
     );
     const merge = (auto: boolean, state: string) => completed({ auto }, { number: 1, state });
     expect(summarizeT3ToolCalls("merge-pr", [merge(false, "merged")]).label).toBe(
-      "Merged 1 pull request",
+      "merged 1 pull request",
     );
     expect(summarizeT3ToolCalls("merge-pr", [merge(false, "open")]).label).toBe(
-      "Queued 1 pull request to merge",
+      "queued 1 pull request to merge",
     );
     expect(summarizeT3ToolCalls("merge-pr", [merge(true, "open")]).label).toBe(
-      "Queued 1 pull request to merge",
+      "queued 1 pull request to merge",
     );
     expect(
       summarizeT3ToolCalls("merge-pr", [merge(true, "merged"), merge(true, "open")]).label,
-    ).toBe("Merged 1 pull request, queued 1");
+    ).toBe("merged 1 pull request, queued 1");
     expect(summarizeT3ToolCalls("review-pr", [completed({ verdict: "approve" }, {})]).label).toBe(
-      "Reviewed 1 pull request",
+      "reviewed 1 pull request",
     );
   });
 
@@ -86,15 +86,15 @@ describe("summarizeT3ToolCalls", () => {
         { checks: outcomes.map((outcome, index) => ({ name: `c${index}`, rerun: outcome })) },
       );
     expect(summarizeT3ToolCalls("ci-rerun", [rerun(true, true)])).toEqual({
-      label: "Re-ran 2 checks",
+      label: "re-ran 2 checks",
       failedCount: 0,
     });
     expect(summarizeT3ToolCalls("ci-rerun", [rerun(true, false)])).toEqual({
-      label: "Re-ran 1 check, 1 refused",
+      label: "re-ran 1 check, 1 refused",
       failedCount: 1,
     });
     expect(summarizeT3ToolCalls("ci-rerun", [rerun(false)])).toEqual({
-      label: "Could not re-run 1 check",
+      label: "could not re-run 1 check",
       failedCount: 1,
     });
     expect(summarizeT3ToolCalls("ci-rerun", [rerun()]).label).toBe(

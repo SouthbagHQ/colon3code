@@ -149,8 +149,8 @@ it("drops the compact offer on a cold Claude thread while /clear is armed", asyn
     router: false,
   });
   await expect.element(page.getByText(`Answer 2 for ${thread.id}.`)).toBeVisible();
-  const chip = page.getByRole("button", { name: "Compact 250k tokens of history before sending" });
-  const compactAndSend = page.getByRole("button", { name: "Compact and send" });
+  const chip = page.getByRole("button", { name: "compact 250k tokens of history before sending" });
+  const compactAndSend = page.getByRole("button", { name: "compact and send" });
   await expect.element(chip).toBeVisible();
   await expect.element(compactAndSend).toBeVisible();
 
@@ -158,12 +158,12 @@ it("drops the compact offer on a cold Claude thread while /clear is armed", asyn
   await userEvent.click(editor);
   await userEvent.type(editor, "/clear");
   await userEvent.keyboard("{Enter}");
-  await expect.element(page.getByText("Your next message starts a fresh session")).toBeVisible();
+  await expect.element(page.getByText("your next message starts a fresh session")).toBeVisible();
   await expect.element(chip).not.toBeInTheDocument();
   await expect.element(compactAndSend).not.toBeInTheDocument();
-  await expect.element(page.getByRole("button", { name: "Submit message" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "send message" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Keep the current session" }).click();
+  await page.getByRole("button", { name: "keep the current session" }).click();
   await expect.element(chip).toBeVisible();
   await expect.element(compactAndSend).toBeVisible();
 });

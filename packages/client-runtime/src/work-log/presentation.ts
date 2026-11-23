@@ -261,14 +261,14 @@ export function genericCommandStatusLabel(
 ) {
   return resolve(
     status === "inProgress"
-      ? msg("Running command")
+      ? msg("running command")
       : status === "failed"
-        ? msg("Failed command")
+        ? msg("failed command")
         : status === "declined"
-          ? msg("Declined command")
+          ? msg("declined command")
           : status === "stopped"
-            ? msg("Stopped command")
-            : msg("Ran command"),
+            ? msg("stopped command")
+            : msg("ran command"),
   );
 }
 

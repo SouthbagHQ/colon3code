@@ -225,21 +225,21 @@ it("lists a model reported twice by one provider once, with contiguous jump shor
     />,
   );
   await screen.getByRole("button", { name: "Choose model" }).click();
-  await expect.element(page.getByRole("option", { name: /Model A/ })).toBeVisible();
+  await expect.element(page.getByRole("option", { name: /model a/ })).toBeVisible();
   await vi.waitFor(() =>
     expect(
       page
         .getByRole("option")
         .elements()
         .map((row) => [
-          row.textContent?.match(/Model [A-Z]/)?.[0],
+          row.textContent?.match(/model [a-z]/)?.[0],
           row.querySelector("kbd")?.textContent?.slice(-1),
         ]),
     ).toEqual([
-      ["Model A", "1"],
-      ["Model B", "2"],
-      ["Model C", "3"],
-      ["Model D", "4"],
+      ["model a", "1"],
+      ["model b", "2"],
+      ["model c", "3"],
+      ["model d", "4"],
     ]),
   );
 });

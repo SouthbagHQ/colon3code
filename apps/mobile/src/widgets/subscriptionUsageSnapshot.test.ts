@@ -200,14 +200,14 @@ describe("subscription widget expiry", () => {
       expect(single(resetsAt)).toMatchObject({
         detail: "Subscription remaining",
         expiresAt: maxAgeDeadline,
-        windows: [{ remaining: 60, reset: expect.stringMatching(/^Reset /) }],
+        windows: [{ remaining: 60, reset: expect.stringMatching(/^reset /) }],
       });
     },
   );
 
   it.each([
-    { resetAccount: 1, expiresAt: maxAgeDeadline, label: /^Reset / },
-    { resetAccount: 0, expiresAt: now + 2 * 60_000, label: /^Next reset / },
+    { resetAccount: 1, expiresAt: maxAgeDeadline, label: /^reset / },
+    { resetAccount: 0, expiresAt: now + 2 * 60_000, label: /^next reset / },
   ])(
     "compares a pooled reset with its own account's observation (account $resetAccount)",
     ({ resetAccount, expiresAt, label }) => {

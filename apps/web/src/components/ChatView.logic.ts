@@ -803,13 +803,13 @@ export function buildExpiredTerminalContextToastCopy(
     return {
       title: resolve(
         msg(
-          "{count, plural, =1 {Expired terminal context won't be sent} other {Expired terminal contexts won't be sent}}",
+          "{count, plural, =1 {hmm, expired terminal context won't be sent 3:} other {hmm, expired terminal contexts won't be sent 3:}}",
           { count },
         ),
       ),
       description: resolve(
         msg(
-          "{count, plural, =1 {Remove it or re-add it to include terminal output.} other {Remove them or re-add them to include terminal output.}}",
+          "{count, plural, =1 {pop it out, or re-add it to include the terminal output :3} other {pop them out, or re-add them to include the terminal output :3}}",
           { count },
         ),
       ),
@@ -818,13 +818,13 @@ export function buildExpiredTerminalContextToastCopy(
   return {
     title: resolve(
       msg(
-        "{count, plural, =1 {Expired terminal context omitted from message} other {Expired terminal contexts omitted from message}}",
+        "{count, plural, =1 {expired terminal context left out of the message 3:} other {expired terminal contexts left out of the message 3:}}",
         { count },
       ),
     ),
     description: resolve(
       msg(
-        "{count, plural, =1 {Re-add it if you want that terminal output included.} other {Re-add them if you want that terminal output included.}}",
+        "{count, plural, =1 {re-add it if you'd like that terminal output included :3} other {re-add them if you'd like that terminal output included :3}}",
         { count },
       ),
     ),

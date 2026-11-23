@@ -368,13 +368,13 @@ const GITHUB_ALERT_PRESENTATIONS: Record<
   { label: string; Icon: typeof InfoIcon; borderClassName: string; titleClassName: string }
 > = {
   insight: {
-    label: msg("Insight"),
+    label: msg("insight"),
     Icon: StarIcon,
     borderClassName: "border-info",
     titleClassName: "text-info",
   },
   note: {
-    label: msg("Note"),
+    label: msg("note"),
     Icon: InfoIcon,
     borderClassName: "border-blue-500/70",
     titleClassName: "text-blue-600 dark:text-blue-400",
@@ -392,7 +392,7 @@ const GITHUB_ALERT_PRESENTATIONS: Record<
     titleClassName: "text-purple-600 dark:text-purple-400",
   },
   warning: {
-    label: msg("Warning"),
+    label: msg("warning"),
     Icon: TriangleAlertIcon,
     borderClassName: "border-amber-500/70",
     titleClassName: "text-amber-600 dark:text-amber-500",

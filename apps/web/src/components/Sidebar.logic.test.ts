@@ -583,7 +583,7 @@ describe("resolveThreadStatusPill", () => {
       },
     };
     expect(resolveThreadStatusPill({ thread: failed })).toMatchObject({
-      label: "Failed",
+      label: "failed",
       pulse: false,
     });
     // The failure sends the thread to the inbox, so its pill must not say it is still waiting.
@@ -607,7 +607,7 @@ describe("resolveThreadStatusPill", () => {
       blockedOnThreadWait: true,
     };
     expect(resolveSidebarThreadStatus(blocked)).toBe("waiting");
-    expect(resolveThreadStatusPill({ thread: blocked })).toMatchObject({ label: "Waiting" });
+    expect(resolveThreadStatusPill({ thread: blocked })).toMatchObject({ label: "waiting" });
   });
 
   it("shows failed, not plan ready, when a plan run proposed a plan and then failed", () => {

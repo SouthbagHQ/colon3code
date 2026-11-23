@@ -289,7 +289,7 @@ it("adds the failing checks to a given composer instead of opening a new thread"
       />,
     );
   });
-  await clickButton(screen.container, "Fix");
+  await clickButton(screen.container, "fix");
   expect(state.newThread).not.toHaveBeenCalled();
   expect(state.prepareThread).not.toHaveBeenCalled();
   expect(useComposerDraftStore.getState().getComposerDraft(threadRef)?.prompt).toContain(
@@ -439,11 +439,11 @@ it("names the first linked issue and reveals more issues on demand", async () =>
     row.dispatchEvent(externalClick);
   });
   expect(externalClick.defaultPrevented).toBe(false);
-  const extra = screen.getByRole("link", { name: "Issue #124: Tab list jumps" });
+  const extra = screen.getByRole("link", { name: "issue #124: Tab list jumps" });
   await expect.element(extra).not.toBeInTheDocument();
-  await screen.getByRole("button", { name: "Show 1 more" }).click();
+  await screen.getByRole("button", { name: "show 1 more" }).click();
   await expect.element(extra).toBeVisible();
-  await screen.getByRole("button", { name: "Show less" }).click();
+  await screen.getByRole("button", { name: "show less" }).click();
   await expect.element(extra).not.toBeInTheDocument();
 });
 
@@ -467,7 +467,7 @@ it("keeps Ready pending when refreshed detail becomes mergeable before the actio
   state.perform.mockReturnValueOnce(result);
   state.isDraft = true;
   await screen.rerender(row());
-  await clickButton(screen.container, "Ready");
+  await clickButton(screen.container, "ready");
   expect(state.perform).toHaveBeenCalledWith(
     expect.objectContaining({
       input: expect.objectContaining({
@@ -478,14 +478,14 @@ it("keeps Ready pending when refreshed detail becomes mergeable before the actio
       }),
     }),
   );
-  await expect.element(screen.getByRole("button", { name: "Marking..." })).toBeDisabled();
+  await expect.element(screen.getByRole("button", { name: "marking…" })).toBeDisabled();
 
   state.isDraft = false;
   await screen.rerender(row());
-  await expect.element(screen.getByRole("button", { name: "Marking..." })).toBeDisabled();
+  await expect.element(screen.getByRole("button", { name: "marking…" })).toBeDisabled();
   await act(async () => {
     finish({ _tag: "Success", value: undefined });
     await result;
   });
-  await expect.element(screen.getByRole("button", { name: "Merge", exact: true })).toBeEnabled();
+  await expect.element(screen.getByRole("button", { name: "merge", exact: true })).toBeEnabled();
 });

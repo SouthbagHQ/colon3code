@@ -133,7 +133,7 @@ export function settingInheritanceLayers(
   if (target.projectId !== null && isProjectScopedSettingKey(key)) {
     layers.push({
       key: "project",
-      label: resolve(msg("Project")),
+      label: resolve(msg("project")),
       value:
         source === "project"
           ? formatValue(key, target.settings[key], resolve)

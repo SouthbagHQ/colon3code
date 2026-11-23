@@ -495,15 +495,15 @@ it.each([
     await vi.waitFor(() => expect(authorizations.length + notify.mock.calls.length).not.toBe(0));
     expect(notify).not.toHaveBeenCalled();
     expect(authorizations).toEqual(["DPoP relay-access-token"]);
-    const region = screen.getByRole("region", { name: "Transcription models" });
+    const region = screen.getByRole("region", { name: "transcription models" });
     await vi.waitFor(() => expect(region.element().textContent).toContain("CPU pick"));
     if (legacy) {
       expect(region.element().textContent).toContain("update server for this benchmark");
-      expect(region.element().textContent).not.toContain("Recommended");
+      expect(region.element().textContent).not.toContain("recommended");
     } else {
       const winner = tier === "cpu" ? "CPU pick" : "GPU pick";
       await vi.waitFor(() =>
-        expect(region.element().firstElementChild?.textContent).toContain(winner + "Recommended"),
+        expect(region.element().firstElementChild?.textContent).toContain(winner + "recommended"),
       );
       expect(region.element().textContent).toContain("Speed: 1 s / 30 s");
     }

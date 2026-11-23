@@ -130,10 +130,10 @@ export function ThreadDetailsMoreButton({
     >
       <Icon aria-hidden className="size-4 shrink-0" />
       {expanded ? (
-        <T>Show less</T>
+        <T>show less</T>
       ) : (
         <T>
-          Show <Var>{remaining}</Var> more
+          show <Var>{remaining}</Var> more
         </T>
       )}
     </ThreadDetailsControl>

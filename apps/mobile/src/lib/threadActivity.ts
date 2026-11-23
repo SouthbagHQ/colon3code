@@ -302,12 +302,9 @@ export function workEntryRowLabel(
   const presentation = resolveWorkEntryToolPresentation(entry, undefined, resolve);
   if (presentation) return presentation.displayName;
   if (entry.command?.trim()) return compactWorkEntryText(commandDisplayText(entry.command));
-  const commandless = commandlessCommandLabel(
-    entry,
-    liveActivityToolStatus(entry.toolLifecycleStatus, false),
-    resolve,
-  );
-  if (commandless) return commandless;
+  const commandStatus = liveActivityToolStatus(entry.toolLifecycleStatus, false);
+  if (commandlessCommandLabel(entry, commandStatus, resolve) !== null)
+    return commandStatusLabel(commandStatus, resolve);
   const action = toolGroupAction(entry);
   const isToolRead = action === "read" && entry.itemType === "dynamic_tool";
   if (action === "code-search" || action === "search") {
@@ -2416,15 +2413,7 @@ function liveToolActivitySummary(
   if (command) {
     const program = commandProgramName(command);
     if (program === null || program === undefined) {
-      return status === "inProgress"
-        ? resolve(msg("running command"))
-        : status === "failed"
-          ? resolve(msg("failed command"))
-          : status === "declined"
-            ? resolve(msg("declined command"))
-            : status === "stopped"
-              ? resolve(msg("stopped command"))
-              : resolve(msg("Ran command"));
+      return commandStatusLabel(status, resolve);
     }
     return status === "inProgress"
       ? resolve(msg("running {program}", { program }))
@@ -2436,10 +2425,25 @@ function liveToolActivitySummary(
             ? resolve(msg("stopped {program}", { program }))
             : resolve(msg("ran {program}", { program }));
   }
-  return (
-    commandlessCommandLabel(activity.workEntry, status, resolve) ??
-    compactWorkEntryText(activity.detail ?? activity.summary)
-  );
+  return commandlessCommandLabel(activity.workEntry, status, resolve) !== null
+    ? commandStatusLabel(status, resolve)
+    : compactWorkEntryText(activity.detail ?? activity.summary);
+}
+
+// Mobile keeps its own lowercase status copy for commands without command text.
+function commandStatusLabel(
+  status: ReturnType<typeof liveActivityToolStatus>,
+  resolve: MessageResolver,
+): string {
+  return status === "inProgress"
+    ? resolve(msg("running command"))
+    : status === "failed"
+      ? resolve(msg("failed command"))
+      : status === "declined"
+        ? resolve(msg("declined command"))
+        : status === "stopped"
+          ? resolve(msg("stopped command"))
+          : resolve(msg("ran command"));
 }
 
 interface ThreadFeedBuild {

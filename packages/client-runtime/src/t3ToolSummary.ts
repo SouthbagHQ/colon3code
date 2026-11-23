@@ -130,13 +130,13 @@ export function summarizeT3ToolCalls(
       const count = countEntities(entityIds("taskId"));
       label = done
         ? resolve(
-            msg("{count, plural, one {Delegated {count} task} other {Delegated {count} tasks}}", {
+            msg("{count, plural, one {delegated {count} task} other {delegated {count} tasks}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to delegate {count} task} other {Tried to delegate {count} tasks}}",
+              "{count, plural, one {tried to delegate {count} task} other {tried to delegate {count} tasks}}",
               { count },
             ),
           );
@@ -147,13 +147,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested interrupts for {count} thread} other {Requested interrupts for {count} threads}}",
+              "{count, plural, one {requested interrupts for {count} thread} other {requested interrupts for {count} threads}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to interrupt {count} thread} other {Tried to interrupt {count} threads}}",
+              "{count, plural, one {tried to interrupt {count} thread} other {tried to interrupt {count} threads}}",
               { count },
             ),
           );
@@ -164,13 +164,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested stops for {count} workflow} other {Requested stops for {count} workflows}}",
+              "{count, plural, one {requested stops for {count} workflow} other {requested stops for {count} workflows}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to stop {count} workflow} other {Tried to stop {count} workflows}}",
+              "{count, plural, one {tried to stop {count} workflow} other {tried to stop {count} workflows}}",
               { count },
             ),
           );
@@ -181,13 +181,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested cancellation of {count} task} other {Requested cancellation of {count} tasks}}",
+              "{count, plural, one {requested cancellation of {count} task} other {requested cancellation of {count} tasks}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to cancel {count} task} other {Tried to cancel {count} tasks}}",
+              "{count, plural, one {tried to cancel {count} task} other {tried to cancel {count} tasks}}",
               { count },
             ),
           );
@@ -197,13 +197,13 @@ export function summarizeT3ToolCalls(
       const count = countEntities(entityIds("scheduledTaskId"));
       label = done
         ? resolve(
-            msg("{count, plural, one {Scheduled {count} task} other {Scheduled {count} tasks}}", {
+            msg("{count, plural, one {scheduled {count} task} other {scheduled {count} tasks}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to schedule {count} task} other {Tried to schedule {count} tasks}}",
+              "{count, plural, one {tried to schedule {count} task} other {tried to schedule {count} tasks}}",
               { count },
             ),
           );
@@ -214,13 +214,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Updated {count} scheduled task} other {Updated {count} scheduled tasks}}",
+              "{count, plural, one {updated {count} scheduled task} other {updated {count} scheduled tasks}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to update {count} scheduled task} other {Tried to update {count} scheduled tasks}}",
+              "{count, plural, one {tried to update {count} scheduled task} other {tried to update {count} scheduled tasks}}",
               { count },
             ),
           );
@@ -231,13 +231,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested deletion of {count} scheduled task} other {Requested deletion of {count} scheduled tasks}}",
+              "{count, plural, one {requested deletion of {count} scheduled task} other {requested deletion of {count} scheduled tasks}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to delete {count} scheduled task} other {Tried to delete {count} scheduled tasks}}",
+              "{count, plural, one {tried to delete {count} scheduled task} other {tried to delete {count} scheduled tasks}}",
               { count },
             ),
           );
@@ -248,13 +248,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested {count} scheduled task run} other {Requested {count} scheduled task runs}}",
+              "{count, plural, one {requested {count} scheduled task run} other {requested {count} scheduled task runs}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to request {count} scheduled task run} other {Tried to request {count} scheduled task runs}}",
+              "{count, plural, one {tried to request {count} scheduled task run} other {tried to request {count} scheduled task runs}}",
               { count },
             ),
           );
@@ -265,13 +265,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested {count} thread fork} other {Requested {count} thread forks}}",
+              "{count, plural, one {requested {count} thread fork} other {requested {count} thread forks}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to request {count} thread fork} other {Tried to request {count} thread forks}}",
+              "{count, plural, one {tried to request {count} thread fork} other {tried to request {count} thread forks}}",
               { count },
             ),
           );
@@ -282,13 +282,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested {count} context merge} other {Requested {count} context merges}}",
+              "{count, plural, one {requested {count} context merge} other {requested {count} context merges}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to request {count} context merge} other {Tried to request {count} context merges}}",
+              "{count, plural, one {tried to request {count} context merge} other {tried to request {count} context merges}}",
               { count },
             ),
           );
@@ -298,13 +298,13 @@ export function summarizeT3ToolCalls(
       const count = countEntities(threadIds);
       label = done
         ? resolve(
-            msg("{count, plural, one {Updated {count} thread} other {Updated {count} threads}}", {
+            msg("{count, plural, one {updated {count} thread} other {updated {count} threads}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to update {count} thread} other {Tried to update {count} threads}}",
+              "{count, plural, one {tried to update {count} thread} other {tried to update {count} threads}}",
               { count },
             ),
           );
@@ -315,13 +315,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Read {count} queued message} other {Read {count} queued messages}}",
+              "{count, plural, one {read {count} queued message} other {read {count} queued messages}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read {count} queued message} other {Tried to read {count} queued messages}}",
+              "{count, plural, one {tried to read {count} queued message} other {tried to read {count} queued messages}}",
               { count },
             ),
           );
@@ -332,13 +332,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Edited {count} queued message} other {Edited {count} queued messages}}",
+              "{count, plural, one {edited {count} queued message} other {edited {count} queued messages}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to edit {count} queued message} other {Tried to edit {count} queued messages}}",
+              "{count, plural, one {tried to edit {count} queued message} other {tried to edit {count} queued messages}}",
               { count },
             ),
           );
@@ -349,13 +349,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested cancellation of {count} queued run} other {Requested cancellation of {count} queued runs}}",
+              "{count, plural, one {requested cancellation of {count} queued run} other {requested cancellation of {count} queued runs}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to cancel {count} queued run} other {Tried to cancel {count} queued runs}}",
+              "{count, plural, one {tried to cancel {count} queued run} other {tried to cancel {count} queued runs}}",
               { count },
             ),
           );
@@ -366,13 +366,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Reordered {count} queued run} other {Reordered {count} queued runs}}",
+              "{count, plural, one {reordered {count} queued run} other {reordered {count} queued runs}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to reorder {count} queued run} other {Tried to reorder {count} queued runs}}",
+              "{count, plural, one {tried to reorder {count} queued run} other {tried to reorder {count} queued runs}}",
               { count },
             ),
           );
@@ -383,13 +383,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Requested steering with {count} queued message} other {Requested steering with {count} queued messages}}",
+              "{count, plural, one {requested steering with {count} queued message} other {requested steering with {count} queued messages}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to steer with {count} queued message} other {Tried to steer with {count} queued messages}}",
+              "{count, plural, one {tried to steer with {count} queued message} other {tried to steer with {count} queued messages}}",
               { count },
             ),
           );
@@ -400,13 +400,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Read {count} pending question request} other {Read {count} pending question requests}}",
+              "{count, plural, one {read {count} pending question request} other {read {count} pending question requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read {count} pending question request} other {Tried to read {count} pending question requests}}",
+              "{count, plural, one {tried to read {count} pending question request} other {tried to read {count} pending question requests}}",
               { count },
             ),
           );
@@ -417,13 +417,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Answered {count} pending question request} other {Answered {count} pending question requests}}",
+              "{count, plural, one {answered {count} pending question request} other {answered {count} pending question requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to answer {count} pending question request} other {Tried to answer {count} pending question requests}}",
+              "{count, plural, one {tried to answer {count} pending question request} other {tried to answer {count} pending question requests}}",
               { count },
             ),
           );
@@ -434,13 +434,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Asked for {count} secret} other {Asked for {count} secrets}}",
+              "{count, plural, one {asked for {count} secret} other {asked for {count} secrets}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to ask for {count} secret} other {Tried to ask for {count} secrets}}",
+              "{count, plural, one {tried to ask for {count} secret} other {tried to ask for {count} secrets}}",
               { count },
             ),
           );
@@ -451,13 +451,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Handed off to {count} worktree} other {Handed off to {count} worktrees}}",
+              "{count, plural, one {handed off to {count} worktree} other {handed off to {count} worktrees}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to hand off to {count} worktree} other {Tried to hand off to {count} worktrees}}",
+              "{count, plural, one {tried to hand off to {count} worktree} other {tried to hand off to {count} worktrees}}",
               { count },
             ),
           );
@@ -467,13 +467,13 @@ export function summarizeT3ToolCalls(
       const count = countEntities(projectIds);
       label = done
         ? resolve(
-            msg("{count, plural, one {Read {count} project} other {Read {count} projects}}", {
+            msg("{count, plural, one {read {count} project} other {read {count} projects}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read {count} project} other {Tried to read {count} projects}}",
+              "{count, plural, one {tried to read {count} project} other {tried to read {count} projects}}",
               { count },
             ),
           );
@@ -484,13 +484,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Registered {count} project} other {Registered {count} projects}}",
+              "{count, plural, one {registered {count} project} other {registered {count} projects}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to register {count} project} other {Tried to register {count} projects}}",
+              "{count, plural, one {tried to register {count} project} other {tried to register {count} projects}}",
               { count },
             ),
           );
@@ -500,13 +500,13 @@ export function summarizeT3ToolCalls(
       const count = countEntities(projectIds);
       label = done
         ? resolve(
-            msg("{count, plural, one {Updated {count} project} other {Updated {count} projects}}", {
+            msg("{count, plural, one {updated {count} project} other {updated {count} projects}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to update {count} project} other {Tried to update {count} projects}}",
+              "{count, plural, one {tried to update {count} project} other {tried to update {count} projects}}",
               { count },
             ),
           );
@@ -516,13 +516,13 @@ export function summarizeT3ToolCalls(
       const count = countEntities(projectIds);
       label = done
         ? resolve(
-            msg("{count, plural, one {Deleted {count} project} other {Deleted {count} projects}}", {
+            msg("{count, plural, one {deleted {count} project} other {deleted {count} projects}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to delete {count} project} other {Tried to delete {count} projects}}",
+              "{count, plural, one {tried to delete {count} project} other {tried to delete {count} projects}}",
               { count },
             ),
           );
@@ -533,13 +533,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Cloned {count} repository} other {Cloned {count} repositories}}",
+              "{count, plural, one {cloned {count} repository} other {cloned {count} repositories}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to clone {count} repository} other {Tried to clone {count} repositories}}",
+              "{count, plural, one {tried to clone {count} repository} other {tried to clone {count} repositories}}",
               { count },
             ),
           );
@@ -550,13 +550,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Asked to link {count} environment} other {Asked to link {count} environments}}",
+              "{count, plural, one {asked to link {count} environment} other {asked to link {count} environments}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to ask to link {count} environment} other {Tried to ask to link {count} environments}}",
+              "{count, plural, one {tried to ask to link {count} environment} other {tried to ask to link {count} environments}}",
               { count },
             ),
           );
@@ -567,13 +567,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Forgot {count} linked environment} other {Forgot {count} linked environments}}",
+              "{count, plural, one {forgot {count} linked environment} other {forgot {count} linked environments}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to forget {count} linked environment} other {Tried to forget {count} linked environments}}",
+              "{count, plural, one {tried to forget {count} linked environment} other {tried to forget {count} linked environments}}",
               { count },
             ),
           );
@@ -584,13 +584,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Prepared {count} attachment upload} other {Prepared {count} attachment uploads}}",
+              "{count, plural, one {prepared {count} attachment upload} other {prepared {count} attachment uploads}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to prepare {count} attachment upload} other {Tried to prepare {count} attachment uploads}}",
+              "{count, plural, one {tried to prepare {count} attachment upload} other {tried to prepare {count} attachment uploads}}",
               { count },
             ),
           );
@@ -601,13 +601,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Discarded {count} pending attachment} other {Discarded {count} pending attachments}}",
+              "{count, plural, one {discarded {count} pending attachment} other {discarded {count} pending attachments}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to discard {count} pending attachment} other {Tried to discard {count} pending attachments}}",
+              "{count, plural, one {tried to discard {count} pending attachment} other {tried to discard {count} pending attachments}}",
               { count },
             ),
           );
@@ -618,13 +618,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Watching {count} pull request} other {Watching {count} pull requests}}",
+              "{count, plural, one {watching {count} pull request} other {watching {count} pull requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to watch {count} pull request} other {Tried to watch {count} pull requests}}",
+              "{count, plural, one {tried to watch {count} pull request} other {tried to watch {count} pull requests}}",
               { count },
             ),
           );
@@ -635,13 +635,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Stopped watching {count} pull request} other {Stopped watching {count} pull requests}}",
+              "{count, plural, one {stopped watching {count} pull request} other {stopped watching {count} pull requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to stop watching {count} pull request} other {Tried to stop watching {count} pull requests}}",
+              "{count, plural, one {tried to stop watching {count} pull request} other {tried to stop watching {count} pull requests}}",
               { count },
             ),
           );
@@ -652,13 +652,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Read {count} review guide} other {Read {count} review guides}}",
+              "{count, plural, one {read {count} review guide} other {read {count} review guides}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read {count} review guide} other {Tried to read {count} review guides}}",
+              "{count, plural, one {tried to read {count} review guide} other {tried to read {count} review guides}}",
               { count },
             ),
           );
@@ -669,13 +669,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed issues {count} time} other {Listed issues {count} times}}",
+              "{count, plural, one {listed issues {count} time} other {listed issues {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list issues {count} time} other {Tried to list issues {count} times}}",
+              "{count, plural, one {tried to list issues {count} time} other {tried to list issues {count} times}}",
               { count },
             ),
           );
@@ -685,11 +685,11 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg("{count, plural, one {Read {count} issue} other {Read {count} issues}}", { count }),
+            msg("{count, plural, one {read {count} issue} other {read {count} issues}}", { count }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read {count} issue} other {Tried to read {count} issues}}",
+              "{count, plural, one {tried to read {count} issue} other {tried to read {count} issues}}",
               { count },
             ),
           );
@@ -699,13 +699,13 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg("{count, plural, one {Filed {count} issue} other {Filed {count} issues}}", {
+            msg("{count, plural, one {filed {count} issue} other {filed {count} issues}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to file {count} issue} other {Tried to file {count} issues}}",
+              "{count, plural, one {tried to file {count} issue} other {tried to file {count} issues}}",
               { count },
             ),
           );
@@ -716,13 +716,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Commented on {count} issue} other {Commented on {count} issues}}",
+              "{count, plural, one {commented on {count} issue} other {commented on {count} issues}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to comment on {count} issue} other {Tried to comment on {count} issues}}",
+              "{count, plural, one {tried to comment on {count} issue} other {tried to comment on {count} issues}}",
               { count },
             ),
           );
@@ -733,13 +733,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Changed the state of {count} issue} other {Changed the state of {count} issues}}",
+              "{count, plural, one {changed the state of {count} issue} other {changed the state of {count} issues}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to change the state of {count} issue} other {Tried to change the state of {count} issues}}",
+              "{count, plural, one {tried to change the state of {count} issue} other {tried to change the state of {count} issues}}",
               { count },
             ),
           );
@@ -749,13 +749,13 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg("{count, plural, one {Linked {count} issue} other {Linked {count} issues}}", {
+            msg("{count, plural, one {linked {count} issue} other {linked {count} issues}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to link {count} issue} other {Tried to link {count} issues}}",
+              "{count, plural, one {tried to link {count} issue} other {tried to link {count} issues}}",
               { count },
             ),
           );
@@ -765,13 +765,13 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg("{count, plural, one {Unlinked {count} issue} other {Unlinked {count} issues}}", {
+            msg("{count, plural, one {unlinked {count} issue} other {unlinked {count} issues}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to unlink {count} issue} other {Tried to unlink {count} issues}}",
+              "{count, plural, one {tried to unlink {count} issue} other {tried to unlink {count} issues}}",
               { count },
             ),
           );
@@ -787,13 +787,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Checked linked issues {count} time} other {Checked linked issues {count} times}}",
+                "{count, plural, one {checked linked issues {count} time} other {checked linked issues {count} times}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to check linked issues {count} time} other {Tried to check linked issues {count} times}}",
+                "{count, plural, one {tried to check linked issues {count} time} other {tried to check linked issues {count} times}}",
                 { count },
               ),
             );
@@ -805,13 +805,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Previewed {count} HTML page} other {Previewed {count} HTML pages}}",
+              "{count, plural, one {previewed {count} HTML page} other {previewed {count} HTML pages}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to preview {count} HTML page} other {Tried to preview {count} HTML pages}}",
+              "{count, plural, one {tried to preview {count} HTML page} other {tried to preview {count} HTML pages}}",
               { count },
             ),
           );
@@ -822,13 +822,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Rendered {count} HTML page} other {Rendered {count} HTML pages}}",
+              "{count, plural, one {rendered {count} HTML page} other {rendered {count} HTML pages}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to render {count} HTML page} other {Tried to render {count} HTML pages}}",
+              "{count, plural, one {tried to render {count} HTML page} other {tried to render {count} HTML pages}}",
               { count },
             ),
           );
@@ -838,13 +838,13 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg("{count, plural, one {Sent {count} message} other {Sent {count} messages}}", {
+            msg("{count, plural, one {sent {count} message} other {sent {count} messages}}", {
               count,
             }),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to send {count} message} other {Tried to send {count} messages}}",
+              "{count, plural, one {tried to send {count} message} other {tried to send {count} messages}}",
               { count },
             ),
           );
@@ -855,13 +855,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed threads {count} time} other {Listed threads {count} times}}",
+              "{count, plural, one {listed threads {count} time} other {listed threads {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list threads {count} time} other {Tried to list threads {count} times}}",
+              "{count, plural, one {tried to list threads {count} time} other {tried to list threads {count} times}}",
               { count },
             ),
           );
@@ -872,13 +872,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked task status {count} time} other {Checked task status {count} times}}",
+              "{count, plural, one {checked task status {count} time} other {checked task status {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check task status {count} time} other {Tried to check task status {count} times}}",
+              "{count, plural, one {tried to check task status {count} time} other {tried to check task status {count} times}}",
               { count },
             ),
           );
@@ -889,13 +889,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Updated background waits {count} time} other {Updated background waits {count} times}}",
+              "{count, plural, one {updated background waits {count} time} other {updated background waits {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to update background waits {count} time} other {Tried to update background waits {count} times}}",
+              "{count, plural, one {tried to update background waits {count} time} other {tried to update background waits {count} times}}",
               { count },
             ),
           );
@@ -906,13 +906,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed scheduled tasks {count} time} other {Listed scheduled tasks {count} times}}",
+              "{count, plural, one {listed scheduled tasks {count} time} other {listed scheduled tasks {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list scheduled tasks {count} time} other {Tried to list scheduled tasks {count} times}}",
+              "{count, plural, one {tried to list scheduled tasks {count} time} other {tried to list scheduled tasks {count} times}}",
               { count },
             ),
           );
@@ -923,13 +923,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked thread configuration {count} time} other {Checked thread configuration {count} times}}",
+              "{count, plural, one {checked thread configuration {count} time} other {checked thread configuration {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check thread configuration {count} time} other {Tried to check thread configuration {count} times}}",
+              "{count, plural, one {tried to check thread configuration {count} time} other {tried to check thread configuration {count} times}}",
               { count },
             ),
           );
@@ -940,13 +940,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Set thread model {count} time} other {Set thread model {count} times}}",
+              "{count, plural, one {set thread model {count} time} other {set thread model {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to set thread model {count} time} other {Tried to set thread model {count} times}}",
+              "{count, plural, one {tried to set thread model {count} time} other {tried to set thread model {count} times}}",
               { count },
             ),
           );
@@ -957,13 +957,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Searched threads {count} time} other {Searched threads {count} times}}",
+              "{count, plural, one {searched threads {count} time} other {searched threads {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to search threads {count} time} other {Tried to search threads {count} times}}",
+              "{count, plural, one {tried to search threads {count} time} other {tried to search threads {count} times}}",
               { count },
             ),
           );
@@ -974,13 +974,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked thread transfers {count} time} other {Checked thread transfers {count} times}}",
+              "{count, plural, one {checked thread transfers {count} time} other {checked thread transfers {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check thread transfers {count} time} other {Tried to check thread transfers {count} times}}",
+              "{count, plural, one {tried to check thread transfers {count} time} other {tried to check thread transfers {count} times}}",
               { count },
             ),
           );
@@ -991,13 +991,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Organized threads {count} time} other {Organized threads {count} times}}",
+              "{count, plural, one {organized threads {count} time} other {organized threads {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to organize threads {count} time} other {Tried to organize threads {count} times}}",
+              "{count, plural, one {tried to organize threads {count} time} other {tried to organize threads {count} times}}",
               { count },
             ),
           );
@@ -1008,13 +1008,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed queued messages {count} time} other {Listed queued messages {count} times}}",
+              "{count, plural, one {listed queued messages {count} time} other {listed queued messages {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list queued messages {count} time} other {Tried to list queued messages {count} times}}",
+              "{count, plural, one {tried to list queued messages {count} time} other {tried to list queued messages {count} times}}",
               { count },
             ),
           );
@@ -1025,13 +1025,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed pending questions {count} time} other {Listed pending questions {count} times}}",
+              "{count, plural, one {listed pending questions {count} time} other {listed pending questions {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list pending questions {count} time} other {Tried to list pending questions {count} times}}",
+              "{count, plural, one {tried to list pending questions {count} time} other {tried to list pending questions {count} times}}",
               { count },
             ),
           );
@@ -1042,13 +1042,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed workspace branches {count} time} other {Listed workspace branches {count} times}}",
+              "{count, plural, one {listed workspace branches {count} time} other {listed workspace branches {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list workspace branches {count} time} other {Tried to list workspace branches {count} times}}",
+              "{count, plural, one {tried to list workspace branches {count} time} other {tried to list workspace branches {count} times}}",
               { count },
             ),
           );
@@ -1059,13 +1059,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked worktree status {count} time} other {Checked worktree status {count} times}}",
+              "{count, plural, one {checked worktree status {count} time} other {checked worktree status {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check worktree status {count} time} other {Tried to check worktree status {count} times}}",
+              "{count, plural, one {tried to check worktree status {count} time} other {tried to check worktree status {count} times}}",
               { count },
             ),
           );
@@ -1076,13 +1076,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed projects {count} time} other {Listed projects {count} times}}",
+              "{count, plural, one {listed projects {count} time} other {listed projects {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list projects {count} time} other {Tried to list projects {count} times}}",
+              "{count, plural, one {tried to list projects {count} time} other {tried to list projects {count} times}}",
               { count },
             ),
           );
@@ -1093,13 +1093,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked environment preferences {count} time} other {Checked environment preferences {count} times}}",
+              "{count, plural, one {checked environment preferences {count} time} other {checked environment preferences {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check environment preferences {count} time} other {Tried to check environment preferences {count} times}}",
+              "{count, plural, one {tried to check environment preferences {count} time} other {tried to check environment preferences {count} times}}",
               { count },
             ),
           );
@@ -1110,13 +1110,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Updated environment preferences {count} time} other {Updated environment preferences {count} times}}",
+              "{count, plural, one {updated environment preferences {count} time} other {updated environment preferences {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to update environment preferences {count} time} other {Tried to update environment preferences {count} times}}",
+              "{count, plural, one {tried to update environment preferences {count} time} other {tried to update environment preferences {count} times}}",
               { count },
             ),
           );
@@ -1127,13 +1127,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked themes {count} time} other {Checked themes {count} times}}",
+              "{count, plural, one {checked themes {count} time} other {checked themes {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check themes {count} time} other {Tried to check themes {count} times}}",
+              "{count, plural, one {tried to check themes {count} time} other {tried to check themes {count} times}}",
               { count },
             ),
           );
@@ -1144,13 +1144,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Set the theme {count} time} other {Set the theme {count} times}}",
+              "{count, plural, one {set the theme {count} time} other {set the theme {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to set the theme {count} time} other {Tried to set the theme {count} times}}",
+              "{count, plural, one {tried to set the theme {count} time} other {tried to set the theme {count} times}}",
               { count },
             ),
           );
@@ -1161,13 +1161,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed linked environments {count} time} other {Listed linked environments {count} times}}",
+              "{count, plural, one {listed linked environments {count} time} other {listed linked environments {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list linked environments {count} time} other {Tried to list linked environments {count} times}}",
+              "{count, plural, one {tried to list linked environments {count} time} other {tried to list linked environments {count} times}}",
               { count },
             ),
           );
@@ -1178,13 +1178,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Used browser {count} time} other {Used browser {count} times}}",
+              "{count, plural, one {used browser {count} time} other {used browser {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to use browser {count} time} other {Tried to use browser {count} times}}",
+              "{count, plural, one {tried to use browser {count} time} other {tried to use browser {count} times}}",
               { count },
             ),
           );
@@ -1195,13 +1195,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Used device controls {count} time} other {Used device controls {count} times}}",
+              "{count, plural, one {used device controls {count} time} other {used device controls {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to use device controls {count} time} other {Tried to use device controls {count} times}}",
+              "{count, plural, one {tried to use device controls {count} time} other {tried to use device controls {count} times}}",
               { count },
             ),
           );
@@ -1212,13 +1212,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Checked orchestration capabilities {count} time} other {Checked orchestration capabilities {count} times}}",
+              "{count, plural, one {checked orchestration capabilities {count} time} other {checked orchestration capabilities {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to check orchestration capabilities {count} time} other {Tried to check orchestration capabilities {count} times}}",
+              "{count, plural, one {tried to check orchestration capabilities {count} time} other {tried to check orchestration capabilities {count} times}}",
               { count },
             ),
           );
@@ -1229,13 +1229,13 @@ export function summarizeT3ToolCalls(
         const count = new Set(threadIds).size;
         label = done
           ? resolve(
-              msg("{count, plural, one {Read {count} thread} other {Read {count} threads}}", {
+              msg("{count, plural, one {read {count} thread} other {read {count} threads}}", {
                 count,
               }),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to read {count} thread} other {Tried to read {count} threads}}",
+                "{count, plural, one {tried to read {count} thread} other {tried to read {count} threads}}",
                 { count },
               ),
             );
@@ -1244,13 +1244,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Read threads {count} time} other {Read threads {count} times}}",
+                "{count, plural, one {read threads {count} time} other {read threads {count} times}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to read threads {count} time} other {Tried to read threads {count} times}}",
+                "{count, plural, one {tried to read threads {count} time} other {tried to read threads {count} times}}",
                 { count },
               ),
             );
@@ -1263,13 +1263,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Waited on {count} thread} other {Waited on {count} threads}}",
+                "{count, plural, one {waited on {count} thread} other {waited on {count} threads}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to wait on {count} thread} other {Tried to wait on {count} threads}}",
+                "{count, plural, one {tried to wait on {count} thread} other {tried to wait on {count} threads}}",
                 { count },
               ),
             );
@@ -1278,13 +1278,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Waited on threads {count} time} other {Waited on threads {count} times}}",
+                "{count, plural, one {waited on threads {count} time} other {waited on threads {count} times}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to wait on threads {count} time} other {Tried to wait on threads {count} times}}",
+                "{count, plural, one {tried to wait on threads {count} time} other {tried to wait on threads {count} times}}",
                 { count },
               ),
             );
@@ -1298,13 +1298,13 @@ export function summarizeT3ToolCalls(
         const count = messages;
         label = done
           ? resolve(
-              msg("{count, plural, one {Sent {count} message} other {Sent {count} messages}}", {
+              msg("{count, plural, one {sent {count} message} other {sent {count} messages}}", {
                 count,
               }),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to send {count} message} other {Tried to send {count} messages}}",
+                "{count, plural, one {tried to send {count} message} other {tried to send {count} messages}}",
                 { count },
               ),
             );
@@ -1312,13 +1312,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{threads, plural, one {Sent messages to {threads} thread} other {Sent messages to {threads} threads}}",
+                "{threads, plural, one {sent messages to {threads} thread} other {sent messages to {threads} threads}}",
                 { threads },
               ),
             )
           : resolve(
               msg(
-                "{threads, plural, one {Tried to send messages to {threads} thread} other {Tried to send messages to {threads} threads}}",
+                "{threads, plural, one {tried to send messages to {threads} thread} other {tried to send messages to {threads} threads}}",
                 { threads },
               ),
             );
@@ -1326,13 +1326,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{messages, plural, one {Sent {messages} message to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {Sent {messages} messages to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
+                "{messages, plural, one {sent {messages} message to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {sent {messages} messages to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
                 { messages, threads },
               ),
             )
           : resolve(
               msg(
-                "{messages, plural, one {Tried to send {messages} message to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {Tried to send {messages} messages to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
+                "{messages, plural, one {tried to send {messages} message to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {tried to send {messages} messages to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
                 { messages, threads },
               ),
             );
@@ -1357,7 +1357,7 @@ export function summarizeT3ToolCalls(
       if (resultsKnown) {
         const count = new Set(createdIds).size;
         label = resolve(
-          msg("{count, plural, one {Created {count} thread} other {Created {count} threads}}", {
+          msg("{count, plural, one {created {count} thread} other {created {count} threads}}", {
             count,
           }),
         );
@@ -1365,7 +1365,7 @@ export function summarizeT3ToolCalls(
         const count = selected.length;
         label = resolve(
           msg(
-            "{count, plural, one {Requested thread creation {count} time} other {Requested thread creation {count} times}}",
+            "{count, plural, one {requested thread creation {count} time} other {requested thread creation {count} times}}",
             { count },
           ),
         );
@@ -1392,26 +1392,26 @@ export function summarizeT3ToolCalls(
           ? done
             ? resolve(
                 msg(
-                  "{attachments, plural, one {Sent {attachments} attachment to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {Sent {attachments} attachments to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
+                  "{attachments, plural, one {sent {attachments} attachment to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {sent {attachments} attachments to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
                   { attachments, threads },
                 ),
               )
             : resolve(
                 msg(
-                  "{attachments, plural, one {Tried to send {attachments} attachment to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {Tried to send {attachments} attachments to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
+                  "{attachments, plural, one {tried to send {attachments} attachment to {threads, plural, one {{threads} thread} other {{threads} threads}}} other {tried to send {attachments} attachments to {threads, plural, one {{threads} thread} other {{threads} threads}}}}",
                   { attachments, threads },
                 ),
               )
           : done
             ? resolve(
                 msg(
-                  "{count, plural, one {Sent attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} time} other {Sent attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} times}}",
+                  "{count, plural, one {sent attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} time} other {sent attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} times}}",
                   { threads, count },
                 ),
               )
             : resolve(
                 msg(
-                  "{count, plural, one {Tried to send attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} time} other {Tried to send attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} times}}",
+                  "{count, plural, one {tried to send attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} time} other {tried to send attachments to {threads, plural, one {{threads} thread} other {{threads} threads}} {count} times}}",
                   { threads, count },
                 ),
               );
@@ -1420,26 +1420,26 @@ export function summarizeT3ToolCalls(
           ? done
             ? resolve(
                 msg(
-                  "{attachments, plural, one {Sent {attachments} attachment} other {Sent {attachments} attachments}}",
+                  "{attachments, plural, one {sent {attachments} attachment} other {sent {attachments} attachments}}",
                   { attachments },
                 ),
               )
             : resolve(
                 msg(
-                  "{attachments, plural, one {Tried to send {attachments} attachment} other {Tried to send {attachments} attachments}}",
+                  "{attachments, plural, one {tried to send {attachments} attachment} other {tried to send {attachments} attachments}}",
                   { attachments },
                 ),
               )
           : done
             ? resolve(
                 msg(
-                  "{count, plural, one {Sent attachments {count} time} other {Sent attachments {count} times}}",
+                  "{count, plural, one {sent attachments {count} time} other {sent attachments {count} times}}",
                   { count },
                 ),
               )
             : resolve(
                 msg(
-                  "{count, plural, one {Tried to send attachments {count} time} other {Tried to send attachments {count} times}}",
+                  "{count, plural, one {tried to send attachments {count} time} other {tried to send attachments {count} times}}",
                   { count },
                 ),
               );
@@ -1456,13 +1456,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Linked {count} pull request} other {Linked {count} pull requests}}",
+                "{count, plural, one {linked {count} pull request} other {linked {count} pull requests}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to link {count} pull request} other {Tried to link {count} pull requests}}",
+                "{count, plural, one {tried to link {count} pull request} other {tried to link {count} pull requests}}",
                 { count },
               ),
             );
@@ -1479,13 +1479,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Unlinked {count} pull request} other {Unlinked {count} pull requests}}",
+                "{count, plural, one {unlinked {count} pull request} other {unlinked {count} pull requests}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to unlink {count} pull request} other {Tried to unlink {count} pull requests}}",
+                "{count, plural, one {tried to unlink {count} pull request} other {tried to unlink {count} pull requests}}",
                 { count },
               ),
             );
@@ -1502,13 +1502,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{count, plural, one {Checked linked pull requests {count} time} other {Checked linked pull requests {count} times}}",
+                "{count, plural, one {checked linked pull requests {count} time} other {checked linked pull requests {count} times}}",
                 { count },
               ),
             )
           : resolve(
               msg(
-                "{count, plural, one {Tried to check linked pull requests {count} time} other {Tried to check linked pull requests {count} times}}",
+                "{count, plural, one {tried to check linked pull requests {count} time} other {tried to check linked pull requests {count} times}}",
                 { count },
               ),
             );
@@ -1535,20 +1535,20 @@ export function summarizeT3ToolCalls(
             : done
               ? resolve(
                   msg(
-                    "{count, plural, one {Started writing review guides {count} time} other {Started writing review guides {count} times}}",
+                    "{count, plural, one {started writing review guides {count} time} other {started writing review guides {count} times}}",
                     { count },
                   ),
                 )
               : resolve(
                   msg(
-                    "{count, plural, one {Tried to start writing review guides {count} time} other {Tried to start writing review guides {count} times}}",
+                    "{count, plural, one {tried to start writing review guides {count} time} other {tried to start writing review guides {count} times}}",
                     { count },
                   ),
                 );
       } else if (started === 0) {
         label = resolve(
           msg(
-            "{failed, plural, one {Could not start {failed} review guide} other {Could not start {failed} review guides}}",
+            "{failed, plural, one {could not start {failed} review guide} other {could not start {failed} review guides}}",
             { failed },
           ),
         );
@@ -1556,13 +1556,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{started, plural, one {Started {started} review guide, {failed} failed} other {Started {started} review guides, {failed} failed}}",
+                "{started, plural, one {started {started} review guide, {failed} failed} other {started {started} review guides, {failed} failed}}",
                 { started, failed },
               ),
             )
           : resolve(
               msg(
-                "{started, plural, one {Tried to start {started} review guide, {failed} failed} other {Tried to start {started} review guides, {failed} failed}}",
+                "{started, plural, one {tried to start {started} review guide, {failed} failed} other {tried to start {started} review guides, {failed} failed}}",
                 { started, failed },
               ),
             );
@@ -1570,13 +1570,13 @@ export function summarizeT3ToolCalls(
         label = done
           ? resolve(
               msg(
-                "{started, plural, one {Started {started} review guide} other {Started {started} review guides}}",
+                "{started, plural, one {started {started} review guide} other {started {started} review guides}}",
                 { started },
               ),
             )
           : resolve(
               msg(
-                "{started, plural, one {Tried to start {started} review guide} other {Tried to start {started} review guides}}",
+                "{started, plural, one {tried to start {started} review guide} other {tried to start {started} review guides}}",
                 { started },
               ),
             );
@@ -1588,13 +1588,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Read {count} pull request} other {Read {count} pull requests}}",
+              "{count, plural, one {read {count} pull request} other {read {count} pull requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read {count} pull request} other {Tried to read {count} pull requests}}",
+              "{count, plural, one {tried to read {count} pull request} other {tried to read {count} pull requests}}",
               { count },
             ),
           );
@@ -1605,13 +1605,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Listed pull requests {count} time} other {Listed pull requests {count} times}}",
+              "{count, plural, one {listed pull requests {count} time} other {listed pull requests {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to list pull requests {count} time} other {Tried to list pull requests {count} times}}",
+              "{count, plural, one {tried to list pull requests {count} time} other {tried to list pull requests {count} times}}",
               { count },
             ),
           );
@@ -1624,27 +1624,27 @@ export function summarizeT3ToolCalls(
       label = !done
         ? resolve(
             msg(
-              "{count, plural, one {Tried to open {count} pull request} other {Tried to open {count} pull requests}}",
+              "{count, plural, one {tried to open {count} pull request} other {tried to open {count} pull requests}}",
               { count: selected.length },
             ),
           )
         : opened === 0
           ? resolve(
               msg(
-                "{count, plural, one {Found {count} open pull request} other {Found {count} open pull requests}}",
+                "{count, plural, one {found {count} open pull request} other {found {count} open pull requests}}",
                 { count: existing },
               ),
             )
           : existing === 0
             ? resolve(
                 msg(
-                  "{count, plural, one {Opened {count} pull request} other {Opened {count} pull requests}}",
+                  "{count, plural, one {opened {count} pull request} other {opened {count} pull requests}}",
                   { count: opened },
                 ),
               )
             : resolve(
                 msg(
-                  "{opened, plural, one {Opened {opened} pull request, found {existing} open} other {Opened {opened} pull requests, found {existing} open}}",
+                  "{opened, plural, one {opened {opened} pull request, found {existing} open} other {opened {opened} pull requests, found {existing} open}}",
                   { opened, existing },
                 ),
               );
@@ -1655,13 +1655,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Updated {count} pull request} other {Updated {count} pull requests}}",
+              "{count, plural, one {updated {count} pull request} other {updated {count} pull requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to update {count} pull request} other {Tried to update {count} pull requests}}",
+              "{count, plural, one {tried to update {count} pull request} other {tried to update {count} pull requests}}",
               { count },
             ),
           );
@@ -1672,13 +1672,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Responded on pull requests {count} time} other {Responded on pull requests {count} times}}",
+              "{count, plural, one {responded on pull requests {count} time} other {responded on pull requests {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to respond on pull requests {count} time} other {Tried to respond on pull requests {count} times}}",
+              "{count, plural, one {tried to respond on pull requests {count} time} other {tried to respond on pull requests {count} times}}",
               { count },
             ),
           );
@@ -1695,27 +1695,27 @@ export function summarizeT3ToolCalls(
       label = !done
         ? resolve(
             msg(
-              "{count, plural, one {Tried to merge {count} pull request} other {Tried to merge {count} pull requests}}",
+              "{count, plural, one {tried to merge {count} pull request} other {tried to merge {count} pull requests}}",
               { count: selected.length },
             ),
           )
         : merged === 0
           ? resolve(
               msg(
-                "{count, plural, one {Queued {count} pull request to merge} other {Queued {count} pull requests to merge}}",
+                "{count, plural, one {queued {count} pull request to merge} other {queued {count} pull requests to merge}}",
                 { count: queued },
               ),
             )
           : queued === 0
             ? resolve(
                 msg(
-                  "{count, plural, one {Merged {count} pull request} other {Merged {count} pull requests}}",
+                  "{count, plural, one {merged {count} pull request} other {merged {count} pull requests}}",
                   { count: merged },
                 ),
               )
             : resolve(
                 msg(
-                  "{merged, plural, one {Merged {merged} pull request, queued {queued}} other {Merged {merged} pull requests, queued {queued}}}",
+                  "{merged, plural, one {merged {merged} pull request, queued {queued}} other {merged {merged} pull requests, queued {queued}}}",
                   { merged, queued },
                 ),
               );
@@ -1726,13 +1726,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Read CI logs {count} time} other {Read CI logs {count} times}}",
+              "{count, plural, one {read CI logs {count} time} other {read CI logs {count} times}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to read CI logs {count} time} other {Tried to read CI logs {count} times}}",
+              "{count, plural, one {tried to read CI logs {count} time} other {tried to read CI logs {count} times}}",
               { count },
             ),
           );
@@ -1751,7 +1751,7 @@ export function summarizeT3ToolCalls(
       if (!done) {
         label = resolve(
           msg(
-            "{count, plural, one {Tried to re-run CI {count} time} other {Tried to re-run CI {count} times}}",
+            "{count, plural, one {tried to re-run CI {count} time} other {tried to re-run CI {count} times}}",
             { count: selected.length },
           ),
         );
@@ -1760,27 +1760,27 @@ export function summarizeT3ToolCalls(
         label = selected.some((call) => Array.isArray(call.output?.checks))
           ? resolve(msg("found no failed checks to re-run"))
           : resolve(
-              msg("{count, plural, one {Re-ran CI {count} time} other {Re-ran CI {count} times}}", {
+              msg("{count, plural, one {re-ran CI {count} time} other {re-ran CI {count} times}}", {
                 count: selected.length,
               }),
             );
       } else if (rerun === 0) {
         label = resolve(
           msg(
-            "{count, plural, one {Could not re-run {count} check} other {Could not re-run {count} checks}}",
+            "{count, plural, one {could not re-run {count} check} other {could not re-run {count} checks}}",
             { count: refused },
           ),
         );
       } else if (refused === 0) {
         label = resolve(
-          msg("{count, plural, one {Re-ran {count} check} other {Re-ran {count} checks}}", {
+          msg("{count, plural, one {re-ran {count} check} other {re-ran {count} checks}}", {
             count: rerun,
           }),
         );
       } else {
         label = resolve(
           msg(
-            "{rerun, plural, one {Re-ran {rerun} check, {refused} refused} other {Re-ran {rerun} checks, {refused} refused}}",
+            "{rerun, plural, one {re-ran {rerun} check, {refused} refused} other {re-ran {rerun} checks, {refused} refused}}",
             { rerun, refused },
           ),
         );
@@ -1792,13 +1792,13 @@ export function summarizeT3ToolCalls(
       label = done
         ? resolve(
             msg(
-              "{count, plural, one {Reviewed {count} pull request} other {Reviewed {count} pull requests}}",
+              "{count, plural, one {reviewed {count} pull request} other {reviewed {count} pull requests}}",
               { count },
             ),
           )
         : resolve(
             msg(
-              "{count, plural, one {Tried to review {count} pull request} other {Tried to review {count} pull requests}}",
+              "{count, plural, one {tried to review {count} pull request} other {tried to review {count} pull requests}}",
               { count },
             ),
           );

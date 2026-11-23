@@ -22,7 +22,7 @@ describe("project thread title", () => {
       name: "report.pdf",
       mimeType: "application/pdf",
       text: "",
-      title: "File: report.pdf",
+      title: "file: report.pdf",
     },
     {
       type: "file" as const,

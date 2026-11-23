@@ -128,7 +128,7 @@ it("keeps a model in place when it is shown again after disabling all", async ()
   const order = models.map((model) => model.slug);
   expect(rowSlugs(screen.container)).toEqual(order);
 
-  const toggle = screen.getByRole("switch", { name: "Show Model C in the model picker" });
+  const toggle = screen.getByRole("switch", { name: "show Model C in the model picker" });
   await toggle.click();
   await expect.element(toggle).toBeChecked();
 
@@ -137,12 +137,12 @@ it("keeps a model in place when it is shown again after disabling all", async ()
 
 it("regroups the list when all models are disabled and enabled again", async () => {
   await using screen = await render(<StatefulModelsSection />);
-  const toggle = screen.getByRole("switch", { name: "Show Model C in the model picker" });
+  const toggle = screen.getByRole("switch", { name: "show Model C in the model picker" });
   await toggle.click();
   await expect.element(toggle).toBeChecked();
 
-  await screen.getByRole("button", { name: "Disable all" }).click();
-  await screen.getByRole("button", { name: "Enable all" }).click();
+  await screen.getByRole("button", { name: "disable all" }).click();
+  await screen.getByRole("button", { name: "enable all" }).click();
   await expect.element(toggle).toBeChecked();
 
   expect(rowSlugs(screen.container)).toEqual(models.map((model) => model.slug));

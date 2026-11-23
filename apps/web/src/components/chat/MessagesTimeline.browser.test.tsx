@@ -1633,19 +1633,19 @@ describe("MessagesTimeline attachments", () => {
       const audio = screen.container.querySelector("audio")!;
       const duration = vi.spyOn(audio, "duration", "get").mockReturnValue(Infinity);
       const play = vi.spyOn(audio, "play").mockResolvedValue();
-      expect(screen.button("Loading recording.webm")).toHaveProperty("disabled", true);
+      expect(screen.button("loading recording.webm")).toHaveProperty("disabled", true);
       await act(() => audio.dispatchEvent(new Event(readyEvent)));
-      expect(screen.button("Play recording.webm")).toHaveProperty("disabled", false);
+      expect(screen.button("play recording.webm")).toHaveProperty("disabled", false);
       expect(screen.text()).toContain("0:00");
       expect(screen.text()).not.toContain("/");
-      await click(screen.button("Play recording.webm"));
+      await click(screen.button("play recording.webm"));
       expect(play).toHaveBeenCalledOnce();
       await act(() => {
         vi.spyOn(audio, "currentTime", "get").mockReturnValue(3);
         audio.dispatchEvent(new Event("play"));
         audio.dispatchEvent(new Event("timeupdate"));
       });
-      expect(screen.button("Pause recording.webm")).toHaveProperty("disabled", false);
+      expect(screen.button("pause recording.webm")).toHaveProperty("disabled", false);
       expect(screen.text()).toContain("0:03");
       const progress = screen.container.querySelector<HTMLElement>("span[aria-hidden]")!;
       expect(progress.style.width).toBe("0%");
@@ -1665,7 +1665,7 @@ describe("MessagesTimeline attachments", () => {
       });
       expect(screen.text()).not.toContain("/");
       expect(progress.style.width).toBe("0%");
-      expect(screen.button("Pause recording.webm")).toHaveProperty("disabled", false);
+      expect(screen.button("pause recording.webm")).toHaveProperty("disabled", false);
       await screen.rerender(preview(true));
       expect(screen.text()).toContain("Unavailable");
       await click(screen.button("Audio unavailable. Open recording.webm"));
@@ -2212,7 +2212,7 @@ it("renders automatic compaction as one live divider that finishes with its reas
   await expect
     .element(
       screen.getByRole("separator", {
-        name: "Auto-compacted before cache expiry 899K → 19K tokens",
+        name: "auto-compacted before cache expiry 899K → 19K tokens",
       }),
     )
     .toBeVisible();

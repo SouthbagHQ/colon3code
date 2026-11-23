@@ -46,7 +46,7 @@ it("sets a mixed row on, then off when an older environment drops it", () => {
     expect(saves).toEqual([true, false]);
     expect(offer).toEqual({
       text: "mixed · set off",
-      label: "Set Clone into host folders off for selected environments",
+      label: "set Clone into host folders off for selected environments",
     });
   } finally {
     act(() => root.unmount());

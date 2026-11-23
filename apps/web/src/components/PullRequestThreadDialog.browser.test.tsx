@@ -28,7 +28,7 @@ it("keeps another caller's checkout failure out of the dialog", async () => {
   );
 
   const dialog = page.getByRole("dialog");
-  const cancel = dialog.getByRole("button", { name: "Cancel" });
+  const cancel = dialog.getByRole("button", { name: "cancel" });
   const checkout = vcsActionManager.track(
     appAtomRegistry,
     target,

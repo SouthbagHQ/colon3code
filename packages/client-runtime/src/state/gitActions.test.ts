@@ -118,6 +118,6 @@ describe("git action copy", () => {
         ...input,
         terminology: sourceControlClients.get("gitlab").changeRequest,
       }).continueLabel,
-    ).toBe("Commit, push & create MR");
+    ).toBe("commit, push & create MR");
   });
 });

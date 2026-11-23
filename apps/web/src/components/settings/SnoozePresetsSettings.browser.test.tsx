@@ -48,13 +48,13 @@ describe("SnoozePresetsRow", () => {
       void screen.rerender(<SnoozePresetsRow />);
     });
 
-    const add = page.getByRole("button", { name: "Add option" });
+    const add = page.getByRole("button", { name: "add option" });
     await userEvent.click(add);
 
     // A disabled button drops focus, which the list reads as leaving it and sorts mid-edit.
     await expect.element(add).toHaveFocus();
     await expect.element(add).toHaveAttribute("aria-disabled", "true");
-    const added = page.getByRole("group", { name: `Snooze option ${MAX_SNOOZE_PRESETS}` });
-    await expect.element(added.getByRole("textbox", { name: "Amount" })).toHaveValue("30");
+    const added = page.getByRole("group", { name: `snooze option ${MAX_SNOOZE_PRESETS}` });
+    await expect.element(added.getByRole("textbox", { name: "amount" })).toHaveValue("30");
   });
 });

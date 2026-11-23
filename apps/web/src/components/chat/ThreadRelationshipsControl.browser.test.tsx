@@ -273,9 +273,9 @@ it("keeps focus on the list when Show more pages reveal the last rows", async ()
       showSideChats
     />,
   );
-  await screen.getByRole("button", { name: /Previous agents/ }).click();
-  await screen.getByRole("button", { name: "Show 1 more" }).click();
-  await expect.element(screen.getByRole("list", { name: "Related threads" })).toHaveFocus();
+  await screen.getByRole("button", { name: /previous agents/ }).click();
+  await screen.getByRole("button", { name: "show 1 more" }).click();
+  await expect.element(screen.getByRole("list", { name: "related threads" })).toHaveFocus();
 });
 
 it("shows a lineage thread's full title in its tooltip", async () => {
@@ -398,7 +398,7 @@ it("shows a remote subagent's full title in its tooltip even when its environmen
   );
   // This client is not connected there, so the row reads the thread through this environment.
   expect(document.querySelector('[data-slot="tooltip-popup"]')?.textContent).toContain(
-    "Read the thread on Remote VM with a long machine name in the office",
+    "read the thread on Remote VM with a long machine name in the office",
   );
 
   await row.click({ force: true });
@@ -418,11 +418,11 @@ it("explains why Merge back is unavailable before the fork completes a run", asy
     { router: "/environment/fork" },
   );
 
-  const mergeBack = screen.getByRole("button", { name: "Merge back to source conversation" });
+  const mergeBack = screen.getByRole("button", { name: "merge back to source conversation" });
   await userEvent.hover(mergeBack);
   await vi.waitFor(() =>
     expect(document.querySelector('[data-slot="tooltip-popup"]')?.textContent).toBe(
-      "Complete a run in this fork before merging it back",
+      "complete a run in this fork before merging it back",
     ),
   );
 
@@ -528,7 +528,7 @@ it.each([1, 18])("continues scrolling the panel past a list of %i subagents", as
     </div>,
   );
   if (count > 6) {
-    await screen.getByRole("button", { name: "Show 12 more" }).click();
+    await screen.getByRole("button", { name: "show 12 more" }).click();
     await expect.element(screen.getByText("Subagent 17", { exact: true })).toBeInTheDocument();
   }
   const list = screen.getByRole("list", { name: "related threads" }).element();

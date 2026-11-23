@@ -116,7 +116,7 @@ describe("filesystem browse model", () => {
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
     expect(
-      getFilesystemBrowseTabCompletion([entry("colon3code"), entry("my-colon3code")], "t3"),
+      getFilesystemBrowseTabCompletion([entry("colon3code"), entry("my-colon3code")], "colon3"),
     ).toEqual({
       name: "colon3code",
       isComplete: true,

@@ -150,7 +150,7 @@ it("keeps the painted page while its width changes, then repaints it without a b
     await using screen = await render(<PdfViewer src={url} title="Resized PDF" />, { container });
     await expect.element(screen.getByText("1 / 2 pages"), { timeout: 10_000 }).toBeVisible();
     const region = screen.container.querySelector<HTMLElement>('[role="region"]')!;
-    const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="Page 1"]')!;
+    const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="page 1"]')!;
     const bitmapWidth = () =>
       Math.ceil((region.clientWidth - 32) * Math.min(2, window.devicePixelRatio));
     await vi.waitFor(() => expect(canvas.width).toBe(bitmapWidth()));

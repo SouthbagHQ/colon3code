@@ -187,7 +187,7 @@ it("reads the first diff page once the pointer rests on the Code tab", async () 
   setup();
   await using screen = await render(panel());
   using _timers = fakeTimers({ now: 0 });
-  const code = screen.getByRole("button", { name: "Code", exact: true });
+  const code = screen.getByRole("button", { name: "code", exact: true });
   await expect.element(code).toBeVisible();
 
   await userEvent.hover(code);
@@ -218,7 +218,7 @@ it("keeps a screen reader's place when scrolling the description condenses the h
       {panel()}
     </div>,
   );
-  const openOnHost = screen.getByRole("button", { name: "Open pull request #1 on host" });
+  const openOnHost = screen.getByRole("button", { name: "open pull request #1 on host" });
   await expect.element(openOnHost).toBeVisible();
   const expanded = openOnHost.element() as HTMLButtonElement;
   expanded.focus();

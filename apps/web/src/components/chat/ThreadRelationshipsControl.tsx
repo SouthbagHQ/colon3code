@@ -147,7 +147,7 @@ function ThreadLineageRowList(props: {
         >
           <PlusIcon aria-hidden className="size-4 shrink-0" />
           <T>
-            Show <Var>{Math.min(props.hiddenCount, THREAD_LINEAGE_PAGE_COUNT)}</Var> more
+            show <Var>{Math.min(props.hiddenCount, THREAD_LINEAGE_PAGE_COUNT)}</Var> more
           </T>
         </button>
       ) : null}

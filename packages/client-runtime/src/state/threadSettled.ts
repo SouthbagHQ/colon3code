@@ -238,20 +238,20 @@ function addSnoozeDays(base: Date, days: number): Date {
 function snoozeDurationLabel(minutes: number, resolve: MFunctionType): string {
   if (minutes % (24 * 60) === 0) {
     return resolve(
-      msg("{count, plural, one {In {count} day} other {In {count} days}}", {
+      msg("{count, plural, one {in {count} day} other {in {count} days}}", {
         count: minutes / (24 * 60),
       }),
     );
   }
   if (minutes % 60 === 0) {
     return resolve(
-      msg("{count, plural, one {In {count} hour} other {In {count} hours}}", {
+      msg("{count, plural, one {in {count} hour} other {in {count} hours}}", {
         count: minutes / 60,
       }),
     );
   }
   return resolve(
-    msg("{count, plural, one {In {count} minute} other {In {count} minutes}}", { count: minutes }),
+    msg("{count, plural, one {in {count} minute} other {in {count} minutes}}", { count: minutes }),
   );
 }
 

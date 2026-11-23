@@ -132,7 +132,7 @@ it.each([null, "stale-branch"])(
     screen.edit("worktree branch name", "feature/new-worktree");
     state.refName = "release/stable";
     screen.render();
-    screen.press("Create worktree");
+    screen.press("create worktree");
     expect(state.worktrees).toEqual([
       { baseBranch: "release/stable", newBranch: "feature/new-worktree" },
     ]);
@@ -153,14 +153,14 @@ it.each(["custom-base", ""])("preserves an edited base %j when status arrives", 
   );
 });
 
-it.each(["Create worktree", "Create & checkout", "release/stable"])(
+it.each(["create worktree", "create & checkout", "release/stable"])(
   "does not navigate back when %s finishes after the sheet lost focus",
   async (action) => {
     using screen = setup();
     const gitResult = Promise.withResolvers<object>();
     state.gitResult = gitResult.promise;
-    screen.edit("New branch name", "feature/new-branch");
-    screen.edit("Worktree branch name", "feature/new-worktree");
+    screen.edit("new branch name", "feature/new-branch");
+    screen.edit("worktree branch name", "feature/new-worktree");
     screen.press(action);
     state.focused = false;
 

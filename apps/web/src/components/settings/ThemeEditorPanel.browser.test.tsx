@@ -199,7 +199,7 @@ describe("ThemeEditorPanel", () => {
 
   it("keeps the typed text while backspacing the background hex past valid shorthand", async () => {
     await using _view = await renderPanel();
-    const hex = page.getByRole("textbox", { name: "Background hex value" });
+    const hex = page.getByRole("textbox", { name: "background hex value" });
     await userEvent.fill(hex, "#222222");
     await expect.element(hex).toHaveValue("#222222");
 
@@ -217,18 +217,18 @@ describe("ThemeEditorPanel", () => {
 
   it("commits a typed shorthand hex when inspecting an advanced color switches modes", async () => {
     await using _view = await renderPanel(<div className="bg-sidebar" data-testid="app-sidebar" />);
-    await userEvent.click(page.getByRole("button", { name: "Inspect app colors" }));
-    await userEvent.fill(page.getByRole("textbox", { name: "Background hex value" }), "#abc");
+    await userEvent.click(page.getByRole("button", { name: "inspect app colors" }));
+    await userEvent.fill(page.getByRole("textbox", { name: "background hex value" }), "#abc");
 
     // Inspect mode cancels the pointerdown, so the hex field keeps focus while it unmounts.
     const sidebar = page.getByTestId("app-sidebar").element() as HTMLElement;
     await act(async () => pointerAt(sidebar, "pointerdown", 0.5));
 
     await expect
-      .element(page.getByRole("switch", { name: "Use advanced theme colors" }))
+      .element(page.getByRole("switch", { name: "use advanced theme colors" }))
       .toBeChecked();
     await expect
-      .element(page.getByRole("textbox", { name: "Background hex value" }))
+      .element(page.getByRole("textbox", { name: "background hex value" }))
       .toHaveValue("#aabbcc");
   });
 

@@ -3800,7 +3800,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                             : olderSettledShelf.failed
                               ? gt("couldn't load older threads, retry")
                               : gt(
-                                  "{count, plural, one {Show {count} more} other {Show {count} more}}",
+                                  "{count, plural, one {show {count} more} other {show {count} more}}",
                                   {
                                     count: Math.min(hiddenSettledCount, SETTLED_TAIL_PAGE_COUNT),
                                   },

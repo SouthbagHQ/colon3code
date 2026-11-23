@@ -285,7 +285,7 @@ describe("ScheduledTasksSettings", () => {
     await using _screen = await render(<ScheduledTasksSettings />);
     await userEvent.click(page.getByRole("button", { name: "new task" }));
     const dialog = page.getByRole("dialog");
-    const name = dialog.getByRole("textbox", { name: "Name" });
+    const name = dialog.getByRole("textbox", { name: "name" });
     await userEvent.fill(name, "My draft");
 
     await userEvent.click(document.body, { position: { x: 1, y: 1 } });

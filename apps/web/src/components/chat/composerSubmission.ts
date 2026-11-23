@@ -27,7 +27,7 @@ export function getComposerPromptLengthValidationMessage(
 
   return resolve(
     msg(
-      "{count, plural, one {Prompt is {excess} character over the {limit}-character limit. Shorten or split it before sending.} other {Prompt is {excess} characters over the {limit}-character limit. Shorten or split it before sending.}}",
+      "{count, plural, one {prompt is {excess} character over the {limit}-character limit. shorten or split it before sending.} other {prompt is {excess} characters over the {limit}-character limit. shorten or split it before sending.}}",
       {
         count: excessCharacters,
         excess: excessCharacters.toLocaleString(locale),
