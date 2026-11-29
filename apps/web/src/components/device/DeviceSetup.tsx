@@ -152,7 +152,7 @@ export function platformSetupStatus(
             )
           : resolve(
               msg(
-                "the Android SDK is installed, but there's no virtual device yet. create one in Android Studio → Device Manager :3",
+                "the Android SDK is installed, but no Android device was found. connect a phone with USB debugging on, or create a virtual device in Android Studio → Device Manager :3",
               ),
             ),
     };
@@ -178,7 +178,7 @@ export function platformSetupStatus(
             : resolve(msg("Xcode and iOS Simulator are available."))
           : host
             ? resolve(msg("The Android SDK and Emulator are available on {host}.", { host }))
-            : resolve(msg("The Android SDK and Emulator are available.")),
+            : resolve(msg("The Android SDK is available.")),
   };
 }
 

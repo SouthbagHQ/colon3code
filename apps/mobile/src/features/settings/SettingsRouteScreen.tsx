@@ -259,6 +259,7 @@ function useSettingsIndexSections(): SettingsListSection[] {
       rows: [
         page("SettingsOrganization", "gearshape", gt("general")),
         page("SettingsAppearance", "paintbrush", gt("appearance")),
+        page("SettingsThreadRows", "text.alignleft", gt("thread rows")),
         page("SettingsFollowUp", "bubble.left.and.bubble.right", gt("chat")),
         ...(navigationCustomizationAvailable()
           ? [page("SettingsNavigation", "line.3.horizontal", gt("navigation tabs"))]

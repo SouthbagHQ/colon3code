@@ -30,10 +30,11 @@ const buttonVariants = cva(
           "size-8 sm:size-7 not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-4 sm:not-in-data-[slot=input-group]:[&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-11 px-[calc(--spacing(4.5)-1px)] sm:h-10",
         micro:
-          "h-6 gap-1 rounded-sm px-[calc(--spacing(2)-1px)] text-[11px] before:rounded-[calc(var(--radius-sm)-1px)] sm:text-[11px] [&_svg:not([class*='size-'])]:size-3 sm:[&_svg:not([class*='size-'])]:size-3",
+          "h-6 gap-1.5 rounded-sm px-[calc(--spacing(2)-1px)] text-[11px] before:rounded-[calc(var(--radius-sm)-1px)] sm:text-[11px] [&_svg:not([class*='size-'])]:size-3 sm:[&_svg:not([class*='size-'])]:size-3",
         multiline:
           "min-h-10 px-[calc(--spacing(3.5)-1px)] py-[calc(--spacing(2)-1px)] whitespace-normal sm:min-h-9",
         sm: "h-9 gap-1.5 px-[calc(--spacing(3.5)-1px)] sm:h-8",
+        "sm-touch": "h-11 gap-1.5 px-[calc(--spacing(3.5)-1px)] sm:h-8",
         "sm-pill": "h-9 gap-1.5 rounded-full px-3 sm:h-8",
         "sm-multiline":
           "min-h-9 gap-1.5 px-[calc(--spacing(3.5)-1px)] py-[calc(--spacing(2)-1px)] whitespace-normal sm:min-h-8",

@@ -100,7 +100,7 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
       ? firstNumber !== null
         ? gt("line {line}", { line: firstNumber })
         : gt("file comment")
-      : firstNumber !== null && lastNumber !== null
+      : firstNumber !== null && lastNumber !== null && firstNumber < lastNumber
         ? gt("lines {first}-{last}", { first: firstNumber, last: lastNumber })
         : gt("{count, plural, one {{count} lines selected} other {{count} lines selected}}", {
             count: selectedLines.length,

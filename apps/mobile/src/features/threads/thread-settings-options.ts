@@ -1,6 +1,13 @@
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
+import {
+  managedRuntimeModeDenial,
+  providerRuntimeModeLimitMessage,
+} from "@t3tools/client-runtime/contract-labels";
 import { cuteOptionLabel } from "@t3tools/client-runtime/cuteTraits";
-import type { ManagedPolicySummary, RuntimeMode } from "@t3tools/contracts";
+import type {
+  ManagedPolicySummary,
+  ProviderRuntimeModeLimit,
+  RuntimeMode,
+} from "@t3tools/contracts";
 import { getProviderOptionCurrentLabel } from "@t3tools/shared/model";
 import { msg } from "gt-react-native";
 
@@ -45,7 +52,7 @@ export function runtimeModeChoicesForSupportedModes(
 }
 
 export type RuntimeModeChoice = (typeof RUNTIME_MODE_CHOICES)[number] & {
-  /** Set when a target environment's managed policy caps runtime modes below this one. */
+  /** Set when a managed policy caps modes below this one, or the provider cannot run it here. */
   readonly disabledReason?: string;
 };
 
@@ -72,6 +79,23 @@ export function currentOptionLabel(
 ): string | undefined {
   const label = getProviderOptionCurrentLabel(...args);
   return label === undefined ? undefined : cuteOptionLabel(label);
+}
+
+/**
+ * Marks modes the provider cannot run in the thread's folder. They stay listed, and a thread
+ * already in one keeps it, with the reason in place of the description.
+ */
+export function withProviderRuntimeModeLimits(
+  choices: ReadonlyArray<RuntimeModeChoice>,
+  limits: ReadonlyArray<ProviderRuntimeModeLimit> | undefined,
+  resolve: MessageResolver = m,
+): ReadonlyArray<RuntimeModeChoice> {
+  if (limits === undefined || limits.length === 0) return choices;
+  return choices.map((choice) => {
+    if (choice.disabledReason !== undefined) return choice;
+    const reason = providerRuntimeModeLimitMessage(limits, choice.mode, resolve);
+    return reason === undefined ? choice : { ...choice, disabledReason: reason };
+  });
 }
 
 /**

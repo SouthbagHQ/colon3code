@@ -287,7 +287,13 @@ function SavePlanToWorkspaceForm({
   const [savePath, setSavePath] = useState(initialPath);
   const savePathInputId = useId();
   return (
-    <>
+    <form
+      className="flex min-h-0 flex-col"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (canWriteFiles && !saving) onSave(savePath);
+      }}
+    >
       <DialogHeader>
         <DialogTitle>
           <T>tuck this plan into your workspace :3</T>
@@ -327,10 +333,10 @@ function SavePlanToWorkspaceForm({
         <Button variant="outline" size="sm" onClick={onCancel} disabled={saving}>
           <T>cancel</T>
         </Button>
-        <Button size="sm" onClick={() => onSave(savePath)} disabled={!canWriteFiles || saving}>
+        <Button type="submit" size="sm" disabled={!canWriteFiles || saving}>
           {saving ? gt("saving…") : gt("save")}
         </Button>
       </DialogFooter>
-    </>
+    </form>
   );
 }
