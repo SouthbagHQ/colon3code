@@ -121,19 +121,19 @@ interface StatusLabel {
 }
 const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListV2Status, StatusLabel>> = {
   connecting: {
-    label: msg("Connecting", { $context: "connection status" }),
+    label: msg("connecting", { $context: "connection status" }),
     icon: "wifi.slash",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
   },
   reconnecting: {
-    label: msg("Reconnecting", { $context: "connection status" }),
+    label: msg("reconnecting", { $context: "connection status" }),
     icon: "wifi.slash",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
   },
   offline: {
-    label: msg("Offline", { $context: "connection status" }),
+    label: msg("offline", { $context: "connection status" }),
     icon: "wifi.slash",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
@@ -262,7 +262,7 @@ export function ThreadRowStatus(props: {
       <Pressable
         className="-m-2.5 flex-row items-center gap-1 p-2.5"
         accessibilityRole="button"
-        accessibilityLabel={gt("dismiss Woke notification")}
+        accessibilityLabel={gt("dismiss woke notification")}
         onPress={value.onDismiss}
         onLongPress={() => undefined}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
@@ -282,7 +282,7 @@ export function ThreadRowStatus(props: {
             selected ? selectedThreadRowColors.foregroundClassName : "text-warning-foreground",
           )}
         >
-          {gt("Woke", { $context: "thread came back from snooze" })}
+          {gt("woke", { $context: "thread came back from snooze" })}
         </Text>
       </Pressable>
     );
@@ -1013,7 +1013,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   );
   const isRegeneratingTitle = thread.titleRegeneration != null;
   // List items keep marked text so they stay the same objects across a language switch.
-  const timeLabel = pendingSync ? gt("Waiting to sync") : props.timeLabel && m(props.timeLabel);
+  const timeLabel = pendingSync ? gt("waiting to sync") : props.timeLabel && m(props.timeLabel);
   const snoozeWakeLabelText =
     props.snoozeWakeLabelText === undefined ? undefined : m(props.snoozeWakeLabelText);
   const hostPressure = useThreadHostPressureNote(thread.environmentId, thread.id);
@@ -1055,7 +1055,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const rowAccessibilityActions = useMemo(
     () => [
       ...(prBadgeLabel ? [{ name: "openPullRequests", label: prBadgeLabel }] : []),
-      ...(showsWoke ? [{ name: "dismissWoke", label: gt("dismiss Woke notification") }] : []),
+      ...(showsWoke ? [{ name: "dismissWoke", label: gt("dismiss woke notification") }] : []),
       ...(hostPressure ? [{ name: "hostPressure", label: hostPressure.title }] : []),
     ],
     [gt, hostPressure, prBadgeLabel, showsWoke],

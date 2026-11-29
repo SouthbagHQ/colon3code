@@ -161,15 +161,15 @@ it("cancels adding or editing a custom model on Escape without closing Settings"
   );
   const settings = page.getByRole("dialog", { name: "Settings" });
 
-  await userEvent.click(page.getByRole("button", { name: "Add custom model" }));
+  await userEvent.click(page.getByRole("button", { name: "add custom model" }));
   const addInput = page.getByRole("textbox");
   await userEvent.type(addInput, "draft-model");
   await userEvent.keyboard("{Escape}");
   await expect.element(addInput).not.toBeInTheDocument();
   await expect.element(settings).toHaveAttribute("data-open");
 
-  await userEvent.click(page.getByRole("button", { name: "Edit kept-model", exact: true }));
-  const displayName = page.getByRole("textbox", { name: "Display name", exact: true });
+  await userEvent.click(page.getByRole("button", { name: "edit kept-model", exact: true }));
+  const displayName = page.getByRole("textbox", { name: "display name", exact: true });
   await userEvent.click(displayName);
   await expect.element(displayName).toHaveFocus();
   await userEvent.keyboard("{Escape}");
@@ -192,7 +192,7 @@ it("clears the model filter on Escape without closing Settings", async () => {
     { router: "/settings/providers" },
   );
   const settings = page.getByRole("dialog", { name: "Settings" });
-  const filter = page.getByRole("textbox", { name: "Filter models" });
+  const filter = page.getByRole("textbox", { name: "filter models" });
   await userEvent.type(filter, "gpt 1");
   for (const composition of [
     { key: "Escape", isComposing: true, keyCode: 27 },
@@ -229,8 +229,8 @@ it("saves the custom model editor on Enter in text inputs without affecting IME 
   await using screen = await render(
     section({ onChange, models: [{ ...kept, isCustom: true }], customModels: [kept] }),
   );
-  const edit = screen.getByRole("button", { name: "Edit kept-model", exact: true });
-  const displayName = screen.getByRole("textbox", { name: "Display name", exact: true });
+  const edit = screen.getByRole("button", { name: "edit kept-model", exact: true });
+  const displayName = screen.getByRole("textbox", { name: "display name", exact: true });
   await userEvent.click(edit);
   await userEvent.fill(displayName, "Renamed");
   for (const init of [{ isComposing: true, keyCode: 13 }, { keyCode: 229 }]) {
@@ -241,7 +241,7 @@ it("saves the custom model editor on Enter in text inputs without affecting IME 
   }
   expect(onChange).not.toHaveBeenCalled();
   await expect.element(displayName).toBeInTheDocument();
-  (screen.getByRole("button", { name: "Cancel", exact: true }).element() as HTMLElement).focus();
+  (screen.getByRole("button", { name: "cancel", exact: true }).element() as HTMLElement).focus();
   await userEvent.keyboard("{Enter}");
   await expect.element(displayName).not.toBeInTheDocument();
   expect(onChange).not.toHaveBeenCalled();

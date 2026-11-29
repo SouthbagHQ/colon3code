@@ -201,7 +201,7 @@ describe("sidebar project folder new thread", () => {
         <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
       </SidebarProvider>,
     );
-    await userEvent.click(screen.getByRole("button", { name: "New thread in acme/demo-repo" }));
+    await userEvent.click(screen.getByRole("button", { name: "new thread in acme/demo-repo" }));
 
     expect(startThread).toHaveBeenCalledExactlyOnceWith(dev1ProjectRef);
   });
@@ -575,7 +575,7 @@ describe("sidebar thread menu on a phone", () => {
       </SidebarProvider>,
     );
     await userEvent.click(screen.getByRole("button", { name: "Sheet closed" }));
-    await userEvent.click(screen.getByRole("button", { name: "Add project" }));
+    await userEvent.click(screen.getByRole("button", { name: "add project" }));
     expect(openCommandPalette).toHaveBeenCalledExactlyOnceWith({ open: "add-project" });
     await expect.element(screen.getByRole("button", { name: "Sheet closed" })).toBeInTheDocument();
   });
@@ -626,7 +626,7 @@ describe("sidebar selection menu", () => {
     await userEvent.click(screen.getByText("Thread 0").first(), { button: "right" });
     await vi.waitFor(() => expect(show).toHaveBeenCalledTimes(1));
     const settleItem = show.mock.lastCall?.[0].find((item: { id: string }) => item.id === "settle");
-    expect(settleItem?.label).toBe("Settle (1)");
+    expect(settleItem?.label).toBe("settle (1)");
     selection.clearSelection();
   });
 });
@@ -1066,7 +1066,7 @@ describe("sidebar thread card layout", () => {
         </div>
       </SidebarProvider>,
     );
-    const working = screen.getByRole("button", { name: "Working 1" });
+    const working = screen.getByRole("button", { name: "working 1" });
     if (working.element().getAttribute("aria-expanded") !== "true") await userEvent.click(working);
     for (const state of states) {
       await expect.element(screen.getByText(thread(state).title).first()).toBeVisible();

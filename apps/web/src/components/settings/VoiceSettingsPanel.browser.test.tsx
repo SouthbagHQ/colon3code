@@ -643,7 +643,7 @@ it("holds the Language row while the model status loads, and drops it if loading
       await expect.element(checking).toBeVisible();
       pending[0]!.resolve(Response.json(status));
       await expect
-        .element(screen.getByRole("combobox", { name: "Transcription language" }))
+        .element(screen.getByRole("combobox", { name: "transcription language" }))
         .toBeVisible();
       await expect.element(checking).not.toBeInTheDocument();
 
@@ -652,7 +652,7 @@ it("holds the Language row while the model status loads, and drops it if loading
       pending[1]!.resolve(new Response(null, { status: 503 }));
       await expect.element(checking).not.toBeInTheDocument();
       await expect
-        .element(screen.getByRole("combobox", { name: "Transcription language" }))
+        .element(screen.getByRole("combobox", { name: "transcription language" }))
         .not.toBeInTheDocument();
     },
   );
@@ -788,11 +788,11 @@ it("cancels an alias draft on Esc without closing Settings", async () => {
     { router: "/settings/voice" },
   );
   const settings = screen.getByRole("dialog", { name: "Settings" });
-  const addAlias = screen.getByRole("button", { name: "Add an alias for Kubernetes" });
+  const addAlias = screen.getByRole("button", { name: "add an alias for Kubernetes" });
   await expect.element(addAlias).toBeVisible();
   (addAlias.element() as HTMLElement).focus();
   await userEvent.keyboard("{Enter}");
-  const alias = screen.getByRole("textbox", { name: "Alias for Kubernetes" });
+  const alias = screen.getByRole("textbox", { name: "alias for Kubernetes" });
   await expect.element(alias).toHaveFocus();
   await userEvent.keyboard("cooper");
 
@@ -864,7 +864,7 @@ it("clears the transcription model search on Esc without closing Settings", asyn
         { router: "/settings/voice" },
       );
       const settings = screen.getByRole("dialog", { name: "Settings" });
-      const search = screen.getByRole("searchbox", { name: "Search transcription models" });
+      const search = screen.getByRole("searchbox", { name: "search transcription models" });
       await expect.element(search).toBeVisible();
 
       await userEvent.fill(search, "tiny");
@@ -972,18 +972,18 @@ it("keeps a newer microphone list when an older refresh finishes last", async ()
     </SettingsScopeProvider>,
   );
   const row = screen
-    .getByRole("list", { name: "Microphones, preferred first" })
+    .getByRole("list", { name: "microphones, preferred first" })
     .getByRole("listitem")
     .nth(0);
-  await expect.element(row).toHaveTextContent("1USB microphoneIn use");
+  await expect.element(row).toHaveTextContent("1USB microphonein use");
 
   const olderScan = Promise.withResolvers<MediaDeviceInfo[]>();
   devices.mockReturnValueOnce(olderScan.promise);
-  await userEvent.click(screen.getByRole("button", { name: "Refresh microphones" }));
+  await userEvent.click(screen.getByRole("button", { name: "refresh microphones" }));
   devices.mockResolvedValue([internal]);
   navigator.mediaDevices.dispatchEvent(new Event("devicechange"));
-  await expect.element(row).toHaveTextContent("1USB microphoneNot connected");
+  await expect.element(row).toHaveTextContent("1USB microphonenot connected");
 
   await act(async () => olderScan.resolve([usb, internal]));
-  expect(row.element()).toHaveTextContent("1USB microphoneNot connected");
+  expect(row.element()).toHaveTextContent("1USB microphonenot connected");
 });

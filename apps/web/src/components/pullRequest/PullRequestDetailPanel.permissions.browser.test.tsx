@@ -208,20 +208,20 @@ it("keeps a merge and a review on the head the reader was shown until they load 
       call?.input?.[key] === undefined ? [] : [call.input.expectedHeadSha],
     );
   const merge = async () => {
-    await screen.getByRole("button", { name: "Squash and merge" }).click();
-    await screen.getByRole("button", { name: "Confirm merge?" }).click();
+    await screen.getByRole("button", { name: "squash and merge" }).click();
+    await screen.getByRole("button", { name: "confirm merge?" }).click();
   };
   shown.detail = at("shown-head");
   await using screen = await render(panel());
-  await expect.element(screen.getByRole("button", { name: "Squash and merge" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "squash and merge" })).toBeVisible();
   // A background refresh brings a push the reader has not looked at.
   shown.detail = at("pushed-head");
   await screen.rerender(panel());
   await expect.element(screen.getByText(/still applies to shown-h/)).toBeVisible();
   await merge();
-  await screen.getByRole("button", { name: "Review pull request" }).click();
+  await screen.getByRole("button", { name: "review pull request" }).click();
   // The composer popup is portalled outside the rendered tree.
-  await page.getByRole("button", { name: "Submit review" }).click();
+  await page.getByRole("button", { name: "submit review" }).click();
   await vi.waitFor(() => expect(sent("verdict")).toEqual(["shown-head"]));
   expect(sent("action")).toEqual(["shown-head"]);
 

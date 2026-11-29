@@ -30,7 +30,7 @@ const lineOn = () =>
 it("marks the drop past a block that empties mid-drag, and keeps the section mounted", async () => {
   await using screen = await render(card(true));
   const scripts = page.getByText("Scripts").element();
-  page.getByRole("button", { name: "Move Environment and worktree" }).element().focus();
+  page.getByRole("button", { name: "Move environment and worktree" }).element().focus();
   await userEvent.keyboard(" ");
   await screen.rerender(card(false));
   await userEvent.keyboard("{ArrowDown}");

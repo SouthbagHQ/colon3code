@@ -212,7 +212,7 @@ describe("citation comment source disappearance", () => {
     expect(textarea()?.value).toBe("if it's a good bug rep");
 
     await typeComment("if it's a good bug report");
-    await clickButton("Save");
+    await clickButton("save");
     expect(onSave).toHaveBeenCalledExactlyOnceWith("if it's a good bug report");
   });
 
@@ -222,7 +222,7 @@ describe("citation comment source disappearance", () => {
     await using _screen = await mount(source.sourceAnchor, onSave);
     await typeComment("keep this draft");
     await removeSource();
-    await clickButton("Save");
+    await clickButton("save");
 
     expect(onSave).toHaveBeenCalledWith("keep this draft");
     expect(textarea()?.value).toBe("keep this draft");
@@ -338,8 +338,8 @@ describe("citation comment dictation", () => {
     using _source = setup();
     useDictation();
     const screen = await mount(undefined, onSave);
-    await page.getByRole("button", { name: "Start voice input" }).click();
-    await expect.element(page.getByRole("button", { name: "Finish voice input" })).toBeVisible();
+    await page.getByRole("button", { name: "start voice input" }).click();
+    await expect.element(page.getByRole("button", { name: "finish voice input" })).toBeVisible();
     return screen;
   }
 
@@ -357,7 +357,7 @@ describe("citation comment dictation", () => {
     await using _screen = await startDictation(onSave);
     let finish!: (text: string) => void;
     mocks.transcript = new Promise((resolve) => (finish = resolve));
-    await page.getByRole("button", { name: "Finish voice input" }).click();
+    await page.getByRole("button", { name: "finish voice input" }).click();
     await vi.waitFor(() => expect(mocks.transcribeCalls).toBe(1));
 
     await page.getByRole("button", { name: "Outside" }).click();

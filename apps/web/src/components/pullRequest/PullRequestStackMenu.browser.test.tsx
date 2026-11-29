@@ -84,10 +84,10 @@ it.each([
   // The stack's own read can be ahead of the head the reader was shown; a merge lands only that one.
   expect(state.sent).toEqual([
     expect.objectContaining(
-      row.label === "Merge stack"
+      row.label === "merge stack"
         ? { expectedHeadSha: "shown", expectedStackHeads: [{ number: 2, headSha: "abc123" }] }
         : { action: "update-branch" },
     ),
   ]);
-  if (row.label !== "Merge stack") expect(state.sent[0]).not.toHaveProperty("expectedHeadSha");
+  if (row.label !== "merge stack") expect(state.sent[0]).not.toHaveProperty("expectedHeadSha");
 });

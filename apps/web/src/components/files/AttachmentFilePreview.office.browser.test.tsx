@@ -1121,13 +1121,13 @@ it.each([
       sizeBytes={file.size}
     />,
   );
-  const password = screen.getByLabelText("File password");
+  const password = screen.getByLabelText("file password");
   await password.fill("wrong");
-  await screen.getByRole("button", { name: "Unlock" }).click();
+  await screen.getByRole("button", { name: "unlock" }).click();
   await expect.element(screen.getByText("Incorrect password. Try again.")).toBeVisible();
   await expect.element(password).toHaveFocus();
   await password.fill("open me");
-  await screen.getByRole("button", { name: "Unlock" }).click();
+  await screen.getByRole("button", { name: "unlock" }).click();
   if (kind === "docx") await expect.element(screen.getByText(content)).toBeVisible();
   else {
     await vi.waitFor(() => {

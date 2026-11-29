@@ -1954,7 +1954,7 @@ function PullRequestCodeTab({
         <div className="flex flex-wrap items-center gap-2 px-4 py-5 text-sm text-muted-foreground">
           <p>{hiddenTestFilesLabel}</p>
           <InlineButton onClick={() => setHideTestFiles(false)}>
-            {gt("Show test files")}
+            {gt("show test files")}
           </InlineButton>
         </div>,
       );

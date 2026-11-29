@@ -99,18 +99,18 @@ export const SidebarHostPressureWarning = memo(function SidebarHostPressureWarni
         )}
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/60 pt-2 text-xs">
           <span className="text-muted-foreground">
-            <T>Dismiss notice</T>
+            <T>dismiss notice</T>
           </span>
           {canHideHostPressureUntilClear(strained) ? (
             <InlineButton onClick={() => hide("untilClear")}>
-              <T>Until it clears</T>
+              <T>until it clears</T>
             </InlineButton>
           ) : null}
           <InlineButton onClick={() => hide("hour")}>
-            <T>For 1 hour</T>
+            <T>for 1 hour</T>
           </InlineButton>
           <InlineButton onClick={() => hide("tomorrow")}>
-            <T>Until tomorrow</T>
+            <T>until tomorrow</T>
           </InlineButton>
         </div>
       </PopoverPopup>
@@ -129,7 +129,7 @@ function machinesTitle(gt: GT, strained: ReadonlyArray<Strained>): string {
   if (groups.size > 1) return gt("{count} machines need attention", { count });
   switch ([...groups][0]!) {
     case "memory":
-      return gt("Memory is slowing agents on {count} machines", { count });
+      return gt("memory is slowing agents on {count} machines", { count });
     case "disk":
       return gt("{count} machines are almost out of disk space", { count });
     default:
@@ -141,15 +141,15 @@ function kindTitle(gt: GT, kind: HostPressureKind, name: string | null): string 
   switch (kind) {
     case "memory":
       return name === null
-        ? gt("Memory is slowing agents down")
-        : gt("Memory is slowing agents on {name}", { name });
+        ? gt("memory is slowing agents down")
+        : gt("memory is slowing agents on {name}", { name });
     case "disk":
       return name === null
-        ? gt("Almost out of disk space")
+        ? gt("almost out of disk space")
         : gt("{name} is almost out of disk space", { name });
     case "cpu":
     case "io":
-      return name === null ? gt("Machine overloaded") : gt("{name} is overloaded", { name });
+      return name === null ? gt("machine overloaded") : gt("{name} is overloaded", { name });
   }
 }
 
@@ -288,7 +288,7 @@ function HostPressureAgentRow(props: {
           disabled={forceStop.stoppingThreadId === threadId}
           onClick={() => void forceStop.forceStopThread(threadId)}
         >
-          {forceStop.stoppingThreadId === threadId ? <T>Force stopping...</T> : <T>Force stop</T>}
+          {forceStop.stoppingThreadId === threadId ? <T>force stopping...</T> : <T>force stop</T>}
         </InlineButton>
       ) : null}
     </li>

@@ -252,7 +252,7 @@ function UnreachableEnvironmentState() {
     <Empty className="flex-1">
       <EmptyHeader>
         <EmptyTitle>
-          <T>Thread unavailable</T>
+          <T>thread unavailable</T>
         </EmptyTitle>
         <EmptyDescription>
           <T>This thread is on an environment this app is not connected to.</T>
@@ -260,7 +260,7 @@ function UnreachableEnvironmentState() {
       </EmptyHeader>
       <EmptyContent>
         <Button render={<Link to="/settings/connections" />} size="sm">
-          <T>Open Environments</T>
+          <T>open environments</T>
         </Button>
       </EmptyContent>
     </Empty>

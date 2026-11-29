@@ -118,7 +118,7 @@ describe("Esc in a shortcut recorder", () => {
       name: "new binding",
       field: newField,
       open: async () => {
-        await activate(page.getByRole("button", { name: "Add keybinding" }), "click");
+        await activate(page.getByRole("button", { name: "add keybinding" }), "click");
         await activate(newField, "focus");
       },
     },
@@ -266,15 +266,15 @@ it("re-enables Save when a When editor closes on an expression it could not pars
 
 it("blocks visual When builder edits while the expression cannot be parsed", async () => {
   await using screen = await render(<KeybindingsSettingsPanel />);
-  await screen.getByRole("button", { name: "Edit when clause for Terminal: Close" }).click();
-  const expression = screen.getByRole("textbox", { name: "When expression" });
-  const addCondition = screen.getByRole("button", { name: "Condition", exact: true });
-  const addGroup = screen.getByRole("button", { name: "Group", exact: true });
-  const negate = screen.getByRole("button", { name: "Negate terminalFocus" });
+  await screen.getByRole("button", { name: "edit when clause for Terminal: Close" }).click();
+  const expression = screen.getByRole("textbox", { name: "when expression" });
+  const addCondition = screen.getByRole("button", { name: "condition", exact: true });
+  const addGroup = screen.getByRole("button", { name: "group", exact: true });
+  const negate = screen.getByRole("button", { name: "negate terminalFocus" });
   await expect.element(expression).toHaveValue("terminalFocus");
 
   await expression.fill("terminalFocus &&");
-  const overlay = screen.getByText("Fix the expression above to continue editing visually.");
+  const overlay = screen.getByText("fix the expression above to continue editing visually.");
   await expect.element(overlay).toBeVisible();
   await expect.element(addCondition).toBeDisabled();
   await expect.element(addGroup).toBeDisabled();
@@ -326,35 +326,35 @@ it.each([
     name: "macOS",
     platform: "MacIntel",
     terminalPreviousMac: {
-      ariaLabel: "Edit shortcut for Terminal: Previous: ⇧⌘[",
+      ariaLabel: "edit shortcut for Terminal: Previous: ⇧⌘[",
       keys: ["⇧", "⌘", "["],
     },
     terminalPreviousCtrl: {
-      ariaLabel: "Edit shortcut for Terminal: Previous: ⌃⌥[",
+      ariaLabel: "edit shortcut for Terminal: Previous: ⌃⌥[",
       keys: ["⌃", "⌥", "["],
     },
     editQueued: {
-      ariaLabel: "Edit shortcut for Queue: Edit Last Queued Message: ⌥Up",
+      ariaLabel: "edit shortcut for Queue: Edit Last Queued Message: ⌥Up",
       keys: ["⌥", "Up"],
     },
-    focusNext: { ariaLabel: "Edit shortcut for Focus Next Workspace Area: F6", keys: ["F6"] },
+    focusNext: { ariaLabel: "edit shortcut for Focus Next Workspace Area: F6", keys: ["F6"] },
   },
   {
     name: "Linux",
     platform: "Linux x86_64",
     terminalPreviousMac: {
-      ariaLabel: "Edit shortcut for Terminal: Previous: Shift+Meta+[",
+      ariaLabel: "edit shortcut for Terminal: Previous: Shift+Meta+[",
       keys: ["Shift", "Meta", "["],
     },
     terminalPreviousCtrl: {
-      ariaLabel: "Edit shortcut for Terminal: Previous: Ctrl+Alt+[",
+      ariaLabel: "edit shortcut for Terminal: Previous: Ctrl+Alt+[",
       keys: ["Ctrl", "Alt", "["],
     },
     editQueued: {
-      ariaLabel: "Edit shortcut for Queue: Edit Last Queued Message: Alt+Up",
+      ariaLabel: "edit shortcut for Queue: Edit Last Queued Message: Alt+Up",
       keys: ["Alt", "Up"],
     },
-    focusNext: { ariaLabel: "Edit shortcut for Focus Next Workspace Area: F6", keys: ["F6"] },
+    focusNext: { ariaLabel: "edit shortcut for Focus Next Workspace Area: F6", keys: ["F6"] },
   },
 ])(
   "renders platform modifier symbols and formatted key labels in shortcut pills on $name",
@@ -381,16 +381,16 @@ it("keeps an unsaved new keybinding open when another row's shortcut is saved", 
     async () => {
       await using screen = await render(<KeybindingsSettingsPanel />);
 
-      await screen.getByRole("button", { name: "Add keybinding" }).click();
+      await screen.getByRole("button", { name: "add keybinding" }).click();
       await userEvent.keyboard("composer.cycleHost");
       await page.getByRole("option", { name: "Composer: Cycle Host" }).click();
       await expect
-        .element(screen.getByRole("combobox", { name: "Command", exact: true }))
+        .element(screen.getByRole("combobox", { name: "command", exact: true }))
         .toHaveTextContent("Composer: Cycle Host");
 
       await existingPill.click();
       await userEvent.keyboard("{Control>}{Alt>}j{/Alt}{/Control}");
-      const saves = screen.getByRole("button", { name: "Save" });
+      const saves = screen.getByRole("button", { name: "save" });
       await vi.waitFor(() => expect(saves.elements()).toHaveLength(2));
       const rowSave = saves.elements().find((button) => !(button as HTMLButtonElement).disabled);
       (rowSave as HTMLButtonElement).click();
@@ -403,10 +403,10 @@ it("keeps an unsaved new keybinding open when another row's shortcut is saved", 
       await act(async () => {
         await mutate.mock.results.at(-1)?.value;
       });
-      await expect.element(screen.getByText("Saving")).not.toBeInTheDocument();
+      await expect.element(screen.getByText("saving")).not.toBeInTheDocument();
 
       expect(
-        screen.getByRole("combobox", { name: "Command", exact: true }).elements(),
+        screen.getByRole("combobox", { name: "command", exact: true }).elements(),
       ).toHaveLength(1);
     },
   );

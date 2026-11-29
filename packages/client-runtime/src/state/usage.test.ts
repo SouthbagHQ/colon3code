@@ -242,7 +242,7 @@ describe("reset credit failure text", () => {
     );
     for (const cause of [Cause.fail({}), Cause.interrupt()]) {
       expect(resetCreditFailureText(AsyncResult.failure(cause))).toBe(
-        "Could not use the reset credit.",
+        "aw, couldn't use the reset credit 3:",
       );
     }
   });

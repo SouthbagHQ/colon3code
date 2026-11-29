@@ -212,7 +212,7 @@ describe("ThemeEditorPanel", () => {
     await expect.element(hex).not.toHaveValue(original);
     const edited = (hex.element() as HTMLInputElement).value;
 
-    const pickerHex = page.getByRole("textbox", { name: "Accent picker hex value" });
+    const pickerHex = page.getByRole("textbox", { name: "accent picker hex value" });
     await act(() =>
       pickerHex.element().dispatchEvent(new KeyboardEvent("keydown", IME_ESCAPE_229)),
     );
@@ -301,11 +301,11 @@ describe("ThemeEditorPanel", () => {
       document.querySelectorAll<HTMLButtonElement>(
         "[data-theme-editor-panel] button[aria-expanded]",
       ),
-    ).find((button) => button.textContent?.includes("Custom CSS"));
+    ).find((button) => button.textContent?.includes("custom CSS"));
     expect(cssToggle).toBeDefined();
     cssToggle!.click();
 
-    const editor = await editorElement('textarea[aria-label="Custom CSS"]');
+    const editor = await editorElement('textarea[aria-label="custom CSS"]');
     editor.focus();
     const imeEscape = new KeyboardEvent("keydown", IME_ESCAPE_229);
     await act(() => editor.dispatchEvent(imeEscape));
@@ -331,9 +331,9 @@ describe("ThemeEditorPanel", () => {
 
   it("clears the advanced color filter on Escape before closing on a second Escape", async () => {
     await using view = await renderBesideSettings();
-    (await editorElement('[aria-label="Use advanced theme colors"]')).click();
+    (await editorElement('[aria-label="use advanced theme colors"]')).click();
 
-    const filter = (await editorElement('input[aria-label="Filter colors"]')) as HTMLInputElement;
+    const filter = (await editorElement('input[aria-label="filter colors"]')) as HTMLInputElement;
     filter.focus();
     await userEvent.keyboard("accent");
     await expect.poll(() => filter.value).toBe("accent");
@@ -363,9 +363,9 @@ describe("ThemeEditorPanel", () => {
 
   it("keeps the color filter on an IME Escape", async () => {
     await using view = await renderBesideSettings();
-    (await editorElement('[aria-label="Use advanced theme colors"]')).click();
+    (await editorElement('[aria-label="use advanced theme colors"]')).click();
 
-    const filter = (await editorElement('input[aria-label="Filter colors"]')) as HTMLInputElement;
+    const filter = (await editorElement('input[aria-label="filter colors"]')) as HTMLInputElement;
     filter.focus();
     await userEvent.keyboard("accent");
     await expect.poll(() => filter.value).toBe("accent");

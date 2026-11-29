@@ -30,9 +30,9 @@ it("Esc in the license search closes it without closing Settings", async () => {
     { router: "/settings/open-source-licenses" },
   );
   const settings = page.getByRole("dialog", { name: "Settings" });
-  const search = page.getByRole("searchbox", { name: "Search open-source licenses" });
+  const search = page.getByRole("searchbox", { name: "search open-source licenses" });
   const openSearch = async () => {
-    const button = page.getByRole("button", { name: "Search open-source licenses" });
+    const button = page.getByRole("button", { name: "search open-source licenses" });
     await expect.element(button).toBeVisible();
     (button.element() as HTMLElement).focus();
     await userEvent.keyboard("{Enter}");

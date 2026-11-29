@@ -26,7 +26,7 @@ it("sends a link's pairing token only after the user confirms the backend", asyn
   await expect.element(screen.getByText("https://backend.example.com")).toBeVisible();
   expect(state.connect).not.toHaveBeenCalled();
 
-  await screen.getByRole("button", { name: "Add backend" }).click();
+  await screen.getByRole("button", { name: "add backend" }).click();
   await vi.waitFor(() =>
     expect(state.connect).toHaveBeenCalledExactlyOnceWith({
       host: "backend.example.com",

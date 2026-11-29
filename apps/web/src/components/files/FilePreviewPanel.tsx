@@ -2065,7 +2065,7 @@ function LargeFileActions(props: {
   const showError = (cause: unknown) => {
     toastManager.add({
       type: "error",
-      title: gt("Could not read file"),
+      title: gt("could not read file"),
       description: thrownErrorMessage(cause, m) ?? gt("Try again."),
     });
   };

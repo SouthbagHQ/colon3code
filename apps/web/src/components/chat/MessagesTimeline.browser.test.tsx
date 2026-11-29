@@ -32,6 +32,7 @@ import * as DateTime from "effect/DateTime";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+import { BotIcon as BotGlyph } from "@hugeicons/core-free-icons";
 
 import "~/index.css";
 
@@ -703,7 +704,10 @@ describe("MessagesTimeline work rows", () => {
       expect(text).toContain("Offline prompt title");
       expect(text).not.toContain("Wrong Model");
       const iconSlot = popup?.querySelector(".grid > div")?.firstElementChild;
-      expect(iconSlot?.matches("svg.lucide-bot")).toBe(true);
+      expect(iconSlot?.tagName).toBe("svg");
+      expect([...iconSlot!.querySelectorAll("path")].map((path) => path.getAttribute("d"))).toEqual(
+        BotGlyph.flatMap(([tag, attrs]) => (tag === "path" ? [attrs.d] : [])),
+      );
       expect(iconSlot?.textContent).toBe("");
     });
   });
@@ -749,7 +753,7 @@ describe("MessagesTimeline work rows", () => {
         }),
       }),
     ]);
-    await click(screen.button("Web search"));
+    await click(screen.button("web search"));
     const link = [...screen.container.querySelectorAll("a")].find(
       (anchor) => anchor.textContent === "Example Domain",
     );
@@ -1117,7 +1121,7 @@ describe("MessagesTimeline messages", () => {
       expect(laneRect.left - viewportRect.left).toBeLessThan(viewportRect.right - laneRect.right);
     });
 
-    const jump = screen.buttons(/^Jump to message/)[0]!;
+    const jump = screen.buttons(/^jump to message/)[0]!;
     await vi.waitFor(() =>
       expect(jump.getBoundingClientRect().right).toBeLessThanOrEqual(
         lane.getBoundingClientRect().left,
@@ -1154,7 +1158,7 @@ describe("MessagesTimeline messages", () => {
 
     // Opening the details card on a wide canvas moves the lane left at full width.
     canvas.style.setProperty("--chat-lane-inset-end", "740px");
-    const jump = screen.buttons(/^Jump to message/)[0]!;
+    const jump = screen.buttons(/^jump to message/)[0]!;
     await vi.waitFor(() => {
       expect(lane.getBoundingClientRect().width).toBe(laneWidth);
       expect(jump.getBoundingClientRect().right).toBeLessThanOrEqual(
@@ -1262,7 +1266,7 @@ describe("MessagesTimeline messages", () => {
         timelineEntries={[message("Short child reply.", { role: "assistant" }, "child-0")]}
       />,
     );
-    expect(screen.text()).toContain("Subagent of");
+    expect(screen.text()).toContain("subagent of");
     const viewport = props.listRef.current!.getScrollableNode()!;
     const end = () => viewport.scrollHeight - viewport.clientHeight;
     // Distance from the end as each scroll lands, against the content height at that moment.
@@ -2425,7 +2429,7 @@ describe("MessagesTimeline attachments", () => {
       const element = screen.container.querySelector<HTMLElement>(
         '[data-image-gallery] [role="status"]',
       );
-      expect(element?.getAttribute("aria-label")).toBe("Loading image");
+      expect(element?.getAttribute("aria-label")).toBe("loading image");
       return element!;
     });
     expect(screen.container.querySelector('[role="alert"]')).toBeNull();
@@ -2919,7 +2923,7 @@ it("shows an approval's characters that a screen would not draw, and the beginni
   );
   const [named, long, plain, cut] = [
     ...screen.container.querySelectorAll<HTMLElement>(
-      '[role="group"][aria-label="Command approval"]',
+      '[role="group"][aria-label="command approval"]',
     ),
   ];
   await expect.element(named!).toBeVisible();
@@ -2987,7 +2991,7 @@ it("shows a character a screen would not draw at the very end of an approval", a
   );
   const cards = [
     ...screen.container.querySelectorAll<HTMLElement>(
-      '[role="group"][aria-label="Command approval"]',
+      '[role="group"][aria-label="command approval"]',
     ),
   ];
   expect(cards).toHaveLength(cases.length);
@@ -3077,9 +3081,9 @@ it("shows :3 Code's push hooks approval as its own question and another server's
   expect(onRespondToApproval).toHaveBeenLastCalledWith(ownRequest, "accept");
 
   // Any other server keeps the whole message in code style and its name beneath.
-  const other = screen.getByRole("group", { name: "App access approval" });
+  const other = screen.getByRole("group", { name: "app access approval" });
   await expect
-    .element(other.getByLabelText("App access request", { exact: true }))
+    .element(other.getByLabelText("app access request", { exact: true }))
     .toHaveTextContent("Deploy web to production?");
   await expect.element(other.getByText("colon3-code", { exact: true })).toBeVisible();
   expect(other.element().querySelector('[data-approval-detail="push-hooks"]')).toBeNull();
@@ -3273,11 +3277,11 @@ it("opens adjacent subagent previews without repeating the hover delay", async (
     }),
   }));
   await using screen = await renderTimeline(entries);
-  await screen.getByRole("button", { name: /Worked for/ }).click();
+  await screen.getByRole("button", { name: /^all done in/ }).click();
   await screen.getByRole("button", { name: "2 subagents", exact: true }).click();
   using _timers = fakeTimers();
-  const first = screen.getByRole("button", { name: "Open Review implementation" });
-  const second = screen.getByRole("button", { name: "Open Check edge cases" });
+  const first = screen.getByRole("button", { name: "open Review implementation" });
+  const second = screen.getByRole("button", { name: "open Check edge cases" });
   await userEvent.hover(first);
   await act(() => vi.advanceTimersByTime(200));
   expect(first.element()).toHaveAttribute("data-popup-open");

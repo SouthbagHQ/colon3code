@@ -487,7 +487,7 @@ it("keeps a reopened palette open after a late folder pick", async () => {
   await page.getByText("local folder", { exact: true }).click();
   const search = page.getByRole("combobox");
   page
-    .getByRole("button", { name: /^Open in / })
+    .getByRole("button", { name: /^open in / })
     .element()
     .focus();
   await userEvent.keyboard("{Enter}");

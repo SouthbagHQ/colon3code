@@ -124,12 +124,12 @@ it("keeps a new comment open after a failed save and saves it once on retry", as
     throw new Error("ENOSPC");
   });
   act(() => mocks.button?.onPress());
-  expect(mocks.button).toMatchObject({ label: "Saving…", loading: true });
+  expect(mocks.button).toMatchObject({ label: "saving…", loading: true });
   await act(async () => {
     failure.resolve();
     await mocks.saving;
   });
-  expect(mocks.button).toMatchObject({ label: "Save draft", loading: false });
+  expect(mocks.button).toMatchObject({ label: "save draft", loading: false });
   expect(container.textContent).toContain("could not be saved on this device");
   expect(mocks.goBack).not.toHaveBeenCalled();
 

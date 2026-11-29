@@ -1107,11 +1107,11 @@ describe("save file", () => {
     using _settings = setup();
     state.file = { relativePath: "notes.txt", contents: "notes", byteLength: 5, truncated: false };
     await using screen = await render(filePreview("notes.txt"));
-    await expect.element(screen.getByRole("button", { name: "Save file" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: /^save file$/i })).toBeVisible();
 
     await screen.rerender(documentPreview("mutation-1", "revision-1"));
     await expect.element(screen.getByTestId("office-preview")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Save file" }).elements()).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /^save file$/i }).elements()).toHaveLength(1);
   });
 });
 

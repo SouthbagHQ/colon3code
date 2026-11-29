@@ -672,7 +672,7 @@ describe("EnvironmentProviderSettings health check interval", () => {
     await setProviders([provider()]);
     await using _screen = await render(panel({ targetInstanceId: codexId }));
 
-    const updateButton = page.getByRole("button", { name: "Update now" });
+    const updateButton = page.getByRole("button", { name: "update now" });
     await expect.element(updateButton).toBeVisible();
     await userEvent.click(updateButton);
 

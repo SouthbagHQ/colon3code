@@ -156,7 +156,7 @@ describe("ThemeImportDialog", () => {
         onImportedMany={() => {}}
       />,
     );
-    const search = page.getByRole("searchbox", { name: "Search Open VSX themes" });
+    const search = page.getByRole("searchbox", { name: "search Open VSX themes" });
     await expect.element(search).toHaveAttribute("type", "text");
     await userEvent.fill(search, "nord");
     await userEvent.keyboard("{Escape}");
@@ -184,9 +184,9 @@ describe("ThemeImportDialog", () => {
         onImportedMany={() => {}}
       />,
     );
-    const editor = page.getByRole("textbox", { name: "Theme JSON" });
+    const editor = page.getByRole("textbox", { name: "theme JSON" });
     await userEvent.fill(editor, "{");
-    await page.getByRole("button", { name: "Add theme", exact: true }).click();
+    await page.getByRole("button", { name: "add theme", exact: true }).click();
     await expect.element(page.getByRole("alert")).toBeVisible();
 
     await userEvent.fill(editor, "{}");
@@ -277,10 +277,10 @@ it("keeps a numbered copy when the theme name expands in its ID", async () => {
     />,
   );
 
-  await userEvent.fill(page.getByRole("textbox", { name: "Theme JSON" }), JSON.stringify(updated));
-  await page.getByRole("button", { name: "Add theme", exact: true }).click();
-  await expect.element(page.getByText("Already installed")).toBeVisible();
-  await page.getByRole("button", { name: "Keep both" }).click();
+  await userEvent.fill(page.getByRole("textbox", { name: "theme JSON" }), JSON.stringify(updated));
+  await page.getByRole("button", { name: "add theme", exact: true }).click();
+  await expect.element(page.getByText("already installed")).toBeVisible();
+  await page.getByRole("button", { name: "keep both" }).click();
 
   const themes = getCustomThemes();
   expect(themes).toHaveLength(2);
@@ -343,10 +343,10 @@ it.each([
     );
     const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
     await userEvent.upload(input, new File([json], fileName, { type: "application/json" }));
-    await expect.element(page.getByRole("textbox", { name: "Theme JSON" })).toHaveValue(json);
-    await page.getByRole("button", { name: "Add theme", exact: true }).click();
-    await expect.element(page.getByText("Already installed")).toBeVisible();
-    await page.getByRole("button", { name: "Keep both" }).click();
+    await expect.element(page.getByRole("textbox", { name: "theme JSON" })).toHaveValue(json);
+    await page.getByRole("button", { name: "add theme", exact: true }).click();
+    await expect.element(page.getByText("already installed")).toBeVisible();
+    await page.getByRole("button", { name: "keep both" }).click();
 
     expect(getCustomThemes().find(({ id }) => id !== original.id)?.label).toBe(expectedLabel);
   },
@@ -601,9 +601,9 @@ it("closes an open theme variant radial picker on Escape before closing Settings
   await expect.element(settings).toHaveFocus();
 
   const darkPicker = page.getByRole("button", {
-    name: "Choose dark variant, 2 options, currently Mocha",
+    name: "choose dark variant, 2 options, currently Mocha",
   });
-  const mochaOption = page.getByRole("button", { name: "Use Mocha for dark mode" });
+  const mochaOption = page.getByRole("button", { name: "use Mocha for dark mode" });
   (darkPicker.element() as HTMLElement).focus();
   await expect.element(mochaOption).toHaveStyle({ opacity: "1", pointerEvents: "auto" });
 
@@ -627,7 +627,7 @@ it("closes an open theme variant radial picker on Escape before closing Settings
   await screen.rerender(renderSettings("single"));
   await expect.element(settings).toHaveFocus();
 
-  const lightVariant = page.getByRole("button", { name: "Use light variant, currently Latte" });
+  const lightVariant = page.getByRole("button", { name: "use light variant, currently Latte" });
   (lightVariant.element() as HTMLElement).focus();
   await userEvent.keyboard("{Escape}");
   await expect.element(settings).not.toBeInTheDocument();

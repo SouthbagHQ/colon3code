@@ -164,7 +164,7 @@ it("saves a typed default viewport size on Enter", async () => {
   );
 
   await userEvent.click(screen.getByRole("button", { name: "Advanced" }));
-  const width = screen.getByRole("textbox", { name: "Default viewport width" });
+  const width = screen.getByRole("textbox", { name: "default viewport width" });
   await userEvent.clear(width);
   await userEvent.type(width, "1440");
   await userEvent.keyboard("{Enter}");

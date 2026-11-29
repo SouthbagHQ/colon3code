@@ -30,7 +30,7 @@ export function resetCreditFailureText(
   const failed = Cause.hasFails(result.cause) || Cause.hasDies(result.cause);
   return (
     (failed ? errorDisplayMessage(squashAtomCommandFailure(result), resolve) : null) ??
-    resolve(msg("Could not use the reset credit."))
+    resolve(msg("aw, couldn't use the reset credit 3:"))
   );
 }
 

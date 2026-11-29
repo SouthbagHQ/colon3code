@@ -30,7 +30,7 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collaps
 import { Switch } from "../ui/switch";
 import { WorkLogRow } from "./WorkLog";
 
-const TITLE = msg("Feedback for the T3 team");
+const TITLE = msg("feedback for the T3 team");
 
 export function FeedbackRequestCard(props: {
   readonly environmentId: EnvironmentId;
@@ -126,7 +126,7 @@ function PendingFeedbackRequest(props: {
       <div className="flex min-w-0 flex-col gap-1">
         <h3 className="flex items-center gap-1.5 text-sm font-medium text-foreground">
           <MessageSquareIcon className="size-3.5 shrink-0 text-icon-muted" aria-hidden />
-          <T>Send this report to the T3 team?</T>
+          <T>send this report to the T3 team?</T>
         </h3>
         <p className="text-xs text-muted-foreground">
           <T>This is everything that leaves your machine. Nothing is sent unless you press Send.</T>
@@ -136,7 +136,7 @@ function PendingFeedbackRequest(props: {
         <label className="flex min-w-0 items-center justify-between gap-3">
           <span className="flex min-w-0 flex-col">
             <span className="text-sm text-foreground">
-              <T>Include the conversation</T>
+              <T>include the conversation</T>
             </span>
             <span className="text-xs text-muted-foreground">
               {feedbackConversationHint(props.item.conversationTrace, m)}
@@ -168,10 +168,10 @@ function PendingFeedbackRequest(props: {
           disabled={disabled}
           onClick={() => void send("decline")}
         >
-          <T>Don't send</T>
+          <T>don't send</T>
         </Button>
         <Button type="button" size="sm" disabled={disabled} onClick={() => void send("send")}>
-          <T>Send</T>
+          <T>send</T>
         </Button>
       </div>
     </section>

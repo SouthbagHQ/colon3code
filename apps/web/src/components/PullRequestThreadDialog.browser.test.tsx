@@ -98,7 +98,7 @@ it("hides a stale resolution error while debouncing or refetching a pull request
   );
 
   const dialog = page.getByRole("dialog");
-  const resolving = dialog.getByText("Resolving pull request...");
+  const resolving = dialog.getByText("resolving pull request…");
   const staleError = dialog.getByText(/Pull request #99999 not found\./);
   await expect.element(staleError).toBeVisible();
 
@@ -241,11 +241,11 @@ it("keeps focus in the dialog when the branch selector opens it", async () => {
 
   await using _screen = await render(<Harness />);
 
-  await userEvent.click(page.getByRole("combobox", { name: /Branch:/ }));
+  await userEvent.click(page.getByRole("combobox", { name: /branch:/ }));
 
-  const searchInput = page.getByPlaceholder("Search refs...");
+  const searchInput = page.getByPlaceholder("search refs…");
   await userEvent.fill(searchInput, "#123");
-  await userEvent.click(page.getByRole("option", { name: /Checkout pull request/ }));
+  await userEvent.click(page.getByRole("option", { name: /checkout pull request/ }));
 
   const dialog = page.getByRole("dialog");
   await expect.element(dialog).toBeVisible();

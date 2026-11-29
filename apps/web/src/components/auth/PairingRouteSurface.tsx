@@ -231,7 +231,7 @@ export function HostedPairingRouteSurface() {
             : status === "error"
               ? gt("Pairing failed")
               : status === "confirm"
-                ? gt("Add this backend?")
+                ? gt("add this backend?")
                 : gt("Pairing backend")
         }
         description={message}
@@ -263,7 +263,7 @@ export function HostedPairingRouteSurface() {
         {status === "confirm" ? (
           <>
             <Button size="sm" onClick={() => void submitHostedPairingRequest()}>
-              <T>Add backend</T>
+              <T>add backend</T>
             </Button>
             <Button
               size="sm"
@@ -273,7 +273,7 @@ export function HostedPairingRouteSurface() {
                 window.location.href = "/";
               }}
             >
-              <T>Cancel</T>
+              <T>cancel</T>
             </Button>
           </>
         ) : status === "pairing" ? (

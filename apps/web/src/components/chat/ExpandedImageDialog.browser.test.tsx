@@ -219,7 +219,7 @@ describe("ExpandedImageDialog", () => {
     const before = rects();
 
     await userEvent.click(screen.getByRole("button", { name: "draw on image" }));
-    await expect.element(screen.getByRole("button", { name: "Done" })).toHaveFocus();
+    await expect.element(screen.getByRole("button", { name: "done" })).toHaveFocus();
     expect(rects()).toEqual(before);
     await expect
       .element(screen.getByRole("button", { name: "draw on image" }))
@@ -228,7 +228,7 @@ describe("ExpandedImageDialog", () => {
 
     // The close button cancels the drawing and keeps the preview open.
     await userEvent.click(screen.getByRole("button", { name: "cancel drawing" }));
-    await expect.element(screen.getByRole("button", { name: "Done" })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole("button", { name: "done" })).not.toBeInTheDocument();
     expect(rects()).toEqual(before);
     expect(onClose).not.toHaveBeenCalled();
     expect(save).not.toHaveBeenCalled();
@@ -252,7 +252,7 @@ describe("ExpandedImageDialog", () => {
     );
 
     await userEvent.click(screen.getByRole("button", { name: "draw on image" }));
-    const overlay = screen.getByRole("img", { name: "Draw on shot.png" });
+    const overlay = screen.getByRole("img", { name: "draw on shot.png" });
     await expect.element(overlay).toBeVisible();
     const frame = window.frameElement?.getBoundingClientRect() ?? { left: 0, top: 0 };
     const mouse = (type: "mousePressed" | "mouseMoved" | "mouseReleased", x: number, y: number) =>
@@ -273,8 +273,8 @@ describe("ExpandedImageDialog", () => {
       await mouse("mouseReleased", box.left + 40, box.top + yOffset);
       await vi.waitFor(() => expect(strokeCount()).toBe(before + 1));
     };
-    const erase = screen.getByRole("button", { name: "Erase a stroke (E)" });
-    const done = screen.getByRole("button", { name: "Done" });
+    const erase = screen.getByRole("button", { name: "erase a stroke (E)" });
+    const done = screen.getByRole("button", { name: "done" });
 
     for (const yOffset of [12, 36]) await drawStroke(yOffset);
 

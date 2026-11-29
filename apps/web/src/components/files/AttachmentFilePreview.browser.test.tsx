@@ -274,7 +274,7 @@ describe("bounded binary previews", () => {
       ];
       const rows = () => buttons().map((button) => button.textContent);
       const back = () =>
-        screen.container.querySelector<HTMLButtonElement>('[aria-label="Back to archive"]')!;
+        screen.container.querySelector<HTMLButtonElement>('[aria-label="back to archive"]')!;
       const preview = () => screen.container.querySelector("pre")?.textContent;
       await vi.waitFor(() => expect(rows()).toEqual(["a"]), 10_000);
       await act(() => buttons()[0]!.click());
@@ -594,7 +594,7 @@ describe("bounded binary previews", () => {
         () => expect(screen.container.textContent).toContain("Release 1.2.3 notes"),
         10_000,
       );
-      await screen.getByRole("button", { name: "Back to archive" }).click();
+      await screen.getByRole("button", { name: "back to archive" }).click();
       await screen.getByRole("button", { name: "firmware" }).click();
       await vi.waitFor(() =>
         expect(screen.container.querySelector('[role="alert"]')?.textContent).toContain(
@@ -1788,9 +1788,9 @@ it("refreshes authorization and retries a failed streamed attachment", async () 
     await expect
       .element(screen.getByText("The attachment is unavailable.", { exact: true }))
       .toBeVisible();
-    expect(screen.container.querySelector('button[aria-label="Copy contents"]')).toBeNull();
+    expect(screen.container.querySelector('button[aria-label="copy contents"]')).toBeNull();
 
-    await screen.getByRole("button", { name: "Try again" }).click();
+    await screen.getByRole("button", { name: "try again" }).click();
     // A cold large-text worker can take longer than waitFor's default to boot on CI.
     await vi.waitFor(
       () => expect(screen.container.textContent).toContain("This file contains binary data."),
@@ -1800,7 +1800,7 @@ it("refreshes authorization and retries a failed streamed attachment", async () 
       screen.container.querySelector<HTMLButtonElement>('[role="alert"] button')!.click(),
     );
     await vi.waitFor(() => expect(screen.container.textContent).toContain("recovered text"));
-    await expect.element(screen.getByRole("button", { name: "Copy contents" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "copy contents" })).toBeVisible();
     expect(refresh).toHaveBeenCalledTimes(3);
   } finally {
     URL.revokeObjectURL(bad);
@@ -2579,11 +2579,11 @@ it("opens each spreadsheet sheet at its own reading position", async () => {
   await vi.waitFor(() => expect(firstVisibleRow()).toBeGreaterThan(250));
   const saved = firstVisibleRow();
 
-  await screen.getByRole("button", { name: "Next sheet" }).click();
+  await screen.getByRole("button", { name: "next sheet" }).click();
   await vi.waitFor(() => expect(screen.container.textContent).toContain("B 0"));
   expect(firstVisibleRow(), "an unopened sheet starts at the top").toBe(0);
 
-  await screen.getByRole("button", { name: "Previous sheet" }).click();
+  await screen.getByRole("button", { name: "previous sheet" }).click();
   await vi.waitFor(() => expect(firstVisibleRow()).toBe(saved));
 });
 
@@ -2603,10 +2603,10 @@ it("labels a blank OpenDocument sheet name with its numbered fallback", async ()
       />
     </div>,
   );
-  const picker = screen.getByRole("combobox", { name: "Sheet" });
-  await expect.element(picker, { timeout: 10_000 }).toHaveTextContent("Sheet 1");
+  const picker = screen.getByRole("combobox", { name: "sheet" });
+  await expect.element(picker, { timeout: 10_000 }).toHaveTextContent("sheet 1");
   await picker.click();
-  await expect.element(page.getByRole("option", { name: "Sheet 1" })).toBeVisible();
+  await expect.element(page.getByRole("option", { name: "sheet 1" })).toBeVisible();
   await page.getByRole("option", { name: "Second" }).click();
   await expect.element(picker).toHaveTextContent("Second");
 });
@@ -2629,7 +2629,7 @@ it("labels a blank OpenDocument slide name with its numbered fallback", async ()
     </div>,
   );
   await vi.waitFor(
-    () => expect(screen.container.querySelector("iframe")?.title).toBe("deck.odp: Page 1"),
+    () => expect(screen.container.querySelector("iframe")?.title).toBe("deck.odp: page 1"),
     { timeout: 10_000 },
   );
 });
@@ -2823,7 +2823,7 @@ it("renders EPUB publisher styles and follows an anchored link to a fixed-layout
     expect(frame()?.getBoundingClientRect().width).toBeGreaterThan(0);
     expect(frame()?.getBoundingClientRect().width).toBeLessThan(1000);
   });
-  await screen.getByRole("button", { name: "Next chapter" }).click();
+  await screen.getByRole("button", { name: "next chapter" }).click();
   await vi.waitFor(() => {
     const doc = frame()?.contentDocument;
     const poster = doc?.querySelector("#poster");
@@ -2833,11 +2833,11 @@ it("renders EPUB publisher styles and follows an anchored link to a fixed-layout
     expect(doc?.querySelector("line")?.getAttribute("marker-end")).toBe("url(#arrow)");
     expect(doc?.scrollingElement?.scrollHeight).toBe(100);
   });
-  await screen.getByRole("button", { name: "Previous chapter" }).click();
+  await screen.getByRole("button", { name: "previous chapter" }).click();
   await vi.waitFor(() =>
     expect(frame()?.contentDocument?.querySelector("svg#figure")).toBeTruthy(),
   );
-  await screen.getByRole("button", { name: "Previous chapter" }).click();
+  await screen.getByRole("button", { name: "previous chapter" }).click();
   await vi.waitFor(() => expect(frame()?.contentDocument?.querySelector("#opening")).toBeTruthy());
 });
 
@@ -2908,7 +2908,7 @@ it("highlights EPUB narration cues during playback and pauses on chapter change"
   await vi.waitFor(() => expect(activePhrase()).toBe("first"));
   player.currentTime = 4.1;
   await vi.waitFor(() => expect(activePhrase()).toBe("second"));
-  await screen.getByRole("button", { name: "Next chapter" }).click();
+  await screen.getByRole("button", { name: "next chapter" }).click();
   await vi.waitFor(() => expect(player.paused).toBe(true));
 });
 
@@ -3054,10 +3054,10 @@ it.each([
 });
 
 it.each([
-  ["firmware", "Save it to open in an app that supports this format."],
-  [".cache", "Save it to open in an app that supports this format."],
-  ["a.dir/firmware", "Save it to open in an app that supports this format."],
-  ["blob.foo", "Save it to open in an app that supports foo files."],
+  ["firmware", "save it to open in an app that supports this format"],
+  [".cache", "save it to open in an app that supports this format"],
+  ["a.dir/firmware", "save it to open in an app that supports this format"],
+  ["blob.foo", "save it to open in an app that supports foo files"],
 ] as const)(
   "describes unsupported binary attachment %s without misreading its name as an extension",
   async (name, expected) => {
@@ -3066,7 +3066,7 @@ it.each([
       <AttachmentFilePreview name={name} mimeType={file.type} sizeBytes={file.size} file={file} />,
     );
     await expect
-      .element(screen.getByText("No preview for this file", { exact: true }))
+      .element(screen.getByText("no preview for this one :3", { exact: true }))
       .toBeVisible();
     await expect.element(screen.getByText(expected, { exact: true })).toBeVisible();
   },

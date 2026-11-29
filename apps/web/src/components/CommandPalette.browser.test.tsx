@@ -314,15 +314,15 @@ describe("CommandPalette open intents", () => {
     await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
 
     openCommandPalette({});
-    const rootInput = page.getByPlaceholder("Search commands, projects, and threads...");
+    const rootInput = page.getByPlaceholder("search commands, projects, and threads… ^w^");
     await expect.element(rootInput).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
     await expect
-      .element(page.getByRole("option", { name: /^New thread in\.\.\./ }))
+      .element(page.getByRole("option", { name: /^new thread in…/ }))
       .toHaveAttribute("data-highlighted");
     await userEvent.keyboard("{Enter}");
 
-    const submenuInput = page.getByPlaceholder("Search...");
+    const submenuInput = page.getByPlaceholder("search… :3");
     await expect.element(submenuInput).toHaveFocus();
 
     for (const init of [
@@ -365,7 +365,7 @@ describe("CommandPalette open intents", () => {
     await userEvent.keyboard("{Escape}");
     await expect.element(palette).toHaveAttribute("data-palette-mode", "command");
     await expect
-      .element(page.getByPlaceholder("Search commands, projects, and threads..."))
+      .element(page.getByPlaceholder("search commands, projects, and threads… ^w^"))
       .toHaveFocus();
 
     await act(() => {

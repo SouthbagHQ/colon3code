@@ -370,7 +370,7 @@ describe("FileBrowserPanel", () => {
         />
       </RightPanelSheet>,
     );
-    const search = page.getByRole("searchbox", { name: "Search repo files" });
+    const search = page.getByRole("searchbox", { name: "search repo files" });
     await userEvent.fill(search, "read");
     for (const composition of [
       { key: "Escape", isComposing: true, keyCode: 27 },
@@ -430,7 +430,7 @@ describe("FileBrowserPanel", () => {
     // Refresh revalidates the folders behind the rows on screen: the open one and the root.
     // The tree can render its rows again at any time, so compare folders, not calls.
     revalidate.mockClear();
-    await userEvent.click(page.getByRole("button", { name: "Refresh workspace files" }));
+    await userEvent.click(page.getByRole("button", { name: "refresh workspace files" }));
     expect(new Set(revalidate.mock.calls.flat())).toEqual(new Set(["src", ""]));
   });
 

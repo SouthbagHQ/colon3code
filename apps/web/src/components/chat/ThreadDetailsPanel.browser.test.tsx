@@ -359,8 +359,8 @@ it("offers no git controls in a No project thread, but shows its linked pull req
 it("shows Current checkout where no worktree can come from, even when New worktree is the default", async () => {
   using fixture = setup({ workspaceRoot: SCRATCH_ROOT, folder: SCRATCH_ROOT });
   await using _screen = await render(<Panel fixture={fixture} draftEnvMode="worktree" />);
-  await expect.element(page.getByLabelText("Run context: Current checkout")).toBeVisible();
-  await expect.element(page.getByRole("button", { name: /Run context/ })).not.toBeInTheDocument();
+  await expect.element(page.getByLabelText("run context: current checkout")).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /run context/ })).not.toBeInTheDocument();
 });
 
 it("offers only machines where no worktree can come from and several machines exist", async () => {
@@ -368,9 +368,9 @@ it("offers only machines where no worktree can come from and several machines ex
   await using _screen = await render(
     <Panel fixture={fixture} draftEnvMode="worktree" onMachines />,
   );
-  await page.getByRole("button", { name: "Run context: This Mac, Current checkout" }).click();
-  await expect.element(page.getByText("Run on")).toBeVisible();
-  await expect.element(page.getByText("New worktree")).not.toBeInTheDocument();
+  await page.getByRole("button", { name: "run context: This Mac, current checkout" }).click();
+  await expect.element(page.getByText("run on")).toBeVisible();
+  await expect.element(page.getByText("new worktree")).not.toBeInTheDocument();
 });
 
 it("shows a linked pull request in a folder that is not a git repository", async () => {
@@ -406,7 +406,7 @@ it("lists the t3.json actions on disk when the actions menu opens again after th
   t3File.cached = t3File.disk;
   await using _screen = await render(<Panel fixture={fixture} withScripts />);
 
-  const chooser = page.getByRole("button", { name: "Choose project action" });
+  const chooser = page.getByRole("button", { name: "choose project action" });
   await chooser.click();
   await expect.element(page.getByRole("menuitem", { name: /Dev 4100/ })).toBeVisible();
   await chooser.click();
@@ -459,12 +459,12 @@ it("updates the draft base branch instead of checking out a previous worktree wh
     />,
   );
 
-  const branchTrigger = page.getByRole("combobox", { name: /^Branch:/ });
-  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From t3/previous");
+  const branchTrigger = page.getByRole("combobox", { name: /^branch:/ });
+  await expect.element(branchTrigger).toHaveAccessibleName("branch: from t3/previous");
   await branchTrigger.click();
   await page.getByRole("option", { name: "feature", exact: true }).click();
 
-  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From feature");
+  await expect.element(branchTrigger).toHaveAccessibleName("branch: from feature");
   expect(useComposerDraftStore.getState().getDraftSession(draftId)).toMatchObject({
     branch: "feature",
     worktreePath: null,

@@ -182,7 +182,7 @@ it("keeps the following word whole when typing after a citation saved mid-text",
       insertedSpaces: { before: false, after: true },
     }),
   );
-  const comment = page.getByLabelText("Comment on selected text");
+  const comment = page.getByLabelText("comment on selected text");
   await expect.element(comment).toHaveFocus();
   await userEvent.keyboard("note{Enter}");
   await expect.element(comment).not.toBeInTheDocument();
@@ -201,7 +201,7 @@ it("keeps the citation when typing after its link opens the cited text", async (
   await using screen = await render(<Composer question={false} editorRef={editorRef} />);
 
   await act(async () => editorRef.current?.focusAtEnd());
-  const link = page.getByRole("link", { name: "View cited assistant text: hello" });
+  const link = page.getByRole("link", { name: "view cited assistant text: hello" });
   await link.click();
   await userEvent.keyboard("x");
 

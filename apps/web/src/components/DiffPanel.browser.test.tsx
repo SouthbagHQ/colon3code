@@ -315,10 +315,10 @@ it("explains a branch diff whose only changes are hidden test files", async () =
     </RegistryContext.Provider>,
   );
   await expect.element(screen.getByText(path, { exact: true })).toBeVisible();
-  await userEvent.click(screen.getByRole("button", { name: "Hide test files", exact: true }));
+  await userEvent.click(screen.getByRole("button", { name: "hide test files", exact: true }));
   await expect.element(screen.getByText(path, { exact: true })).not.toBeInTheDocument();
   await expect.element(screen.getByText("1 test file hidden", { exact: true })).toBeVisible();
-  await userEvent.click(screen.getByRole("button", { name: "Show test files", exact: true }));
+  await userEvent.click(screen.getByRole("button", { name: "show test files", exact: true }));
   await expect.element(screen.getByText(path, { exact: true })).toBeVisible();
 });
 
@@ -379,7 +379,7 @@ it("previews a changed image when its file row is expanded", async () => {
       </div>
     </RegistryContext.Provider>,
   );
-  await userEvent.click(screen.getByRole("button", { name: `Expand ${path}`, exact: true }));
+  await userEvent.click(screen.getByRole("button", { name: `expand ${path}`, exact: true }));
   await act(() =>
     context.registry.set(
       context.patch,
@@ -390,7 +390,7 @@ it("previews a changed image when its file row is expanded", async () => {
     ),
   );
   await expect
-    .element(screen.getByRole("button", { name: `Collapse ${path}`, exact: true }))
+    .element(screen.getByRole("button", { name: `collapse ${path}`, exact: true }))
     .toHaveAttribute("aria-expanded", "true");
   await expect.element(screen.getByRole("img", { name: path })).toBeVisible();
 });
@@ -579,8 +579,8 @@ it("filters base-ref dropdown rows against the search query", async () => {
       <DiffPanel composerDraftTarget={context.threadRef} workspaceMutationId={null} visible />
     </RegistryContext.Provider>,
   );
-  await userEvent.click(screen.getByRole("combobox", { name: /Change comparison target/ }));
-  const searchInput = page.getByPlaceholder("Search refs...");
+  await userEvent.click(screen.getByRole("combobox", { name: /change comparison target/ }));
+  const searchInput = page.getByPlaceholder("search refs...");
   const automaticOption = page.getByRole("option", { name: "Automatic", exact: true });
   const mainOption = page.getByRole("option", { name: "main", exact: true });
   const remoteOption = page.getByRole("option", { name: /origin\/orphan/ });
@@ -590,7 +590,9 @@ it("filters base-ref dropdown rows against the search query", async () => {
   await expect.element(remoteOption).toBeVisible();
 
   await userEvent.fill(searchInput, "zzz-no-match");
-  await expect.element(page.getByText("No matching refs.", { exact: true })).toBeVisible();
+  await expect
+    .element(page.getByText("hmm, no refs matched that 3:", { exact: true }))
+    .toBeVisible();
   await expect.element(automaticOption).not.toBeInTheDocument();
   await expect.element(mainOption).not.toBeInTheDocument();
   await expect.element(remoteOption).not.toBeInTheDocument();

@@ -90,45 +90,45 @@ describe("UsagePriceOverrides", () => {
 
   it("asks for a model ID once a new row maps to a model", async () => {
     await using _screen = await renderPrices();
-    await page.getByRole("button", { name: "Add model price" }).click();
-    const modelId = page.getByLabelText("New model ID");
+    await page.getByRole("button", { name: "add model price" }).click();
+    const modelId = page.getByLabelText("new model ID");
     await expect.element(modelId).toHaveValue("");
 
     expect(page.getByRole("alert").elements()).toEqual([]);
     await expect.element(modelId).not.toHaveAttribute("aria-invalid");
 
-    await userEvent.type(page.getByLabelText("Map new model to model"), "gpt-4o");
-    await expect.element(page.getByRole("alert")).toHaveTextContent("Enter a model ID.");
+    await userEvent.type(page.getByLabelText("map new model to model"), "gpt-4o");
+    await expect.element(page.getByRole("alert")).toHaveTextContent("enter a model ID.");
     await expect.element(modelId).toHaveAttribute("aria-invalid", "true");
-    await expect.element(page.getByRole("button", { name: "Save changes" })).toBeDisabled();
+    await expect.element(page.getByRole("button", { name: "save changes" })).toBeDisabled();
   });
 
   it("leaves no pending change when a mapping goes back to its saved model", async () => {
     await using _screen = await renderPrices();
-    const mapTo = page.getByLabelText("Map my-preview to model");
+    const mapTo = page.getByLabelText("map my-preview to model");
     await userEvent.clear(mapTo);
-    await userEvent.type(page.getByLabelText("Input price for my-preview"), "2");
+    await userEvent.type(page.getByLabelText("input price for my-preview"), "2");
     await userEvent.type(mapTo, "gpt-4o");
 
     await expect
-      .element(page.getByRole("button", { name: "Discard changes" }))
+      .element(page.getByRole("button", { name: "discard changes" }))
       .not.toBeInTheDocument();
     expect(page.getByRole("alert").elements()).toEqual([]);
     await expect
-      .element(page.getByRole("button", { name: "Apply to All environments" }))
+      .element(page.getByRole("button", { name: "apply to all environments" }))
       .toBeEnabled();
   });
 
   it("keeps typed prices when a priced model's new mapping is cleared", async () => {
     await using _screen = await renderPrices();
-    const input = page.getByLabelText("Input price for priced-model");
+    const input = page.getByLabelText("input price for priced-model");
     await userEvent.clear(input);
     await userEvent.type(input, "2");
-    const mapTo = page.getByLabelText("Map priced-model to model");
+    const mapTo = page.getByLabelText("map priced-model to model");
     await userEvent.type(mapTo, "gpt-4o");
     await userEvent.clear(mapTo);
 
     await expect.element(input).toHaveValue("2");
-    await expect.element(page.getByRole("button", { name: "Save changes" })).toBeEnabled();
+    await expect.element(page.getByRole("button", { name: "save changes" })).toBeEnabled();
   });
 });

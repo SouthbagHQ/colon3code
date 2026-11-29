@@ -128,10 +128,10 @@ describe("groupWorkflowRuns", () => {
       ]),
     ).toEqual([
       // What is under way comes first, then what has run, then what only exists.
-      ["release", "Starts on webhook tags", ["busy", "done"]],
-      ["old", "No longer registered on this server", ["orphan"]],
-      ["check", "Runs as part of other workflows", []],
-      ["report", "Starts on daily at 09:00", []],
+      ["release", "starts on webhook tags", ["busy", "done"]],
+      ["old", "no longer registered on this server", ["orphan"]],
+      ["check", "runs as part of other workflows", []],
+      ["report", "starts on daily at 09:00", []],
     ]);
     expect(allWorkflowRunNodes(groups).map((node) => node.run.runId)).toEqual([
       "parent",
@@ -174,20 +174,20 @@ describe("the list of runs", () => {
       const node = only(fields, questions);
       return `${workflowRunState(node).word}: ${workflowRunNow(node)}`;
     };
-    expect(told({ status: "waiting", detail: "agent review" })).toBe("Working: review is working");
-    expect(told({ status: "waiting", detail: "sleep night" })).toBe("Sleeping: Sleeping at night");
-    expect(told({ status: "waiting", detail: "ci" })).toBe("Waiting: Waiting for ci");
+    expect(told({ status: "waiting", detail: "agent review" })).toBe("working: review is working");
+    expect(told({ status: "waiting", detail: "sleep night" })).toBe("sleeping: sleeping at night");
+    expect(told({ status: "waiting", detail: "ci" })).toBe("waiting: waiting for ci");
     expect(told({ status: "waiting", detail: "approve" }, [question("a")])).toBe(
-      "Needs you: Asks: Ship?",
+      "needs you: asks: Ship?",
     );
     expect(told({ status: "paused", detail: "build: exit 1\n  at build.ts" })).toBe(
-      "Paused: build: exit 1",
+      "paused: build: exit 1",
     );
     expect(told({ status: "completed", endedAt: at(1), result: { merged: "ba6ac73" } })).toBe(
-      "Done: merged: ba6ac73",
+      "done: merged: ba6ac73",
     );
     expect(told({ status: "cancelled", endedAt: at(1), detail: "superseded" })).toBe(
-      "Cancelled: superseded",
+      "cancelled: superseded",
     );
   });
 
@@ -201,8 +201,8 @@ describe("the list of runs", () => {
       [question("child")],
     );
     const parent = allWorkflowRunNodes(groups)[0]!;
-    expect(workflowRunState(parent).word).toBe("Needs you");
-    expect(workflowRunNow(parent)).toBe("Check web: Asks: Ship?");
+    expect(workflowRunState(parent).word).toBe("needs you");
+    expect(workflowRunNow(parent)).toBe("Check web: asks: Ship?");
   });
 
   it("sorts runs into what waits on a person, what is under way, and everything", () => {

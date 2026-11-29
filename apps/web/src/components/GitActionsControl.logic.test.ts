@@ -134,14 +134,14 @@ describe("when: on default ref without open PR", () => {
       false,
       true,
     );
-    assert.deepInclude(withUpstream, { kind: "run_action", action: "push", label: "Push" });
+    assert.deepInclude(withUpstream, { kind: "run_action", action: "push", label: "push" });
 
     const withoutUpstream = resolveQuickAction(
       status({ refName: "main", aheadCount: 1, hasUpstream: false }),
       false,
       true,
     );
-    assert.deepInclude(withoutUpstream, { kind: "run_action", action: "push", label: "Push" });
+    assert.deepInclude(withoutUpstream, { kind: "run_action", action: "push", label: "push" });
   });
 
   it("offers a feature branch only to actions that commit the changes", () => {

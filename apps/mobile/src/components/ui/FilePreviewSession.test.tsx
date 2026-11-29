@@ -192,13 +192,13 @@ it.each(["completes", "fails"] as const)(
     const share = () => preview.container.querySelector<HTMLButtonElement>("[data-action=share]")!;
 
     await act(async () => share().click());
-    expect(share().textContent).toBe("Opening share sheet…");
+    expect(share().textContent).toBe("opening share sheet…");
     const firstRequest = harness.share.mock.calls[0]![0];
 
     await act(async () =>
       preview.container.querySelector<HTMLButtonElement>("[data-page='1']")!.click(),
     );
-    expect(share().textContent).toBe("Share");
+    expect(share().textContent).toBe("share");
     expect(share().disabled).toBe(false);
     expect(firstRequest.signal.aborted).toBe(true);
 
@@ -209,7 +209,7 @@ it.each(["completes", "fails"] as const)(
       else pendingFirst.resolve();
     });
     expect(harness.alert).not.toHaveBeenCalled();
-    expect(share().textContent).toBe("Opening share sheet…");
+    expect(share().textContent).toBe("opening share sheet…");
 
     await act(async () => pendingSecond.resolve());
     expect(share().disabled).toBe(false);
@@ -246,7 +246,7 @@ it("hands the previous Android gallery image to the photo library after a swipe"
   await act(async () => pending.resolve({ uri, share: vi.fn(), dispose: vi.fn() }));
 
   expect(saveImageToLibrary).toHaveBeenCalledWith(uri, "image/png", "first.png");
-  expect(harness.alert).toHaveBeenCalledWith("Could not save image", "Library full");
+  expect(harness.alert).toHaveBeenCalledWith("could not save image 3:", "Library full");
 });
 
 it.each([true, false])(

@@ -142,10 +142,10 @@ describe("AddProjectToMachineDialog", () => {
     await using screen = await render(<CloneDialogWithToasts />);
 
     await act(() => openAddProjectToMachine({ projectRef, targetEnvironmentId: null }));
-    const folder = screen.getByRole("textbox", { name: /^Folder on/ });
+    const folder = screen.getByRole("textbox", { name: /^folder on/ });
     await folder.fill("/checkout");
     await userEvent.keyboard("{Enter}");
-    await expect.element(screen.getByRole("button", { name: "Starting…" })).toBeDisabled();
+    await expect.element(screen.getByRole("button", { name: "starting…" })).toBeDisabled();
     const projectId = await requested.promise;
     snapshots.mockReturnValue([
       {
@@ -171,7 +171,7 @@ describe("AddProjectToMachineDialog", () => {
       openAddProjectToMachine({ projectRef: nextProjectRef, targetEnvironmentId: null });
     });
     await expect.element(screen.getByText(/Clone Next repo/)).toBeVisible();
-    const progress = page.getByText("Cloning checkout", { exact: true });
+    const progress = page.getByText("cloning checkout", { exact: true });
     await expect.element(progress).not.toBeInTheDocument();
     reply.resolve(projectId);
     await expect.element(progress).toBeVisible();
@@ -217,8 +217,8 @@ describe("AddProjectToMachineDialog", () => {
     const file = screen.getByRole("checkbox", { name: /\.env/ });
     await file.click();
     await expect.element(file).not.toBeChecked();
-    const dialog = screen.getByRole("dialog", { name: "Add to another machine" });
-    const search = screen.getByRole("searchbox", { name: "Search ignored files" });
+    const dialog = screen.getByRole("dialog", { name: "add to another machine" });
+    const search = screen.getByRole("searchbox", { name: "search ignored files" });
     await search.fill("env");
     for (const composition of [
       { key: "Escape", isComposing: true, keyCode: 27 },

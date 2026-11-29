@@ -1726,7 +1726,7 @@ export default function DiffPanel({
                   )}
                 </p>
                 <InlineButton onClick={() => setHideTestFiles(false)}>
-                  {gt("Show test files")}
+                  {gt("show test files")}
                 </InlineButton>
               </div>
             ) : lazySource || renderablePatch?.kind === "files" ? (

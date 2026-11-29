@@ -623,7 +623,7 @@ it("a file picked after the phone composer collapses still attaches", async () =
   const editor = page.getByTestId("composer-editor");
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
   await userEvent.click(editor);
-  await expect.element(page.getByRole("button", { name: "Attach files" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "attach files" })).toBeVisible();
   const input = document.querySelector<HTMLInputElement>(
     'form[data-chat-composer-form] input[type="file"]',
   );
@@ -631,7 +631,7 @@ it("a file picked after the phone composer collapses still attaches", async () =
 
   // Opening the native picker blurs the editor, which collapses the phone composer.
   (editor.element() as HTMLElement).blur();
-  await expect.element(page.getByRole("button", { name: "Attach files" })).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: "attach files" })).not.toBeInTheDocument();
   const files = new DataTransfer();
   files.items.add(new File([PNG], "picked.png", { type: "image/png" }));
   input!.files = files.files;
@@ -982,10 +982,10 @@ it("Cmd+W closes the selected right-panel tabs together", async () => {
   await userEvent.keyboard("{Meta>}w{/Meta}");
   await expect.element(tab("notes.md")).not.toBeInTheDocument();
   await expect.element(tab("routes.ts")).not.toBeInTheDocument();
-  await expect.element(tab("Diff")).toHaveAttribute("aria-pressed", "true");
+  await expect.element(tab("diff")).toHaveAttribute("aria-pressed", "true");
 
   await userEvent.keyboard("{Meta>}w{/Meta}");
-  await expect.element(tab("Diff")).not.toBeInTheDocument();
+  await expect.element(tab("diff")).not.toBeInTheDocument();
 });
 
 it("selecting a side-chat tab focuses that side chat's composer", async () => {
@@ -1121,18 +1121,18 @@ it("/feedback with a pending reply runs as feedback and keeps the reply when the
     router: false,
   });
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
-  await page.getByRole("button", { name: "Reply to this response" }).first().click();
-  const replyBar = page.getByText("Replying to", { exact: true });
+  await page.getByRole("button", { name: "reply to this response" }).first().click();
+  const replyBar = page.getByText("replying to", { exact: true });
   await expect.element(replyBar).toBeVisible();
   const running = { ...thread.runs[0]!, status: "running" as const, completedAt: null };
   await act(() => emitThreadEvent(thread.id, { type: "run.updated", payload: running }));
-  await expect.element(page.getByRole("button", { name: "Stop generation" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "stop generation" })).toBeVisible();
 
   const editor = page.getByTestId("composer-editor");
   await userEvent.click(editor);
   await insertText("/feedback slow");
   // Pressing it runs feedback, so it does not offer to steer the running turn.
-  await expect.element(page.getByRole("button", { name: "Submit message" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "send message" })).toBeVisible();
   await userEvent.keyboard("{Enter}");
 
   await vi.waitFor(() => expect(uploads).toEqual([{ threadId: thread.id, reason: "slow" }]));
@@ -1262,21 +1262,21 @@ it("opening Settings without a page event closes the composer model picker and p
   const trigger = document.querySelector<HTMLElement>("[data-chat-provider-model-picker]");
   if (!trigger) throw new Error("composer model picker trigger missing");
   await userEvent.click(trigger);
-  const search = page.getByPlaceholder("Search models...");
+  const search = page.getByPlaceholder("search models...");
   await expect.element(search).toBeVisible();
 
   // The desktop menu's open-settings accelerator navigates with no key or pointer event in the page.
   await act(() => router.navigate({ to: "/settings" }));
-  await expect.element(page.getByRole("dialog", { name: "Settings" })).toBeVisible();
+  await expect.element(page.getByRole("dialog", { name: "settings" })).toBeVisible();
   await expect.element(search).not.toBeInTheDocument();
 
   await act(() => router.navigate({ to: "/draft/$draftId", params: { draftId } }));
-  await page.getByRole("button", { name: /^Permissions: / }).click();
+  await page.getByRole("button", { name: /^permissions: / }).click();
   // The modal Settings dialog aria-hides everything outside it, so match text, not role.
-  const permissions = page.getByText("Allow commands and edits without prompts.").last();
+  const permissions = page.getByText("no prompts, i just go. brave choice uwu").last();
   await expect.element(permissions).toBeVisible();
   await act(() => router.navigate({ to: "/settings" }));
-  await expect.element(page.getByRole("dialog", { name: "Settings" })).toBeVisible();
+  await expect.element(page.getByRole("dialog", { name: "settings" })).toBeVisible();
   await expect.element(permissions).not.toBeInTheDocument();
 });
 
@@ -1319,13 +1319,13 @@ it("a new thread on a branch with changes opens them from thread details", async
     // AppRoot brings its own router.
     router: false,
   });
-  const changesRow = page.getByRole("button", { name: /^Changes\s*vs main\s*\+150/ });
+  const changesRow = page.getByRole("button", { name: /^changes\s*vs main\s*\+150/ });
   // The row already shows the branch's totals, so it has to open them.
   await expect.element(changesRow).toBeEnabled();
 
   await changesRow.click();
   // The panel reads the draft's checkout; without one it asks for a thread instead.
-  await expect.element(page.getByText("Loading changes...")).toBeVisible();
+  await expect.element(page.getByText("loading changes…")).toBeVisible();
 });
 
 async function renderRunningThread(name: string) {
@@ -1346,7 +1346,7 @@ async function renderRunningThread(name: string) {
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
   const running = { ...thread.runs[0]!, status: "running" as const, completedAt: null };
   await act(() => emitThreadEvent(thread.id, { type: "run.updated", payload: running }));
-  await expect.element(page.getByRole("button", { name: "Stop generation" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "stop generation" })).toBeVisible();
   return {
     editor: page.getByTestId("composer-editor"),
     [Symbol.asyncDispose]: async () => {
@@ -1367,9 +1367,9 @@ it("/clear after an unresolved context reference shows plain send during a runni
   await insertText("/clear ");
 
   // Enter strips the reference and runs `/clear` locally, so it must not offer to steer.
-  await expect.element(page.getByRole("button", { name: "Submit message" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "send message" })).toBeVisible();
   await userEvent.keyboard("{Enter}");
-  await expect.element(page.getByText("Your next message starts a fresh session")).toBeVisible();
+  await expect.element(page.getByText("your next message starts a fresh session")).toBeVisible();
 });
 
 it("/clear with a still-compressing image offers to steer or queue during a running turn", async () => {
@@ -1387,7 +1387,7 @@ it("/clear with a still-compressing image offers to steer or queue during a runn
     .dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
 
   // Enter waits for the image and sends `/clear` with it to the agent, not as a local command.
-  await expect.element(page.getByRole("button", { name: /^(Steer|Queue) message$/ })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^(steer|queue) message$/ })).toBeVisible();
   compressed.resolve();
 });
 
@@ -1421,7 +1421,7 @@ it("the alternate steer shortcut sends the first queued message from an empty co
     // AppRoot brings its own router.
     router: false,
   });
-  await expect.element(page.getByRole("button", { name: "Send now" }).first()).toBeEnabled();
+  await expect.element(page.getByRole("button", { name: "send now" }).first()).toBeEnabled();
   await page.getByTestId("composer-editor").click();
   await userEvent.keyboard("{ControlOrMeta>}{Enter}{/ControlOrMeta}");
 
@@ -1462,8 +1462,8 @@ it("picking /clear while editing a queued message does not arm a fresh session",
     // AppRoot brings its own router.
     router: false,
   });
-  await page.getByRole("button", { name: "Edit queued message" }).click();
-  await expect.element(page.getByText("Editing in the composer")).toBeVisible();
+  await page.getByRole("button", { name: "edit queued message" }).click();
+  await expect.element(page.getByText("editing in the composer")).toBeVisible();
   const editor = page.getByTestId("composer-editor");
   await userEvent.click(editor);
   await userEvent.keyboard("{ControlOrMeta>}a{/ControlOrMeta}");
@@ -1472,8 +1472,8 @@ it("picking /clear while editing a queued message does not arm a fresh session",
 
   // The queued edit owns the composer, as on mobile, so /clear must not arm the next send.
   expect(page.getByRole("option", { name: /^\/clear/ }).query()).toBeNull();
-  await expect.element(page.getByText("Editing in the composer")).toBeVisible();
+  await expect.element(page.getByText("editing in the composer")).toBeVisible();
   await expect
-    .element(page.getByText("Your next message starts a fresh session"))
+    .element(page.getByText("your next message starts a fresh session"))
     .not.toBeInTheDocument();
 });

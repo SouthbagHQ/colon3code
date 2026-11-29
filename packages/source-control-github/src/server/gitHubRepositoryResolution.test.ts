@@ -189,7 +189,7 @@ describe("gitHubApiHostForRemote", () => {
         }),
         {
           host: "github.com",
-          locator: { host: "github.com", owner: "pingdotgg", name: "colon3code" },
+          locator: { host: "github.com", owner: "southbaghq", name: "colon3code" },
         },
         url,
       );

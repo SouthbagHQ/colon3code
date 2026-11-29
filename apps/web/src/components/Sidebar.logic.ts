@@ -1279,10 +1279,10 @@ export function resolveThreadStatusPill(input: {
     return {
       label:
         connectionStatus === "connecting"
-          ? msg("Connecting")
+          ? msg("connecting")
           : connectionStatus === "reconnecting"
-            ? msg("Reconnecting")
-            : msg("Offline"),
+            ? msg("reconnecting")
+            : msg("offline"),
       colorClass: "text-sidebar-muted-foreground",
       dotClass: "bg-sidebar-muted-foreground",
       pulse: false,

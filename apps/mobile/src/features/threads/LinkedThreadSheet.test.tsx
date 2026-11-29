@@ -85,7 +85,7 @@ it.effect(
       const pageError = "Could not load earlier turns. Try again.";
       const loadEarlier = () =>
         [...container.querySelectorAll("button")].find(
-          (button) => button.textContent === "Load earlier",
+          (button) => button.textContent === "load earlier",
         )!;
 
       try {

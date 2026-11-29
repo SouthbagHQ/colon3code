@@ -112,7 +112,7 @@ describe("IssueDetailPanel", () => {
         threadRef={threadRef}
       />,
     );
-    const number = screen.getByRole("link", { name: "Open #7 on GitHub" });
+    const number = screen.getByRole("link", { name: "open #7 on GitHub" });
     const click = new MouseEvent("click", { bubbles: true, cancelable: true });
     (await number.element()).dispatchEvent(click);
 
@@ -163,7 +163,7 @@ describe("IssueDetailPanel", () => {
     await act(() =>
       (page.getByRole("button", { name: "Edit title" }).element() as HTMLElement).click(),
     );
-    const input = page.getByRole("textbox", { name: "Issue title" });
+    const input = page.getByRole("textbox", { name: "issue title" });
     await expect.element(input).toHaveFocus();
 
     await userEvent.keyboard("{Escape}");
@@ -179,7 +179,7 @@ describe("IssueDetailPanel", () => {
     await using screen = await render(
       <IssueDetailPanel environmentId={"env-1" as never} reference={reference} />,
     );
-    await screen.getByRole("combobox", { name: "Change labels" }).click();
+    await screen.getByRole("combobox", { name: "change labels" }).click();
     await userEvent.fill(page.getByRole("combobox", { name: "Search labels" }), " bug ");
 
     await expect.element(page.getByRole("option", { name: "bug" })).toBeInTheDocument();
@@ -191,8 +191,8 @@ describe("IssueDetailPanel", () => {
     await using screen = await render(
       <IssueDetailPanel environmentId={"env-1" as never} reference={reference} />,
     );
-    await screen.getByRole("combobox", { name: "Change assignees" }).click();
-    await userEvent.fill(page.getByRole("combobox", { name: "Search people" }), " alice ");
+    await screen.getByRole("combobox", { name: "change assignees" }).click();
+    await userEvent.fill(page.getByRole("combobox", { name: "search people" }), " alice ");
 
     await expect.element(page.getByRole("option", { name: "alice" })).toBeInTheDocument();
     await expect.element(page.getByRole("option", { name: "bob" })).not.toBeInTheDocument();

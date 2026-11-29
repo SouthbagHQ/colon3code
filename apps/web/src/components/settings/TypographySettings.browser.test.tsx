@@ -68,7 +68,7 @@ describe("TypographySection", () => {
   it("keeps the typed font family when an IME Escape cancels a conversion", async () => {
     using _storage = setup(null);
     await using screen = await render(<TypographySection />);
-    const input = screen.getByRole("textbox", { name: "Interface font family" });
+    const input = screen.getByRole("textbox", { name: "interface font family" });
     await input.fill("Noto ゴシック");
 
     for (const composition of [
@@ -91,7 +91,7 @@ describe("TypographySection", () => {
   it("only intercepts Escape when discarding a draft", async () => {
     using _storage = setup(null);
     await using screen = await render(<TypographySection />);
-    const input = screen.getByRole("textbox", { name: "Interface font family" });
+    const input = screen.getByRole("textbox", { name: "interface font family" });
     const dispatchEscape = async () => {
       const event = new KeyboardEvent("keydown", {
         key: "Escape",
@@ -125,8 +125,8 @@ describe("TypographySection", () => {
     using _storage = setup(null);
     await using screen = await render(<TypographySection />);
     using _timers = fakeTimers();
-    const input = screen.getByRole("textbox", { name: "Interface font family" });
-    const resetButton = screen.getByRole("button", { name: "Reset interface font to default" });
+    const input = screen.getByRole("textbox", { name: "interface font family" });
+    const resetButton = screen.getByRole("button", { name: "reset interface font to default" });
 
     const initialSettings = state.settings;
     await input.fill("   ");

@@ -147,28 +147,28 @@ it("keeps edits to a retry selection when branch status arrives after the failur
   await using screen = await render(ui());
   const openCommit = async () => {
     await page.getByRole("button", { name: "Git action options" }).click();
-    await page.getByRole("menuitem", { name: "Commit", exact: true }).click();
-    await page.getByRole("button", { name: "Edit", exact: true }).click();
+    await page.getByRole("menuitem", { name: "commit", exact: true }).click();
+    await page.getByRole("button", { name: "edit", exact: true }).click();
   };
   await openCommit();
-  await page.getByRole("checkbox", { name: "Include later.txt", exact: true }).click();
+  await page.getByRole("checkbox", { name: "include later.txt", exact: true }).click();
   await act(() => {
     page
-      .getByRole("button", { name: "Commit on new branch", exact: true })
+      .getByRole("button", { name: "commit on new branch", exact: true })
       .element()
       .dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
   expect(commit.run).toHaveBeenCalledOnce();
 
   await openCommit();
-  await page.getByRole("checkbox", { name: "Include also-later.txt" }).click();
+  await page.getByRole("checkbox", { name: "include also-later.txt" }).click();
   commit.status = { ...status, refName: "feature/retry", isDefaultRef: false };
   await screen.rerender(ui());
 
   await expect
-    .element(page.getByRole("checkbox", { name: "Include later.txt", exact: true }))
+    .element(page.getByRole("checkbox", { name: "include later.txt", exact: true }))
     .not.toBeChecked();
   await expect
-    .element(page.getByRole("checkbox", { name: "Include also-later.txt" }))
+    .element(page.getByRole("checkbox", { name: "include also-later.txt" }))
     .not.toBeChecked();
 });

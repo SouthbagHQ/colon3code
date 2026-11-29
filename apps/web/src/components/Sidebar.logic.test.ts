@@ -483,14 +483,14 @@ describe("resolveThreadStatusPill", () => {
   };
 
   it.each([
-    ["connecting", "connecting", "Connecting"],
-    ["reconnecting", "reconnecting", "Reconnecting"],
-    ["offline", "offline", "Offline"],
-    ["error", "offline", "Offline"],
-    ["unsupported", "offline", "Offline"],
-    ["available", "offline", "Offline"],
-    ["connected", "working", "Working"],
-    [undefined, "working", "Working"],
+    ["connecting", "connecting", "connecting"],
+    ["reconnecting", "reconnecting", "reconnecting"],
+    ["offline", "offline", "offline"],
+    ["error", "offline", "offline"],
+    ["unsupported", "offline", "offline"],
+    ["available", "offline", "offline"],
+    ["connected", "working", "working"],
+    [undefined, "working", "working"],
   ] as const)(
     "presents cached running work with connection phase %s",
     (connectionPhase, status, label) => {
@@ -508,10 +508,10 @@ describe("resolveThreadStatusPill", () => {
     const thread = { ...baseThread, connectionPhase: "reconnecting" as const };
     expect(
       resolveThreadStatusPill({ thread: { ...thread, hasPendingApprovals: true } })?.label,
-    ).toBe("Pending Approval");
+    ).toBe("pending approval");
     expect(
       resolveThreadStatusPill({ thread: { ...thread, hasPendingUserInput: true } })?.label,
-    ).toBe("Awaiting Input");
+    ).toBe("awaiting input");
     for (const status of ["failed", "completed", "cancelled", "interrupted", "idle"] as const) {
       const online = {
         ...baseThread,

@@ -3708,7 +3708,7 @@ it("shows a lone read relative to the workspace", () => {
   expect(
     row?.kind === "work" &&
       (row.displayLabel ?? workEntryDisplayLabel(row.groupedEntries[0]!, "/repo")),
-  ).toBe("Read repo/package.json");
+  ).toBe("read repo/package.json");
 });
 
 it.each([

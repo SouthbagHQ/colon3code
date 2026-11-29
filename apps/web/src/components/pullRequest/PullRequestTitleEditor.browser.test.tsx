@@ -72,7 +72,7 @@ it("Escape cancels the title edit without closing the right panel sheet", async 
     </RightPanelSheet>,
   );
   await act(() =>
-    (page.getByRole("button", { name: "Edit title" }).element() as HTMLElement).click(),
+    (page.getByRole("button", { name: "edit title" }).element() as HTMLElement).click(),
   );
   const input = page.getByRole("textbox", { name: "Pull request title" });
   await expect.element(input).toHaveFocus();

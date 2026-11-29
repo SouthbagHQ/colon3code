@@ -483,7 +483,7 @@ it("labels the weekdays a schedule runs on, whatever order or repeats it stores"
     );
   const at = clock(false, 9, 0);
   expect(label([1, 1, 2, 3, 4])).toBe(`Mon, Tue, Wed, Thu at ${at}`);
-  expect(label([0, 1, 2, 3, 4, 5, 6])).toBe(`Daily at ${at}`);
+  expect(label([0, 1, 2, 3, 4, 5, 6])).toBe(`daily at ${at}`);
   expect(label([5, 1, 3])).toBe(`Mon, Wed, Fri at ${at}`);
 });
 

@@ -19,8 +19,8 @@ import {
 import { Button } from "./ui/button";
 
 export const WORKTREE_LAYOUT_COMMAND_LABELS: Record<WorktreeLayoutCommandKind, string> = {
-  create: msg("Runs when a worktree thread starts, and when its folder is restored"),
-  remove: msg("Runs when a thread's worktree is removed"),
+  create: msg("runs when a worktree thread starts, and when its folder is restored"),
+  remove: msg("runs when a thread's worktree is removed"),
 };
 
 /** Asks before a project's own worktree commands run for the first time, or after they change. */
@@ -42,7 +42,7 @@ export function WorktreeLayoutApprovalDialogHost() {
       <AlertDialogPopup className="max-w-2xl">
         <AlertDialogHeader>
           <AlertDialogTitle>
-            <T>Let this project run its worktree commands?</T>
+            <T>let this project run its worktree commands?</T>
           </AlertDialogTitle>
           <AlertDialogDescription>
             <T>
@@ -68,7 +68,7 @@ export function WorktreeLayoutApprovalDialogHost() {
         {/* New buttons for each request: a press begun on one request cannot answer the next. */}
         <AlertDialogFooter key={request?.id}>
           <AlertDialogClose render={<Button variant="outline" />}>
-            <T>Cancel</T>
+            <T>cancel</T>
           </AlertDialogClose>
           <Button
             onClick={() => {
@@ -76,7 +76,7 @@ export function WorktreeLayoutApprovalDialogHost() {
               if (request !== null) respondToWorktreeLayoutApproval(request.id, true);
             }}
           >
-            <T>Approve and continue</T>
+            <T>approve and continue</T>
           </Button>
         </AlertDialogFooter>
       </AlertDialogPopup>

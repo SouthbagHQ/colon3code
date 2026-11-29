@@ -414,7 +414,7 @@ describe("Markdown fence previews", () => {
       expect(screen.container.querySelector("strong")?.textContent).toBe("ready");
 
       using write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
-      await screen.getByRole("button", { name: "Copy code" }).click();
+      await screen.getByRole("button", { name: "copy code" }).click();
       expect(write).toHaveBeenCalledWith(source);
 
       await screen.getByRole("button", { name: "Show markdown source" }).click();

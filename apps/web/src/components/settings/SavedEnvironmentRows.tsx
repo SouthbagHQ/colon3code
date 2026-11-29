@@ -467,7 +467,7 @@ export function SavedBackendListRow({
           {environment.relayManaged ? null : (
             <MenuItem onClick={() => setRenameOpen(true)}>
               <PencilIcon />
-              <T>Rename…</T>
+              <T>rename…</T>
             </MenuItem>
           )}
           <MenuItem onClick={() => setRoutesOpen((open) => !open)}>

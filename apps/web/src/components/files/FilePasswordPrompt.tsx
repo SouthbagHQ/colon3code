@@ -32,7 +32,7 @@ export function FilePasswordPrompt(props: {
           <Input
             type="password"
             name="password"
-            aria-label={gt("File password")}
+            aria-label={gt("file password")}
             aria-describedby={status}
             autoComplete="off"
             autoFocus={props.incorrect}
@@ -40,7 +40,7 @@ export function FilePasswordPrompt(props: {
           />
         </div>
         <Button type="submit">
-          <T>Unlock</T>
+          <T>unlock</T>
         </Button>
       </div>
     </form>

@@ -154,7 +154,7 @@ it("Escape in the search clears it without closing Add provider", async () => {
       </DialogPopup>
     </Dialog>,
   );
-  const search = page.getByRole("searchbox", { name: "Search ACP Registry" });
+  const search = page.getByRole("searchbox", { name: "search ACP Registry" });
   await userEvent.fill(search, "gemini");
   for (const composition of [
     { key: "Escape", isComposing: true, keyCode: 27 },

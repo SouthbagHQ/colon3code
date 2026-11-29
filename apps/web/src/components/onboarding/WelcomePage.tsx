@@ -851,7 +851,7 @@ function FindProjectsSection({
     );
     // Discovery goes ahead either way; Usage asks again for any agent that did not save.
     if (results.some((result) => result._tag === "Failure" && !isAtomCommandInterrupted(result))) {
-      toastManager.add({ type: "error", title: gt("Could not save usage access") });
+      toastManager.add({ type: "error", title: gt("could not save usage access") });
     }
   };
   if (importSourceCount === 0) return null;
@@ -863,7 +863,7 @@ function FindProjectsSection({
         </RowIcon>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium text-foreground">
-            <T>Bring in your projects</T>
+            <T>bring in your projects</T>
           </span>
           <span className="block text-xs text-muted-foreground">
             <T>
@@ -873,7 +873,7 @@ function FindProjectsSection({
           </span>
         </span>
         <Button size="sm" variant="outline" disabled={disabled} onClick={() => void find()}>
-          <T>Find my projects</T>
+          <T>find my projects</T>
         </Button>
       </div>
       <label htmlFor={usageCheckboxId} className="flex items-center gap-3 py-1 ps-8 text-xs">
@@ -887,7 +887,7 @@ function FindProjectsSection({
         </RowIcon>
         <span className="text-muted-foreground">
           <T>
-            Also show my usage stats from these agents, which can read their sign-in to check limits
+            also show my usage stats from these agents, which can read their sign-in to check limits
           </T>
         </span>
       </label>

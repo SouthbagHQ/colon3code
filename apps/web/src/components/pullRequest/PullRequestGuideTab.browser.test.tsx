@@ -252,8 +252,8 @@ it("leaves J and K to floating layers, side chats, and IME while stepping inside
       <button>IME action</button>
     </RightPanelSheet>,
   );
-  await expect.element(page.getByRole("dialog", { name: "Workspace panel" })).toBeVisible();
-  page.getByRole("button", { name: "Next stop" }).element().focus();
+  await expect.element(page.getByRole("dialog", { name: "workspace panel" })).toBeVisible();
+  page.getByRole("button", { name: "next stop" }).element().focus();
   await userEvent.keyboard("j");
   await expect.element(page.getByText("Prose for the second stop.")).toBeVisible();
 
@@ -272,7 +272,7 @@ it("leaves J and K to floating layers, side chats, and IME while stepping inside
       expect(event.defaultPrevented, `${name}: ${key}`).toBe(false);
     }
   }
-  page.getByRole("button", { name: "Next stop" }).element().focus();
+  page.getByRole("button", { name: "next stop" }).element().focus();
   await userEvent.keyboard("j");
   await expect.element(page.getByText("Prose for the third stop.")).toBeVisible();
 });

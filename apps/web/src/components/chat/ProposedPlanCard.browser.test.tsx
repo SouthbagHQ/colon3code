@@ -35,9 +35,9 @@ it("saves the plan once when Enter is pressed in the workspace path field", asyn
     />,
   );
 
-  await screen.getByRole("button", { name: "Plan actions" }).click();
-  await page.getByRole("menuitem", { name: "Save to workspace" }).click();
-  await page.getByRole("textbox", { name: "Workspace path" }).fill("plans/migration.md");
+  await screen.getByRole("button", { name: "plan actions" }).click();
+  await page.getByRole("menuitem", { name: "save to workspace" }).click();
+  await page.getByRole("textbox", { name: "workspace path" }).fill("plans/migration.md");
   await userEvent.keyboard("{Enter}");
   await userEvent.keyboard("{Enter}");
 
@@ -51,6 +51,6 @@ it("saves the plan once when Enter is pressed in the workspace path field", asyn
   });
   pending.resolve({ _tag: "Success", value: { relativePath: "plans/migration.md" } });
   await expect
-    .element(page.getByRole("dialog", { name: "Save plan to workspace" }))
+    .element(page.getByRole("dialog", { name: "tuck this plan into your workspace :3" }))
     .not.toBeInTheDocument();
 });

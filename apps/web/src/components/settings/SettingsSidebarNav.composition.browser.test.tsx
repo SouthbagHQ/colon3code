@@ -57,7 +57,7 @@ it("Esc clears a search of spaces and a held Esc keeps Settings open", async () 
     { router: "/settings/general" },
   );
   const settings = page.getByRole("dialog", { name: "Settings" });
-  const search = page.getByRole("combobox", { name: "Search settings" });
+  const search = page.getByRole("combobox", { name: "search settings" });
   await expect.element(settings).toHaveFocus();
 
   for (const text of ["theme", "   "]) {

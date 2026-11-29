@@ -283,7 +283,7 @@ describe("resource monitor retry", () => {
         <ResourceTelemetryDiagnostics environmentId={environmentId} />
       </RegistryContext.Provider>,
     );
-    const refreshButton = screen.getByRole("button", { name: "Refresh resource telemetry" });
+    const refreshButton = screen.getByRole("button", { name: "refresh resource telemetry" });
     await expect.element(refreshButton).toBeDisabled();
 
     await act(() => {
@@ -311,7 +311,7 @@ describe("resource monitor retry", () => {
     );
     await expect.element(screen.getByText(startError, { exact: true })).toBeVisible();
     await expect
-      .element(screen.getByRole("button", { name: "Refresh resource telemetry" }))
+      .element(screen.getByRole("button", { name: "refresh resource telemetry" }))
       .toBeEnabled();
   });
 });

@@ -55,8 +55,8 @@ it("leaves IME keys in a review reply to the composition", async () => {
       { observe: (event, consumed) => heard.push({ key: event.key, consumed }) },
     ),
   };
-  const reply = () => screen.getByRole("textbox", { name: "Reply to this conversation" });
-  await screen.getByRole("button", { name: "Reply", exact: true }).click();
+  const reply = () => screen.getByRole("textbox", { name: "reply to this conversation" });
+  await screen.getByRole("button", { name: "reply", exact: true }).click();
   await reply().fill("Draft");
 
   for (const composing of [{ isComposing: true }, { keyCode: 229 }]) {
@@ -85,7 +85,7 @@ it("leaves IME keys in a review reply to the composition", async () => {
   await expect.element(reply()).not.toBeInTheDocument();
   expect(heard).toEqual([]);
 
-  await screen.getByRole("button", { name: "Reply", exact: true }).click();
+  await screen.getByRole("button", { name: "reply", exact: true }).click();
   await reply().fill("Draft");
   await userEvent.keyboard("{Control>}{Enter}{/Control}");
   expect(onReply).toHaveBeenCalledExactlyOnceWith("Draft");
@@ -115,10 +115,10 @@ it("Escape cancels a review reply without closing the right panel sheet", async 
     </RightPanelSheet>,
   );
   await act(() =>
-    (page.getByRole("button", { name: "Reply", exact: true }).element() as HTMLElement).focus(),
+    (page.getByRole("button", { name: "reply", exact: true }).element() as HTMLElement).focus(),
   );
   await userEvent.keyboard("{Enter}");
-  const reply = page.getByRole("textbox", { name: "Reply to this conversation" });
+  const reply = page.getByRole("textbox", { name: "reply to this conversation" });
   await reply.fill("Draft");
 
   await userEvent.keyboard("{Escape}");

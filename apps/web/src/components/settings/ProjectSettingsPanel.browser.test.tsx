@@ -850,7 +850,7 @@ it("shows the saved project name again after an empty name is rejected", async (
   await expect.element(input).toHaveValue("Shared repo");
   expect(state.toast).toHaveBeenCalledWith({
     type: "warning",
-    title: "Project title cannot be empty",
+    title: "hmm, the project title can't be empty 3:",
   });
 
   await userEvent.click(input);

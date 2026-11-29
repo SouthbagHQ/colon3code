@@ -460,9 +460,9 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "SouthbagHQ/colon3code",
+    repository: "southbaghq/colon3code",
     number: 42,
-    url: "https://github.com/SouthbagHQ/colon3code/pull/42",
+    url: "https://github.com/southbaghq/colon3code/pull/42",
   };
 
   it("drops a branch PR that duplicates a titled link", () => {
@@ -481,8 +481,8 @@ describe("threadSearchPullRequests", () => {
         number: 42,
         title: "Fix login crash",
         references: [
-          "SouthbagHQ/colon3code#42",
-          "https://github.com/SouthbagHQ/colon3code/pull/42",
+          "southbaghq/colon3code#42",
+          "https://github.com/southbaghq/colon3code/pull/42",
         ],
       },
     ]);

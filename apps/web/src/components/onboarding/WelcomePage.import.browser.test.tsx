@@ -319,7 +319,7 @@ async function click(label: string) {
   await act(async () => target.click());
 }
 
-// Agent history is read only after "Find my projects", so most cases press it right away.
+// Agent history is read only after "find my projects", so most cases press it right away.
 async function mountWelcome({ findProjects = true } = {}) {
   await using stack = new AsyncDisposableStack();
   const screen = stack.use(
@@ -329,7 +329,7 @@ async function mountWelcome({ findProjects = true } = {}) {
       </RegistryContext.Provider>,
     ),
   );
-  if (findProjects && pageText().includes("Find my projects")) await click("Find my projects");
+  if (findProjects && pageText().includes("find my projects")) await click("find my projects");
   const owned = stack.move();
   return Object.assign(screen, { [Symbol.asyncDispose]: () => owned.disposeAsync() });
 }
@@ -382,16 +382,16 @@ function setup() {
   return now;
 }
 
-it("reads no agent history until Find my projects is pressed, which can also allow usage stats", async () => {
+it("reads no agent history until find my projects is pressed, which can also allow usage stats", async () => {
   using _now = setup();
   appAtomRegistry.set(state.config as Atom.Writable<unknown>, {
     settings: { providerInstances: {} },
   });
   await using _screen = await mountWelcome({ findProjects: false });
-  expect(pageText()).toContain("Bring in your projects");
+  expect(pageText()).toContain("bring in your projects");
   expect(state.scan).not.toHaveBeenCalled();
 
-  await click("Find my projects");
+  await click("find my projects");
   expect(state.scan).toHaveBeenCalledWith({ environmentId: primaryId });
   expect(state.mutateProviderInstance).toHaveBeenCalledWith({
     environmentId: primaryId,
@@ -499,7 +499,7 @@ it("waits for a ready agent to start, and Start without an agent still finishes 
 it("names only the agents that are turned on", async () => {
   using _now = setup();
   await using _screen = await mountWelcome({ findProjects: false });
-  expect(pageText()).toContain("read your Claude Code session history");
+  expect(pageText()).toContain("read your clod session history");
   expect(pageText()).not.toContain("Pi");
 });
 

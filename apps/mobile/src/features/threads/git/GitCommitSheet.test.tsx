@@ -121,7 +121,7 @@ function openSheet() {
   act(render);
   const row = (path: string) => state.pressables.findLast((p) => p.accessibilityLabel === path)!;
   const toggleAllButton = () =>
-    state.buttons.findLast((b) => b.label === "Select all" || b.label === "Deselect all");
+    state.buttons.findLast((b) => b.label === "select all" || b.label === "deselect all");
   return {
     isIncluded: (path: string) => row(path).accessibilityState?.checked,
     toggle: (path: string) => act(() => row(path).onPress()),
@@ -131,7 +131,7 @@ function openSheet() {
     setMessage: (text: string) => act(() => state.inputs.at(-1)?.onChangeText?.(text)),
     refresh: () => act(render),
     // The sheet closes on submit, so it unmounts once the commit settles.
-    commit: async (label = "Commit changes") => {
+    commit: async (label = "commit changes") => {
       await act(async () => state.buttons.findLast((b) => b.label === label)!.onPress());
       act(() => root.unmount());
     },
@@ -214,7 +214,7 @@ it.each(["before reopening", "after reopening"])(
 
     const first = openSheet();
     first.toggle("later.ts");
-    await first.commit("Commit on a new branch");
+    await first.commit("commit on a new branch");
     state.createdBranch = undefined;
 
     if (arrival === "before reopening") state.refName = "feature/retry";
@@ -246,7 +246,7 @@ it.each([
 
   const first = openSheet();
   first.toggle("later.ts");
-  await first.commit("Commit on a new branch");
+  await first.commit("commit on a new branch");
 
   const retry = openSheet();
   state.refName = scenario.checkedOut;
@@ -278,7 +278,7 @@ it("clears inherited exclusions and message on success with stale branch status"
   const first = openSheet();
   first.toggle("later.ts");
   first.setMessage("fix: stale branch commit");
-  await first.commit("Commit on a new branch");
+  await first.commit("commit on a new branch");
 
   const reopened = openSheet();
   expect(reopened.isIncluded("later.ts")).toBe(false);
@@ -306,7 +306,7 @@ it("treats remaining files as all selected when an excluded file disappears", as
     state.files = initialFiles.slice(0, 1);
     sheet.refresh();
 
-    expect(sheet.toggleAllLabel()).toBe("Deselect all");
+    expect(sheet.toggleAllLabel()).toBe("deselect all");
     sheet.toggleAll();
     state.files = initialFiles;
     sheet.refresh();

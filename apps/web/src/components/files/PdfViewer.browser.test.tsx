@@ -195,7 +195,7 @@ it("keeps the page in view, with its painted canvas, when the pane narrows", asy
     );
     await expect.element(screen.getByText("4 / 6 pages"), { timeout: 10_000 }).toBeVisible();
     const region = screen.container.querySelector<HTMLElement>('[role="region"]')!;
-    const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="Page 4"]')!;
+    const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="page 4"]')!;
     await vi.waitFor(() => expect(canvas.width).toBeGreaterThan(300));
 
     container.style.width = "300px";
@@ -381,7 +381,7 @@ it("Escape in Find in PDF clears it without closing the panel sheet", async () =
         <PdfViewer src={url} title="Planning PDF" />
       </RightPanelSheet>,
     );
-    const find = screen.getByRole("searchbox", { name: "Find in PDF" });
+    const find = screen.getByRole("searchbox", { name: "find in PDF" });
     await find.fill("quarterly");
     for (const composition of [
       { key: "Escape", isComposing: true, keyCode: 27 },
@@ -422,11 +422,11 @@ it("retries an incorrect password and renders the encrypted PDF", async () => {
   const container = document.createElement("div");
   container.style.cssText = "display:flex;width:500px;height:400px";
   await using screen = await render(<PdfViewer src={src} title="Locked PDF" />, { container });
-  const password = screen.getByLabelText("File password");
+  const password = screen.getByLabelText("file password");
   await expect.element(password).toBeVisible();
   await expect.element(password).not.toHaveFocus();
   await password.fill("wrong");
-  await screen.getByRole("button", { name: "Unlock" }).click();
+  await screen.getByRole("button", { name: "unlock" }).click();
   await expect.element(screen.getByText("Incorrect password. Try again.")).toBeVisible();
   await expect.element(password).toHaveFocus();
   await password.fill("open me");

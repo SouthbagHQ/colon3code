@@ -30,7 +30,7 @@ import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 
-const TITLE = msg("Feedback for the T3 team");
+const TITLE = msg("feedback for the T3 team");
 const LOCK_SYMBOL: AppSymbolName = { ios: "lock", android: "lock" };
 
 export function FeedbackRequestCard(props: {
@@ -118,7 +118,7 @@ function PendingFeedbackRequest(props: {
     <View className="mb-3 gap-3 rounded-[20px] border border-border bg-card-alt p-4">
       <View className="gap-1">
         <Text className="font-t3-bold text-base text-foreground">
-          <T>Send this report to the T3 team?</T>
+          <T>send this report to the T3 team?</T>
         </Text>
         <Text className="font-sans text-xs text-foreground-muted">
           <T>This is everything that leaves your machine. Nothing is sent unless you tap Send.</T>
@@ -128,14 +128,14 @@ function PendingFeedbackRequest(props: {
         <View className="flex-row items-center gap-3">
           <View className="flex-1 gap-0.5">
             <Text className="font-sans text-sm text-foreground">
-              <T>Include the conversation</T>
+              <T>include the conversation</T>
             </Text>
             <Text className="font-sans text-xs text-foreground-muted">
               {feedbackConversationHint(props.item.conversationTrace, m)}
             </Text>
           </View>
           <ThemedSwitch
-            accessibilityLabel={gt("Include the conversation")}
+            accessibilityLabel={gt("include the conversation")}
             disabled={submitting || !canAnswer}
             onValueChange={setIncludeConversation}
             value={includeConversation}
@@ -153,14 +153,14 @@ function PendingFeedbackRequest(props: {
         </Text>
       ) : null}
       <Button
-        label={gt("Send")}
+        label={gt("send")}
         tone="primary"
         fullWidth
         disabled={submitting || !canAnswer}
         onPress={() => void send("send")}
       />
       <Button
-        label={gt("Don't send")}
+        label={gt("don't send")}
         tone="text"
         disabled={submitting || !canAnswer}
         onPress={() => void send("decline")}
@@ -192,7 +192,7 @@ function FeedbackPreview({ preview }: { readonly preview: AgentFeedbackPreview }
             onPress={() => setOutlineOpen((value) => !value)}
           >
             <Text className="font-sans text-xs text-foreground-muted">
-              {feedbackTraceSummary(preview.trace, m)} · {outlineOpen ? gt("Hide") : gt("Show")}
+              {feedbackTraceSummary(preview.trace, m)} · {outlineOpen ? gt("hide") : gt("show")}
             </Text>
           </Pressable>
           {outlineOpen

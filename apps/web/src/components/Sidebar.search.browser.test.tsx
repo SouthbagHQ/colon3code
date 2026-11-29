@@ -48,8 +48,8 @@ it("keeps the search query and results after opening a result", async () => {
   await router.load();
   // AppRoot owns the application router.
   await using screen = await render(<AppRoot router={router} />, { router: false });
-  const search = screen.getByRole("combobox", { name: "Search threads" });
-  const results = screen.getByRole("listbox", { name: "Thread search results" });
+  const search = screen.getByRole("combobox", { name: "search threads" });
+  const results = screen.getByRole("listbox", { name: "thread search results" });
   await vi.waitFor(() => {
     expect(router.state.location.pathname).toBe(`/${ENVIRONMENT_ID}/${second.id}`);
   });

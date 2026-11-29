@@ -239,9 +239,9 @@ it("clears a superseded checkout without adding its task to the draft", async ()
 
   await act(async () => second.resolve(success(2)));
 
-  await expect.element(screen.getByRole("dialog", { name: "Checked out" })).toBeVisible();
+  await expect.element(screen.getByRole("dialog", { name: "checked out" })).toBeVisible();
   await expect
-    .element(screen.getByRole("dialog", { name: "Preparing the pull request checkout..." }))
+    .element(screen.getByRole("dialog", { name: "preparing the pull request checkout…" }))
     .not.toBeInTheDocument();
   expect(useComposerDraftStore.getState().getDraftSession(draftId)?.branch).toBe("pr-2");
 });
@@ -295,7 +295,7 @@ it("moves the draft the user typed into during a checkout onto the checkout", as
     });
     await prepared.promise;
   });
-  await expect.element(screen.getByRole("dialog", { name: "Checked out" })).toBeVisible();
+  await expect.element(screen.getByRole("dialog", { name: "checked out" })).toBeVisible();
 
   expect(useComposerDraftStore.getState().getComposerDraft(opened)?.prompt).toBe(
     "Review this pull request",
@@ -359,7 +359,7 @@ it("keeps the destination branch and skips the task when checkout succeeds after
     await prepared.promise;
   });
   await expect
-    .element(screen.getByRole("dialog", { name: "Preparing the pull request checkout..." }))
+    .element(screen.getByRole("dialog", { name: "preparing the pull request checkout…" }))
     .not.toBeInTheDocument();
   expect(store.getComposerDraft(draftId)?.prompt).toBe("My draft");
   expect(store.getDraftSession(draftId)).toMatchObject({

@@ -178,7 +178,7 @@ describe("PullRequestsColumn condensed search", () => {
 
     await userEvent.click(page.getByRole("button", { name: "Elsewhere" }));
     await expect
-      .element(page.getByRole("button", { name: "Search pull requests" }))
+      .element(page.getByRole("button", { name: "search pull requests" }))
       .toBeInTheDocument();
   });
 });
@@ -200,7 +200,7 @@ describe("PullRequestChecksPopover", () => {
     );
 
     await userEvent.click(
-      screen.getByRole("button", { name: "Checks: Some checks were not successful" }),
+      screen.getByRole("button", { name: "checks: some checks were not successful" }),
     );
     await userEvent.click(page.getByRole("button", { name: "Show all" }));
     await expect.element(page.getByText("Test", { exact: true })).toBeInTheDocument();

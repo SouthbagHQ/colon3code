@@ -223,9 +223,9 @@ it("drags a Shift-clicked range and closes it from a selected tab's menu", async
       {null}
     </RightPanelTabs>,
   );
-  const diffTab = screen.getByRole("button", { name: "Diff", exact: true });
-  const filesTab = screen.getByRole("button", { name: "Files", exact: true });
-  const linkedItemsTab = screen.getByRole("button", { name: "Linked items", exact: true });
+  const diffTab = screen.getByRole("button", { name: "diff", exact: true });
+  const filesTab = screen.getByRole("button", { name: "files", exact: true });
+  const linkedItemsTab = screen.getByRole("button", { name: "linked items", exact: true });
 
   await userEvent.click(linkedItemsTab, { modifiers: ["Shift"] });
   await expect.element(filesTab).toHaveAttribute("aria-pressed", "true");
@@ -254,7 +254,7 @@ it("drags a Shift-clicked range and closes it from a selected tab's menu", async
   expect(onMoveSurfaces).toHaveBeenCalledExactlyOnceWith(["diff", "files"], "pull-requests");
 
   await userEvent.click(diffTab, { button: "right" });
-  await userEvent.click(page.getByRole("menuitem", { name: "Close selected tabs" }));
+  await userEvent.click(page.getByRole("menuitem", { name: "close selected tabs" }));
   expect(onCloseSelectedSurfaces).toHaveBeenCalledExactlyOnceWith([DIFF_SURFACE, files]);
 });
 
@@ -387,7 +387,7 @@ describe("add surface launcher", () => {
       return event.defaultPrevented;
     };
     await using screen = await render(tabs(true));
-    const addButton = screen.getByRole("button", { name: "Add panel surface" });
+    const addButton = screen.getByRole("button", { name: "add panel surface" });
 
     await expect.element(addButton).toBeInTheDocument();
     expect(menuListeners.size).toBe(1);

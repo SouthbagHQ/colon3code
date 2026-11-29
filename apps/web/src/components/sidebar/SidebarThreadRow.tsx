@@ -183,11 +183,11 @@ function PendingSyncLabel() {
       render={<span />}
       label={
         <>
-          <T>Waiting to sync with its environment</T>
+          <T>waiting to sync with its environment</T>
         </>
       }
     >
-      <T>Pending</T>
+      <T>pending</T>
     </SharedTooltipTrigger>
   );
 }
@@ -931,10 +931,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       ? {
           label:
             status === "connecting"
-              ? gt("Connecting")
+              ? gt("connecting")
               : status === "reconnecting"
-                ? gt("Reconnecting")
-                : gt("Offline"),
+                ? gt("reconnecting")
+                : gt("offline"),
           icon: "connection" as const,
           className: "text-muted-foreground",
         }
@@ -1166,7 +1166,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
 
   const accessibility = resolveSidebarRowAccessibility({
     title: thread.title,
-    statusLabel: pendingSync ? gt("Pending") : (topStatus?.label ?? null),
+    statusLabel: pendingSync ? gt("pending") : (topStatus?.label ?? null),
     projectDisplayName: props.projectDisplayName,
     isActive: props.isActive,
   });
@@ -1371,14 +1371,14 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         render={
           <button
             type="button"
-            aria-label={gt("Pin thread")}
+            aria-label={gt("pin thread")}
             onClick={handlePinClick}
             // sr-only, not hidden: a display:none button drops out of the Tab order
             // once the pointer leaves, so keyboard users could never reach it.
             className="sr-only inline-flex cursor-pointer items-center rounded-sm text-muted-foreground/65 outline-none transition-colors hover:text-foreground focus-visible:not-sr-only focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring group-any-hover/sidebar-row:not-sr-only group-focus-visible/sidebar-row:not-sr-only"
           />
         }
-        label={<T>Pin thread</T>}
+        label={<T>pin thread</T>}
       >
         <PinIcon aria-hidden className="size-3 shrink-0" />
       </SharedTooltipTrigger>
@@ -1952,10 +1952,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         }
       >
         {/* Set through a class, not an inline height: without app CSS (browser tests), the
-            unstyled contents would overflow a fixed height onto the next card. */}
+            unstyled contents would overflow a fixed height onto the next card. py-2, not the sidebar
+            inset: the card height above counts 8px of padding on each side. */}
         <div
           className={cn(
-            "relative z-10 px-(--sidebar-row-content-inset) py-(--sidebar-content-inset)",
+            "relative z-10 px-(--sidebar-row-content-inset) py-2",
             titleGrows ? "min-h-(--sidebar-card-height)" : "h-(--sidebar-card-height)",
           )}
           style={{ "--sidebar-card-height": `${cardHeight}px` } as CSSProperties}

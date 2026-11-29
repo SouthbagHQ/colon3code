@@ -89,7 +89,7 @@ describe("EnvironmentsMap", () => {
   it("clears the selection on Esc before Settings closes", async () => {
     await using _screen = await renderSettingsMap();
     const settings = page.getByRole("dialog", { name: "Settings" });
-    const browser = page.getByRole("button", { name: "This browser", exact: true });
+    const browser = page.getByRole("button", { name: "this browser", exact: true });
 
     await expect.element(settings).toHaveFocus();
     await browser.click();
@@ -113,7 +113,7 @@ describe("EnvironmentsMap", () => {
       [Symbol.dispose]: () => document.removeEventListener("mousedown", keepFocus, true),
     };
     const settings = page.getByRole("dialog", { name: "Settings" });
-    const browser = page.getByRole("button", { name: "This browser", exact: true });
+    const browser = page.getByRole("button", { name: "this browser", exact: true });
 
     await expect.element(settings).toHaveFocus();
     await browser.click();
@@ -127,7 +127,7 @@ describe("EnvironmentsMap", () => {
   it("clears the selection on Esc from the details before Settings closes", async () => {
     await using _screen = await renderSettingsMap();
     const settings = page.getByRole("dialog", { name: "Settings" });
-    const browser = page.getByRole("button", { name: "This browser", exact: true });
+    const browser = page.getByRole("button", { name: "this browser", exact: true });
     const details = page.getByRole("group", { name: "Details" });
 
     await expect.element(settings).toHaveFocus();
@@ -174,7 +174,7 @@ describe("EnvironmentsMap", () => {
       { router: "/settings/connections" },
     );
     const settings = page.getByRole("dialog", { name: "Settings" });
-    const filter = page.getByRole("searchbox", { name: "Filter these machines by name" });
+    const filter = page.getByRole("searchbox", { name: "filter these machines by name" });
 
     await filter.fill("vm-1");
     await expect.element(page.getByRole("status")).toHaveTextContent("2 of 10");
@@ -211,7 +211,7 @@ describe("EnvironmentsMap", () => {
     await using _screen = await renderSettingsMap();
     const settings = page.getByRole("dialog", { name: "Settings" });
     const desk = page.getByRole("button", { name: /^Desk/ });
-    const mapSearch = page.getByRole("searchbox", { name: "Find a machine on the map" });
+    const mapSearch = page.getByRole("searchbox", { name: "find a machine on the map" });
 
     await expect.element(mapSearch).toHaveAttribute("type", "text");
     await mapSearch.fill("Desk");

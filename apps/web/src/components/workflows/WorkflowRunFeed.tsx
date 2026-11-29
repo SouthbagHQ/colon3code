@@ -265,7 +265,7 @@ export function WorkflowRunFeed({
     setBusy(true);
     const result = await resume(target);
     setBusy(false);
-    reportFailure(gt("Could not resume the run"), result);
+    reportFailure(gt("could not resume the run"), result);
   };
   const cancelRun = async () => {
     if (busy) return;
@@ -278,7 +278,7 @@ export function WorkflowRunFeed({
     if (!confirmed) return setBusy(false);
     const result = await cancel(target);
     setBusy(false);
-    reportFailure(gt("Could not cancel the run"), result);
+    reportFailure(gt("could not cancel the run"), result);
   };
   const ended = run.endedAt !== null;
   const ranMs = ended
@@ -417,12 +417,12 @@ export function WorkflowRunFeed({
   };
   const endWord =
     run.status === "completed"
-      ? gt("Finished", { $context: "how a workflow run ended" })
+      ? gt("finished", { $context: "how a workflow run ended" })
       : run.status === "stopped"
-        ? gt("Stopped", { $context: "how a workflow run ended" })
+        ? gt("stopped", { $context: "how a workflow run ended" })
         : run.status === "skipped"
-          ? gt("Skipped", { $context: "how a workflow run ended" })
-          : gt("Cancelled", { $context: "how a workflow run ended" });
+          ? gt("skipped", { $context: "how a workflow run ended" })
+          : gt("cancelled", { $context: "how a workflow run ended" });
   // A question is answered where it was asked, so beside it is what led up to it.
   const asking =
     focus !== null &&
@@ -465,10 +465,10 @@ export function WorkflowRunFeed({
             variant="ghost"
             className="-ms-2.5 md:hidden"
             onClick={() => onSelect(null)}
-            aria-label={gt("Back to the list of runs")}
+            aria-label={gt("back to the list of runs")}
           >
             <ArrowLeftIcon />
-            <T context="noun, the list of workflow runs">Runs</T>
+            <T context="noun, the list of workflow runs">runs</T>
           </Button>
           {parent === null ? null : (
             <button
@@ -477,7 +477,7 @@ export function WorkflowRunFeed({
               onClick={() => onSelect(parent.runId)}
             >
               <T>
-                Part of <Var>{parent.title}</Var>
+                part of <Var>{parent.title}</Var>
               </T>
             </button>
           )}
@@ -489,11 +489,11 @@ export function WorkflowRunFeed({
                 size="xs"
                 variant="ghost-destructive"
                 disabled={busy || !canCancel}
-                title={gt("Cancel run")}
+                title={gt("cancel run")}
                 onClick={() => void cancelRun()}
               >
                 <SquareIcon className="size-2.5 fill-current" />
-                {gt("Stop")}
+                {gt("stop")}
               </Button>
             )}
           </div>
@@ -529,7 +529,7 @@ export function WorkflowRunFeed({
             ) : null}
           </p>
           {references.length === 0 ? null : (
-            <ul aria-label={gt("What the run touched")} className="flex flex-wrap gap-1.5 pt-1.5">
+            <ul aria-label={gt("what the run touched")} className="flex flex-wrap gap-1.5 pt-1.5">
               {references.map((reference) => (
                 <li key={`${reference.kind}:${reference.key}`} className="min-w-0">
                   {chip(reference, reference.title !== "" && run.title.includes(reference.title))}
@@ -547,7 +547,7 @@ export function WorkflowRunFeed({
               <p className="mt-4 text-xs text-destructive">{detail.error}</p>
             ) : feed === null ? (
               <p className="mt-4 text-xs text-muted-foreground" role="status">
-                <T>Loading steps…</T>
+                <T>loading steps…</T>
               </p>
             ) : null}
             {/* A question the run already asks is answerable without its step history. */}
@@ -586,7 +586,7 @@ export function WorkflowRunFeed({
             />
             <section
               ref={panel}
-              aria-label={gt("What happened")}
+              aria-label={gt("what happened")}
               className="min-w-0 flex-1 border-t border-border pt-4 @2xl/feed:sticky @2xl/feed:top-4 @2xl/feed:self-stretch @2xl/feed:border-t-0 @2xl/feed:border-s @2xl/feed:ps-6 @2xl/feed:pt-1"
             >
               {shownBeat !== undefined ? (
@@ -628,7 +628,7 @@ export function WorkflowRunFeed({
                 </FeedCard>
               ) : (
                 <p className="text-xs text-muted-foreground">
-                  <T>Nothing yet.</T>
+                  <T>nothing yet.</T>
                 </p>
               )}
             </section>
@@ -1135,7 +1135,7 @@ function WorkflowTimeline({
             enters={Date.parse(asked.askedAt) > openedAtMs}
             draw={false}
             name={asked.name}
-            verb={gt("Asks you", { $context: "a workflow step waits on a person's answer" })}
+            verb={gt("asks you", { $context: "a workflow step waits on a person's answer" })}
             verbTone="input"
             selected={focus === `question:${asked.name}`}
             current={current === `question:${asked.name}`}
@@ -1154,7 +1154,7 @@ function WorkflowTimeline({
           tone="failed"
           enters={false}
           draw={false}
-          name={gt("Paused", { $context: "a workflow run is paused" })}
+          name={gt("paused", { $context: "a workflow run is paused" })}
           aside={null}
           selected={focus === "pause"}
           current={current === "pause"}
@@ -1184,7 +1184,7 @@ function WorkflowTimeline({
   }
   const live = end === null;
   return (
-    <nav aria-label={gt("Steps so far")} className="w-full shrink-0 @2xl/feed:w-96">
+    <nav aria-label={gt("steps so far")} className="w-full shrink-0 @2xl/feed:w-96">
       <ol>
         {items.map((item, index) => (
           <li key={item.key} className="relative">
@@ -1256,7 +1256,7 @@ function WorkflowBeatRow({
   const agentAsks =
     beat.kind === "agent" && under && shell !== null
       ? shell.hasPendingUserInput
-        ? gt("Asks you", { $context: "a workflow step waits on a person's answer" })
+        ? gt("asks you", { $context: "a workflow step waits on a person's answer" })
         : shell.hasPendingApprovals
           ? gt("waits for your approval")
           : null
@@ -1276,7 +1276,7 @@ function WorkflowBeatRow({
       case "ask":
         // Without its question it was just answered, and the step is about to say so.
         return asks
-          ? gt("Asks you", { $context: "a workflow step waits on a person's answer" })
+          ? gt("asks you", { $context: "a workflow step waits on a person's answer" })
           : null;
       case "sleep":
         return Number.isFinite(wakes) && wakes > nowMs
@@ -1301,7 +1301,7 @@ function WorkflowBeatRow({
       case "ask":
         if (answer !== null)
           return answer.answeredBy === null || isOwnWorkflowAnswer(answer, sessionId)
-            ? gt("You said {choice}", { choice: answer.choice })
+            ? gt("you said {choice}", { choice: answer.choice })
             : gt("{who} said {choice}", { who: answer.answeredBy, choice: answer.choice });
         const withdrawal = workflowWithdrawal(beat.result);
         return withdrawal === null
@@ -1491,7 +1491,7 @@ function Note({
 function WorkflowQuickStepsCard({ row }: { readonly row: WorkflowQuickSteps }) {
   const gt = useGT();
   return (
-    <FeedCard label={gt("Quick steps")}>
+    <FeedCard label={gt("quick steps")}>
       <ul className="space-y-1.5 text-sm">
         {row.steps.map((step) => (
           <li key={step.name} className="break-words">
@@ -1547,8 +1547,8 @@ function WorkflowBeatCard({
             detail={
               <p className="mt-3 text-sm">
                 {withdrawal.reason === null
-                  ? gt("Withdrawn by {by}.", { by: withdrawal.by })
-                  : gt("Withdrawn by {by}: {reason}", {
+                  ? gt("withdrawn by {by}.", { by: withdrawal.by })
+                  : gt("withdrawn by {by}: {reason}", {
                       by: withdrawal.by,
                       reason: withdrawal.reason,
                     })}
@@ -1582,7 +1582,7 @@ function WorkflowBeatCard({
               </T>
             ) : answer.reason === null ? (
               <T>
-                You said{" "}
+                you said{" "}
                 <span className="font-semibold">
                   <Var>{answer.choice}</Var>
                 </span>
@@ -1590,7 +1590,7 @@ function WorkflowBeatCard({
               </T>
             ) : (
               <T>
-                You said{" "}
+                you said{" "}
                 <span className="font-semibold">
                   <Var>{answer.choice}</Var>
                 </span>
@@ -1672,7 +1672,7 @@ function WorkflowBeatCard({
                   variant="outline"
                   onClick={() => onSelect(beat.childRun?.runId ?? null)}
                 >
-                  <T>Open run</T>
+                  <T>open run</T>
                 </Button>
               </>
             }
@@ -1738,7 +1738,7 @@ function WorkflowAgentCard({
   const liveWord = !under
     ? null
     : shell?.hasPendingUserInput === true
-      ? gt("Asks you", { $context: "a workflow step waits on a person's answer" })
+      ? gt("asks you", { $context: "a workflow step waits on a person's answer" })
       : shell?.hasPendingApprovals === true
         ? gt("waits for your approval")
         : shell?.runtime?.status === "preparing" || shell?.runtime?.status === "starting"
@@ -1779,7 +1779,7 @@ function WorkflowAgentCard({
           beat.thread === null ? null : threadOpen.open === "unavailable" ? (
             <span className="text-xs text-muted-foreground">
               <T>
-                Thread on <Var>{threadEnvironmentId}</Var>
+                thread on <Var>{threadEnvironmentId}</Var>
               </T>
             </span>
           ) : (
@@ -1790,8 +1790,8 @@ function WorkflowAgentCard({
               onClick={() => beat.thread !== null && onOpenThread(beat.thread)}
             >
               {under
-                ? gt("Watch live")
-                : gt("Transcript", { $context: "button that opens an agent's thread" })}
+                ? gt("watch live")
+                : gt("transcript", { $context: "button that opens an agent's thread" })}
               <ArrowUpRightIcon />
             </Button>
           )
@@ -1818,7 +1818,7 @@ function WorkflowAgentCard({
               className="mt-1 cursor-pointer text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
               onClick={() => setAll(!all)}
             >
-              {all ? gt("Show less") : gt("Show more")}
+              {all ? gt("show less") : gt("show more")}
             </button>
           ) : null}
         </div>
@@ -1862,13 +1862,13 @@ function WorkflowPauseCard({
           })
         : gt("about to try again by itself");
   return (
-    <FeedCard tone="failed" label={gt("Why it paused")} reveal>
+    <FeedCard tone="failed" label={gt("why it paused")} reveal>
       <CardHead
         mark={<CircleAlertIcon className="size-3.5 text-destructive" />}
         name={
           name === null
-            ? gt("Paused", { $context: "a workflow run is paused" })
-            : gt("Paused at {step}", { step: name })
+            ? gt("paused", { $context: "a workflow run is paused" })
+            : gt("paused at {step}", { step: name })
         }
         sub={
           <>
@@ -1878,7 +1878,7 @@ function WorkflowPauseCard({
         }
         action={
           <Button size="compact" disabled={disabled} onClick={onResume}>
-            <T>Resume</T>
+            <T>resume</T>
           </Button>
         }
       />
@@ -1946,14 +1946,14 @@ function WorkflowQuestionCard({
       },
     });
     setBusy(false);
-    reportFailure(gt("Could not answer the question"), result);
+    reportFailure(gt("could not answer the question"), result);
   };
   return (
     <FeedCard tone="ask" label={view.title} reveal>
       {inline ? null : (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className={cn("font-medium", WORKFLOW_TONE_CLASS.input)}>
-            <T context="the workflow run waits on a person">Needs you</T>
+            <T context="the workflow run waits on a person">needs you</T>
           </span>
           <span>
             <T>
@@ -2013,7 +2013,7 @@ function WorkflowQuestionCard({
               className="cursor-pointer hover:text-foreground disabled:cursor-default"
               onClick={() => setReason("")}
             >
-              <T>Add a reason</T>
+              <T>add a reason</T>
             </button>
           ) : null}
           {question.thread === null || !reachable ? null : (
@@ -2022,7 +2022,7 @@ function WorkflowQuestionCard({
               className="cursor-pointer hover:text-foreground"
               onClick={() => question.thread !== null && onOpenThread(question.thread)}
             >
-              <T>Ask the agent first</T>
+              <T>ask the agent first</T>
             </button>
           )}
         </div>
@@ -2034,7 +2034,7 @@ function WorkflowQuestionCard({
             autoFocus
             value={reason}
             disabled={busy || !canAnswer}
-            aria-label={gt("Reason for {title}", { title: view.title })}
+            aria-label={gt("reason for {title}", { title: view.title })}
             placeholder={gt("Why, in a sentence. It goes with whichever answer you pick.")}
             onChange={(event) => setReason(event.currentTarget.value)}
           />

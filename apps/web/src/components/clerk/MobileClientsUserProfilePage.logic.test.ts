@@ -6,7 +6,7 @@ describe("mobileClientUpdatedAtLabel", () => {
   it("formats the date in the given formatting locale", () => {
     const updatedAt = "2026-11-03T15:05:00Z";
     const label = (locale: string) =>
-      `Updated ${new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(updatedAt))}`;
+      `updated ${new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(updatedAt))}`;
 
     expect(mobileClientUpdatedAtLabel(updatedAt, "de", "locale")).toBe(label("de"));
     expect(mobileClientUpdatedAtLabel(updatedAt, "ja", "locale")).toBe(label("ja"));

@@ -183,11 +183,11 @@ describe("ProviderEnvironmentSection name validation", () => {
         onChange={vi.fn()}
       />,
     );
-    const redactedName = screen.getByRole("textbox", { name: "Environment variable name 1" });
+    const redactedName = screen.getByRole("textbox", { name: "environment variable name 1" });
     await expect.element(redactedName).not.toHaveAttribute("aria-invalid");
 
-    await userEvent.click(screen.getByRole("button", { name: "Add variable" }));
-    const name = screen.getByRole("textbox", { name: "Environment variable name 2" });
+    await userEvent.click(screen.getByRole("button", { name: "add variable" }));
+    const name = screen.getByRole("textbox", { name: "environment variable name 2" });
     await expect.element(name).not.toHaveAttribute("aria-invalid");
 
     await userEvent.fill(name, "MY-VAR");
@@ -195,7 +195,7 @@ describe("ProviderEnvironmentSection name validation", () => {
     await expect.element(name).toHaveAttribute("aria-invalid", "true");
 
     await userEvent.clear(name);
-    await userEvent.fill(screen.getByLabelText("Environment variable value 2"), "1");
+    await userEvent.fill(screen.getByLabelText("environment variable value 2"), "1");
     await userEvent.tab();
     await expect.element(name).toHaveAttribute("aria-invalid", "true");
 

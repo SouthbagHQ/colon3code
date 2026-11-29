@@ -69,7 +69,7 @@ describe("SidebarHostPressureWarning", () => {
     setup({ cups: { memory: "severe" }, nucbox: {} });
     await using screen = await render(<SidebarHostPressureWarning />);
     expect(screen.container.querySelectorAll("[data-host-pressure]")).toHaveLength(1);
-    expect(screen.container.textContent).toBe("Memory is slowing agents on cups");
+    expect(screen.container.textContent).toBe("memory is slowing agents on cups");
   });
 
   it("collapses strained machines into one notice listing each", async () => {
@@ -77,7 +77,7 @@ describe("SidebarHostPressureWarning", () => {
     await using screen = await render(<SidebarHostPressureWarning />);
     const pills = screen.container.querySelectorAll<HTMLButtonElement>("[data-host-pressure]");
     expect(pills).toHaveLength(1);
-    expect(pills[0]!.textContent).toBe("Memory is slowing agents on 2 machines");
+    expect(pills[0]!.textContent).toBe("memory is slowing agents on 2 machines");
 
     await act(() => pills[0]!.click());
     await vi.waitFor(() => {
@@ -108,8 +108,8 @@ describe("SidebarHostPressureWarning", () => {
     const machineA = [...popup.querySelectorAll("section")].find(
       (section) => section.querySelector("p")?.textContent === "A",
     );
-    expect(machineA?.querySelectorAll("p")[1]?.textContent).toBe("Machine overloaded");
-    expect(popup.textContent?.match(/Machine overloaded/g)).toHaveLength(2);
+    expect(machineA?.querySelectorAll("p")[1]?.textContent).toBe("machine overloaded");
+    expect(popup.textContent?.match(/machine overloaded/g)).toHaveLength(2);
   });
 
   it("stays hidden until the problem clears, then shows its return", async () => {
@@ -121,7 +121,7 @@ describe("SidebarHostPressureWarning", () => {
     );
     const untilClear = await vi.waitFor(() => {
       const button = [...document.querySelectorAll("button")].find(
-        (candidate) => candidate.textContent === "Until it clears",
+        (candidate) => candidate.textContent === "until it clears",
       );
       expect(button).toBeDefined();
       return button!;
@@ -132,12 +132,12 @@ describe("SidebarHostPressureWarning", () => {
     setup({ cups: { cpu: "severe", severeSince: { cpu: 90_000 } } });
     // The mocked configs are not reactive, so remount to read the new episode.
     await screen.rerender(<SidebarHostPressureWarning key="returned" />);
-    expect(screen.container.textContent).toBe("Machine overloaded");
+    expect(screen.container.textContent).toBe("machine overloaded");
   });
 
   it("leaves out a disconnected machine's last reading", async () => {
     setup({ cups: { memory: "severe" }, nucbox: { memory: "severe" } }, ["nucbox"]);
     await using screen = await render(<SidebarHostPressureWarning />);
-    expect(screen.container.textContent).toBe("Memory is slowing agents on cups");
+    expect(screen.container.textContent).toBe("memory is slowing agents on cups");
   });
 });

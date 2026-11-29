@@ -286,9 +286,9 @@ it("keeps the repository list reachable after Show more expands it", async () =>
       </ChatCanvasContext>
     </StrictMode>,
   );
-  await page.getByRole("button", { name: "Show 26 more" }).click();
+  await page.getByRole("button", { name: "show 26 more" }).click();
 
-  await expect.element(page.getByRole("button", { name: "Show fewer" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "show fewer" })).toBeVisible();
   await expect
     .element(page.getByRole("region", { name: "Thread details" }))
     .not.toHaveAttribute("data-density", "essential");

@@ -114,7 +114,7 @@ describe("summarizeT3ToolCalls", () => {
       }),
     );
     expect(summarizeT3ToolCalls("create-pr", [createExisting]).label).toBe(
-      "Found 1 open pull request",
+      "found 1 open pull request",
     );
 
     const mergeQueued = completed(
@@ -126,9 +126,9 @@ describe("summarizeT3ToolCalls", () => {
       compactT3McpToolOutput("colon3-code.pull_request_merge", { number: 2, state: "merged" }),
     );
     expect(summarizeT3ToolCalls("merge-pr", [mergeQueued]).label).toBe(
-      "Queued 1 pull request to merge",
+      "queued 1 pull request to merge",
     );
-    expect(summarizeT3ToolCalls("merge-pr", [mergeLanded]).label).toBe("Merged 1 pull request");
+    expect(summarizeT3ToolCalls("merge-pr", [mergeLanded]).label).toBe("merged 1 pull request");
 
     const guidesMixed = completed(
       {},
@@ -140,7 +140,7 @@ describe("summarizeT3ToolCalls", () => {
       }),
     );
     expect(summarizeT3ToolCalls("write-pr-guides", [guidesMixed])).toEqual({
-      label: "Started 1 review guide, 1 failed",
+      label: "started 1 review guide, 1 failed",
       failedCount: 1,
     });
 
@@ -158,11 +158,11 @@ describe("summarizeT3ToolCalls", () => {
       compactT3McpToolOutput("colon3-code.ci_rerun", { checks: [] }),
     );
     expect(summarizeT3ToolCalls("ci-rerun", [rerunMixed])).toEqual({
-      label: "Re-ran 1 check, 1 refused",
+      label: "re-ran 1 check, 1 refused",
       failedCount: 1,
     });
     expect(summarizeT3ToolCalls("ci-rerun", [rerunEmpty]).label).toBe(
-      "Found no failed checks to re-run",
+      "found no failed checks to re-run",
     );
   });
 

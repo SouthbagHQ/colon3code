@@ -309,7 +309,7 @@ it.each([
     mountedRoots.push(root);
     await act(() => root.render(createElement(RepositoryScreen)));
     await act(() => withRepositoryInput(screen, (input) => input.onChangeText("example/slow")));
-    const submit = findAction(screen, "Lookup repository");
+    const submit = findAction(screen, "lookup repository");
     if (!submit) throw new Error("Repository lookup action missing");
     try {
       if (replaceBeforeSubmit) flow.setParams({ source: "gitlab" });
@@ -342,7 +342,7 @@ it.each([
       expect(state.dispatch).not.toHaveBeenCalled();
       expect(state.lookupRepository).toHaveBeenCalledTimes(replaceBeforeSubmit ? 0 : 1);
       if (edit) {
-        const submitCorrected = findAction(screen, "Lookup repository");
+        const submitCorrected = findAction(screen, "lookup repository");
         expect(submitCorrected).not.toBeNull();
         await act(async () => {
           await submitCorrected?.();

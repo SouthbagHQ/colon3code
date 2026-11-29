@@ -171,17 +171,17 @@ describe("resolveWorkEntryToolPresentation", () => {
         toolData: { output: compactT3McpToolOutput(`colon3-code.${tool}`, output) },
       })?.displayName;
     expect(row("pull_request_create", { number: 470, created: false })).toBe(
-      "Found 1 open pull request",
+      "found 1 open pull request",
     );
     expect(row("pull_request_create", { number: 470, created: true })).toBe(
       "Opened a pull request",
     );
-    expect(row("ci_rerun", { number: 883, checks: [] })).toBe("Found no failed checks to re-run");
+    expect(row("ci_rerun", { number: 883, checks: [] })).toBe("found no failed checks to re-run");
     expect(row("ci_rerun", { number: 883, checks: [{ name: "ci", rerun: true }] })).toBe(
       "Re-ran CI",
     );
     expect(row("pull_request_merge", { number: 1, state: "open" })).toBe(
-      "Queued 1 pull request to merge",
+      "queued 1 pull request to merge",
     );
   });
 
@@ -355,7 +355,7 @@ describe("summarizeToolGroup read counts", () => {
         read("a2", "/repo/src/a.ts", 200),
         read("b", "/repo/src/b.ts"),
       ]).summary,
-    ).toBe("Read 2 files");
+    ).toBe("sniffed 2 files");
   });
 });
 
@@ -380,11 +380,11 @@ describe("summarizeToolGroup approvals", () => {
   };
 
   it("does not count the approval for a step as a tool of its own", () => {
-    expect(summarizeToolGroup([command, approval]).summary).toBe("Ran 1 command");
+    expect(summarizeToolGroup([command, approval]).summary).toBe("pounced on a command");
     expect(toolGroupSummaryKind([command, approval])).toBe("command");
   });
 
   it("still summarizes a group that only holds an approval", () => {
-    expect(summarizeToolGroup([approval]).summary).toBe("Used 1 tool");
+    expect(summarizeToolGroup([approval]).summary).toBe("batted at a tool");
   });
 });

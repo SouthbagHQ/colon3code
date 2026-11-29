@@ -249,8 +249,8 @@ function setupEffortTask() {
 }
 
 async function fillTitleAndPrompt() {
-  await userEvent.fill(page.getByRole("textbox", { name: "Name" }), "Effort task");
-  await userEvent.fill(page.getByRole("textbox", { name: "Prompt", exact: true }), "Review issues");
+  await userEvent.fill(page.getByRole("textbox", { name: "name" }), "Effort task");
+  await userEvent.fill(page.getByRole("textbox", { name: "prompt", exact: true }), "Review issues");
 }
 
 describe("ScheduledTasksSettings", () => {
@@ -290,15 +290,15 @@ describe("ScheduledTasksSettings", () => {
         <ScheduledTasksSettings {...(editing ? { taskId: task.id } : {})} />,
       );
       if (!editing) {
-        await screen.getByRole("button", { name: "New task" }).click();
-        await page.getByRole("combobox", { name: "Workspace" }).click();
-        await page.getByRole("option", { name: "Use the project checkout" }).click();
+        await screen.getByRole("button", { name: "new task" }).click();
+        await page.getByRole("combobox", { name: "workspace" }).click();
+        await page.getByRole("option", { name: "use the project checkout" }).click();
       }
       await fillTitleAndPrompt();
-      await page.getByRole("button", { name: "GPT-5.4", exact: true }).click();
-      await page.getByRole("option", { name: /GPT-5.4/ }).click();
-      await expect.element(page.getByRole("button", { name: "High", exact: true })).toBeVisible();
-      await page.getByRole("button", { name: editing ? "Save task" : "Create task" }).click();
+      await page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }).click();
+      await page.getByRole("option", { name: /gpt-5.4/ }).click();
+      await expect.element(page.getByRole("button", { name: "high", exact: true })).toBeVisible();
+      await page.getByRole("button", { name: editing ? "save task" : "create task" }).click();
       await vi.waitFor(() =>
         expect(state.upsert).toHaveBeenLastCalledWith(expect.anything(), {
           environmentId,
@@ -312,10 +312,10 @@ describe("ScheduledTasksSettings", () => {
     const selection = setupEffortTask();
     await using screen = await render(<ScheduledTasksSettings taskId={task.id} />);
     await fillTitleAndPrompt();
-    await page.getByRole("button", { name: "High", exact: true }).click();
-    await page.getByRole("menuitemradio", { name: /^Low/ }).click();
-    await expect.element(page.getByRole("button", { name: "Low", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Save task" }).click();
+    await page.getByRole("button", { name: "high", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: /^low/ }).click();
+    await expect.element(page.getByRole("button", { name: "low", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "save task" }).click();
     await vi.waitFor(() =>
       expect(state.upsert).toHaveBeenLastCalledWith(expect.anything(), {
         environmentId,
@@ -330,10 +330,10 @@ describe("ScheduledTasksSettings", () => {
 
     await screen.rerender(<ScheduledTasksSettings />);
     await screen.rerender(<ScheduledTasksSettings taskId={task.id} />);
-    await page.getByRole("button", { name: "GPT-5.4", exact: true }).click();
-    await page.getByRole("option", { name: /Plain model/ }).click();
-    expect(page.getByRole("button", { name: "High", exact: true }).query()).toBeNull();
-    await page.getByRole("button", { name: "Save task" }).click();
+    await page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }).click();
+    await page.getByRole("option", { name: /plain model/ }).click();
+    expect(page.getByRole("button", { name: "high", exact: true }).query()).toBeNull();
+    await page.getByRole("button", { name: "save task" }).click();
     await vi.waitFor(() =>
       expect(state.upsert).toHaveBeenLastCalledWith(expect.anything(), {
         environmentId,
@@ -378,7 +378,7 @@ describe("ScheduledTasksSettings", () => {
     await expect
       .element(screen.getByRole("status", { name: "Loading scheduled tasks…" }))
       .toBeVisible();
-    await expect.element(screen.getByText("No scheduled tasks")).not.toBeInTheDocument();
+    await expect.element(screen.getByText("no scheduled tasks :3")).not.toBeInTheDocument();
 
     await act(() =>
       registry.set(
@@ -387,7 +387,7 @@ describe("ScheduledTasksSettings", () => {
       ),
     );
     await expect.element(screen.getByText("Review issues")).toBeVisible();
-    await expect.element(screen.getByText("No scheduled tasks")).not.toBeInTheDocument();
+    await expect.element(screen.getByText("no scheduled tasks :3")).not.toBeInTheDocument();
     await expect
       .element(screen.getByRole("status", { name: "Loading scheduled tasks…" }))
       .not.toBeInTheDocument();
@@ -435,9 +435,11 @@ describe("ScheduledTasksSettings", () => {
       '[role="dialog"] [data-chat-provider-model-picker]:not(:disabled)',
     );
     expect(enabledPicker).toBeNull();
-    expect(page.getByRole("button", { name: "High", exact: true }).query()).toBeNull();
+    expect(page.getByRole("button", { name: "high", exact: true }).query()).toBeNull();
     await expect
-      .element(page.getByRole("dialog").getByRole("button", { name: "Bound model", exact: true }))
+      .element(
+        page.getByRole("dialog").getByRole("button", { name: "bound model ;3", exact: true }),
+      )
       .toBeDisabled();
   });
 

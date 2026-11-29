@@ -265,10 +265,10 @@ it("can show test files again from the narrow Code tab empty state", async () =>
   const container = document.createElement("div");
   container.className = "h-[700px] w-[429px]";
   await using screen = await render(tab(0), { container });
-  await screen.getByRole("button", { name: "Hide test files", exact: true }).click();
+  await screen.getByRole("button", { name: "hide test files", exact: true }).click();
 
   await expect.element(screen.getByText("1 test file hidden", { exact: true })).toBeVisible();
-  await screen.getByRole("button", { name: "Show test files", exact: true }).click();
+  await screen.getByRole("button", { name: "show test files", exact: true }).click();
   await expect.element(screen.getByText("a.test.ts", { exact: true }).first()).toBeVisible();
 });
 
@@ -466,7 +466,7 @@ it("keeps an unfinished inline comment when a background refresh changes another
   await expect.element(header).toBeVisible();
   const root = header.element().getRootNode() as ShadowRoot;
   await userEvent.click(root.querySelector<HTMLElement>('[data-column-number="1"]')!);
-  const input = () => screen.getByRole("textbox", { name: "Comment on lines early-0.ts:1" });
+  const input = () => screen.getByRole("textbox", { name: "comment on lines early-0.ts:1" });
   await input().fill("Unsent review note");
 
   mocks.refreshed = true;
@@ -503,7 +503,7 @@ it("keeps a source file expanded when a background refresh changes another file"
     const header = screen.getByText(path, { exact: true }).first();
     await expect.element(header).toBeVisible();
     const { host } = header.element().getRootNode() as ShadowRoot;
-    return page.elementLocator(host).getByRole("button", { name: /^(Expand|Collapse) diff$/ });
+    return page.elementLocator(host).getByRole("button", { name: /^(expand|collapse) diff$/ });
   };
   const toggle = await diffToggle("early-0.ts");
   await expect.element(toggle).toHaveAttribute("aria-expanded", "false");

@@ -3907,9 +3907,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         {/* Plus means "add", so revealing more uses a chevron. */}
                         <ChevronDownIcon aria-hidden className="size-4 shrink-0" />
                         {olderSettledShelf.loading
-                          ? gt("Loading")
+                          ? gt("loading…")
                           : olderSettledShelf.failed
-                            ? gt("Could not load older threads. Retry")
+                            ? gt("couldn't load older threads, retry")
                             : gt(
                                 "{count, plural, one {show {count} more} other {show {count} more}}",
                                 {

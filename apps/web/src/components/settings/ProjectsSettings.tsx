@@ -43,7 +43,7 @@ export function ProjectsSettings() {
       {environment ? (
         <div className="shrink-0 border-b border-border/60 px-6 py-3">
           <SettingsRow
-            title={gt("Import projects and their threads")}
+            title={gt("import projects and their threads")}
             description={environment.label}
             control={
               <Button
@@ -51,7 +51,7 @@ export function ProjectsSettings() {
                 variant="outline"
                 render={<Link to="/welcome" hash={`projects:${environment.environmentId}`} />}
               >
-                <T context="verb, opens a page">Open</T>
+                <T context="verb, opens a page">open</T>
               </Button>
             }
           />

@@ -70,7 +70,7 @@ function ProblemList({
             {problem.line === undefined ? null : (
               <span className="font-mono text-foreground">
                 <T>
-                  Line <Var>{problem.line}</Var>:
+                  line <Var>{problem.line}</Var>:
                 </T>{" "}
               </span>
             )}
@@ -231,13 +231,13 @@ function Surface({
     },
   };
   const status = offline
-    ? gt("Not connected")
+    ? gt("not connected")
     : saving
-      ? gt("Checking…")
+      ? gt("checking…")
       : dirty
-        ? gt("Unsaved changes")
+        ? gt("unsaved changes")
         : savedOnce && problems.length === 0
-          ? gt("Saved and running")
+          ? gt("saved and running")
           : null;
 
   return (
@@ -247,7 +247,7 @@ function Surface({
         : createPortal(
             <>
               <span className="shrink-0 text-xs text-muted-foreground" role="status">
-                {canSave || offline ? status : gt("Read-only")}
+                {canSave || offline ? status : gt("read-only")}
               </span>
               {canSave && onDelete !== undefined ? (
                 <Button
@@ -256,7 +256,7 @@ function Surface({
                   disabled={saving || deleting || offline}
                   onClick={() => void deleteNow()}
                 >
-                  <T context="verb, delete the workflow file">Delete</T>
+                  <T context="verb, delete the workflow file">delete</T>
                 </Button>
               ) : null}
               {canSave ? (
@@ -265,7 +265,7 @@ function Surface({
                   disabled={!dirty || saving || deleting || offline}
                   onClick={() => void saveNow()}
                 >
-                  <T context="verb, save the workflow file">Save</T>
+                  <T context="verb, save the workflow file">save</T>
                 </Button>
               ) : null}
             </>,
@@ -277,7 +277,7 @@ function Surface({
             <T>The file changed on disk while you were editing. Saving replaces that change.</T>
           </span>
           <Button size="xs" variant="outline" disabled={saving} onClick={adopt}>
-            <T>Load the file and drop my changes</T>
+            <T>load the file and drop my changes</T>
           </Button>
         </div>
       ) : null}
@@ -298,7 +298,7 @@ function Surface({
         />
       ) : null}
       {failure === null ? null : (
-        <ProblemList title={gt("Could not save")} problems={[{ message: failure }]} />
+        <ProblemList title={gt("could not save")} problems={[{ message: failure }]} />
       )}
       <EditProvider createEditor={createEditor}>
         <Virtualizer
@@ -387,12 +387,12 @@ export default function WorkflowDefinitionEditor({
     }
     if (query.error) {
       return (
-        <WorkflowsEmpty title={gt("Could not read the workflow files")} description={query.error} />
+        <WorkflowsEmpty title={gt("could not read the workflow files")} description={query.error} />
       );
     }
     return (
       <p className="p-6 text-sm text-muted-foreground" role="status">
-        <T>Loading the workflow files…</T>
+        <T>loading the workflow files…</T>
       </p>
     );
   }
@@ -444,7 +444,7 @@ export default function WorkflowDefinitionEditor({
       )}
       {query.error === null || away !== null ? null : (
         <ProblemList
-          title={gt("Could not read the workflow files")}
+          title={gt("could not read the workflow files")}
           problems={[{ message: query.error }]}
         />
       )}
@@ -506,7 +506,7 @@ export default function WorkflowDefinitionEditor({
             {single || !canChange ? null : naming === null ? (
               <Button size="sm" variant="outline" onClick={() => setNaming("")}>
                 <PlusIcon />
-                <T>New file</T>
+                <T>new file</T>
               </Button>
             ) : (
               <form
@@ -519,7 +519,7 @@ export default function WorkflowDefinitionEditor({
                 <Input
                   autoFocus
                   size="sm"
-                  aria-label={gt("File name")}
+                  aria-label={gt("file name")}
                   placeholder="release.ts"
                   value={naming}
                   onChange={(event) => setNaming(event.target.value)}
@@ -528,7 +528,7 @@ export default function WorkflowDefinitionEditor({
                   }}
                 />
                 <Button size="sm" type="submit" variant="outline">
-                  <T context="verb, create the workflow file">Create</T>
+                  <T context="verb, create the workflow file">create</T>
                 </Button>
               </form>
             )}
@@ -554,13 +554,13 @@ export default function WorkflowDefinitionEditor({
                       <span className="block truncate font-mono text-sm">{candidate.name}</span>
                       <span className="block truncate text-xs text-muted-foreground">
                         {candidate.workflows.length === 0
-                          ? gt("Defines no workflows")
+                          ? gt("defines no workflows")
                           : candidate.workflows.map((tag) => tag.replace(/@\d+$/, "")).join(", ")}
                       </span>
                     </span>
                     {candidate.problems.length > 0 ? (
                       <span className="shrink-0 text-xs font-medium text-destructive-foreground">
-                        <T>Does not load</T>
+                        <T>does not load</T>
                       </span>
                     ) : null}
                   </button>

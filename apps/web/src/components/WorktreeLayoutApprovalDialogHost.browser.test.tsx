@@ -69,7 +69,7 @@ describe("worktree layout approval dialog", () => {
     });
     await expect.element(page.getByText("./scripts/new-workspace.sh")).toBeVisible();
 
-    await userEvent.hover(page.getByRole("button", { name: "Approve and continue" }));
+    await userEvent.hover(page.getByRole("button", { name: "approve and continue" }));
     await commands.pointerDown();
     let second: ReturnType<typeof ask> | undefined;
     try {
@@ -87,7 +87,7 @@ describe("worktree layout approval dialog", () => {
     await expect.element(page.getByText("./scripts/other.sh")).toBeVisible();
     expect(state.approved).toEqual([]);
 
-    await userEvent.click(page.getByRole("button", { name: "Approve and continue" }));
+    await userEvent.click(page.getByRole("button", { name: "approve and continue" }));
     await expect(second).resolves.toEqual({ status: "proceed" });
     expect(state.approved).toEqual([
       { projectId, approvals: [{ kind: "create", command: "./scripts/other.sh" }] },

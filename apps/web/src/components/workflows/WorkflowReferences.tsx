@@ -195,7 +195,7 @@ export function WorkflowReferencePanel({
           variant="outline"
           render={<a href={reference.url} target="_blank" rel="noreferrer" />}
         >
-          <T>Open</T>
+          <T>open</T>
           <ExternalLinkIcon aria-hidden />
         </Button>
       )}

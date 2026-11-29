@@ -226,7 +226,7 @@ describe("DevicePanel device headings", () => {
       .element(
         page
           .elementLocator(section!)
-          .getByRole("heading", { name: "Android Devices", exact: true }),
+          .getByRole("heading", { name: "Android devices", exact: true }),
       )
       .toBeVisible();
   });
@@ -298,7 +298,7 @@ describe("DevicePanel stopping devices", () => {
     await vi.waitFor(() => expect(mocks.shutdown.mock.calls).toEqual([shutdownOf(tablet)]));
 
     mocks.shutdown.mockClear();
-    await screen.getByRole("button", { name: "Stop all devices" }).click();
+    await screen.getByRole("button", { name: "stop all devices" }).click();
     await vi.waitFor(() =>
       expect(mocks.shutdown.mock.calls).toEqual([shutdownOf(runningPhone), shutdownOf(tablet)]),
     );
@@ -308,7 +308,7 @@ describe("DevicePanel stopping devices", () => {
     setup();
     await using screen = await render(devicePanel(threadA), { container });
     await expect
-      .element(screen.getByRole("button", { name: "Stop all devices" }))
+      .element(screen.getByRole("button", { name: "stop all devices" }))
       .not.toBeInTheDocument();
 
     currentState = { ...deviceState, devices: [tablet] };

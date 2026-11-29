@@ -312,16 +312,17 @@ describe("AddProviderInstanceDialog environment routing", () => {
   it("advances the identity step on Enter only when the instance ID is valid", async () => {
     setup();
     await using _screen = await render(dialog());
-    await click("Configure manually");
+    await act(async () => radio("jippity :3")!.click());
+    await click("configure manually");
 
     await userEvent.fill(input("#add-provider-instance-id"), "bad id!");
     await userEvent.keyboard("{Enter}");
     expect(document.querySelector("#add-provider-instance-id-error")?.textContent).toBeTruthy();
-    expect(button("Next")).toBeDefined();
+    expect(button("next")).toBeDefined();
 
     await userEvent.fill(input("#add-provider-instance-id"), "codex_work");
     await userEvent.keyboard("{Enter}");
-    expect(button("Add instance")).toBeDefined();
+    expect(button("add instance uwu")).toBeDefined();
   });
 
   it("submits the ACP registry identity step on Enter", async () => {
@@ -329,7 +330,7 @@ describe("AddProviderInstanceDialog environment routing", () => {
     const mutation = deferred<{ readonly _tag: "Success"; readonly value: unknown }>();
     settingsHooks.mutate.mockReturnValueOnce(mutation.promise);
     await using _screen = await render(dialog());
-    await click("Show more");
+    await click("show more");
     await click("Use Kilo Code");
 
     await act(async () => input("#add-provider-label").focus());

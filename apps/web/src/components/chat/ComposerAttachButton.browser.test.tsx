@@ -11,8 +11,8 @@ it("opens the Files and Folder menu with a mouse click and picks a folder", asyn
     <ComposerAttachButton onOpenPicker={onOpenPicker} onPickFolder={onPickFolder} />,
   );
 
-  await userEvent.click(page.getByRole("button", { name: "Attach files or a folder" }));
-  await userEvent.click(page.getByRole("menuitem", { name: "Folder…" }));
+  await userEvent.click(page.getByRole("button", { name: "attach files or a folder" }));
+  await userEvent.click(page.getByRole("menuitem", { name: "folder…" }));
 
   expect(onPickFolder).toHaveBeenCalledOnce();
   expect(onOpenPicker).not.toHaveBeenCalled();

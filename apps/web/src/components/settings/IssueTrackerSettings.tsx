@@ -148,7 +148,7 @@ function TrackerRow({
     if (token !== null && missing !== undefined) {
       setFailure({
         adding: addAccount,
-        text: gt("Enter the {field} first.", { field: missing.label.toLowerCase() }),
+        text: gt("enter the {field} first.", { field: missing.label.toLowerCase() }),
       });
       return false;
     }
@@ -174,7 +174,7 @@ function TrackerRow({
     const error = squashAtomCommandFailure(result);
     setFailure({
       adding: addAccount,
-      text: issueTrackerConnectFailure(error) ?? gt("The request failed."),
+      text: issueTrackerConnectFailure(error) ?? gt("the request failed."),
     });
     return false;
   };
@@ -476,14 +476,14 @@ function AddAccountRow({
   if (!adding) {
     return (
       <SettingsRow
-        title={gt("Another account")}
+        title={gt("another account")}
         description={gt("Connect a second {tracker} workspace or user.", {
           tracker: tracker.displayName,
         })}
         control={
           <Button type="button" size="xs" variant="outline" onClick={() => setAdding(true)}>
             <PlusIcon className="size-3.5" />
-            <T>Add account</T>
+            <T>add account</T>
           </Button>
         }
       />

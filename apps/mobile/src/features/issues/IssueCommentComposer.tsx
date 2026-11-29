@@ -148,7 +148,7 @@ export function IssueCommentComposer(props: {
         props.onFocusChange(false);
       }}
       onSubmit={() => void send()}
-      submitTitle={gt("Comment", { $context: "verb, posts the comment" })}
+      submitTitle={gt("comment", { $context: "verb, posts the comment" })}
       {...(props.audiences
         ? {
             singleLineCentered: false,
@@ -163,18 +163,18 @@ export function IssueCommentComposer(props: {
   );
   const audienceMenu = props.audiences ? (
     <Menu
-      title={gt("Comment audience")}
+      title={gt("comment audience")}
       style={{ flexShrink: 1, minWidth: 0 }}
       actions={[
         {
           id: "internal",
-          title: gt("Internal note"),
+          title: gt("internal note"),
           state: audience === "internal" ? "on" : "off",
           attributes: { disabled: locked },
         },
         {
           id: "public",
-          title: gt("Reply to customer"),
+          title: gt("reply to customer"),
           state: audience === "public" ? "on" : "off",
           attributes: { disabled: locked },
         },
@@ -188,7 +188,7 @@ export function IssueCommentComposer(props: {
       <View pointerEvents="none">
         <ComposerInlineControl
           size={chrome.controlSize}
-          label={audience === "internal" ? gt("Internal note") : gt("Reply to customer")}
+          label={audience === "internal" ? gt("internal note") : gt("reply to customer")}
         />
       </View>
     </Menu>

@@ -180,9 +180,9 @@ describe("copying a table for chat apps", () => {
     });
 
     try {
-      await userEvent.click(screen.getByRole("button", { name: "Copy table" }));
-      await userEvent.click(page.getByRole("menuitem", { name: "Copy for chat apps" }));
-      await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "copy table" }));
+      await userEvent.click(page.getByRole("menuitem", { name: "copy for chat apps" }));
+      await expect.element(screen.getByRole("button", { name: "copied" })).toBeInTheDocument();
 
       const [item] = items;
       expect(item?.types).toEqual(["text/plain", "text/html"]);
@@ -226,9 +226,9 @@ describe("copying a table as PNG", () => {
     });
 
     try {
-      await userEvent.click(screen.getByRole("button", { name: "Copy table" }));
-      await userEvent.click(page.getByRole("menuitem", { name: "Copy as PNG" }));
-      await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "copy table" }));
+      await userEvent.click(page.getByRole("menuitem", { name: "copy as PNG" }));
+      await expect.element(screen.getByRole("button", { name: "copied" })).toBeInTheDocument();
 
       expect(items).toHaveLength(1);
       const [item] = items;

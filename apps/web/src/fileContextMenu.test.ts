@@ -102,7 +102,7 @@ describe("useFileContextMenu", () => {
     expect(menu.buildItems(BASE_TARGET)).toEqual([
       {
         id: "open-with",
-        label: "Open with",
+        label: "open with",
         children: [{ id: "editor:vscode", label: "VS Code" }],
       },
     ]);

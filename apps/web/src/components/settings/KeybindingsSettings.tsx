@@ -699,11 +699,11 @@ function WhenExpressionBuilder({
               <div className="flex flex-wrap gap-2">
                 <Button type="button" size="compact" onClick={addRootCondition}>
                   <PlusIcon className="size-3.5" />
-                  {gt("Condition", { $context: "button, adds a when-clause condition" })}
+                  {gt("condition", { $context: "button, adds a when-clause condition" })}
                 </Button>
                 <Button type="button" variant="outline" size="compact" onClick={addRootGroup}>
                   <PlusIcon className="size-3.5" />
-                  {gt("Group", { $context: "button, adds a group of when-clause conditions" })}
+                  {gt("group", { $context: "button, adds a group of when-clause conditions" })}
                 </Button>
               </div>
             </div>
@@ -1388,7 +1388,7 @@ function NewKeybindingCancelIcon({
       }
       label={
         <>
-          <T>Cancel</T>
+          <T>cancel</T>
         </>
       }
     >

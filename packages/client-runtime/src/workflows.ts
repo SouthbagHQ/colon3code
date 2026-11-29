@@ -254,11 +254,11 @@ export function workflowTriggerLine(
   section: WorkflowSection,
   resolve: MFunctionType = mFallback,
 ): string {
-  if (section.triggers === null) return resolve(msg("No longer registered on this server"));
-  if (section.invokedOnly) return resolve(msg("Runs as part of other workflows"));
+  if (section.triggers === null) return resolve(msg("no longer registered on this server"));
+  if (section.invokedOnly) return resolve(msg("runs as part of other workflows"));
   return section.triggers.length === 0
-    ? resolve(msg("Started by hand"))
-    : resolve(msg("Starts on {triggers}", { triggers: section.triggers.join(", ") }));
+    ? resolve(msg("started by hand"))
+    : resolve(msg("starts on {triggers}", { triggers: section.triggers.join(", ") }));
 }
 
 export type WorkflowListTab = "needs-you" | "running" | "all";
@@ -414,18 +414,18 @@ export function workflowRunState(
 } {
   const { run } = node;
   const input = {
-    word: resolve(msg("Needs you", { $context: "workflow run status: it waits on a person" })),
+    word: resolve(msg("needs you", { $context: "workflow run status: it waits on a person" })),
     tone: "input",
   } as const;
   const working = {
-    word: resolve(msg("Working", { $context: "workflow run status" })),
+    word: resolve(msg("working", { $context: "workflow run status" })),
     tone: "working",
   } as const;
   if (node.questions.length > 0) return input;
   switch (run.status) {
     case "paused":
       return {
-        word: resolve(msg("Paused", { $context: "workflow run status" })),
+        word: resolve(msg("paused", { $context: "workflow run status" })),
         tone: "failed",
       };
     case "running":
@@ -435,31 +435,31 @@ export function workflowRunState(
       if (detail.startsWith("agent ")) return working;
       if (detail.startsWith("sleep ")) {
         return {
-          word: resolve(msg("Sleeping", { $context: "workflow run status" })),
+          word: resolve(msg("sleeping", { $context: "workflow run status" })),
           tone: "quiet",
         };
       }
       if (detail.startsWith("queue ")) {
         return {
           word: resolve(
-            msg("Queued", { $context: "workflow run status: it waits for a free place" }),
+            msg("queued", { $context: "workflow run status: it waits for a free place" }),
           ),
           tone: "quiet",
         };
       }
       // Something below it holds it up; say that, not that it idles.
       if (node.children.some(needsPerson)) return input;
-      return { word: resolve(msg("Waiting", { $context: "workflow run status" })), tone: "quiet" };
+      return { word: resolve(msg("waiting", { $context: "workflow run status" })), tone: "quiet" };
     }
     case "completed":
-      return { word: resolve(msg("Done", { $context: "workflow run status" })), tone: "done" };
+      return { word: resolve(msg("done", { $context: "workflow run status" })), tone: "done" };
     case "stopped":
-      return { word: resolve(msg("Stopped", { $context: "workflow run status" })), tone: "quiet" };
+      return { word: resolve(msg("stopped", { $context: "workflow run status" })), tone: "quiet" };
     case "skipped":
-      return { word: resolve(msg("Skipped", { $context: "workflow run status" })), tone: "quiet" };
+      return { word: resolve(msg("skipped", { $context: "workflow run status" })), tone: "quiet" };
     case "cancelled":
       return {
-        word: resolve(msg("Cancelled", { $context: "workflow run status" })),
+        word: resolve(msg("cancelled", { $context: "workflow run status" })),
         tone: "quiet",
       };
   }
@@ -476,8 +476,8 @@ export function workflowRunNow(node: WorkflowRunNode, resolve: MFunctionType = m
     const more = node.questions.length - 1;
     const question = readWorkflowQuestion(asked).title;
     return more > 0
-      ? resolve(msg("Asks: {question} and {more} more", { question, more }))
-      : resolve(msg("Asks: {question}", { question }));
+      ? resolve(msg("asks: {question} and {more} more", { question, more }))
+      : resolve(msg("asks: {question}", { question }));
   }
   const below = flattenWorkflowRunNodes(node.children);
   const holding = below.find(
@@ -487,7 +487,7 @@ export function workflowRunNow(node: WorkflowRunNode, resolve: MFunctionType = m
     case "paused":
       return detail === "" ? resolve(msg("A step failed")) : firstLine(detail);
     case "running":
-      return resolve(msg("Running its own steps"));
+      return resolve(msg("running its own steps"));
     case "waiting":
       if (holding !== undefined) {
         return `${holding.run.title}: ${workflowRunNow(holding, resolve)}`;
@@ -496,31 +496,31 @@ export function workflowRunNow(node: WorkflowRunNode, resolve: MFunctionType = m
         return resolve(msg("{step} is working", { step: detail.slice(6) }));
       }
       if (detail.startsWith("sleep ")) {
-        return resolve(msg("Sleeping at {step}", { step: detail.slice(6) }));
+        return resolve(msg("sleeping at {step}", { step: detail.slice(6) }));
       }
       if (detail.startsWith("queue ")) {
-        return resolve(msg("Queued for {pool}", { pool: detail.slice(6) }));
+        return resolve(msg("queued for {pool}", { pool: detail.slice(6) }));
       }
       if (below.some((child) => child.run.endedAt === null)) {
         const open = below.filter((child) => child.run.endedAt === null);
         return open.length === 1
-          ? resolve(msg("Runs {run}", { run: open[0]!.run.title }))
+          ? resolve(msg("runs {run}", { run: open[0]!.run.title }))
           : resolve(msg("{count} runs under way", { count: open.length }));
       }
       return detail === ""
-        ? resolve(msg("Waiting", { $context: "what a workflow run is doing now" }))
-        : resolve(msg("Waiting for {step}", { step: detail }));
+        ? resolve(msg("waiting", { $context: "what a workflow run is doing now" }))
+        : resolve(msg("waiting for {step}", { step: detail }));
     case "completed": {
       const line = workflowResultLines(run.result)[0];
       if (line === undefined) {
-        return resolve(msg("Finished", { $context: "what a workflow run is doing now" }));
+        return resolve(msg("finished", { $context: "what a workflow run is doing now" }));
       }
       return firstLine(line.label === null ? line.value : `${line.label}: ${line.value}`);
     }
     case "stopped":
     case "skipped":
     case "cancelled":
-      return detail === "" ? resolve(msg("Ended early")) : firstLine(detail);
+      return detail === "" ? resolve(msg("ended early")) : firstLine(detail);
   }
 }
 

@@ -26,7 +26,7 @@ it("leaves IME keys in a diff comment to the composition", async () => {
       { observe: (event, consumed) => heard.push({ key: event.key, consumed }) },
     ),
   };
-  const draft = screen.getByRole("textbox", { name: "Comment on lines 3" });
+  const draft = screen.getByRole("textbox", { name: "comment on lines 3" });
   await draft.fill("Draft");
 
   for (const composing of [{ isComposing: true }, { keyCode: 229 }]) {
@@ -79,7 +79,7 @@ it("Escape cancels a diff comment without closing the right panel sheet", async 
       <Draft />
     </RightPanelSheet>,
   );
-  const draft = page.getByRole("textbox", { name: "Comment on lines 3" });
+  const draft = page.getByRole("textbox", { name: "comment on lines 3" });
   await act(() => (draft.element() as HTMLElement).focus());
 
   await userEvent.keyboard("{Escape}");

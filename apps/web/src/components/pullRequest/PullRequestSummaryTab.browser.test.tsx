@@ -298,15 +298,15 @@ it("keeps the chosen comment order when the right panel remounts the tab", async
   };
   {
     await using screen = await render(value);
-    await userEvent.click(screen.getByRole("button", { name: "Show oldest comments first" }));
+    await userEvent.click(screen.getByRole("button", { name: "show oldest comments first" }));
     await expect
-      .element(screen.getByRole("button", { name: "Show newest comments first" }))
+      .element(screen.getByRole("button", { name: "show newest comments first" }))
       .toBeVisible();
   }
   // Switching to another right-panel tab unmounts the pull request surface.
   await using screen = await render(value);
   await expect
-    .element(screen.getByRole("button", { name: "Show newest comments first" }))
+    .element(screen.getByRole("button", { name: "show newest comments first" }))
     .toBeVisible();
 });
 
@@ -414,7 +414,7 @@ it("opens a comment author's profile through the link-target setting, not a popu
     commentCount: 1,
   });
   const link = await vi.waitFor(() => {
-    const found = screen.container.querySelector('a[aria-label="Open reviewer\'s profile"]');
+    const found = screen.container.querySelector('a[aria-label="open reviewer\'s profile"]');
     expect(found).not.toBeNull();
     return found!;
   });
@@ -454,7 +454,7 @@ it("opens a thread's remaining replies through the link-target setting, not a po
   });
   const link = await vi.waitFor(() => {
     const found = [...screen.container.querySelectorAll("a")].find(
-      (anchor) => anchor.textContent === "View on host",
+      (anchor) => anchor.textContent === "view on host",
     );
     expect(found).toBeDefined();
     return found!;

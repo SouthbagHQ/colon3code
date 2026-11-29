@@ -119,7 +119,7 @@ it("also offers threads on linked machines, naming the machine, but no other mac
   expect(sameIdItems.map(({ thread, description }) => ({ thread, description }))).toEqual([
     {
       thread: { environmentId: vps, threadId: "same" },
-      description: "Thread on Hetzner VPS",
+      description: "thread on Hetzner VPS",
     },
   ]);
 });

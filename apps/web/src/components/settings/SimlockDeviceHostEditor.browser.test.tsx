@@ -38,10 +38,10 @@ describe("SimlockDeviceHostEditor", () => {
       />,
     );
 
-    const saveButton = page.getByRole("button", { name: "Save host" });
+    const saveButton = page.getByRole("button", { name: "save host" });
     await expect.element(saveButton).not.toBeDisabled();
 
-    const input = page.getByLabelText("Devices at once");
+    const input = page.getByLabelText("devices at once");
     await userEvent.clear(input);
     await expect.element(input).toHaveDisplayValue("");
     await expect.element(saveButton).toBeDisabled();

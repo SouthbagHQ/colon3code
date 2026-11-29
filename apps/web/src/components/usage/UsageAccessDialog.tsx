@@ -67,7 +67,7 @@ function useUsageAccessChoices(prompts: readonly UsageAccessPrompt[], onAnswered
     );
     // A save rewrites the instance from its saved settings, so it waits until they have loaded.
     if (configs.some((config) => config === null)) {
-      toastManager.add({ type: "error", title: gt("Could not save usage access") });
+      toastManager.add({ type: "error", title: gt("could not save usage access") });
       return;
     }
     setSaving(true);
@@ -101,7 +101,7 @@ function useUsageAccessChoices(prompts: readonly UsageAccessPrompt[], onAnswered
       const cause = squashAtomCommandFailure(failure);
       toastManager.add({
         type: "error",
-        title: gt("Could not save usage access"),
+        title: gt("could not save usage access"),
         ...(cause instanceof Error ? { description: cause.message } : {}),
       });
       return;
@@ -193,7 +193,7 @@ function UsageAccessRows({
 }
 
 function UsageAccessTitle() {
-  return <T>Show agent usage?</T>;
+  return <T>show agent usage?</T>;
 }
 
 function UsageAccessIntro() {
@@ -208,13 +208,13 @@ function UsageAccessActions({ choices }: { readonly choices: UsageAccessChoices 
         disabled={choices.saving}
         onClick={() => void choices.answer(false)}
       >
-        <T>Don't allow</T>
+        <T>don't allow</T>
       </Button>
       <Button
         disabled={choices.saving || choices.noneSelected}
         onClick={() => void choices.answer(true)}
       >
-        <T>Allow</T>
+        <T>allow</T>
       </Button>
     </>
   );

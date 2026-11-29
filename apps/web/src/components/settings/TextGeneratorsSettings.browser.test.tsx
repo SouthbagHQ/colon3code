@@ -47,10 +47,10 @@ it("clears the model search on Escape without closing the models dialog", async 
       readOnly={false}
     />,
   );
-  await userEvent.click(page.getByRole("button", { name: "More actions for localhost:1234" }));
-  await userEvent.click(page.getByRole("menuitem", { name: "Show models" }));
+  await userEvent.click(page.getByRole("button", { name: "more actions for localhost:1234" }));
+  await userEvent.click(page.getByRole("menuitem", { name: "show models" }));
   const dialog = page.getByRole("dialog", { name: "localhost:1234 models" });
-  const search = page.getByRole("searchbox", { name: "Search models" });
+  const search = page.getByRole("searchbox", { name: "search models" });
   await userEvent.fill(search, "model 1");
   for (const composition of [
     { key: "Escape", isComposing: true, keyCode: 27 },
@@ -92,11 +92,11 @@ it("submits step 1 of the text generator wizard on Enter when Connect is enabled
       readOnly={false}
     />,
   );
-  await userEvent.click(page.getByRole("button", { name: "Add generator" }));
-  await userEvent.click(page.getByRole("radio", { name: "Custom" }));
+  await userEvent.click(page.getByRole("button", { name: "add generator" }));
+  await userEvent.click(page.getByRole("radio", { name: "custom" }));
 
-  const baseUrl = page.getByLabelText("Base URL");
-  await expect.element(page.getByRole("button", { name: "Connect" })).toBeDisabled();
+  const baseUrl = page.getByLabelText("base URL");
+  await expect.element(page.getByRole("button", { name: "connect" })).toBeDisabled();
   await userEvent.click(baseUrl);
   await userEvent.keyboard("{Enter}");
   expect(checkTextGeneratorConfig).not.toHaveBeenCalled();

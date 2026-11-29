@@ -223,20 +223,20 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page(null, { thread }));
 
     // The list opens on what waits on a person, and the run that asks is the one shown.
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect.element(runs.getByRole("button", { name: /Release 1\.2/ })).toBeVisible();
     await expect
       .element(runs.getByRole("button", { name: /Nightly sync/ }))
       .not.toBeInTheDocument();
-    await expect.element(runs).toMatchTextContent("Asks: Ship release 1.2?");
+    await expect.element(runs).toMatchTextContent("asks: Ship release 1.2?");
     await expect.element(screen.getByText("The diff touches the installer.")).toBeVisible();
 
-    await screen.getByRole("button", { name: "Ask the agent first" }).click();
+    await screen.getByRole("button", { name: "ask the agent first" }).click();
     expect(thread).toHaveBeenCalledWith("ship", { threadId: "thread-9", environmentId: null });
 
-    await screen.getByRole("button", { name: "Add a reason" }).click();
+    await screen.getByRole("button", { name: "add a reason" }).click();
     await userEvent.fill(
-      screen.getByRole("textbox", { name: "Reason for Ship release 1.2?" }),
+      screen.getByRole("textbox", { name: "reason for Ship release 1.2?" }),
       "  Too risky today ",
     );
     await screen.getByRole("button", { name: "Hold", exact: true }).click();
@@ -288,7 +288,7 @@ describe("WorkflowRunsView", () => {
     expect(state.commands).toEqual([]);
 
     await userEvent.fill(
-      screen.getByRole("textbox", { name: "Reason for Ship release 1.2?" }),
+      screen.getByRole("textbox", { name: "reason for Ship release 1.2?" }),
       "Not this week",
     );
     await screen.getByRole("button", { name: "Hold", exact: true }).click();
@@ -323,11 +323,11 @@ describe("WorkflowRunsView", () => {
     // A link to a run this environment does not have never shows another run in its place.
     const select = vi.fn();
     await using screen = await render(page("gone", { select }));
-    await expect.element(screen.getByText("This run is not here")).toBeVisible();
+    await expect.element(screen.getByText("this run is not here")).toBeVisible();
     await expect
       .element(screen.getByRole("button", { name: "Ship", exact: true }))
       .not.toBeInTheDocument();
-    await screen.getByRole("button", { name: "Back to the runs" }).click();
+    await screen.getByRole("button", { name: "back to the runs" }).click();
     expect(select).toHaveBeenCalledWith(null);
   });
 
@@ -335,8 +335,8 @@ describe("WorkflowRunsView", () => {
     setup({ runs: [], questions: [] });
     const select = vi.fn();
     await using screen = await render(page("gone", { select }));
-    await expect.element(screen.getByText("This run is not here")).toBeVisible();
-    await screen.getByRole("button", { name: "Back to the runs" }).click();
+    await expect.element(screen.getByText("this run is not here")).toBeVisible();
+    await screen.getByRole("button", { name: "back to the runs" }).click();
     expect(select).toHaveBeenCalledWith(null);
   });
 
@@ -361,7 +361,7 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page(null, { reference }));
 
     const row = screen
-      .getByRole("navigation", { name: "Workflow runs" })
+      .getByRole("navigation", { name: "workflow runs" })
       .getByRole("button", { name: "#101 Wrong minutes" });
     await row.click();
 
@@ -393,7 +393,7 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page("talk", {}, { thread: "t1" }));
 
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect
       .element(runs.getByRole("button", { name: "thread", exact: true }))
       .toHaveAttribute("aria-pressed", "true");
@@ -440,13 +440,13 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page());
 
-    const why = screen.getByRole("region", { name: "Why it paused" });
-    await expect.element(why).toMatchTextContent(/Paused at apply.*3rd try.*waits for you/);
+    const why = screen.getByRole("region", { name: "why it paused" });
+    await expect.element(why).toMatchTextContent(/paused at apply.*3rd try.*waits for you/);
     await expect.element(why).toMatchTextContent("503");
     // The failed agent's transcript is there to read before choosing.
-    await expect.element(screen.getByRole("button", { name: "Transcript" })).toBeVisible();
-    await expect.element(screen.getByText("Paused at lint")).not.toBeInTheDocument();
-    await why.getByRole("button", { name: "Resume" }).click();
+    await expect.element(screen.getByRole("button", { name: "transcript" })).toBeVisible();
+    await expect.element(screen.getByText("paused at lint")).not.toBeInTheDocument();
+    await why.getByRole("button", { name: "resume" }).click();
 
     await vi.waitFor(() =>
       expect(state.commands).toEqual([["workflow resume", { runId: "sync" }]]),
@@ -503,9 +503,9 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page("fix", { thread, reference }, { thread: "thread-1" }));
 
     // A finished run opens on how it ended; the flow has a node for each step that mattered.
-    const happened = screen.getByRole("region", { name: "What happened" });
-    await expect.element(happened).toMatchTextContent(/Finished.*merged as ba6ac7/);
-    const flow = screen.getByRole("navigation", { name: "Steps so far" });
+    const happened = screen.getByRole("region", { name: "what happened" });
+    await expect.element(happened).toMatchTextContent(/finished.*merged as ba6ac7/);
+    const flow = screen.getByRole("navigation", { name: "steps so far" });
     await expect
       .element(flow)
       .toMatchTextContent(/load · existing-prs.*triage.*Reproduced on main\..*implement.*approve/);
@@ -514,13 +514,13 @@ describe("WorkflowRunsView", () => {
     const triage = screen.getByRole("region", { name: "triage" });
     await expect.element(triage).toMatchTextContent(/3m 0s.*Reproduced on main\..*kind.*bug/);
     // Its thread is the one open beside the run, and the button says so.
-    const transcript = triage.getByRole("button", { name: "Transcript" });
+    const transcript = triage.getByRole("button", { name: "transcript" });
     await expect.element(transcript).toHaveAttribute("aria-pressed", "true");
     await transcript.click();
     expect(thread).toHaveBeenCalledWith("fix", { threadId: "thread-1", environmentId: null });
     // What the run touched is under its title, by number alone when the title already says it.
     // It opens beside the run.
-    const touched = screen.getByRole("list", { name: "What the run touched" });
+    const touched = screen.getByRole("list", { name: "what the run touched" });
     const onRun = touched.getByRole("button", { name: "#101 Wrong minutes" });
     await expect.element(onRun).toMatchTextContent(/^#101$/);
     await onRun.click();
@@ -529,17 +529,17 @@ describe("WorkflowRunsView", () => {
     await flow.getByRole("button", { name: /implement/ }).click();
     await expect
       .element(screen.getByRole("region", { name: "implement" }))
-      .toMatchTextContent("Thread on build-box");
+      .toMatchTextContent("thread on build-box");
     await flow.getByRole("button", { name: /approve/ }).click();
     await expect
       .element(screen.getByRole("region", { name: "approve" }))
-      .toMatchTextContent("You said Fix it: It hits everyone on Windows");
+      .toMatchTextContent("you said Fix it: It hits everyone on Windows");
     await flow.getByRole("button", { name: /load · existing-prs/ }).click();
     await expect
-      .element(screen.getByRole("region", { name: "Quick steps" }))
+      .element(screen.getByRole("region", { name: "quick steps" }))
       .toMatchTextContent("loadexisting-prs");
     await expect
-      .element(screen.getByRole("button", { name: "Cancel run" }))
+      .element(screen.getByRole("button", { name: "cancel run" }))
       .not.toBeInTheDocument();
   });
 
@@ -570,17 +570,17 @@ describe("WorkflowRunsView", () => {
     state.sessionId = "this-browser";
     await using screen = await render(page("fix"));
 
-    const flow = screen.getByRole("navigation", { name: "Steps so far" });
+    const flow = screen.getByRole("navigation", { name: "steps so far" });
     await expect
       .element(flow)
       .toMatchTextContent(
-        /mine.*You said Yes.*theirs.*Chrome on Linux said No.*agent.*Fix the login bug said Yes.*old.*Chrome on Linux said Yes/,
+        /mine.*you said Yes.*theirs.*Chrome on Linux said No.*agent.*Fix the login bug said Yes.*old.*Chrome on Linux said Yes/,
       );
     const card = async (name: string) => {
       await flow.getByRole("button", { name: new RegExp(name) }).click();
       return screen.getByRole("region", { name });
     };
-    await expect.element(await card("mine")).toMatchTextContent("You said Yes.");
+    await expect.element(await card("mine")).toMatchTextContent("you said Yes.");
     await expect.element(await card("theirs")).toMatchTextContent("Chrome on Linux said No.");
     await expect.element(await card("agent")).toMatchTextContent("Fix the login bug said Yes.");
     await expect.element(await card("old")).toMatchTextContent("Chrome on Linux said Yes: Fine");
@@ -606,12 +606,12 @@ describe("WorkflowRunsView", () => {
     );
     await using screen = await render(page("ship"));
 
-    const flow = screen.getByRole("navigation", { name: "Steps so far" });
+    const flow = screen.getByRole("navigation", { name: "steps so far" });
     await expect.element(flow).toMatchTextContent(/wanted.*withdrawn by t3 CLI/);
     await flow.getByRole("button", { name: /wanted/ }).click();
     await expect
       .element(screen.getByRole("region", { name: "wanted" }))
-      .toMatchTextContent(/withdrawn · 1m 0s.*Withdrawn by t3 CLI: settled elsewhere/);
+      .toMatchTextContent(/withdrawn · 1m 0s.*withdrawn by t3 CLI: settled elsewhere/);
   });
 
   it("opens an agent's thread on an environment this server links to", async () => {
@@ -636,13 +636,13 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page("fix", { thread }));
 
     await screen
-      .getByRole("navigation", { name: "Steps so far" })
+      .getByRole("navigation", { name: "steps so far" })
       .getByRole("button", { name: /implement/ })
       .click();
     const implement = screen.getByRole("region", { name: "implement" });
     await expect.element(implement).toMatchTextContent(/on Build box/);
     await expect.element(implement).not.toMatchTextContent(/Thread on build-box/);
-    await implement.getByRole("button", { name: "Transcript" }).click();
+    await implement.getByRole("button", { name: "transcript" }).click();
     expect(thread).toHaveBeenCalledWith("fix", {
       threadId: "thread-2",
       environmentId: "build-box",
@@ -669,7 +669,7 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page("rel", { select }));
 
     const invoked = screen.getByRole("region", { name: "Check web" });
-    await invoked.getByRole("button", { name: "Open run" }).click();
+    await invoked.getByRole("button", { name: "open run" }).click();
     expect(select).toHaveBeenCalledWith("chk");
   });
 
@@ -688,19 +688,19 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page());
 
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect.element(runs.getByRole("button", { name: /Release 1\.3/ })).toBeVisible();
     await expect
       .element(runs.getByRole("button", { name: /Release 1\.2/ }))
       .not.toBeInTheDocument();
-    await screen.getByRole("button", { name: "All", exact: true }).click();
+    await screen.getByRole("button", { name: "all", exact: true }).click();
     await expect.element(runs.getByRole("button", { name: /Release 1\.2/ })).toBeVisible();
 
     // A workflow that has not run is still there to be picked, with what starts it.
-    await screen.getByRole("combobox", { name: "Workflow" }).click();
+    await screen.getByRole("combobox", { name: "workflow" }).click();
     await screen.getByRole("option", { name: "report" }).click();
-    await expect.element(screen.getByText("Starts on daily at 09:00")).toBeVisible();
-    await expect.element(runs).toMatchTextContent("Has not run yet.");
+    await expect.element(screen.getByText("starts on daily at 09:00")).toBeVisible();
+    await expect.element(runs).toMatchTextContent("has not run yet.");
   });
 
   it("counts the skipped runs of the workflow picked, not of every workflow", async () => {
@@ -731,12 +731,12 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page());
 
-    await screen.getByRole("button", { name: "All", exact: true }).click();
-    await expect.element(screen.getByRole("button", { name: "Show 2 skipped" })).toBeVisible();
-    await screen.getByRole("combobox", { name: "Workflow" }).click();
+    await screen.getByRole("button", { name: "all", exact: true }).click();
+    await expect.element(screen.getByRole("button", { name: "show 2 skipped" })).toBeVisible();
+    await screen.getByRole("combobox", { name: "workflow" }).click();
     await screen.getByRole("option", { name: "release" }).click();
     await expect
-      .element(screen.getByRole("navigation", { name: "Workflow runs" }))
+      .element(screen.getByRole("navigation", { name: "workflow runs" }))
       .not.toMatchTextContent(/skipped/);
   });
 
@@ -756,10 +756,10 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page());
 
     await expect.element(screen.getByRole("article", { name: "Nightly report" })).toBeVisible();
-    await screen.getByRole("button", { name: "All", exact: true }).click();
-    await screen.getByRole("combobox", { name: "Workflow" }).click();
+    await screen.getByRole("button", { name: "all", exact: true }).click();
+    await screen.getByRole("combobox", { name: "workflow" }).click();
     await screen.getByRole("option", { name: "release" }).click();
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect.element(runs.getByRole("button", { name: /Release 1\.3/ })).toBeVisible();
     await expect
       .element(screen.getByRole("article", { name: "Nightly report" }))
@@ -811,13 +811,13 @@ describe("WorkflowRunsView", () => {
     // Opened by its link, as a run picked from the list is.
     await using screen = await render(page("dark"));
 
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect
-      .element(screen.getByText("Feature wanted? 1 · Bug or intended? 1 · Other 1"))
+      .element(screen.getByText("Feature wanted? 1 · Bug or intended? 1 · other 1"))
       .toBeVisible();
     await expect.element(runs.getByRole("button", { name: /Sticky header/ })).toBeVisible();
 
-    await screen.getByRole("combobox", { name: "Kind of question" }).click();
+    await screen.getByRole("combobox", { name: "kind of question" }).click();
     await screen.getByRole("option", { name: "Feature wanted? 1" }).click();
     await expect.element(runs.getByRole("button", { name: /Dark mode/ })).toBeVisible();
     await expect
@@ -832,12 +832,12 @@ describe("WorkflowRunsView", () => {
     await vi.waitFor(() => expect(state.commands).toHaveLength(1));
     featureAnswered();
     await screen.rerender(page("dark"));
-    await expect.element(runs).toMatchTextContent("No questions of this kind wait on you.");
+    await expect.element(runs).toMatchTextContent("no questions of this kind wait on you.");
     await expect
       .element(runs.getByRole("button", { name: /Sticky header/ }))
       .not.toBeInTheDocument();
     await expect
-      .element(screen.getByRole("combobox", { name: "Kind of question" }))
+      .element(screen.getByRole("combobox", { name: "kind of question" }))
       .toMatchTextContent("Feature wanted? 0");
     localStorage.removeItem(KIND_KEY);
   });
@@ -852,11 +852,11 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page());
 
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
-    await expect.element(screen.getByText("Bug or intended? 1 · Other 2")).toBeVisible();
-    await screen.getByRole("combobox", { name: "Kind of question" }).click();
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
+    await expect.element(screen.getByText("Bug or intended? 1 · other 2")).toBeVisible();
+    await screen.getByRole("combobox", { name: "kind of question" }).click();
     await expect.element(screen.getByRole("option", { name: /feture/ })).not.toBeInTheDocument();
-    await screen.getByRole("option", { name: "Other 2" }).click();
+    await screen.getByRole("option", { name: "other 2" }).click();
     await expect.element(runs.getByRole("button", { name: /Typo fix/ })).toBeVisible();
     await expect.element(runs.getByRole("button", { name: /Release 1\.4/ })).toBeVisible();
     await expect
@@ -873,7 +873,7 @@ describe("WorkflowRunsView", () => {
 
     // With no kind picked, the first run that waits is shown: one of another kind.
     await expect.element(screen.getByRole("heading", { name: "Sticky header" })).toBeVisible();
-    await screen.getByRole("combobox", { name: "Kind of question" }).click();
+    await screen.getByRole("combobox", { name: "kind of question" }).click();
     await screen.getByRole("option", { name: "Feature wanted? 1" }).click();
     await expect.element(screen.getByRole("heading", { name: "Dark mode" })).toBeVisible();
 
@@ -885,8 +885,8 @@ describe("WorkflowRunsView", () => {
     );
     featureAnswered();
     await screen.rerender(page());
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
-    await expect.element(runs).toMatchTextContent("No questions of this kind wait on you.");
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
+    await expect.element(runs).toMatchTextContent("no questions of this kind wait on you.");
     // No other kind's question, with its answers, takes the place beside the empty list.
     await expect.element(screen.getByRole("article")).not.toBeInTheDocument();
     await expect
@@ -902,11 +902,11 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page("sticky", { select }));
 
-    await screen.getByRole("combobox", { name: "Kind of question" }).click();
+    await screen.getByRole("combobox", { name: "kind of question" }).click();
     await screen.getByRole("option", { name: "Feature wanted? 1" }).click();
     await vi.waitFor(() => expect(select).toHaveBeenCalledWith("dark"));
     // Until the address follows, the open run is still in the list, so nothing shown is unlisted.
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect
       .element(runs.getByRole("button", { name: /Sticky header/ }))
       .toHaveAttribute("aria-current", "true");
@@ -928,14 +928,14 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page());
 
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await runs.getByRole("button", { name: /Dark mode/ }).click();
     featureAnswered();
     await screen.rerender(page("dark"));
     // The answered run is in no list that waits, and the list does not move on to All for it.
-    await expect.element(runs).toMatchTextContent("No questions of this kind wait on you.");
+    await expect.element(runs).toMatchTextContent("no questions of this kind wait on you.");
     await expect
-      .element(screen.getByRole("combobox", { name: "Kind of question" }))
+      .element(screen.getByRole("combobox", { name: "kind of question" }))
       .toMatchTextContent("Feature wanted? 0");
     localStorage.removeItem(KIND_KEY);
   });
@@ -955,7 +955,7 @@ describe("WorkflowRunsView", () => {
     await using screen = await render(page(null, { select }));
 
     // Listed for the question the run it invoked asks; its own is of another kind.
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await runs.getByRole("button", { name: /Epic/ }).click();
     expect(select.mock.calls).toEqual([["dark"]]);
     localStorage.removeItem(KIND_KEY);
@@ -974,12 +974,12 @@ describe("WorkflowRunsView", () => {
     await using _desktop = await desktop();
     await using screen = await render(page("busy"));
 
-    const runs = screen.getByRole("navigation", { name: "Workflow runs" });
+    const runs = screen.getByRole("navigation", { name: "workflow runs" });
     await expect
       .element(runs.getByRole("button", { name: /Nightly sync/ }))
       .toHaveAttribute("aria-current", "true");
     await expect
-      .element(screen.getByRole("combobox", { name: "Kind of question" }))
+      .element(screen.getByRole("combobox", { name: "kind of question" }))
       .not.toBeInTheDocument();
     localStorage.removeItem(KIND_KEY);
   });

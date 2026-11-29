@@ -109,7 +109,7 @@ describe("project action editor keybinding capture", () => {
     await open(screen, { scriptId: null, initial: EMPTY_PROJECT_SCRIPT_INPUT });
     await expect.element(page.getByRole("dialog")).toBeVisible();
 
-    const field = page.getByLabelText("Keybinding");
+    const field = page.getByLabelText("keybinding");
     await expect.element(field).toHaveAttribute("data-keybinding-capture", "");
     await field.click();
     await expect.element(field).toHaveFocus();

@@ -163,7 +163,7 @@ it("restores the highlighted prompt on Enter from the stash badge while keeping 
   await focus(badge);
   await press("{Enter}");
   await expect.element(stash()).toBeInTheDocument();
-  await focus(page.getByRole("button", { name: "Delete stashed prompt" }).element());
+  await focus(page.getByRole("button", { name: "delete stashed prompt" }).element());
   await press("{Enter}");
   await expect.element(stash()).not.toBeInTheDocument();
   await expect.element(editor()).toHaveValue("second prompt");
