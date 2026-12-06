@@ -101,7 +101,7 @@ it.each([
     await act(async () => {
       mediaDevices.dispatchEvent(new Event("devicechange"));
     });
-    await expect.element(picker).toHaveTextContent("System default");
+    await expect.element(picker).toHaveTextContent("system default");
     await expect.element(unplugged).not.toBeInTheDocument();
   },
 );

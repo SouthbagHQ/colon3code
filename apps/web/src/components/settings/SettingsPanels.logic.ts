@@ -114,7 +114,7 @@ export function getChangedTypographySettingLabels(
       ? [resolve(msg("terminal font"))]
       : []),
     ...(settings.fontSmoothing !== DEFAULT_UNIFIED_SETTINGS.fontSmoothing
-      ? [resolve(msg("Font smoothing"))]
+      ? [resolve(msg("font smoothing"))]
       : []),
   ];
 }

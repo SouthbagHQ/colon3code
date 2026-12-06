@@ -55,7 +55,7 @@ export function SettingsNavigationRouteScreen() {
             ? gt`Phones show the first four enabled sections; Android tablet rails show all enabled sections. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.`
             : gt`Choose which links appear in navigation. Settings always stays visible. Saved on this device.`}
         </Text>
-        <SettingsSection title={customizable ? gt`tab order` : gt`Navigation entries`}>
+        <SettingsSection title={customizable ? gt`tab order` : gt`navigation entries`}>
           {order
             .filter(
               (tab) => customizable || OPTIONAL_NAVIGATION_ENTRIES.some((entry) => entry === tab),

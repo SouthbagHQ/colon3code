@@ -223,8 +223,8 @@ it("keeps an unsaved comment edit when a new comment arrives on refresh", async 
   );
   await using screen = await render(timeline(conversation([mine])));
   await screen.getByText("1 comment", { exact: true }).click();
-  await screen.getByRole("button", { name: "Edit comment", exact: true }).click();
-  const input = () => screen.getByRole("textbox", { name: "Edit comment" });
+  await screen.getByRole("button", { name: "edit comment", exact: true }).click();
+  const input = () => screen.getByRole("textbox", { name: "edit comment" });
   await input().fill("Unsaved words");
 
   await screen.rerender(

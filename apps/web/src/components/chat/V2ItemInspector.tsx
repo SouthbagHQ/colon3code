@@ -204,7 +204,7 @@ export function TurnItemDetailStatus(props: {
   if (props.pending) {
     return (
       <div className="text-muted-foreground text-xs italic">
-        <T>Loading output…</T>
+        <T>loading output…</T>
       </div>
     );
   }
@@ -475,7 +475,7 @@ export const V2ItemInspector = memo(function V2ItemInspector(props: V2ItemInspec
                     })
                   }
                 >
-                  <T>Open diff</T>
+                  <T>open diff</T>
                 </Button>
               ) : null}
             </div>

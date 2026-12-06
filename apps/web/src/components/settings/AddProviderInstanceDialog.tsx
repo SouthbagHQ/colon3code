@@ -521,7 +521,7 @@ export function AddProviderInstanceDialog({
                     className="w-fit"
                     onClick={() => setAddingChatGptAccount(true)}
                   >
-                    <T>Connect a ChatGPT account instead</T>
+                    <T>connect a ChatGPT account instead</T>
                   </Button>
                 ) : null}
               </div>
@@ -791,7 +791,7 @@ export function AddProviderInstanceDialog({
                     disabled={isSaving || !canManageProviders || instanceIdError !== null}
                     onClick={() => void handleSave({ signIn: true })}
                   >
-                    {isSaving ? gt`Adding...` : gt`Sign in to Codex`}
+                    {isSaving ? gt`adding...` : gt`sign in to Codex`}
                   </Button>
                 </>
               ) : wizardStep < (isAcpRegistry ? 1 : 2) ? (

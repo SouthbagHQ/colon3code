@@ -53,7 +53,7 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
   );
   const languagesLabel =
     selectedLanguages.length === 0
-      ? gt`All languages`
+      ? gt`all languages`
       : selectedLanguages.map((code) => languageLabel(code, locale)).join(", ");
   return (
     <div className="mt-3 flex min-w-0 gap-2">
@@ -66,7 +66,7 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
           type="text"
           role="searchbox"
           aria-label={props.searchLabel}
-          placeholder={gt`Search models`}
+          placeholder={gt`search models`}
           value={search}
           onChange={(e) => onSearch(e.target.value)}
           onKeyDown={(event) => {
@@ -85,7 +85,7 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
         <Menu onOpenChange={(open) => (open ? undefined : setLanguageSearch(""))}>
           <MenuTrigger
             render={<Button variant="outline" className="max-w-56" />}
-            aria-label={gt`Filter by language: ${{ languagesLabel }}`}
+            aria-label={gt`filter by language: ${{ languagesLabel }}`}
           >
             <LanguagesIcon />
             <span className="hidden truncate @min-[34rem]/voice-models:inline">
@@ -96,15 +96,15 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
             <MenuSearchInput
               autoFocus
               render={<MenuPrimitive.Input />}
-              aria-label={gt({ context: "spoken languages" })`Search languages`}
-              placeholder={gt({ context: "spoken languages" })`Search languages`}
+              aria-label={gt({ context: "spoken languages" })`search languages`}
+              placeholder={gt({ context: "spoken languages" })`search languages`}
               value={languageSearch}
               onChange={(e) => setLanguageSearch(e.target.value)}
             />
             <MenuPrimitive.List>
               <div
                 role="group"
-                aria-label={gt`Browse models by language`}
+                aria-label={gt`browse models by language`}
                 className="max-h-72 overflow-y-auto"
               >
                 {needle ? null : (
@@ -112,7 +112,7 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
                     checked={selectedLanguages.length === 0}
                     onCheckedChange={() => props.onSelectLanguages([])}
                   >
-                    <T>All languages</T>
+                    <T>all languages</T>
                   </MenuCheckboxItem>
                 )}
                 {visibleLanguages.map((code) => (
@@ -145,8 +145,8 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
           render={<Button variant="outline" />}
           aria-label={
             props.downloadedOnly
-              ? gt`Sort and filter models: ${{ sort: sortLabels[sort] }}, downloaded only`
-              : gt`Sort and filter models: ${{ sort: sortLabels[sort] }}`
+              ? gt`sort and filter models: ${{ sort: sortLabels[sort] }}, downloaded only`
+              : gt`sort and filter models: ${{ sort: sortLabels[sort] }}`
           }
         >
           <ArrowDownUpIcon />
@@ -155,7 +155,7 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
         <MenuPopup align="end">
           <MenuGroup>
             <MenuGroupLabel>
-              <T>Sort by</T>
+              <T>sort by</T>
             </MenuGroupLabel>
             <MenuRadioGroup value={sort} onValueChange={(value) => props.onSort(value as Sort)}>
               {(Object.keys(sortLabels) as Sort[]).map((value) => (
@@ -170,7 +170,7 @@ export function ModelCatalogToolbar<Sort extends string>(props: {
           </MenuGroup>
           <MenuSeparator />
           <MenuCheckboxItem checked={props.downloadedOnly} onCheckedChange={props.onDownloadedOnly}>
-            <T>Downloaded only</T>
+            <T>downloaded only</T>
           </MenuCheckboxItem>
         </MenuPopup>
       </Menu>

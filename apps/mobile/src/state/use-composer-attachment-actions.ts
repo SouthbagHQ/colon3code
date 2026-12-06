@@ -161,7 +161,7 @@ export function useComposerAttachmentActions(props: {
         }).finally(file.dispose);
         const rejected = await append(key, signal, [attachment], insertion);
         if (rejected) await removePersistedComposerAttachmentFile(attachment.fileUri);
-        if (!signal.aborted) report(m(msg("Could not attach file")), null, rejected);
+        if (!signal.aborted) report(m(msg("could not attach file")), null, rejected);
         return;
       }
       const result = await convertPastedImagesToAttachments({
@@ -170,7 +170,7 @@ export function useComposerAttachmentActions(props: {
       }).finally(file.dispose);
       const rejected = await append(key, signal, result.attachments, insertion);
       if (!signal.aborted)
-        report(m(msg("Could not attach photo or video")), result.error, rejected);
+        report(m(msg("could not attach photo or video")), result.error, rejected);
     });
   };
   const onNativePasteText = async (paste: ComposerTextPaste) => {

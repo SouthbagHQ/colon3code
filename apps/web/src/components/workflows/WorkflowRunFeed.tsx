@@ -1934,7 +1934,7 @@ function DecisionLink({
         <RelativeLabel value={question.askedAt} />
       </span>
       <Button size="xs" onClick={() => onDecide(question)}>
-        <T>Go to decision</T>
+        <T>go to decision</T>
       </Button>
     </div>
   );

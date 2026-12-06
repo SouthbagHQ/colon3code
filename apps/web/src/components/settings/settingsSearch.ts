@@ -510,7 +510,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "navigation-entries",
-    title: msg("Navigation entries"),
+    title: msg("navigation entries"),
     to: "/settings/general",
     searchTerms: [msg("hide show sidebar tabs pull requests issues usage")],
   },
@@ -703,7 +703,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/voice",
     scope: "project-defaults",
     searchTerms: [
-      msg("Shared dictionary"),
+      msg("shared dictionary"),
       msg("speech voice transcription vocabulary shared dictionary team environment glossary"),
     ],
   },
@@ -1363,7 +1363,7 @@ const SETTINGS_SEARCH_ITEMS = [
     scope: "environment-defaults",
     searchTerms: [
       msg("Version Control"),
-      msg("Server environment"),
+      msg("server environment"),
       `version control git ${SOURCE_CONTROL_HOST_TERMS} hosting integrations credentials scan server environment`,
     ],
   },

@@ -289,16 +289,16 @@ it("stops a detail-panel checkout handoff when its loading toast is dismissed", 
   prepareThread.mockReturnValueOnce(prepared.promise);
 
   await using screen = await render(<ToastProvider>{panel()}</ToastProvider>);
-  const resolve = screen.getByRole("button", { name: "Resolve conflicts" });
+  const resolve = screen.getByRole("button", { name: "resolve conflicts" });
   await userEvent.click(resolve);
-  const toast = page.getByRole("dialog", { name: "Preparing the pull request checkout..." });
+  const toast = page.getByRole("dialog", { name: "preparing the pull request checkout..." });
   await expect.element(toast).toBeVisible();
   await vi.waitFor(() => {
     expect(prepareThread).toHaveBeenCalledTimes(1);
   });
   const waitingSend = readPendingWorkspaceDefault(checkoutDraftId);
   expect(waitingSend).not.toBeNull();
-  await userEvent.click(toast.getByText("Preparing the pull request checkout..."));
+  await userEvent.click(toast.getByText("preparing the pull request checkout..."));
   await expect.element(toast).toHaveFocus();
   await userEvent.keyboard("{Escape}");
   await expect.element(toast).not.toBeInTheDocument();
@@ -405,12 +405,12 @@ it("surfaces activity load failure on Fix findings, refreshes expired cached act
 
   await using screen = await render(<ToastProvider>{panel(true)}</ToastProvider>);
   const openActions = () =>
-    screen.getByRole("button", { name: "More pull request actions" }).click();
+    screen.getByRole("button", { name: "more pull request actions" }).click();
 
   // First click: activity fetch fails -> error toast shown, no empty handoff written, action stays retryable.
   await openActions();
-  await page.getByRole("menuitem", { name: "Fix findings in this thread" }).click();
-  await expect.element(page.getByText("Could not load pull request activity")).toBeVisible();
+  await page.getByRole("menuitem", { name: "fix findings in this thread" }).click();
+  await expect.element(page.getByText("could not load pull request activity")).toBeVisible();
   await expect.element(page.getByText("Host rate limited")).toBeVisible();
   expect(useComposerDraftStore.getState().getComposerDraft(draftId)?.prompt ?? "").toBe("");
 
@@ -420,7 +420,7 @@ it("surfaces activity load failure on Fix findings, refreshes expired cached act
     AsyncResult.success(emptyActivity, { timestamp: now - PULL_REQUEST_ACTIVITY_STALE_TIME_MS }),
   );
   await openActions();
-  const retryItem = page.getByRole("menuitem", { name: "Fix findings in this thread" });
+  const retryItem = page.getByRole("menuitem", { name: "fix findings in this thread" });
   await expect.element(retryItem).toBeVisible();
   await retryItem.click();
   await vi.waitFor(() => {
@@ -451,7 +451,7 @@ it("surfaces activity load failure on Fix findings, refreshes expired cached act
   );
   useComposerDraftStore.setState({ draftsByThreadKey: {} });
   await openActions();
-  await page.getByRole("menuitem", { name: "Fix findings in this thread" }).click();
+  await page.getByRole("menuitem", { name: "fix findings in this thread" }).click();
   await vi.waitFor(() => {
     const draft = useComposerDraftStore.getState().getComposerDraft(draftId);
     expect(draft?.prompt).toContain(detail.url);

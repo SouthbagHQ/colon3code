@@ -43,7 +43,7 @@ export function HostRequestsSection() {
     if (result._tag === "Success" || isAtomCommandInterrupted(result)) return;
     const cause = squashAtomCommandFailure(result);
     Dialog.alert(
-      decision === "approve" ? gt`Could not add machine` : gt`Could not reject machine`,
+      decision === "approve" ? gt`could not add machine` : gt`could not reject machine`,
       cause instanceof Error
         ? (errorDisplayMessage(cause, m) ?? cause.message)
         : gt`Try again in a moment.`,
@@ -53,7 +53,7 @@ export function HostRequestsSection() {
   return (
     <>
       <Text className="min-h-4 border-b border-clerk-border px-6 pt-8 pb-4 text-xs font-medium tracking-[0.3px] text-clerk-foreground-muted uppercase">
-        {gt`Machines waiting to join`}
+        {gt`machines waiting to join`}
       </Text>
       {requests.error ? (
         <View className="flex-row items-center gap-3 border-b border-clerk-border px-6 py-4">
@@ -82,11 +82,11 @@ export function HostRequestsSection() {
               {hostName}
             </Text>
             <Text className="text-sm text-clerk-foreground-muted">
-              {gt`Reported: ${{ platform }} ${{ arch }}, ${{ product: ":3 Code" }} ${{ version }}`}
+              {gt`reported: ${{ platform }} ${{ arch }}, ${{ product: ":3 Code" }} ${{ version }}`}
             </Text>
             {observed ? (
               <Text className="text-sm text-clerk-foreground-muted">
-                {gt`Seen from ${{ observed }}`}
+                {gt`seen from ${{ observed }}`}
               </Text>
             ) : null}
             <Text className="text-sm text-clerk-foreground-muted">
@@ -101,7 +101,7 @@ export function HostRequestsSection() {
                   {request.status === "pending" ? (
                     <T>Add it only if the machine shows this code.</T>
                   ) : (
-                    <T>Waiting for the machine to connect</T>
+                    <T>waiting for the machine to connect</T>
                   )}
                 </Text>
               </>
@@ -131,7 +131,7 @@ export function HostRequestsSection() {
                       className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-60 disabled:opacity-50"
                     >
                       <Text className="text-base font-semibold text-clerk-foreground">
-                        {gt`Add machine`}
+                        {gt`add machine`}
                       </Text>
                     </Pressable>
                   ) : null}

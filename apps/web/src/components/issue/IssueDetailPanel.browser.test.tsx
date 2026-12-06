@@ -155,7 +155,7 @@ describe("IssueDetailPanel", () => {
       <IssueDetailPanel environmentId={"env-1" as never} reference={reference} />,
     );
     const editTitleButton = page.getByRole("button", { name: "Edit title" });
-    const input = page.getByRole("textbox", { name: "Issue title" });
+    const input = page.getByRole("textbox", { name: "issue title" });
     for (const title of [null, "", "Renamed issue"]) {
       await act(() => (editTitleButton.element() as HTMLElement).click());
       await expect.element(input).toHaveFocus();
@@ -180,7 +180,7 @@ describe("IssueDetailPanel", () => {
     await using _screen = await render(
       <IssueDetailPanel environmentId={"env-1" as never} reference={reference} />,
     );
-    const input = page.getByRole("textbox", { name: "Issue title" });
+    const input = page.getByRole("textbox", { name: "issue title" });
     const editDescriptionButton = page.getByRole("button", { name: "Edit description" });
     await act(() =>
       (page.getByRole("button", { name: "Edit title" }).element() as HTMLElement).click(),
@@ -208,7 +208,7 @@ describe("IssueDetailPanel", () => {
     );
     const body = "The billing portal is available again.";
     await using screen = await render(panel("SUP-12"));
-    const field = screen.getByRole("textbox", { name: "Add a comment" });
+    const field = screen.getByRole("textbox", { name: "add a comment" });
     const send = screen.getByRole("button", { name: "Comment", exact: true });
     const internal = screen.getByRole("button", { name: "Internal note" });
     const reply = screen.getByRole("button", { name: "Reply to customer" });

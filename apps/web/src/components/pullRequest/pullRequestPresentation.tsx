@@ -341,7 +341,7 @@ const REVIEW_OUTCOME_PRESENTATION = {
     staleLabel: msg({
       context:
         "tooltip: the reviewer requested changes on an older version, before the latest commits",
-    })`Changes requested earlier changes`,
+    })`changes requested earlier changes`,
     Icon: CircleXIcon,
     toneClassName: "text-destructive",
     ringClassName: "ring-2 ring-destructive",

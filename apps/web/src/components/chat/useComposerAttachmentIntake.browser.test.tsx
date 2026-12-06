@@ -386,7 +386,7 @@ it("falls back to local file paths when files exceed attachment limits", async (
   expect(insertLocalFileFallbackPaths).not.toHaveBeenCalled();
   expect(setThreadError).toHaveBeenLastCalledWith(
     threadId,
-    `You can attach up to ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS} files per message.`,
+    `that's the limit: up to ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS} files per message :3`,
   );
 
   // When fallback insertion fails (e.g. WSL path conversion fails), the original limit error surfaces.
@@ -414,6 +414,6 @@ it("falls back to local file paths when files exceed attachment limits", async (
   expect(insertLocalFileFallbackPaths).not.toHaveBeenCalled();
   expect(setThreadError).toHaveBeenLastCalledWith(
     threadId,
-    `You can attach up to ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS} files per message.`,
+    `that's the limit: up to ${PROVIDER_SEND_TURN_MAX_ATTACHMENTS} files per message :3`,
   );
 });

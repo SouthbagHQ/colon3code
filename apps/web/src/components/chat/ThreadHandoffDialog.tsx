@@ -87,7 +87,7 @@ function ThreadHandoffDialog({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt`Could not move the thread to ${{ machine: chosen.label }}`,
+          title: gt`could not move the thread to ${{ machine: chosen.label }}`,
           ...(error instanceof Error ? { description: error.message } : {}),
         }),
       );
@@ -104,7 +104,7 @@ function ThreadHandoffDialog({
       <DialogPopup className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            <T>Continue on another machine</T>
+            <T>continue on another machine</T>
           </DialogTitle>
           <DialogDescription>
             <T>
@@ -117,7 +117,7 @@ function ThreadHandoffDialog({
           {targets.data === null && targets.error === null ? (
             <p className="flex items-center gap-2 text-muted-foreground text-sm">
               <Spinner size="sm" />
-              <T>Asking linked machines…</T>
+              <T>asking linked machines…</T>
             </p>
           ) : targets.data === null ? (
             <p role="alert" className="text-destructive text-sm">
@@ -127,12 +127,12 @@ function ThreadHandoffDialog({
             <p className="text-muted-foreground text-sm">
               {gt`This machine has no linked machines.`}{" "}
               <Link to="/settings/connections" className="underline" onClick={onClose}>
-                {gt`Link one in Settings`}
+                {gt`link one in Settings`}
               </Link>
             </p>
           ) : (
             <RadioGroup
-              aria-label={gt`Machine to continue on`}
+              aria-label={gt`machine to continue on`}
               value={chosen?.environmentId ?? ""}
               onValueChange={(value) => setPicked(value as EnvironmentId)}
             >
@@ -181,10 +181,10 @@ function ThreadHandoffDialog({
             }
           >
             {project.clone
-              ? gt`Add project and move`
+              ? gt`add project and move`
               : chosen === undefined
-                ? gt`Move thread`
-                : gt`Move to ${{ machine: chosen.label }}`}
+                ? gt`move thread`
+                : gt`move to ${{ machine: chosen.label }}`}
           </Button>
         </DialogFooter>
       </DialogPopup>

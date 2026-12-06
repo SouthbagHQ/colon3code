@@ -74,7 +74,7 @@ export function useFileChipShare(
           ToastAndroid.show(gt`Saved to ${{ folder }}`, ToastAndroid.SHORT);
         } else if (Platform.OS === "ios") {
           if (onSavedToPhotos) onSavedToPhotos();
-          else AccessibilityInfo.announceForAccessibility(m(msg("Saved to Photos")));
+          else AccessibilityInfo.announceForAccessibility(m(msg("saved to Photos")));
         }
         return;
       }
@@ -90,8 +90,8 @@ export function useFileChipShare(
           Dialog.alert(
             mode === "save-to-library"
               ? libraryKind === "video"
-                ? gt`Could not save video`
-                : gt`Could not save image`
+                ? gt`could not save video`
+                : gt`could not save image`
               : gt`could not share file 3:`,
             errorDisplayMessage(error, m) ?? gt`try again.`,
           );

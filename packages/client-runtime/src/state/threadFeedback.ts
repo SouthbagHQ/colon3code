@@ -70,13 +70,13 @@ export function codexFeedbackMessage(
       ? submission.command
       : submission.status === "sent"
         ? resolve(
-            msg`Feedback sent to OpenAI.
+            msg`feedback sent to OpenAI.
 
 Thread ID: \`${{ feedbackId: submission.feedbackId }}\``,
           )
         : submission.status === "failed"
           ? resolve(
-              msg`Could not send feedback to OpenAI.
+              msg`could not send feedback to OpenAI.
 
 ${{ errorMessage: submission.errorMessage }}`,
             )

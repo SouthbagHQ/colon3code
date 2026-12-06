@@ -35,7 +35,7 @@ import { LinkAccessPicker } from "../settings/LinkAccessPicker";
 import { useHandoffProject } from "./useHandoffProject";
 import { WorkLogRow } from "./WorkLog";
 
-const TITLE = msg("Move this thread");
+const TITLE = msg("move this thread");
 
 /** An agent's ask to move its thread: the user picks the machine and moves it, or declines. */
 export function HandoffRequestCard(props: {
@@ -214,11 +214,11 @@ function PendingHandoffRequest(props: {
           if (value) setPicked(value);
         }}
       >
-        <SelectTrigger size="sm" aria-label={gt`Machine to continue on`}>
+        <SelectTrigger size="sm" aria-label={gt`machine to continue on`}>
           <SelectValue>
             {target?.label ??
               (targets.data === null && targets.error === null
-                ? gt`Asking linked machines…`
+                ? gt`asking linked machines…`
                 : gt`Choose a machine`)}
           </SelectValue>
         </SelectTrigger>
@@ -295,11 +295,11 @@ function PendingHandoffRequest(props: {
           }}
         >
           {project.clone ? (
-            gt`Add project and move`
+            gt`add project and move`
           ) : toLink === undefined ? (
             <T>Move</T>
           ) : (
-            <T>Link and move</T>
+            <T>link and move</T>
           )}
         </Button>
       </div>

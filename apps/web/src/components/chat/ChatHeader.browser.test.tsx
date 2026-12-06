@@ -63,7 +63,7 @@ it.each(["blur", "Enter"] as const)(
     await expect
       .element(
         finish === "Enter"
-          ? screen.getByRole("button", { name: "Thread actions for Fix login redirect" })
+          ? screen.getByRole("button", { name: "thread actions for Fix login redirect" })
           : outside,
       )
       .toHaveFocus();
@@ -80,7 +80,7 @@ it.each(["blur", "Enter"] as const)(
       .element(screen.getByRole("textbox", { name: "thread title" }))
       .not.toBeInTheDocument();
     await expect
-      .element(screen.getByRole("button", { name: "Thread actions for Another concurrent title" }))
+      .element(screen.getByRole("button", { name: "thread actions for Another concurrent title" }))
       .toHaveFocus();
     expect(persisted.title).toBe("My edited title");
   },

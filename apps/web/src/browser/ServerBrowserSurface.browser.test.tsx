@@ -420,49 +420,49 @@ describe("ServerBrowserSurface frames", () => {
     };
     await emitControl(promptDialog);
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("initial");
-    await userEvent.fill(screen.getByRole("textbox", { name: "Dialog response" }), "draft-token");
+    await userEvent.fill(screen.getByRole("textbox", { name: "dialog response" }), "draft-token");
 
     await reconnect();
     await emitControl(promptDialog);
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("draft-token");
 
     // A second prompt with identical message/defaultValue but a new dialogId must NOT inherit the old draft.
     await reconnect();
     await emitControl({ ...promptDialog, dialogId: "dialog-prompt-2" });
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("initial");
 
     // A prompt without a dialog instance ID never inherits an earlier draft across reconnects,
     // but keeps its draft when control state re-emits on the same connection for an older server.
     const legacyPrompt = { type: "prompt", message: "Enter token", defaultValue: "initial" };
-    await userEvent.fill(screen.getByRole("textbox", { name: "Dialog response" }), "draft-two");
+    await userEvent.fill(screen.getByRole("textbox", { name: "dialog response" }), "draft-two");
     await reconnect();
     await emitControl(legacyPrompt);
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("initial");
 
-    await userEvent.fill(screen.getByRole("textbox", { name: "Dialog response" }), "legacy-draft");
+    await userEvent.fill(screen.getByRole("textbox", { name: "dialog response" }), "legacy-draft");
     await emitControl(legacyPrompt);
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("legacy-draft");
 
     await emitControl({ type: "prompt", message: "Enter backup code", defaultValue: "other" });
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("other");
 
-    await userEvent.fill(screen.getByRole("textbox", { name: "Dialog response" }), "other-draft");
+    await userEvent.fill(screen.getByRole("textbox", { name: "dialog response" }), "other-draft");
     await reconnect();
     await emitControl({ type: "prompt", message: "Enter backup code", defaultValue: "other" });
     await expect
-      .element(screen.getByRole("textbox", { name: "Dialog response" }))
+      .element(screen.getByRole("textbox", { name: "dialog response" }))
       .toHaveValue("other");
   });
 });

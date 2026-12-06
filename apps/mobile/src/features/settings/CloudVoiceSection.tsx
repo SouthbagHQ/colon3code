@@ -303,8 +303,8 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                 <ListActionRow
                   label={
                     AsyncResult.isFailure(models)
-                      ? gt`Could not load models · Retry`
-                      : gt`Loading transcription models…`
+                      ? gt`could not load models · Retry`
+                      : gt`loading transcription models…`
                   }
                   disabled={!AsyncResult.isFailure(models)}
                   onPress={reloadModels}

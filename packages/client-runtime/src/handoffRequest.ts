@@ -36,7 +36,7 @@ export function handoffRequestDisplay(
         label:
           item.acceptedLabel === undefined
             ? resolve(msg("Accepted"))
-            : resolve(msg`Accepted for ${{ machine: item.acceptedLabel }}`),
+            : resolve(msg`accepted for ${{ machine: item.acceptedLabel }}`),
       };
     case "declined":
       return { kind: "answered", accepted: false, label: resolve(msg("Declined")) };

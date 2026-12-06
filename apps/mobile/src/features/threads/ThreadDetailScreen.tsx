@@ -954,9 +954,9 @@ function ThreadDetailBody(
         accessibilityLabel: `${goal.title}: ${goal.objective}`,
         actions: [
           ...(goalControls.canResume
-            ? [goalAction(gt`Resume`, gt`Resume goal`, "/goal resume")]
+            ? [goalAction(gt`Resume`, gt`resume goal`, "/goal resume")]
             : []),
-          ...(goalControls.canClear ? [goalAction(gt`Clear`, gt`Clear goal`, "/goal clear")] : []),
+          ...(goalControls.canClear ? [goalAction(gt`Clear`, gt`clear goal`, "/goal clear")] : []),
         ],
       };
     }
@@ -2055,7 +2055,7 @@ function ThreadDetailBody(
                           props.draftMode
                             ? props.draftMode.sendBlockedReason
                             : props.missingWorkspace && props.queuedRunEdit === null
-                              ? gt`Workspace folder missing`
+                              ? gt`workspace folder missing`
                               : props.creationState?.kind === "preparing" &&
                                   !props.creationState.serverOwned
                                 ? gt`starting the task…`

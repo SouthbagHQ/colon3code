@@ -1763,7 +1763,7 @@ function FilePreviewPanelContent({
           ) : null}
           {showsRawText ? (
             <FileSurfaceAction
-              label={wordWrap ? gt`Disable word wrap` : gt`Enable word wrap`}
+              label={wordWrap ? gt`disable word wrap` : gt`enable word wrap`}
               pressed={wordWrap}
               onPress={() => setWordWrapOverride(!wordWrap)}
             >

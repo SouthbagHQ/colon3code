@@ -458,7 +458,7 @@ function ZipArchiveFailure(props: {
         action={
           <View className="flex-row gap-3">
             {props.failure.canLoadAnyway ? (
-              <Button tone="primary" label={gt`Load anyway`} onPress={props.onLoadAnyway} />
+              <Button tone="primary" label={gt`load anyway`} onPress={props.onLoadAnyway} />
             ) : props.failure.retry ? (
               <Button tone="primary" label={gt`try again`} onPress={props.onRetry} />
             ) : null}

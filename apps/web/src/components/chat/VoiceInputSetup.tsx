@@ -89,7 +89,7 @@ export function VoiceInputSetup(props: {
     : undefined;
   const selectedMicrophoneLabel =
     selectedEntry.kind === "device" && selectedMicrophone
-      ? selectedDevice?.label || selectedEntry.label || gt`Saved microphone`
+      ? selectedDevice?.label || selectedEntry.label || gt`saved microphone`
       : gt`system default`;
   const status = props.status?.supported ? props.status : null;
   const model = props.model;

@@ -54,7 +54,7 @@ export function ThreadLinkPicker({
   const searchStatus = localSearch.isPending
     ? gt`Searching…`
     : localSearch.failed
-      ? gt`Search failed`
+      ? gt`search failed`
       : otherSearch.isPending && !matchesElsewhere
         ? gt`Searching…`
         : null;
@@ -68,12 +68,12 @@ export function ThreadLinkPicker({
               (matchesElsewhere ? (
                 query.trim() === "" ? (
                   <T>
-                    No active threads on <Var>{environmentLabel}</Var>. Threads on other
+                    no active threads on <Var>{environmentLabel}</Var>. Threads on other
                     environments can't be linked here.
                   </T>
                 ) : (
                   <T>
-                    No matching active threads on <Var>{environmentLabel}</Var>. Threads on other
+                    no matching active threads on <Var>{environmentLabel}</Var>. Threads on other
                     environments can't be linked here.
                   </T>
                 )

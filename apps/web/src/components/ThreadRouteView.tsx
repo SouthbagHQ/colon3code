@@ -278,7 +278,7 @@ function ThreadLoadFailedState({ error }: { error: string }) {
     <Empty className="flex-1">
       <EmptyHeader>
         <EmptyTitle>
-          <T>Could not load this thread</T>
+          <T>could not load this thread</T>
         </EmptyTitle>
         <EmptyDescription>{threadErrorText(error, messages)}</EmptyDescription>
       </EmptyHeader>

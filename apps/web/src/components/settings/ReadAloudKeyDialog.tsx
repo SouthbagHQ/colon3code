@@ -154,11 +154,11 @@ export function ReadAloudKeyDialog({
               </p>
             ) : AsyncResult.isFailure(presence) && saved === undefined ? (
               <Button size="sm" variant="outline" onClick={refresh}>
-                <T>Retry loading API key</T>
+                <T>retry loading API key</T>
               </Button>
             ) : saved === undefined ? (
               <p role="status">
-                <T>Checking for an API key…</T>
+                <T>checking for an API key…</T>
               </p>
             ) : editingKey ? (
               <div className="grid gap-4">
@@ -220,7 +220,7 @@ export function ReadAloudKeyDialog({
                           id="read-aloud-cloud-key"
                           aria-label={gt`${{ company }} API key`}
                           autoFocus
-                          placeholder={gt`Enter API key`}
+                          placeholder={gt`enter API key`}
                           value={draft}
                           configured={saved}
                           disabled={busy}
@@ -273,7 +273,7 @@ export function ReadAloudKeyDialog({
                 disabled={busy}
                 onClick={() => setRemove(true)}
               >
-                <T>Remove key…</T>
+                <T>remove key…</T>
               </Button>
             </div>
           )}
@@ -289,11 +289,11 @@ export function ReadAloudKeyDialog({
                 disabled={busy}
                 onClick={() => void saveKey(null, false)}
               >
-                <T>Remove key</T>
+                <T>remove key</T>
               </Button>
             ) : editingKey ? (
               <Button type="submit" form={formId} size="sm" disabled={busy || !credential}>
-                {active ? gt`Save key` : gt`Save and enable`}
+                {active ? gt`save key` : gt`save and enable`}
               </Button>
             ) : saved && !active ? (
               <Button

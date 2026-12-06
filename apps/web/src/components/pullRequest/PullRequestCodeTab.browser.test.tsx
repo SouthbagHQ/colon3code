@@ -464,11 +464,11 @@ it("keeps an unsent reply to a review conversation when a background refresh cha
   await expect.element(input()).toHaveValue("Unsent reply");
 
   // A reply the user cancelled stays closed through the next refresh.
-  await screen.getByRole("button", { name: "Cancel", exact: true }).click();
+  await screen.getByRole("button", { name: "cancel", exact: true }).click();
   mocks.refreshed = false;
   await screen.rerender(reviewTab(2));
   await expect.element(screen.getByText("3 files", { exact: true })).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Reply", exact: true })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "reply", exact: true })).toBeVisible();
   await expect.element(input()).not.toBeInTheDocument();
 });
 
@@ -524,8 +524,8 @@ it("keeps an unsaved edit to a review comment when a background refresh changes 
   const container = document.createElement("div");
   container.className = "flex h-[700px] w-[900px]";
   await using screen = await render(reviewTab(0), { container });
-  await screen.getByRole("button", { name: "Edit comment", exact: true }).click();
-  const input = () => screen.getByRole("textbox", { name: "Edit comment" });
+  await screen.getByRole("button", { name: "edit comment", exact: true }).click();
+  const input = () => screen.getByRole("textbox", { name: "edit comment" });
   await input().fill("Please rename this to total.");
 
   mocks.refreshed = true;

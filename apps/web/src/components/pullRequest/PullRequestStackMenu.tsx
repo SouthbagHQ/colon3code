@@ -342,7 +342,7 @@ export function PullRequestStackMenu({
               : gt`${plural(
                   { count: mergeLayers.length },
                   {
-                    one: part`Merge stack through #${{ number: reference.number }} into ${{ base: stack.base }} (${{ count: mergeLayers.length }} ${select(
+                    one: part`merge stack through #${{ number: reference.number }} into ${{ base: stack.base }} (${{ count: mergeLayers.length }} ${select(
                       { term: changeRequestTermKind(terminology) },
                       {
                         mr: "merge request",
@@ -350,7 +350,7 @@ export function PullRequestStackMenu({
                         other: "pull request",
                       },
                     )})`,
-                    other: part`Merge stack through #${{ number: reference.number }} into ${{ base: stack.base }} (${{ count: mergeLayers.length }} ${select(
+                    other: part`merge stack through #${{ number: reference.number }} into ${{ base: stack.base }} (${{ count: mergeLayers.length }} ${select(
                       { term: changeRequestTermKind(terminology) },
                       {
                         mr: "merge requests",

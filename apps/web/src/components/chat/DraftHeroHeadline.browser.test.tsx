@@ -72,11 +72,11 @@ it("starting without a project moves focus to the newly mounted No project trigg
   await userEvent.keyboard("{Enter}");
 
   await expect
-    .element(page.getByRole("heading", { name: "What should we work on?" }))
+    .element(page.getByRole("heading", { name: "meow! what should we work on? :3" }))
     .toBeVisible();
   await vi.waitFor(() => {
     const trigger = document.querySelector<HTMLElement>("[data-draft-project-trigger]");
-    expect(trigger?.textContent).toBe("No project");
+    expect(trigger?.textContent).toBe("no project");
     expect(document.activeElement).toBe(trigger);
   });
 });

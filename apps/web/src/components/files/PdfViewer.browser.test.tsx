@@ -169,15 +169,15 @@ it("offers to load a large remote PDF and reports an unavailable PDF separately"
       .toBeVisible();
     await expect.element(screen.getByText("51.0 MB", { exact: true })).toBeVisible();
     await expect.element(saveFile).not.toBeInTheDocument();
-    await expect.element(screen.getByRole("button", { name: "Next page" })).not.toBeInTheDocument();
-    await expect.element(screen.getByRole("button", { name: "Zoom in" })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole("button", { name: "next page" })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole("button", { name: "zoom in" })).not.toBeInTheDocument();
     const region = screen.getByRole("region", { name: "Remote PDF" });
     (region.element() as HTMLElement).focus();
     await userEvent.keyboard("{ControlOrMeta>}f{/ControlOrMeta}");
     await expect
-      .element(screen.getByRole("searchbox", { name: "Find in PDF" }))
+      .element(screen.getByRole("searchbox", { name: "find in PDF" }))
       .not.toBeInTheDocument();
-    await screen.getByRole("button", { name: "Load anyway" }).click();
+    await screen.getByRole("button", { name: "load anyway" }).click();
     await expect.element(screen.getByText("1 / 2 pages"), { timeout: 10_000 }).toBeVisible();
     await expect.element(saveFile).toBeVisible();
 
@@ -190,9 +190,9 @@ it("offers to load a large remote PDF and reports an unavailable PDF separately"
     await expect
       .element(screen.getByText("This file is unavailable.", { exact: true }))
       .toBeVisible();
-    await expect.element(screen.getByRole("button", { name: "Try again" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "try again" })).toBeVisible();
     await expect
-      .element(screen.getByRole("button", { name: "Load anyway" }))
+      .element(screen.getByRole("button", { name: "load anyway" }))
       .not.toBeInTheDocument();
 
     fetch

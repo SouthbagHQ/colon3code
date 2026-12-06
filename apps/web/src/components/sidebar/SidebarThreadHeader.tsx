@@ -92,7 +92,7 @@ export function SidebarThreadHeader({
           <Menu>
             <MenuTrigger
               render={
-                <Button size="icon-micro" variant="ghost-muted" aria-label={gt`Recent searches`} />
+                <Button size="icon-micro" variant="ghost-muted" aria-label={gt`recent searches`} />
               }
             >
               <HistoryIcon className="size-3" />
@@ -110,7 +110,7 @@ export function SidebarThreadHeader({
                   history.clear();
                 }}
               >
-                <MenuItemLabel>{gt`Clear search history`}</MenuItemLabel>
+                <MenuItemLabel>{gt`clear search history`}</MenuItemLabel>
               </MenuItem>
             </MenuPopup>
           </Menu>

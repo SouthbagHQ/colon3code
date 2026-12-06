@@ -67,7 +67,7 @@ it("keeps the search query and results after opening a result", async () => {
   await search.click();
   await userEvent.keyboard("{Escape}");
   await expect.element(search).toHaveValue("");
-  const recent = screen.getByRole("button", { name: "Recent searches" });
+  const recent = screen.getByRole("button", { name: "recent searches" });
   await recent.click();
   await expect
     .element(page.getByRole("menuitem", { name: "no matching thread", exact: true }))
@@ -76,14 +76,14 @@ it("keeps the search query and results after opening a result", async () => {
   await expect.element(search).toHaveValue("search-");
   await expect.element(search).toHaveFocus();
   await expect.element(results.getByRole("option")).toHaveLength(2);
-  await screen.getByRole("button", { name: "Clear thread search" }).click();
+  await screen.getByRole("button", { name: "clear thread search" }).click();
   await recent.click();
   await expect
     .element(page.getByRole("menuitem", { name: "search-", exact: true }))
     .toHaveLength(1);
   await page.getByRole("menuitem", { name: "search-", exact: true }).click();
   await recent.click();
-  await page.getByRole("menuitem", { name: "Clear search history" }).click();
+  await page.getByRole("menuitem", { name: "clear search history" }).click();
   await expect.element(search).toHaveValue("");
   await search.click();
   await userEvent.keyboard("{Escape}");
@@ -127,6 +127,6 @@ it("keeps the search query and results after opening a result", async () => {
   await expect
     .element(page.getByRole("menuitem", { name: "session only", exact: true }))
     .toBeVisible();
-  await page.getByRole("menuitem", { name: "Clear search history" }).click();
+  await page.getByRole("menuitem", { name: "clear search history" }).click();
   await expect.element(recent).not.toBeInTheDocument();
 });

@@ -297,7 +297,7 @@ export function WorkflowsPage() {
             )}
             {environmentId === null || editing ? null : (
               <ToggleGroup
-                aria-label={gt`How to show workflows`}
+                aria-label={gt`how to show workflows`}
                 size="sm"
                 value={[queue ? "queue" : "all"]}
                 onValueChange={(next) => {
@@ -306,11 +306,11 @@ export function WorkflowsPage() {
               >
                 <Toggle value="queue">
                   <T context="workflow runs that wait on the user, worked through one by one">
-                    Needs you
+                    needs you
                   </T>
                 </Toggle>
                 <Toggle value="all">
-                  <T context="every workflow run">All runs</T>
+                  <T context="every workflow run">all runs</T>
                 </Toggle>
               </ToggleGroup>
             )}
@@ -347,7 +347,7 @@ export function WorkflowsPage() {
             </Suspense>
           ) : starting ? (
             <p className="p-6 text-sm text-muted-foreground" role="status">
-              {editing ? <T>Loading the workflow files…</T> : <T>Loading workflow runs…</T>}
+              {editing ? <T>loading the workflow files…</T> : <T>loading workflow runs…</T>}
             </p>
           ) : away !== null ? (
             <WorkflowsEmpty

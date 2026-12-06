@@ -590,7 +590,7 @@ function SidebarUpdateControl() {
             {showReleaseNotesPopover && state ? (
               <PopoverPopup
                 align="center"
-                aria-label={gt`Update release notes`}
+                aria-label={gt`update release notes`}
                 initialFocus={false}
                 onKeyDownCapture={(event) => {
                   if (

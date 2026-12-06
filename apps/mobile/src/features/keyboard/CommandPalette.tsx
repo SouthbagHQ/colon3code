@@ -464,7 +464,7 @@ export function CommandPalette(props: {
         actions.push({
           key: "moveWorkspace",
           kind: "action",
-          title: gt`Move to project…`,
+          title: gt`move to project…`,
           searchTerms: ["move", "project", "workspace", "folder"],
           run: () =>
             navigation.navigate("ThreadWorkspace", { ...activeThreadRef, mode: "project" }),
@@ -479,7 +479,7 @@ export function CommandPalette(props: {
         actions.push({
           key: "continueElsewhere",
           kind: "action",
-          title: gt`Continue on another machine`,
+          title: gt`continue on another machine`,
           searchTerms: ["continue", "move", "hand off", "handoff", "machine", "environment"],
           run: () => navigation.navigate("ThreadHandoff", activeThreadRef),
         });
@@ -494,7 +494,7 @@ export function CommandPalette(props: {
           kind: "project",
           project,
           title: project.title,
-          detail: gt`New thread · ${{ environment: savedConnectionsById[project.environmentId]?.environmentLabel ?? project.environmentId }}`,
+          detail: gt`new thread · ${{ environment: savedConnectionsById[project.environmentId]?.environmentLabel ?? project.environmentId }}`,
           searchTerms: [...(pathTerm ? [pathTerm] : []), "new thread", "project"],
           run: () =>
             selectDetail({
@@ -517,7 +517,7 @@ export function CommandPalette(props: {
       return {
         key: scopedThreadKey(thread.environmentId, thread.id),
         kind: "thread",
-        title: thread.title || gt`Untitled thread`,
+        title: thread.title || gt`untitled thread`,
         detail: [project?.title, environment].filter(Boolean).join(" · "),
         searchTerms: [],
         threadSearch: threadSearchSubject(

@@ -281,7 +281,7 @@ export function PullRequestMergeControls(props: {
           : gt`disable auto-merge?`;
     const message =
       action === "merge" && scope
-        ? gt`Merge ${{ layers: scope.layers.map((layer) => `#${layer.number}`).join(" → ") }} into ${{ base: stack.stack?.base ?? "" }} using ${select(
+        ? gt`merge ${{ layers: scope.layers.map((layer) => `#${layer.number}`).join(" → ") }} into ${{ base: stack.stack?.base ?? "" }} using ${select(
             { kind: mergeMethodKind(method) },
             {
               squash: "squash",
@@ -292,7 +292,7 @@ export function PullRequestMergeControls(props: {
             },
           )}. Layers above #${{ number: pr.number }} stay open.`
         : action === "enable-auto-merge" && stackAutoMerge && scope
-          ? gt`Merge ${{ layers: scope.layers.map((layer) => `#${layer.number}`).join(" → ") }} into ${{ base: stack.stack?.base ?? "" }} using ${select(
+          ? gt`merge ${{ layers: scope.layers.map((layer) => `#${layer.number}`).join(" → ") }} into ${{ base: stack.stack?.base ?? "" }} using ${select(
               { kind: mergeMethodKind(method) },
               {
                 squash: "squash",
@@ -303,7 +303,7 @@ export function PullRequestMergeControls(props: {
               },
             )} once their requirements are met. This may happen immediately.`
           : action === "enable-auto-merge"
-            ? gt`Merge #${{ number: pr.number }} using ${select(
+            ? gt`merge #${{ number: pr.number }} using ${select(
                 { kind: mergeMethodKind(method) },
                 {
                   squash: "squash",
@@ -322,7 +322,7 @@ export function PullRequestMergeControls(props: {
                     other: "pull request",
                   },
                 )}.`
-              : gt`Merge #${{ number: pr.number }} into ${{ branch: pr.baseBranch }} using ${select(
+              : gt`merge #${{ number: pr.number }} into ${{ branch: pr.baseBranch }} using ${select(
                   { kind: mergeMethodKind(method) },
                   {
                     squash: "squash",

@@ -101,8 +101,8 @@ export function formatSamplingStatus(intervalMs: number, resolve: MessageResolve
     msg`${plural(
       { count: seconds },
       {
-        one: part`Sampling every ${{ seconds: seconds.toLocaleString(undefined, { maximumFractionDigits: 1 }) }} second`,
-        other: part`Sampling every ${{ seconds: seconds.toLocaleString(undefined, { maximumFractionDigits: 1 }) }} seconds`,
+        one: part`sampling every ${{ seconds: seconds.toLocaleString(undefined, { maximumFractionDigits: 1 }) }} second`,
+        other: part`sampling every ${{ seconds: seconds.toLocaleString(undefined, { maximumFractionDigits: 1 }) }} seconds`,
       },
     )}`,
   );

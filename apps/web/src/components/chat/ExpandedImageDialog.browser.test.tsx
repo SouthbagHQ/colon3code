@@ -61,7 +61,7 @@ describe("ExpandedImageDialog", () => {
     await userEvent.keyboard("{Enter}");
     await vi.waitFor(() => expect(save).toHaveBeenCalledOnce());
     await expect.element(done).not.toBeInTheDocument();
-    await expect.element(page.getByRole("button", { name: "Draw on image" })).toHaveFocus();
+    await expect.element(page.getByRole("button", { name: "draw on image" })).toHaveFocus();
   });
 
   it("picking a color swatch while typing a text label recolors the preview and saved image", async () => {
@@ -98,9 +98,9 @@ describe("ExpandedImageDialog", () => {
       { router: false },
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Draw on image" }));
-    await userEvent.click(screen.getByRole("button", { name: "Add a text label (T)" }));
-    const overlay = screen.getByRole("img", { name: "Draw on shot.png" });
+    await userEvent.click(screen.getByRole("button", { name: "draw on image" }));
+    await userEvent.click(screen.getByRole("button", { name: "add a text label (T)" }));
+    const overlay = screen.getByRole("img", { name: "draw on shot.png" });
     await expect.element(overlay).toBeVisible();
     const box = overlay.element().getBoundingClientRect();
     const frame = window.frameElement?.getBoundingClientRect() ?? { left: 0, top: 0 };
@@ -123,7 +123,7 @@ describe("ExpandedImageDialog", () => {
 
     const input = screen.getByRole("textbox", { name: "Text label" });
     await userEvent.type(input, "Bug");
-    await userEvent.click(screen.getByRole("radio", { name: "Red" }));
+    await userEvent.click(screen.getByRole("radio", { name: "red" }));
     await userEvent.type(input, " here");
     await vi.waitFor(() => {
       const label = overlay.element().querySelector("text");
@@ -132,7 +132,7 @@ describe("ExpandedImageDialog", () => {
       expect(label?.getAttribute("stroke")).toBe("rgba(0,0,0,0.6)");
     });
 
-    await userEvent.click(screen.getByRole("button", { name: "Done" }));
+    await userEvent.click(screen.getByRole("button", { name: "done" }));
     await vi.waitFor(() => expect(save).toHaveBeenCalledOnce());
     if (!savedFile) throw new Error("Expected flattened image file");
 

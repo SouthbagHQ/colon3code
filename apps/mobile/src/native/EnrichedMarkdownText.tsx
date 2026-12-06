@@ -480,7 +480,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
                   ...(props.onReadFromSelection
                     ? [
                         {
-                          text: gt`Read from here`,
+                          text: gt`read from here`,
                           icon: "speaker.wave.2",
                           onPress: ({
                             text,

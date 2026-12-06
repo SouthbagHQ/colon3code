@@ -129,7 +129,7 @@ describe("SidebarUpdatePill update everything", () => {
     await using screen = await render(<SidebarUpdatePill />);
     await userEvent.click(screen.getByRole("button", { name: "Update everything" }));
 
-    await expect.element(page.getByText("Nothing to update")).toBeVisible();
+    await expect.element(page.getByText("nothing to update")).toBeVisible();
     await expect.element(page.getByText("1 skipped")).toBeVisible();
     await expect.element(page.getByText("Update 0 machines?")).not.toBeInTheDocument();
     await expect.element(page.getByRole("table")).not.toBeInTheDocument();

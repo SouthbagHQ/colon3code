@@ -84,7 +84,7 @@ function ReadAloudBarControls(props: {
     });
   }, [levels]);
 
-  const reportError = () => alertReadAloudError(id, gt`Could not read aloud`);
+  const reportError = () => alertReadAloudError(id, gt`could not read aloud`);
   const changeSpeed = (speed: number) => {
     if (speed === settings.speed) return;
     void savePreferences({ readAloud: { ...settings, speed } });
@@ -103,7 +103,7 @@ function ReadAloudBarControls(props: {
         {status === "loading" ? (
           <View
             accessible
-            accessibilityLabel={gt`Preparing speech`}
+            accessibilityLabel={gt`preparing speech`}
             accessibilityState={{ busy: true }}
             className="h-11 w-11 items-center justify-center"
           >
@@ -111,7 +111,7 @@ function ReadAloudBarControls(props: {
           </View>
         ) : (
           <BarButton
-            label={status === "playing" ? gt`Pause reading` : gt`Resume reading`}
+            label={status === "playing" ? gt`pause reading` : gt`resume reading`}
             icon={status === "playing" ? "pause.fill" : "play.fill"}
             onPress={() => {
               if (status === "playing") return readAloudController.pause();
@@ -124,7 +124,7 @@ function ReadAloudBarControls(props: {
           {away?.id === id ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt`Jump to current`}
+              accessibilityLabel={gt`jump to current`}
               className="h-11 min-w-0 shrink flex-row items-center gap-1 active:opacity-70"
               onPress={scrollToReadAloud}
             >
@@ -138,7 +138,7 @@ function ReadAloudBarControls(props: {
                 className="min-w-0 shrink font-t3-medium text-sm text-foreground"
                 numberOfLines={1}
               >
-                {gt`Jump to current`}
+                {gt`jump to current`}
               </Text>
             </Pressable>
           ) : (
@@ -147,10 +147,10 @@ function ReadAloudBarControls(props: {
               numberOfLines={1}
             >
               {status === "loading"
-                ? gt`Preparing to read`
+                ? gt`preparing to read`
                 : status === "paused"
                   ? gt`Paused`
-                  : gt`Reading aloud`}
+                  : gt`reading aloud`}
             </Text>
           )}
         </View>
@@ -158,8 +158,8 @@ function ReadAloudBarControls(props: {
         <Menu
           accessible
           accessibilityRole="button"
-          accessibilityLabel={gt`Playback speed: ${{ speed: speedFormat.format(settings.speed) }}×`}
-          title={gt`Playback speed`}
+          accessibilityLabel={gt`playback speed: ${{ speed: speedFormat.format(settings.speed) }}×`}
+          title={gt`playback speed`}
           actions={READ_ALOUD_SPEEDS.map((speed) => ({
             id: String(speed),
             title: gt`${{ speed: speedFormat.format(speed) }}×`,
@@ -180,7 +180,7 @@ function ReadAloudBarControls(props: {
             />
           </View>
         </Menu>
-        <BarButton label={gt`Stop reading`} icon="stop.fill" onPress={readAloudController.stop} />
+        <BarButton label={gt`stop reading`} icon="stop.fill" onPress={readAloudController.stop} />
       </View>
     </ComposerSurface>
   );

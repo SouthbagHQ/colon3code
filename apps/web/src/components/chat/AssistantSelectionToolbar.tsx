@@ -229,7 +229,7 @@ export function AssistantSelectionToolbar({
           size="xs"
           variant="glass"
           disabled={tooLong}
-          aria-label={tooLong ? gt`Selection is too long to cite` : gt`cite selection in composer`}
+          aria-label={tooLong ? gt`selection is too long to cite` : gt`cite selection in composer`}
           onClick={cite}
         >
           <QuoteIcon aria-hidden="true" className="size-3.5" />
@@ -241,7 +241,7 @@ export function AssistantSelectionToolbar({
       {readable ? (
         <Button type="button" size="xs" variant="glass" onClick={read}>
           <Volume2Icon aria-hidden="true" className="size-3.5" />
-          {gt`Read from here`}
+          {gt`read from here`}
         </Button>
       ) : null}
     </div>,

@@ -104,7 +104,7 @@ export function PullRequestSpeedActions<Entry extends PullRequestSpeedActionEntr
         const Icon = ACTIONS[action].Icon;
         const stackTooltip =
           action === "merge" && entry.stack !== undefined
-            ? gt`Open this ${select(
+            ? gt`open this ${select(
                 { term: changeRequestTermKind(terminology) },
                 {
                   mr: "merge request",

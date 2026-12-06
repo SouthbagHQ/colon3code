@@ -302,12 +302,12 @@ export function LinkSeveralEnvironmentsDialog({
                           ? gt({
                               context:
                                 "status of a machine that was just linked in both directions",
-                            })`Linked both ways`
+                            })`linked both ways`
                           : back?.kind === "failed"
                             ? gt({
                                 context:
                                   "status of a machine: the link to it was made, the link back from it failed",
-                              })`Linked one way`
+                              })`linked one way`
                             : gt({ context: "status of a machine that was just linked" })`Linked`
                         : outcome?.kind === "failed"
                           ? linkBatchFailureLabel(outcome.failure, m)

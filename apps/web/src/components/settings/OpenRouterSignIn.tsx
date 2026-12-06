@@ -111,7 +111,7 @@ export function OpenRouterSignIn({
           if (code.trim()) void finish(phase.state);
         }}
       >
-        <Label htmlFor={codeId}>{gt`Code from OpenRouter`}</Label>
+        <Label htmlFor={codeId}>{gt`code from OpenRouter`}</Label>
         <div className="flex gap-2">
           <Input
             id={codeId}
@@ -145,7 +145,7 @@ export function OpenRouterSignIn({
           onClick={() => void start()}
         >
           <OpenRouterIcon aria-hidden />
-          {phase.kind === "waiting" ? gt`Sign in again` : gt`Sign in with OpenRouter`}
+          {phase.kind === "waiting" ? gt`Sign in again` : gt`sign in with OpenRouter`}
         </Button>
         {phase.kind === "waiting" && (
           <p className="text-sm text-muted-foreground" role="status">

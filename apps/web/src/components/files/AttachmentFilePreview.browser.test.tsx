@@ -249,7 +249,7 @@ describe("bounded binary previews", () => {
         "The attachment is unavailable.",
       ),
     );
-    await screen.getByRole("button", { name: "Try again" }).click();
+    await screen.getByRole("button", { name: "try again" }).click();
     await vi.waitFor(() =>
       expect(screen.container.querySelector("img")?.getAttribute("src")).toMatch(
         /^data:image\/svg\+xml;base64,/,
@@ -514,10 +514,10 @@ it("reports a denied clipboard write when copying an attached file's contents", 
   using write = vi
     .spyOn(navigator.clipboard, "writeText")
     .mockRejectedValue(new DOMException("Write permission denied.", "NotAllowedError"));
-  await screen.getByRole("button", { name: "Copy contents" }).click();
-  await expect.element(page.getByText("Could not copy file")).toBeVisible();
+  await screen.getByRole("button", { name: "copy contents" }).click();
+  await expect.element(page.getByText("aw, couldn't copy the file 3:")).toBeVisible();
   expect(write).toHaveBeenCalledWith("attached notes\n");
-  expect(screen.getByRole("button", { name: "Copied" }).query()).toBeNull();
+  expect(screen.getByRole("button", { name: "copied" }).query()).toBeNull();
 });
 
 it("copies every indexed line rather than the mounted preview rows", async () => {

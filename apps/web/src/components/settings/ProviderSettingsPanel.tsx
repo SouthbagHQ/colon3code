@@ -862,7 +862,7 @@ export function EnvironmentProviderSettings({
     ) {
       toastManager.add({
         type: "error",
-        title: gt`Could not update provider instance`,
+        title: gt`could not update provider instance`,
         description: gt`This environment does not support this setting. Update :3 Code on it.`,
       });
       return false;

@@ -126,7 +126,7 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
       notice.hosts.length === 1
         ? m(msg`New device signed in to ${{ environment: firstHost.label }}`)
         : m(
-            msg`New device signed in to ${plural(
+            msg`new device signed in to ${plural(
               { count: notice.hosts.length },
               {
                 one: part`${{ count: notice.hosts.length }} environment`,

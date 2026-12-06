@@ -190,7 +190,7 @@ export function FileSurfaceFailure(props: {
         <div className="flex items-center gap-1">
           {action ? (
             <Button type="button" size="xs" variant="outline" onClick={action}>
-              {props.onLoadAnyway ? <T>Load anyway</T> : <T>try again</T>}
+              {props.onLoadAnyway ? <T>load anyway</T> : <T>try again</T>}
             </Button>
           ) : null}
           {props.actions}

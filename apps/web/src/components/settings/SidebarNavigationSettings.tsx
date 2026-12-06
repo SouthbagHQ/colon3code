@@ -39,7 +39,7 @@ export function SidebarNavigationSettings() {
       resetAction={
         hidden.length > 0 ? (
           <SettingResetButton
-            ariaLabel={gt`Show all navigation entries`}
+            ariaLabel={gt`show all navigation entries`}
             onClick={() => setHidden([])}
           />
         ) : null
@@ -52,7 +52,7 @@ export function SidebarNavigationSettings() {
                 variant="outline"
                 size="sm"
                 className="w-full justify-between sm:w-44"
-                aria-label={gt`Navigation entries: ${{ enabled: visibleCount }} of ${{ total: OPTIONAL_NAVIGATION_ENTRIES.length }} on`}
+                aria-label={gt`navigation entries: ${{ enabled: visibleCount }} of ${{ total: OPTIONAL_NAVIGATION_ENTRIES.length }} on`}
               />
             }
           >

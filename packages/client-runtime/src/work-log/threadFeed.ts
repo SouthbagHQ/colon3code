@@ -725,7 +725,7 @@ function itemSummary(
     case "feedback_request":
       return resolve(msg("Feedback for the T3 team"));
     case "handoff_request":
-      return resolve(msg("Move this thread"));
+      return resolve(msg("move this thread"));
     case "link_request":
       return resolve(msg`link ${{ target: linkRequestTargetName(item, resolve) }}`);
     case "dynamic_tool": {

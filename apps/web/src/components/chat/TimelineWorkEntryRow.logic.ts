@@ -119,7 +119,7 @@ export function buildToolCallExpandedBody(
           : undefined;
     if (input !== undefined) {
       addBlock(
-        resolve(msg`Tool input
+        resolve(msg`tool input
 ${{ input: JSON.stringify(input, null, 2) }}`),
       );
     }

@@ -615,10 +615,10 @@ function ThreadReasoningGroupEntry(props: {
     !props.row.fetchesDetail || fetchedReasoning !== null
       ? null
       : fetchedDetail.error
-        ? gt`Couldn't load output: ${{ error: fetchedDetail.error }}`
+        ? gt`couldn't load output: ${{ error: fetchedDetail.error }}`
         : fetchedDetail.data
           ? gt`Output is no longer available.`
-          : gt`Loading output…`;
+          : gt`loading output…`;
   return (
     <View>
       {text ? props.renderReasoning(text) : null}
@@ -975,7 +975,7 @@ function ThreadReadWorkLogLink(props: {
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={gt`Open thread ${{ title: props.title }}`}
+      accessibilityLabel={gt`open thread ${{ title: props.title }}`}
       hitSlop={6}
       className="size-7 shrink-0 items-center justify-center rounded-md active:bg-subtle"
       onPress={() => {
@@ -1197,10 +1197,10 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
     !expanded || reasoning === null || !row.fetchesDetail || fetchedReasoning !== null
       ? null
       : fetchedDetail.error
-        ? gt`Couldn't load output: ${{ error: fetchedDetail.error }}`
+        ? gt`couldn't load output: ${{ error: fetchedDetail.error }}`
         : fetchedDetail.data
           ? gt`Output is no longer available.`
-          : gt`Loading output…`;
+          : gt`loading output…`;
   const isRead = toolGroupAction(row.workEntry) === "read";
   const shownItem = fetchedItem ?? row.projectedItem.item;
   const call =

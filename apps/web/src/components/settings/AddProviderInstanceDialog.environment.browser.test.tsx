@@ -114,6 +114,10 @@ function button(label: string) {
   return found!;
 }
 const click = (label: string) => act(async () => button(label).click());
+const radio = (label: string) =>
+  [...document.querySelectorAll<HTMLElement>('[role="radio"]')].find(
+    (element) => element.textContent?.trim() === label,
+  );
 const input = (selector: string) => {
   const found = document.querySelector<HTMLInputElement>(selector);
   expect(found, selector).not.toBeNull();
@@ -141,6 +145,8 @@ describe("AddProviderInstanceDialog environment routing", () => {
       providerInstances: { codex_2: { driver: "codex", enabled: false } },
     });
     await using _screen = await render(dialog());
+    // The fork lists its own agent first, so pick Codex (shown as "jippity :3") explicitly.
+    await act(async () => radio("jippity :3")!.click());
     await click("configure manually");
     await click("next");
     await click("add instance uwu");

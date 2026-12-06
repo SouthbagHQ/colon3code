@@ -627,11 +627,11 @@ export function ImageAnnotationOverlay({
                 {gt({ context: "drawing tool, freehand pen" })`draw`}
               </span>
             </ToggleGroupItem>
-            <ToggleGroupItem value="arrow" aria-label={gt`Draw an arrow (A)`}>
+            <ToggleGroupItem value="arrow" aria-label={gt`draw an arrow (A)`}>
               <MoveUpRightIcon />
               <span className="max-lg:sr-only">{gt`Arrow`}</span>
             </ToggleGroupItem>
-            <ToggleGroupItem value="text" aria-label={gt`Add a text label (T)`}>
+            <ToggleGroupItem value="text" aria-label={gt`add a text label (T)`}>
               <TypeIcon />
               <span className="max-lg:sr-only">{gt`Text`}</span>
             </ToggleGroupItem>

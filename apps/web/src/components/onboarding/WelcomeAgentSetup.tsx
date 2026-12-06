@@ -576,8 +576,8 @@ export function SetupAgentRow({
     const installing = isInstallRunning(install);
     const installedLine =
       phase === "signIn" || phase === "terminalSignIn"
-        ? gt`Installed · up next`
-        : gt({ context: "agent setup status" })`Up next`;
+        ? gt`installed · up next`
+        : gt({ context: "agent setup status" })`up next`;
     const detail =
       state === "ready" ? (
         <span className="inline-flex items-center gap-1.5">
@@ -641,8 +641,8 @@ export function SetupAgentRow({
 
 function InstallProgressText({ install }: { readonly install: ProviderInstallState | null }) {
   const gt = useGT();
-  if (install === null || install.totalBytes === null) return gt`Installing…`;
-  return gt`Installing · ${{ downloaded: megabytes(install.downloadedBytes) }} of ${{ total: megabytes(install.totalBytes) }} MB`;
+  if (install === null || install.totalBytes === null) return gt`installing…`;
+  return gt`installing · ${{ downloaded: megabytes(install.downloadedBytes) }} of ${{ total: megabytes(install.totalBytes) }} MB`;
 }
 
 // Keyed by the sign-in flow, so what the user did on one sign-in never carries to the next.
@@ -712,7 +712,7 @@ function OpenAgentSetup({
           <Button
             size="xs"
             variant="outline"
-            aria-label={gt`Cancel setup: ${{ agent: name }}`}
+            aria-label={gt`cancel setup: ${{ agent: name }}`}
             onClick={() => setup.cancel(instanceId)}
           >
             <T>Cancel</T>
@@ -915,7 +915,7 @@ function StepBody({
     unopenedUrl !== null ? (
       <Button size="xs" variant="outline" onClick={() => copyToClipboard(unopenedUrl, undefined)}>
         {isCopied ? <CheckIcon /> : <CopyIcon />}
-        <T>Copy link</T>
+        <T>copy link</T>
       </Button>
     ) : null;
 
@@ -926,7 +926,7 @@ function StepBody({
         return (
           <StepTitle done>
             {provider.version
-              ? gt`Installed · ${{ version: provider.version }}`
+              ? gt`installed · ${{ version: provider.version }}`
               : gt({ context: "agent setup step" })`Installed`}
           </StepTitle>
         );
@@ -976,7 +976,7 @@ function StepBody({
               {running ? (
                 <InstallProgressText install={install} />
               ) : setup.preparing.has(instanceId) ? (
-                gt`Starting the official installer…`
+                gt`starting the official installer…`
               ) : (
                 gt`Installs with the official installer.`
               )}
@@ -990,7 +990,7 @@ function StepBody({
             ) : null}
             {command !== null ? (
               <InlineButton tone="muted" onClick={() => setShowCommand((shownNow) => !shownNow)}>
-                {showCommand ? gt`Hide command` : gt`Show command`}
+                {showCommand ? gt`hide command` : gt`show command`}
               </InlineButton>
             ) : null}
           </StepActions>
@@ -1053,16 +1053,16 @@ function StepBody({
           ) : (
             <StepText>
               {step.status === "verifying"
-                ? gt`Checking your sign-in…`
+                ? gt`checking your sign-in…`
                 : step.status === "stopped" && !starting
                   ? gt`Sign-in stopped.`
-                  : gt`Getting the sign-in page ready…`}
+                  : gt`getting the sign-in page ready…`}
             </StepText>
           )}
           <StepActions>
             {canRestart ? (
               <Button size="xs" disabled={disabled} onClick={() => setup.restartSignIn(provider)}>
-                <T>Start again</T>
+                <T>start again</T>
               </Button>
             ) : null}
             {otherWays}
@@ -1089,7 +1089,7 @@ function StepBody({
             <span className="text-muted-foreground">
               ·{" "}
               <InlineButton tone="muted" onClick={() => openPage(step.url)}>
-                <T>Open again</T>
+                <T>open again</T>
               </InlineButton>
             </span>
           </StepTitle>
@@ -1108,7 +1108,7 @@ function StepBody({
           <StepActions>
             {marks.opened ? (
               <InlineButton tone="muted" onClick={() => openPage(step.url)}>
-                <T>Open again</T>
+                <T>open again</T>
               </InlineButton>
             ) : (
               <Button size="xs" disabled={disabled} onClick={() => openPage(step.url)}>
@@ -1210,7 +1210,7 @@ function StepBody({
           <StepActions>
             {marks.opened ? (
               <InlineButton tone="muted" onClick={() => openPage(step.url)}>
-                <T>Open again</T>
+                <T>open again</T>
               </InlineButton>
             ) : (
               <Button size="xs" disabled={disabled} onClick={() => openPage(step.url)}>
@@ -1284,11 +1284,11 @@ function CopyCodeStep({
   if (done) {
     return (
       <StepTitle done>
-        {gt`Your code`} <code className="font-mono text-foreground select-all">{code}</code>
+        {gt`your code`} <code className="font-mono text-foreground select-all">{code}</code>
       </StepTitle>
     );
   }
-  const title = <StepTitle done={false}>{gt`Copy your code`}</StepTitle>;
+  const title = <StepTitle done={false}>{gt`copy your code`}</StepTitle>;
   if (!current) return title;
   return (
     <>
@@ -1384,7 +1384,7 @@ function OtherWaysToSignIn({
   if (!open) {
     return (
       <InlineButton tone="muted" aria-expanded={false} onClick={() => setOpen(true)}>
-        <T>Other ways to sign in</T>
+        <T>other ways to sign in</T>
       </InlineButton>
     );
   }
@@ -1406,7 +1406,7 @@ function OtherWaysToSignIn({
       ))}
       {terminalAvailable ? (
         <Button size="xs" variant="outline" disabled={disabled} onClick={onUseTerminal}>
-          <T>Use a terminal</T>
+          <T>use a terminal</T>
         </Button>
       ) : null}
     </span>

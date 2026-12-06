@@ -107,9 +107,9 @@ export function resolveNewTaskBranchLabel(
         msg`${select(
           { term: changeRequestTermKind(parsed.definition.changeRequest) },
           {
-            mr: part`From MR #${{ number: parsed.link.number }}`,
-            cr: part`From change request #${{ number: parsed.link.number }}`,
-            other: part`From PR #${{ number: parsed.link.number }}`,
+            mr: part`from MR #${{ number: parsed.link.number }}`,
+            cr: part`from change request #${{ number: parsed.link.number }}`,
+            other: part`from PR #${{ number: parsed.link.number }}`,
           },
         )}`,
       );

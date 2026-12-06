@@ -102,7 +102,7 @@ function LocalSpeechModel({
   const install = model.install;
   const downloading = install?.state === "downloading" || install?.state === "verifying";
   const removeLabel = install?.linkedFrom
-    ? gt`Stop using your ${{ name: model.name }} file; the file stays on disk`
+    ? gt`stop using your ${{ name: model.name }} file; the file stays on disk`
     : gt`Delete ${{ name: model.name }}`;
   // oxlint-disable-next-line colon3code/no-unreasoned-state-sync -- Poll the environment's download progress while it runs.
   useEffect(() => {
@@ -170,7 +170,7 @@ function LocalSpeechModel({
           {install.linkedFrom && (
             <p className="mt-0.5 break-all text-2xs text-muted-foreground">
               <T>
-                Using your file at <Var>{install.linkedFrom}</Var>
+                using your file at <Var>{install.linkedFrom}</Var>
               </T>
             </p>
           )}
@@ -191,7 +191,7 @@ function LocalSpeechModel({
               </div>
               <p className="mt-1 text-2xs text-muted-foreground">
                 {install.state === "verifying"
-                  ? gt`Verifying download…`
+                  ? gt`verifying download…`
                   : gt`${{ percent: Math.round(progress) }}% downloaded`}
               </p>
             </div>
@@ -306,7 +306,7 @@ function WordTimingRow({
       : Math.min(100, (install.downloaded / install.size) * 100);
   return (
     <SettingsRow
-      title={gt`Word timing`}
+      title={gt`word timing`}
       description={
         error ? (
           <span role="alert" className="text-destructive">
@@ -314,7 +314,7 @@ function WordTimingRow({
           </span>
         ) : downloading ? (
           install.state === "verifying" ? (
-            gt`Verifying download…`
+            gt`verifying download…`
           ) : (
             gt`${{ percent: Math.round(progress) }}% downloaded`
           )
@@ -327,7 +327,7 @@ function WordTimingRow({
           <Button
             size="icon-sm"
             variant="outline"
-            aria-label={gt`Cancel word timing download`}
+            aria-label={gt`cancel word timing download`}
             disabled={!canManage}
             onClick={() => void run("cancel")}
           >
@@ -340,11 +340,11 @@ function WordTimingRow({
                 size="icon-sm"
                 variant="outline"
                 disabled={!canManage || requesting}
-                aria-label={gt`Delete the word timing model`}
+                aria-label={gt`delete the word timing model`}
                 onClick={() => void run("remove")}
               />
             }
-            label={gt`Delete the word timing model`}
+            label={gt`delete the word timing model`}
           >
             <Trash2Icon />
           </SharedTooltipTrigger>
@@ -400,8 +400,8 @@ function LocalSpeechModelLink({
       <div className="w-full min-w-0 flex-1">
         <Input
           size="compact"
-          aria-label={gt`Path to a model file or folder already on this environment`}
-          placeholder={gt`Already downloaded elsewhere? Paste the model file or folder path`}
+          aria-label={gt`path to a model file or folder already on this environment`}
+          placeholder={gt`already downloaded elsewhere? Paste the model file or folder path`}
           value={path}
           onChange={(event) => setPath(event.target.value)}
         />
@@ -473,7 +473,7 @@ function LocalSpeechModelBrowser({
   const rendered = selected && !shown.includes(selected) ? [selected, ...shown] : shown;
   const sortLabels: Record<LocalModelSort, string> = {
     recommended: gt`Recommended`,
-    size: gt`Smallest`,
+    size: gt`smallest`,
   };
   return (
     <SettingsRow
@@ -482,7 +482,7 @@ function LocalSpeechModelBrowser({
       className="@container/voice-models"
     >
       <ModelCatalogToolbar
-        searchLabel={gt`Search speech models`}
+        searchLabel={gt`search speech models`}
         search={search}
         onSearch={setSearch}
         languages={orderSpeechLanguages(spoken, preferred, locale)}
@@ -497,7 +497,7 @@ function LocalSpeechModelBrowser({
       <div
         className="mt-2 mb-2 max-h-96 divide-y divide-border/60 overflow-y-auto rounded-lg border border-border/60"
         role="region"
-        aria-label={gt`Read-aloud models`}
+        aria-label={gt`read-aloud models`}
         tabIndex={0}
       >
         {shown.length === 0 && (
@@ -643,7 +643,7 @@ export function ReadAloudSettingsSection() {
     <SettingsSection id="read-aloud-section" title={gt`Read aloud`}>
       <SettingsSearchTarget id="read-aloud">
         <SettingsRow
-          title={gt`Speech provider`}
+          title={gt`speech provider`}
           description={
             keyMissing && cloudProvider ? (
               <span className="text-destructive">
@@ -688,7 +688,7 @@ export function ReadAloudSettingsSection() {
               >
                 <SelectTrigger
                   size="sm"
-                  aria-label={gt`Read-aloud provider`}
+                  aria-label={gt`read-aloud provider`}
                   className="w-auto min-w-0 max-w-72"
                 >
                   <SelectValue>
@@ -711,7 +711,7 @@ export function ReadAloudSettingsSection() {
                             </span>
                           </T>
                         ) : settings.provider === "system" ? (
-                          gt`System voices`
+                          gt`system voices`
                         ) : (
                           gt({ context: "read aloud disabled" })`Off`
                         )}
@@ -728,19 +728,19 @@ export function ReadAloudSettingsSection() {
                   </SelectItem>
                   <SelectGroup>
                     <SelectGroupLabel>
-                      <T>On this device</T>
+                      <T>on this device</T>
                     </SelectGroupLabel>
                     <SelectItem value="system">
                       <span className="flex items-center gap-2">
                         <SpeechProviderIcon provider="system" />
-                        {gt`System voices`}
+                        {gt`system voices`}
                       </span>
                     </SelectItem>
                   </SelectGroup>
                   {environments.length > 0 && (
                     <SelectGroup>
                       <SelectGroupLabel>
-                        <T>On an environment</T>
+                        <T>on an environment</T>
                       </SelectGroupLabel>
                       {environments.map((environment) => (
                         <SelectItem
@@ -759,7 +759,7 @@ export function ReadAloudSettingsSection() {
                     <SelectGroup key={environment.environmentId}>
                       <SelectGroupLabel>
                         <T>
-                          Cloud via <Var>{environment.label}</Var>
+                          cloud via <Var>{environment.label}</Var>
                         </T>
                       </SelectGroupLabel>
                       {CloudSpeechSynthesisProvider.literals.map((provider) => (
@@ -789,7 +789,7 @@ export function ReadAloudSettingsSection() {
                         size="icon-sm"
                         type="button"
                         variant="ghost"
-                        aria-label={gt`Manage read-aloud key`}
+                        aria-label={gt`manage read-aloud key`}
                         onClick={() =>
                           setPendingCloud({
                             provider: cloudProvider,
@@ -802,7 +802,7 @@ export function ReadAloudSettingsSection() {
                     }
                   />
                   <TooltipPopup>
-                    <T>Manage key</T>
+                    <T>manage key</T>
                   </TooltipPopup>
                 </Tooltip>
               )}
@@ -857,8 +857,8 @@ export function ReadAloudSettingsSection() {
                     onChange={(next) => {
                       if (next && next !== model) change({ model: next, voice: "" });
                     }}
-                    label={gt`Read-aloud model`}
-                    placeholder={gt`Search speech models`}
+                    label={gt`read-aloud model`}
+                    placeholder={gt`search speech models`}
                     empty={<T>No speech model matches.</T>}
                   />
                 </div>
@@ -882,15 +882,15 @@ export function ReadAloudSettingsSection() {
                       onChange={(voice) => {
                         if (voice !== settings.voice) change({ voice });
                       }}
-                      label={gt`Read-aloud voice`}
-                      placeholder={gt`Search voices`}
+                      label={gt`read-aloud voice`}
+                      placeholder={gt`search voices`}
                       empty={<T>No voice matches.</T>}
                       showIds={false}
                     />
                   ) : (
                     <Input
-                      aria-label={gt`Read-aloud voice`}
-                      placeholder={gt`Default voice`}
+                      aria-label={gt`read-aloud voice`}
+                      placeholder={gt`default voice`}
                       value={settings.voice}
                       onChange={(event) => change({ voice: event.target.value })}
                     />
@@ -901,7 +901,7 @@ export function ReadAloudSettingsSection() {
           )}
           <SettingsRow
             title={gt`Speed`}
-            description={gt`Playback speed.`}
+            description={gt`playback speed.`}
             control={
               <Select
                 value={String(settings.speed)}
@@ -909,7 +909,7 @@ export function ReadAloudSettingsSection() {
                   if (value) change({ speed: Number(value) });
                 }}
               >
-                <SelectTrigger size="sm" aria-label={gt`Read-aloud speed`}>
+                <SelectTrigger size="sm" aria-label={gt`read-aloud speed`}>
                   <SelectValue>{speedFormat.format(settings.speed)}×</SelectValue>
                 </SelectTrigger>
                 <SelectPopup>
@@ -931,11 +931,11 @@ export function ReadAloudSettingsSection() {
             />
           )}
           <SettingsRow
-            title={gt`Skip code blocks`}
+            title={gt`skip code blocks`}
             description={gt`Read the prose and inline identifiers without narrating fenced code blocks.`}
             control={
               <Switch
-                aria-label={gt`Skip code blocks when reading`}
+                aria-label={gt`skip code blocks when reading`}
                 checked={settings.skipCodeBlocks}
                 onCheckedChange={(skipCodeBlocks) => change({ skipCodeBlocks })}
               />
@@ -963,8 +963,8 @@ export function ReadAloudSettingsSection() {
                 }
               >
                 {state.id === "read-aloud-preview" && state.status !== "error"
-                  ? gt`Stop preview`
-                  : gt`Play preview`}
+                  ? gt`stop preview`
+                  : gt`play preview`}
               </Button>
             }
           />

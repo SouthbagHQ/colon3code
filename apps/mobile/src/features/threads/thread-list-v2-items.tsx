@@ -1252,7 +1252,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const issueCount = thread.issues?.length ?? 0;
   const issueBadgeLabel =
     issueCount === 1 && firstIssue
-      ? gt`Open issue ${{ key: firstIssue.displayKey }}`
+      ? gt`open issue ${{ key: firstIssue.displayKey }}`
       : issueCount > 1
         ? gt`${plural(
             { count: issueCount },
@@ -1528,7 +1528,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         ? [
             {
               id: "move-workspace",
-              title: gt`Move to project…`,
+              title: gt`move to project…`,
               image: "folder",
               attributes: { disabled: !threadCanArchive(thread.runtime) },
             } satisfies MenuAction,
@@ -1538,7 +1538,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         ? [
             {
               id: "continue-elsewhere",
-              title: gt`Continue on another machine`,
+              title: gt`continue on another machine`,
               image: "arrow.up.right",
               // The server refuses a move while a turn runs.
               attributes: { disabled: !threadCanArchive(thread.runtime) },
@@ -1962,7 +1962,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         ? [{ name: "openIssues", label: issueBadgeLabel }]
         : []),
       ...(inFolder && showsWoke && !pendingSync && !props.preview
-        ? [{ name: "dismissWoke", label: gt`Dismiss Woke notification` }]
+        ? [{ name: "dismissWoke", label: gt`dismiss Woke notification` }]
         : []),
       ...(hostPressure ? [{ name: "hostPressure", label: hostPressure.title }] : []),
     ],

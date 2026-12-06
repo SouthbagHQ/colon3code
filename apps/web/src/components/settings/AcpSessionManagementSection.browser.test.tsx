@@ -178,9 +178,9 @@ it("keeps Delete off and Import retryable after a failed history copy", async ()
   );
   await using screen = await renderSection();
   await screen.click("list sessions");
-  await screen.click("Import");
+  await screen.click("import");
   await expect.element(screen.getByRole("button", { name: "delete", exact: true })).toBeDisabled();
-  await expect.element(screen.getByRole("button", { name: "Import", exact: true })).toBeEnabled();
+  await expect.element(screen.getByRole("button", { name: "import", exact: true })).toBeEnabled();
 });
 
 it.each([true, false])(

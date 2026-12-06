@@ -311,7 +311,7 @@ export function useSelectedThreadRequests() {
         question.id,
       );
       if ((appAtomRegistry.get(questionAttachmentPreparationAtom)[key] ?? 0) > 0) {
-        Dialog.alert(m(msg("Attachments are not ready")));
+        Dialog.alert(m(msg("attachments are not ready")));
         return;
       }
       if (
@@ -320,7 +320,7 @@ export function useSelectedThreadRequests() {
           scopedThreadKey(selectedThreadShell.environmentId, selectedThreadShell.id),
         )
       ) {
-        Dialog.alert(m(msg("Too many attachments")));
+        Dialog.alert(m(msg("too many attachments")));
         return;
       }
     }

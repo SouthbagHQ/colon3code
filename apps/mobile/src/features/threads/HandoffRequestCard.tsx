@@ -42,7 +42,7 @@ import { threadHasQueuedMessages, useQueuedThreadKeys } from "../../state/use-th
 import { useHandoffProject } from "./useHandoffProject";
 import { LINK_ACCESS_CHOICES } from "./LinkRequestCard";
 
-const TITLE = msg("Move this thread");
+const TITLE = msg("move this thread");
 const LOCK_SYMBOL: AppSymbolName = { ios: "lock", android: "lock" };
 
 /** An agent's ask to move its thread: the user picks the machine and moves it, or declines. */
@@ -213,7 +213,7 @@ function PendingHandoffRequest(props: {
           {outboxWaiting
             ? gt`A message is still waiting to send from this device. Send or discard it first.`
             : targets.data === null
-              ? (targets.error ?? gt`Asking linked machines…`)
+              ? (targets.error ?? gt`asking linked machines…`)
               : options.length === 0 && linkable.length === 0
                 ? gt`This machine has no linked machines.`
                 : gt`It moves with its conversation and its code, uncommitted changes included. This copy becomes read-only.`}
@@ -249,7 +249,7 @@ function PendingHandoffRequest(props: {
             <ListChoiceRow
               key={machine.environmentId}
               label={machine.label}
-              description={gt`Not linked yet`}
+              description={gt`not linked yet`}
               selected={pickedLinkable?.environmentId === machine.environmentId}
               separated={options.length + index > 0}
               disabled={busy !== null || !canMove}
@@ -268,7 +268,7 @@ function PendingHandoffRequest(props: {
           <Text className="font-sans text-xs text-foreground-muted">
             {gt`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what agents here may do there.`}
           </Text>
-          <SettingsSection title={gt`What agents here may do there`}>
+          <SettingsSection title={gt`what agents here may do there`}>
             {/* A thread cannot be moved over a read-only link. */}
             {LINK_ACCESS_CHOICES.filter((choice) => choice.access !== "read-only").map(
               (choice, index) => (
@@ -295,10 +295,10 @@ function PendingHandoffRequest(props: {
       <Button
         label={
           project.clone
-            ? gt`Add project and move`
+            ? gt`add project and move`
             : toLink === undefined
               ? gt`Move`
-              : gt`Link and move`
+              : gt`link and move`
         }
         tone="primary"
         fullWidth

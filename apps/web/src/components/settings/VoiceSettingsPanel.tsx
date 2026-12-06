@@ -202,7 +202,7 @@ function ModelCard(props: ModelCardProps) {
   const { model } = props;
   const downloading = model.state === "downloading" || model.state === "verifying";
   const removeLabel = model.linkedFrom
-    ? gt`Stop using your ${{ name: model.name }} file; the file stays on disk`
+    ? gt`stop using your ${{ name: model.name }} file; the file stays on disk`
     : gt`Delete ${{ name: model.name }}`;
   const percent = speechModelDownloadPercent(model.downloaded ?? 0, model.size);
   return (
@@ -814,7 +814,7 @@ function SpeechModelMemoryRow({
           : gt`The model reloads the next time you transcribe.`;
   return (
     <SettingsRow
-      title={gt`Model memory`}
+      title={gt`model memory`}
       description={<span aria-live="polite">{description}</span>}
       control={
         <Button
@@ -823,12 +823,12 @@ function SpeechModelMemoryRow({
           disabled={controlsDisabled || loadState !== "loaded"}
           onClick={() => {
             setLoadState(undefined);
-            void run(gt`Could not unload the model`, () =>
+            void run(gt`could not unload the model`, () =>
               runEnvironmentSpeech(unloadEnvironmentSpeechModel(prepared)),
             );
           }}
         >
-          <T>Unload now</T>
+          <T>unload now</T>
         </Button>
       }
     />

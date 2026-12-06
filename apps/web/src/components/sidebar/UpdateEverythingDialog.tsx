@@ -142,9 +142,9 @@ function UpdateEverythingDialogContent({
           {title ??
             (updating.length === 0
               ? checking
-                ? gt`Checking for updates…`
+                ? gt`checking for updates…`
                 : skipped.length > 0
-                  ? gt`Nothing to update`
+                  ? gt`nothing to update`
                   : gt`Up to date`
               : gt`${plural(
                   { count: updating.length },
@@ -159,7 +159,7 @@ function UpdateEverythingDialogContent({
             {version === null ? null : serversOnly ? (
               // Servers move to this app's version, which is not always the newest release.
               <T>
-                Servers to{" "}
+                servers to{" "}
                 <span className="font-mono text-xs">
                   <Var>{version}</Var>
                 </span>

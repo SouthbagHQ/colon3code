@@ -96,8 +96,8 @@ export function OpenRouterSignIn({
       {phase.kind === "code" ? (
         <>
           <TextInput
-            accessibilityLabel={gt`Code from OpenRouter`}
-            placeholder={gt`Code from OpenRouter`}
+            accessibilityLabel={gt`code from OpenRouter`}
+            placeholder={gt`code from OpenRouter`}
             autoCapitalize="none"
             autoCorrect={false}
             autoFocus
@@ -114,7 +114,7 @@ export function OpenRouterSignIn({
         </>
       ) : (
         <Button
-          label={phase.kind === "waiting" ? gt`Sign in again` : gt`Sign in with OpenRouter`}
+          label={phase.kind === "waiting" ? gt`Sign in again` : gt`sign in with OpenRouter`}
           tone="contrast"
           size="compact"
           leading={<ProviderIcon provider="openrouter" size={16} />}

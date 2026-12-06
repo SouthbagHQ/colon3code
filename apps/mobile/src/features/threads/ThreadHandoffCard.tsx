@@ -44,21 +44,21 @@ function AdoptMovedThread(props: {
     if (result._tag !== "Failure" || isAtomCommandInterrupted(result)) return;
     const failure = squashAtomCommandFailure(result);
     Dialog.alert(
-      gt`Could not make it a normal thread`,
+      gt`could not make it a normal thread`,
       failure instanceof Error ? failure.message : gt`Try again.`,
     );
   };
   return (
     <View className="mx-3 mb-2 gap-2 rounded-xl border border-border-subtle bg-screen p-3">
       <Text className="text-sm font-t3-bold text-foreground">
-        {gt`This thread was moved here over a limited link`}
+        {gt`this thread was moved here over a limited link`}
       </Text>
       <Text className="text-sm text-foreground-secondary">
         {gt`Its agent can change only what ${{ origin: props.thread.linkOrigin?.label ?? "" }} started here and cannot use this machine's links, until you make it a normal thread.`}
       </Text>
       {props.canAdopt ? (
         <Button
-          label={gt`Make it a normal thread`}
+          label={gt`make it a normal thread`}
           size="compact"
           loading={adopting}
           onPress={() => void makeNormal()}
@@ -139,7 +139,7 @@ export function ThreadHandoffCard({ thread }: { readonly thread: EnvironmentThre
     if (result._tag !== "Failure" || isAtomCommandInterrupted(result)) return;
     const failure = squashAtomCommandFailure(result);
     Dialog.alert(
-      gt`Could not cancel the move`,
+      gt`could not cancel the move`,
       failure instanceof Error ? failure.message : gt`Try again.`,
     );
   };
@@ -160,14 +160,14 @@ export function ThreadHandoffCard({ thread }: { readonly thread: EnvironmentThre
 
   const title =
     handoff.state === "pending"
-      ? gt`Moving to ${{ machine }} when this turn ends`
+      ? gt`moving to ${{ machine }} when this turn ends`
       : handoff.state === "departing"
-        ? gt`Moving to ${{ machine }}…`
+        ? gt`moving to ${{ machine }}…`
         : handoff.state === "departed"
           ? connection.state.phase === "connecting"
             ? gt`Connecting to ${{ machine }}…`
-            : gt`This thread continues on ${{ machine }}`
-          : gt`Could not move to ${{ machine }}`;
+            : gt`this thread continues on ${{ machine }}`
+          : gt`could not move to ${{ machine }}`;
   const detail =
     handoff.state === "pending"
       ? gt`Sending a message keeps it here instead.`
@@ -190,7 +190,7 @@ export function ThreadHandoffCard({ thread }: { readonly thread: EnvironmentThre
       {detail === null ? null : <Text className="text-sm text-foreground-secondary">{detail}</Text>}
       {handoff.state === "pending" ? (
         <Button
-          label={gt`Keep it here`}
+          label={gt`keep it here`}
           size="compact"
           loading={cancelling}
           disabled={!canMove}

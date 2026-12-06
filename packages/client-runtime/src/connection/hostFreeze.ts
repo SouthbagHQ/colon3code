@@ -25,7 +25,7 @@ export function hostFreezeNotice(
     description:
       loadAverage !== undefined && loadAverage > cpuCount
         ? resolve(
-            msg`Its CPU is overloaded (load ${{ load: Math.round(loadAverage) }} on ${plural(
+            msg`its CPU is overloaded (load ${{ load: Math.round(loadAverage) }} on ${plural(
               { cpuCount },
               {
                 one: part`${{ cpuCount }} core`,

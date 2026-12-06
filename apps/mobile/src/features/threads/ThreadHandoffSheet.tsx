@@ -23,7 +23,7 @@ import { threadHandoffEnvironment } from "../../state/threadHandoff";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useQueuedThreadKeys } from "../../state/use-thread-outbox";
 
-const TITLE = msg("Continue on another machine");
+const TITLE = msg("continue on another machine");
 
 type HandoffTarget = { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
 
@@ -97,7 +97,7 @@ export function ThreadHandoffSheet({ route }: StaticScreenProps<HandoffTarget>) 
       ) : null}
       {targets.data === null ? (
         <Text className="pt-4 text-sm text-foreground-muted">
-          {targets.error ?? gt`Asking linked machines…`}
+          {targets.error ?? gt`asking linked machines…`}
         </Text>
       ) : options.length === 0 ? (
         <Text className="pt-4 text-sm text-foreground-muted">
@@ -123,7 +123,7 @@ export function ThreadHandoffSheet({ route }: StaticScreenProps<HandoffTarget>) 
             >
               <Text className="text-base font-t3-bold text-foreground">
                 {starting === option.environmentId
-                  ? gt`Moving to ${{ machine: option.label }}…`
+                  ? gt`moving to ${{ machine: option.label }}…`
                   : option.label}
               </Text>
               {option.reason === null ? null : (
@@ -136,7 +136,7 @@ export function ThreadHandoffSheet({ route }: StaticScreenProps<HandoffTarget>) 
       {project.picker}
       {needsProject && picked !== undefined && (project.clone || project.projectId) ? (
         <Button
-          label={project.clone ? gt`Add project and move` : gt`Move`}
+          label={project.clone ? gt`add project and move` : gt`Move`}
           tone="primary"
           disabled={starting !== null || outboxWaiting}
           onPress={() => {

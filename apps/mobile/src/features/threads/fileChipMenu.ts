@@ -90,7 +90,7 @@ export function fileChipMenu(
             {
               id: "save-to-library",
               title:
-                libraryKind === "video" ? resolve(msg("Save video")) : resolve(msg("Save image")),
+                libraryKind === "video" ? resolve(msg("save video")) : resolve(msg("save image")),
             },
           ]
         : []),

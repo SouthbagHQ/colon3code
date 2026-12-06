@@ -63,7 +63,7 @@ export function UsageModelDialog({
   const stats = [
     { label: gt`cost`, value: costUnknown ? gt`unpriced` : formatUsd(model.costUsd, locale) },
     { label: gt`tokens`, value: formatTokens(model.totalTokens, locale) },
-    perMillion === null ? null : { label: gt`Per 1M tokens`, value: formatUsd(perMillion, locale) },
+    perMillion === null ? null : { label: gt`per 1M tokens`, value: formatUsd(perMillion, locale) },
     hitRate === null
       ? null
       : { label: gt`cache hit`, value: formatPercent(hitRate, undefined, locale) },

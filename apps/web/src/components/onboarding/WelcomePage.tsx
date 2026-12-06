@@ -342,7 +342,7 @@ export function WelcomePage({
                 <span />
               ) : (
                 <span className="text-sm text-muted-foreground/60">
-                  {gt`Projects · after your first agent is ready`}
+                  {gt`projects · after your first agent is ready`}
                 </span>
               )}
               <div className="flex items-center gap-3">
@@ -360,8 +360,8 @@ export function WelcomePage({
                       ? gt`${plural(
                           { count: newCount },
                           {
-                            one: part`Import ${{ count: newCount }} project and start`,
-                            other: part`Import ${{ count: newCount }} projects and start`,
+                            one: part`import ${{ count: newCount }} project and start`,
+                            other: part`import ${{ count: newCount }} projects and start`,
                           },
                         )}`
                       : selected.length > 0
@@ -817,7 +817,7 @@ function AgentsSection({
                   listsAgents ? "text-muted-foreground" : "text-foreground",
                 )}
               >
-                {listsAgents ? gt`Add more agents` : gt`Set up an agent`}
+                {listsAgents ? gt`add more agents` : gt`set up an agent`}
               </span>
               {showMore ? null : <AgentLogoStack providers={available} acp={acpAllowed} />}
               <ChevronDownIcon className="ml-auto size-4 text-muted-foreground group-data-panel-open:rotate-180" />
@@ -840,7 +840,7 @@ function AgentsSection({
                     <ACPRegistryIcon className="size-4" />
                   </RowIcon>
                   <span className="min-w-0 flex-1 text-sm text-muted-foreground">
-                    <T>More agents in the ACP Registry</T>
+                    <T>more agents in the ACP Registry</T>
                   </span>
                   <Button
                     size="xs"

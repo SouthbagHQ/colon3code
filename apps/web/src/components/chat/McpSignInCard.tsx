@@ -72,7 +72,7 @@ export function McpSignInCard({
           <span className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
             <span className="truncate">
               {signedIn
-                ? gt`Signed in to ${{ server }}`
+                ? gt`signed in to ${{ server }}`
                 : gt`${{ server }} needs a sign-in in :3 Code`}
             </span>
             {signedIn ? (

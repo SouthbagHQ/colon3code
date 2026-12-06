@@ -108,10 +108,10 @@ export function useMediaActions(
               ? m(msg("could not share file 3:"))
               : kind === "attach-file"
                 ? /^(image|video)\//.test(source?.mimeType ?? "")
-                  ? m(msg("Could not attach photo or video"))
-                  : m(msg("Could not attach file"))
+                  ? m(msg("could not attach photo or video"))
+                  : m(msg("could not attach file"))
                 : libraryKind === "video"
-                  ? m(msg("Could not save video"))
+                  ? m(msg("could not save video"))
                   : m(msg("could not save image 3:")),
             errorDisplayMessage(error, m) ?? m(msg("try again.")),
           );
@@ -200,7 +200,7 @@ export function useMediaActions(
         const folder = libraryKind === "video" ? "Movies/:3 Code" : "Pictures/:3 Code";
         ToastAndroid.show(gt`Saved to ${{ folder }}`, ToastAndroid.SHORT);
       } else if (Platform.OS === "ios") {
-        AccessibilityInfo.announceForAccessibility(m(msg("Saved to Photos")));
+        AccessibilityInfo.announceForAccessibility(m(msg("saved to Photos")));
       }
     });
 
@@ -280,8 +280,8 @@ export function useMediaActions(
                   title:
                     libraryKind === "video"
                       ? busy === "save-to-library"
-                        ? gt`Saving video…`
-                        : gt`Save video`
+                        ? gt`saving video…`
+                        : gt`save video`
                       : busy === "save-to-library"
                         ? gt`saving image…`
                         : gt`save image`,

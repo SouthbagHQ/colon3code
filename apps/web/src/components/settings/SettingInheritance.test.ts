@@ -13,14 +13,14 @@ describe("settingInheritanceLayers", () => {
       [
         { ...DEFAULT_SERVER_SETTINGS, idleCompaction: "onReturn" as const },
         [
-          ["environment", "Inherits", false],
+          ["environment", "inherits", false],
           ["built-in", "When you return", true],
         ],
       ],
       [
         { ...DEFAULT_SERVER_SETTINGS, idleCompaction: "beforeCacheExpires" as const },
         [
-          ["environment", "Before the cache expires (beta)", true],
+          ["environment", "before the cache expires (beta)", true],
           ["built-in", "When you return", false],
         ],
       ],
@@ -34,7 +34,7 @@ describe("settingInheritanceLayers", () => {
       [
         { ...DEFAULT_SERVER_SETTINGS, compactIdleThreads: true },
         [
-          ["environment", "Before the cache expires (beta)", true],
+          ["environment", "before the cache expires (beta)", true],
           ["built-in", "When you return", false],
         ],
       ],

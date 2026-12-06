@@ -289,7 +289,7 @@ it("shows full-file subscription errors with retry for initial and refresh failu
     expect(state.texts.find((t) => t.accessibilityRole === "alert")?.children).toBe(
       "Failed to read working tree files.",
     );
-    expect(sheet.textContent()).not.toContain("No changed files to commit.");
+    expect(sheet.textContent()).not.toContain("no changed files to commit 3:");
     const retryButton = state.buttons.find((b) => b.label === "Try again");
     expect(retryButton).toBeDefined();
     act(() => retryButton!.onPress());
@@ -305,8 +305,8 @@ it("shows full-file subscription errors with retry for initial and refresh failu
     sheet.refresh();
     expect(state.texts.find((t) => t.accessibilityRole === "alert")).toBeUndefined();
     expect(state.pressables.some((p) => p.accessibilityLabel === "stale.ts")).toBe(true);
-    expect(state.buttons.find((b) => b.label === "Commit changes")?.disabled).toBe(false);
-    expect(state.buttons.find((b) => b.label === "Commit on a new branch")?.disabled).toBe(false);
+    expect(state.buttons.find((b) => b.label === "commit changes")?.disabled).toBe(false);
+    expect(state.buttons.find((b) => b.label === "commit on a new branch")?.disabled).toBe(false);
 
     // Subsequent refresh failure with retained full-file data surfaces the error and disables stale commits.
     state.fullStatus = {
@@ -320,10 +320,10 @@ it("shows full-file subscription errors with retry for initial and refresh failu
       "Failed to refresh working tree files.",
     );
     expect(state.pressables.some((p) => p.accessibilityLabel === "stale.ts")).toBe(false);
-    expect(state.buttons.find((b) => b.label === "Deselect all")).toBeUndefined();
+    expect(state.buttons.find((b) => b.label === "deselect all")).toBeUndefined();
     expect(sheet.textContent()).not.toContain("selected");
-    expect(state.buttons.find((b) => b.label === "Commit changes")?.disabled).toBe(true);
-    expect(state.buttons.find((b) => b.label === "Commit on a new branch")?.disabled).toBe(true);
+    expect(state.buttons.find((b) => b.label === "commit changes")?.disabled).toBe(true);
+    expect(state.buttons.find((b) => b.label === "commit on a new branch")?.disabled).toBe(true);
     const refreshRetryButton = state.buttons.find((b) => b.label === "Try again");
     expect(refreshRetryButton).toBeDefined();
     act(() => refreshRetryButton!.onPress());
@@ -339,8 +339,8 @@ it("shows full-file subscription errors with retry for initial and refresh failu
     sheet.refresh();
     expect(state.texts.find((t) => t.accessibilityRole === "alert")).toBeUndefined();
     expect(state.pressables.some((p) => p.accessibilityLabel === "stale.ts")).toBe(false);
-    expect(state.buttons.find((b) => b.label === "Commit changes")?.disabled).toBe(true);
-    expect(state.buttons.find((b) => b.label === "Commit on a new branch")?.disabled).toBe(true);
+    expect(state.buttons.find((b) => b.label === "commit changes")?.disabled).toBe(true);
+    expect(state.buttons.find((b) => b.label === "commit on a new branch")?.disabled).toBe(true);
 
     // Settling cleanly restores the current working tree view.
     state.fullStatus = {
@@ -358,7 +358,7 @@ it("shows full-file subscription errors with retry for initial and refresh failu
     sheet.refresh();
     expect(state.texts.find((t) => t.accessibilityRole === "alert")).toBeUndefined();
     expect(state.buttons.find((b) => b.label === "Try again")).toBeUndefined();
-    expect(sheet.textContent()).toContain("No changed files to commit.");
+    expect(sheet.textContent()).toContain("no changed files to commit 3:");
   } finally {
     sheet.close();
     state.slimStatus = undefined;
@@ -418,14 +418,14 @@ it("treats mismatched full-file status as pending and binds expectedBranch once 
     expect(sheet.headerSubtitle()).toBe("feature/next");
     expect(sheet.isLoading()).toBe(true);
     expect(sheet.hasFile("keep.ts")).toBe(false);
-    expect(sheet.isButtonDisabled("Commit changes")).toBe(true);
-    expect(sheet.isButtonDisabled("Commit on a new branch")).toBe(true);
+    expect(sheet.isButtonDisabled("commit changes")).toBe(true);
+    expect(sheet.isButtonDisabled("commit on a new branch")).toBe(true);
 
     state.fullStatus = { data: featureFull };
     sheet.refresh();
     expect(sheet.isLoading()).toBe(false);
     expect(sheet.hasFile("feature.ts")).toBe(true);
-    expect(sheet.isButtonDisabled("Commit changes")).toBe(false);
+    expect(sheet.isButtonDisabled("commit changes")).toBe(false);
 
     await sheet.commit();
     expect(state.ran).toEqual([
@@ -444,13 +444,13 @@ it("treats mismatched full-file status as pending and binds expectedBranch once 
       expect(detachedSheet.headerSubtitle()).toBe("(detached HEAD)");
       expect(detachedSheet.isLoading()).toBe(true);
       expect(detachedSheet.hasFile("feature.ts")).toBe(false);
-      expect(detachedSheet.isButtonDisabled("Commit changes")).toBe(true);
+      expect(detachedSheet.isButtonDisabled("commit changes")).toBe(true);
 
       state.fullStatus = { data: detachedFull };
       detachedSheet.refresh();
       expect(detachedSheet.isLoading()).toBe(false);
       expect(detachedSheet.hasFile("detached.ts")).toBe(true);
-      expect(detachedSheet.isButtonDisabled("Commit changes")).toBe(false);
+      expect(detachedSheet.isButtonDisabled("commit changes")).toBe(false);
 
       await detachedSheet.commit();
       expect(state.ran.at(-1)).toEqual({
@@ -524,8 +524,8 @@ it("keeps excluded files when reopening after a failed feature-branch commit wit
     expect(retry.headerSubtitle()).toBe("feature/retry");
     expect(retry.isLoading()).toBe(true);
     expect(retry.hasFile("include.ts")).toBe(false);
-    expect(retry.isButtonDisabled("Commit changes")).toBe(true);
-    expect(retry.isButtonDisabled("Commit on a new branch")).toBe(true);
+    expect(retry.isButtonDisabled("commit changes")).toBe(true);
+    expect(retry.isButtonDisabled("commit on a new branch")).toBe(true);
 
     // Fresh full status arrives for the new branch: exclusions survive intact.
     state.fullStatus = { data: featureFull };
@@ -632,7 +632,7 @@ it("keeps exclusions from clearing prematurely when slim status advances before 
     expect(sheet.headerSubtitle()).toBe("feature/next");
     expect(sheet.isLoading()).toBe(true);
     expect(sheet.hasFile("include.ts")).toBe(false);
-    expect(sheet.isButtonDisabled("Commit changes")).toBe(true);
+    expect(sheet.isButtonDisabled("commit changes")).toBe(true);
 
     // Returning to main before full status moves proves exclusions were not cleared prematurely.
     state.slimStatus = { data: mainSlim };
@@ -649,7 +649,7 @@ it("keeps exclusions from clearing prematurely when slim status advances before 
     expect(sheet.isLoading()).toBe(false);
     expect(sheet.hasFile("feature.ts")).toBe(true);
     expect(sheet.isIncluded("later.ts")).toBe(true);
-    expect(sheet.isButtonDisabled("Commit changes")).toBe(false);
+    expect(sheet.isButtonDisabled("commit changes")).toBe(false);
 
     await sheet.commit();
     expect(state.ran).toEqual([

@@ -1942,7 +1942,7 @@ function PullRequestCodeTab({
   const term = changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest);
   const diffLoading = (
     <DiffPanelLoadingState
-      label={gt`Loading ${select(
+      label={gt`loading ${select(
         { term },
         {
           mr: "merge request",

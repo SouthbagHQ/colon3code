@@ -296,14 +296,14 @@ export function SettingsThreadRowsRouteScreen() {
                 tintColorClassName="accent-primary-text"
               />
               <Text className="text-sm font-t3-medium text-primary-text">
-                {gt({ context: "make a new random set of sample threads" })`Randomize`}
+                {gt({ context: "make a new random set of sample threads" })`randomize`}
               </Text>
             </Pressable>
           </View>
           <View className="flex-row gap-2 px-0.5">
             {([false, true] as const).map((value) => {
               const active = showsEnvironments === value;
-              const label = value ? gt`Multiple environments` : gt`One environment`;
+              const label = value ? gt`multiple environments` : gt`One environment`;
               return (
                 <Pressable
                   key={String(value)}

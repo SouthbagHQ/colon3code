@@ -346,7 +346,7 @@ function ProjectPathInput(props: {
   const gt = useGT();
   return (
     <TextInput
-      accessibilityLabel={gt`Folder path`}
+      accessibilityLabel={gt`folder path`}
       className="rounded-[24px] px-4 py-0 text-base leading-snug"
       value={props.value}
       onChangeText={(text) => props.onChangeText(resolvePastedPath(props.value, text))}
@@ -1579,9 +1579,9 @@ export function AddProjectLocalFolderScreen(props: {
     <AddProjectShell
       title={
         workspace?.mode === "project-directory"
-          ? gt`Change project folder`
+          ? gt`change project folder`
           : workspace?.mode === "directory"
-            ? gt`Choose a workspace folder`
+            ? gt`choose a workspace folder`
             : gt`local folder`
       }
     >
@@ -1602,7 +1602,7 @@ export function AddProjectLocalFolderScreen(props: {
           ) : null}
           <ProjectPathInput value={pathInput} onChangeText={setPathInput} onSubmit={submitPath} />
           <PrimaryActionButton
-            label={workspace ? gt`Use folder` : gt`add project`}
+            label={workspace ? gt`use folder` : gt`add project`}
             disabled={
               !canCreateProject ||
               isBrowseNavigating ||
@@ -1819,7 +1819,7 @@ export function AddProjectDestinationScreen(props: {
               clonedProject
                 ? gt`Move`
                 : props.handoff
-                  ? gt`Add project and move`
+                  ? gt`add project and move`
                   : gt`clone project`
             }
             disabled={!canCloneProject || isBrowseNavigating || isSubmitting || !remoteUrl}

@@ -3490,7 +3490,7 @@ export default function ChatView(props: ChatViewProps) {
       }
       toastManager.add({
         type: "error",
-        title: gt`Unable to add to chat`,
+        title: gt`unable to add to chat`,
         description: gt`The chat isn't ready to accept input right now.`,
       });
     };
@@ -3504,7 +3504,7 @@ export default function ChatView(props: ChatViewProps) {
           return;
         toastManager.add({
           type: "error",
-          title: gt`Unable to add to chat`,
+          title: gt`unable to add to chat`,
           description: thrownErrorMessage(error, m) ?? gt`The attachment is unavailable.`,
         });
       })
@@ -4200,7 +4200,7 @@ export default function ChatView(props: ChatViewProps) {
                                   !canOperateThread
                                     ? gt`This connection cannot change threads.`
                                     : ((missingWorkspace && !queuedRunEdit.isEditing
-                                        ? gt`Workspace folder missing`
+                                        ? gt`workspace folder missing`
                                         : null) ??
                                       threadHandoffSendBlockReason(activeThreadShell, messages) ??
                                       (isEnvironmentChanging

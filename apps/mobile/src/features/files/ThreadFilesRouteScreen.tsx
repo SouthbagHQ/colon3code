@@ -1197,7 +1197,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
           className="absolute inset-x-6 z-50"
           style={{ bottom: insets.bottom + 12 }}
         >
-          <Toast message={gt`Saved to Photos`} singleLine />
+          <Toast message={gt`saved to Photos`} singleLine />
         </View>
       ) : null}
     </View>,

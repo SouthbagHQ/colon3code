@@ -213,7 +213,7 @@ it.each(["image only", "text with an image"] as const)(
         }
       }
     });
-    await page.getByRole("button", { name: "Copy message", exact: true }).click();
+    await page.getByRole("button", { name: "copy message", exact: true }).click();
     await vi.waitFor(() => expect(copied.getData("text/plain")).toContain("Describe this"));
     await editor.click();
     await act(() =>
@@ -624,7 +624,7 @@ it("pastes oversized local files as path chips in full access and keeps the limi
     router: false,
   });
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
-  const editor = page.getByRole("textbox", { name: `Message ${thread.title}`, exact: true });
+  const editor = page.getByRole("textbox", { name: `message ${thread.title}`, exact: true });
   await userEvent.click(editor);
   await insertText("extract this OLD please");
   await userEvent.keyboard(
@@ -727,7 +727,7 @@ it("pastes oversized local files as path chips in full access and keeps the limi
     await expect
       .element(
         page.getByRole("button", {
-          name: "Preview /mnt/c/Users/test/Fight Night Round 3 (USA).7z",
+          name: "preview /mnt/c/Users/test/Fight Night Round 3 (USA).7z",
         }),
       )
       .toBeVisible();
@@ -807,7 +807,7 @@ it("a delegated thread names its source by the environment's current name in bot
     router: false,
   });
 
-  await expect.element(page.getByText("Subagent of")).toBeVisible();
+  await expect.element(page.getByText("subagent of")).toBeVisible();
   await expect
     .element(page.getByText(/^From /), { timeout: 5_000 })
     .toHaveTextContent("From Render scenarios");

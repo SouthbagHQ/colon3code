@@ -54,8 +54,8 @@ export function useSetEnvironmentPinned() {
           stackedThreadToast({
             type: "error",
             title: pinned
-              ? m(msg("Could not pin environment"))
-              : m(msg("Could not unpin environment")),
+              ? m(msg("could not pin environment"))
+              : m(msg("could not unpin environment")),
             description:
               error instanceof Error
                 ? (errorDisplayMessage(error, m) ?? error.message)

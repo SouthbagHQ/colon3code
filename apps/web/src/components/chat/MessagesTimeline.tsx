@@ -792,7 +792,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
               from === null
                 ? readAloudController.start(id, markdown, readAloudSettings)
                 : readAloudController.start(id, markdown, readAloudSettings, from)
-            ).then(() => toastReadAloudError(id, gt`Could not read aloud`));
+            ).then(() => toastReadAloudError(id, gt`could not read aloud`));
           },
         };
   const matchedApprovalRequestIds = new Set<string>();
@@ -1835,7 +1835,7 @@ function TimelineHistoryGap({
             void onLoad();
           }}
         >
-          {loading ? gt`Loading skipped turns…` : gt`Load skipped turns`}
+          {loading ? gt`loading skipped turns…` : gt`load skipped turns`}
         </TimelineHistoryDivider>
       </div>
     </div>

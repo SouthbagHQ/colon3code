@@ -209,7 +209,7 @@ it("confirms a read-aloud provider in its key dialog, after the key lookup", asy
         return null;
       },
       async (screen) => {
-        const provider = screen.getByRole("combobox", { name: "Read-aloud provider" });
+        const provider = screen.getByRole("combobox", { name: "read-aloud provider" });
         const dialog = page.getByRole("dialog");
         await provider.click();
         await page.getByRole("option", { name: "Grok TTS via Laptop" }).click();
@@ -218,7 +218,7 @@ it("confirms a read-aloud provider in its key dialog, after the key lookup", asy
         await expect.element(provider).toHaveTextContent("Off");
         await provider.click();
         await page.getByRole("option", { name: "Grok TTS via Laptop" }).click();
-        await expect.element(dialog.getByText(/Checking for an API key/)).toBeVisible();
+        await expect.element(dialog.getByText(/checking for an API key/)).toBeVisible();
         await expect
           .element(dialog.getByLabelText("xAI API key", { exact: true }))
           .not.toBeInTheDocument();
@@ -229,7 +229,7 @@ it("confirms a read-aloud provider in its key dialog, after the key lookup", asy
         expect(writes).toEqual([{ key: "test-speech-key" }]);
         await expect.element(provider).toHaveTextContent("Grok TTS via Laptop");
         await expect
-          .element(screen.getByRole("combobox", { name: "Read-aloud model" }))
+          .element(screen.getByRole("combobox", { name: "read-aloud model" }))
           .toHaveValue("Server default");
       },
     );
@@ -258,7 +258,7 @@ it("shows a catalog transport failure instead of empty model controls", async ()
           )
           .toBeVisible();
         await expect
-          .element(screen.getByRole("combobox", { name: "Read-aloud model" }))
+          .element(screen.getByRole("combobox", { name: "read-aloud model" }))
           .not.toBeInTheDocument();
       },
     );

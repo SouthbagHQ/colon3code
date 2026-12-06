@@ -96,7 +96,7 @@ function DiskTooltip({
         <>
           <span className="text-error-foreground">
             {warningFree !== null
-              ? gt`Almost out of disk space · ${{ free: warningFree }} free`
+              ? gt`almost out of disk space · ${{ free: warningFree }} free`
               : gt`Almost out of disk space`}
           </span>
           <span className="text-muted-foreground">
@@ -106,8 +106,8 @@ function DiskTooltip({
       ) : diskPressure === "elevated" ? (
         <span className="text-warning-foreground">
           {warningFree !== null
-            ? gt`Running low on disk space · ${{ free: warningFree }} free`
-            : gt`Running low on disk space`}
+            ? gt`running low on disk space · ${{ free: warningFree }} free`
+            : gt`running low on disk space`}
         </span>
       ) : null}
       <div

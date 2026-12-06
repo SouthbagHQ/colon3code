@@ -263,7 +263,7 @@ function stackBadgeLabel(
         msg`${plural(
           { count },
           {
-            one: part`Stack of ${{ count }} ${select(
+            one: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -271,7 +271,7 @@ function stackBadgeLabel(
                 other: "pull requests",
               },
             )}, open`,
-            other: part`Stack of ${{ count }} ${select(
+            other: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -287,7 +287,7 @@ function stackBadgeLabel(
         msg`${plural(
           { count },
           {
-            one: part`Stack of ${{ count }} ${select(
+            one: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -295,7 +295,7 @@ function stackBadgeLabel(
                 other: "pull requests",
               },
             )}, draft`,
-            other: part`Stack of ${{ count }} ${select(
+            other: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -311,7 +311,7 @@ function stackBadgeLabel(
         msg`${plural(
           { count },
           {
-            one: part`Stack of ${{ count }} ${select(
+            one: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -319,7 +319,7 @@ function stackBadgeLabel(
                 other: "pull requests",
               },
             )}, closed`,
-            other: part`Stack of ${{ count }} ${select(
+            other: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -335,7 +335,7 @@ function stackBadgeLabel(
         msg`${plural(
           { count },
           {
-            one: part`Stack of ${{ count }} ${select(
+            one: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",
@@ -343,7 +343,7 @@ function stackBadgeLabel(
                 other: "pull requests",
               },
             )}, merged`,
-            other: part`Stack of ${{ count }} ${select(
+            other: part`stack of ${{ count }} ${select(
               { term },
               {
                 mr: "merge requests",

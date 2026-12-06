@@ -225,8 +225,8 @@ it("keeps an open comment editor mounted with its unsaved draft when backgroundi
   await expect.element(screen.getByText("Original comment body")).toBeVisible();
   expect(harness.activityCalls).toContain(1);
 
-  await userEvent.click(screen.getByRole("button", { name: "Edit comment" }));
-  const editor = screen.getByRole("textbox", { name: "Edit comment" });
+  await userEvent.click(screen.getByRole("button", { name: "edit comment" }));
+  const editor = screen.getByRole("textbox", { name: "edit comment" });
   await expect.element(editor).toBeVisible();
   const editorElement = editor.element();
   await userEvent.fill(editor, "Original comment body + unsaved draft");

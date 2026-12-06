@@ -47,7 +47,7 @@ it("fits a retried TIFF to the pane and follows later resizes", async () => {
     { container: host },
   );
 
-  await screen.getByRole("button", { name: "Load anyway" }).click();
+  await screen.getByRole("button", { name: "load anyway" }).click();
   await vi.waitFor(() => {
     expect(host.querySelector("img")?.getBoundingClientRect().width).toBeCloseTo(468);
   });

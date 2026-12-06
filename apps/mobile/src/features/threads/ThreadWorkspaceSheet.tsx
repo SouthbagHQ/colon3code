@@ -51,13 +51,13 @@ export function MissingWorkspaceCard({
   return (
     <View className="mb-2 gap-2 rounded-2xl border border-warning-border bg-warning p-3">
       <Text accessibilityRole="alert" className="font-t3-medium text-warning-foreground">
-        <T>Workspace folder missing</T>
+        <T>workspace folder missing</T>
       </Text>
       <Text className="font-mono text-xs text-warning-foreground">{workspace.path}</Text>
       {canMove ? (
         <View className="gap-2">
           <Button
-            label={workspace.changeProject ? gt`Change project folder` : gt`Choose folder`}
+            label={workspace.changeProject ? gt`change project folder` : gt`choose folder`}
             onPress={() =>
               navigation.dispatch(
                 StackActions.push("ThreadWorkspaceFolder", {
@@ -68,11 +68,11 @@ export function MissingWorkspaceCard({
               )
             }
           />
-          <Button label={gt`Continue without project`} onPress={() => open("scratch")} />
+          <Button label={gt`continue without project`} onPress={() => open("scratch")} />
         </View>
       ) : null}
       <Button
-        label={workspace.checking ? gt`Checking…` : gt`Check again`}
+        label={workspace.checking ? gt`Checking…` : gt`check again`}
         disabled={workspace.checking}
         tone="text"
         onPress={workspace.check}
@@ -102,7 +102,7 @@ export function ThreadWorkspaceSheet({ route }: StaticScreenProps<WorkspaceTarge
   const [error, setError] = useState<string | null>(null);
   const source = thread?.worktreePath ?? current?.workspaceRoot;
   const close = () => navigation.goBack();
-  const title = mode === "scratch" ? gt`Continue without project` : gt`Move thread to project`;
+  const title = mode === "scratch" ? gt`continue without project` : gt`move thread to project`;
   const submit = async () => {
     const target =
       mode === "scratch" || selection === "scratch"
@@ -142,7 +142,7 @@ export function ThreadWorkspaceSheet({ route }: StaticScreenProps<WorkspaceTarge
       {mode === "project" && source ? (
         <View className="gap-1">
           <Text className="font-t3-medium">
-            <T>Current folder</T>
+            <T>current folder</T>
           </Text>
           <Text className="font-mono text-xs text-foreground-secondary">{source}</Text>
         </View>
@@ -193,7 +193,7 @@ export function ThreadWorkspaceSheet({ route }: StaticScreenProps<WorkspaceTarge
         </Text>
       ) : null}
       <Button
-        label={mode === "scratch" ? gt`Continue` : gt`Move thread`}
+        label={mode === "scratch" ? gt`Continue` : gt`move thread`}
         tone="primary"
         onPress={() => void submit()}
         loading={pending}

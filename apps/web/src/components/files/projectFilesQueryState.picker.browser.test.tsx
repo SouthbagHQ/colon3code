@@ -89,7 +89,7 @@ describe("useProjectFilePickerQuery", () => {
     registry.set(initial, fileResults("src/alpha.ts", "src/beta.ts", "src/gamma.ts"));
     await expect.element(screen.getByRole("option", { name: /beta\.ts/ })).toBeVisible();
 
-    const search = screen.getByPlaceholder("Search files…");
+    const search = screen.getByPlaceholder("search files…");
     await userEvent.type(search, "d");
     await userEvent.keyboard("{ArrowDown}");
     await vi.waitFor(() => expect(searches.requested).toContain("d"));

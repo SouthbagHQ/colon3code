@@ -79,14 +79,14 @@ export function sourceControlProviderSummary(
 ): string {
   const installHint = sourceControlInstallHintText(item.installHint, resolve);
   if (item.status !== "available")
-    return resolve(msg`Not available on this server: ${{ hint: installHint }}`);
+    return resolve(msg`not available on this server: ${{ hint: installHint }}`);
   const { auth } = item;
   const detail = Option.getOrNull(auth.detail);
   if (auth.status === "authenticated") {
     const account = Option.getOrNull(auth.account);
-    if (account && detail) return resolve(msg`Authenticated as ${{ account }} · ${{ detail }}`);
-    if (account) return resolve(msg`Authenticated as ${{ account }}`);
-    if (detail) return resolve(msg`Authenticated · ${{ detail }}`);
+    if (account && detail) return resolve(msg`authenticated as ${{ account }} · ${{ detail }}`);
+    if (account) return resolve(msg`authenticated as ${{ account }}`);
+    if (detail) return resolve(msg`authenticated · ${{ detail }}`);
     return resolve(msg("Authenticated"));
   }
   if (auth.status === "unauthenticated") {

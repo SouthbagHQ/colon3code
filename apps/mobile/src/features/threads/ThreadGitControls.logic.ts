@@ -57,10 +57,10 @@ export function compactMenuStatus(
   resolve: MessageResolver = m,
 ): string {
   if (!gitStatus) {
-    return resolve(msg("Checking status"));
+    return resolve(msg("checking status"));
   }
   if (!gitStatus.isRepo) {
-    return resolve(msg("Not a repo"));
+    return resolve(msg("not a repo"));
   }
 
   const parts: string[] = [];

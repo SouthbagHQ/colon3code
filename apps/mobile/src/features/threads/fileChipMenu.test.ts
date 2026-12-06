@@ -29,7 +29,7 @@ describe("file chip downloads", () => {
     });
     expect(fileChipMenu(target, undefined, () => "video").actions).toEqual(
       expect.arrayContaining([
-        { id: "save-to-library", title: "Save video" },
+        { id: "save-to-library", title: "save video" },
         { id: "save", title: "Share" },
       ]),
     );

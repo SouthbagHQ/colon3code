@@ -52,7 +52,7 @@ export function MissingWorkspaceWarning({
       <Alert variant="warning" size="compact" controlAlignment="first-line">
         <FolderXIcon />
         <AlertTitle>
-          <T>Workspace folder missing</T>
+          <T>workspace folder missing</T>
         </AlertTitle>
         <AlertDescription>
           <code className="break-all">{path}</code>
@@ -68,19 +68,19 @@ export function MissingWorkspaceWarning({
                     )
                   }
                 >
-                  {changeProject ? <T>Change project folder</T> : <T>Choose folder</T>}
+                  {changeProject ? <T>change project folder</T> : <T>choose folder</T>}
                 </Button>
                 <Button
                   size="xs"
                   variant="outline"
                   onClick={() => openThreadWorkspaceDialog(thread, "scratch")}
                 >
-                  <T>Continue without project</T>
+                  <T>continue without project</T>
                 </Button>
               </>
             ) : null}
             <Button size="xs" variant="ghost" disabled={checking} onClick={onCheck}>
-              {checking ? gt`Checking…` : gt`Check again`}
+              {checking ? gt`Checking…` : gt`check again`}
             </Button>
           </div>
         </AlertDescription>
@@ -138,7 +138,7 @@ function ThreadWorkspaceDialog({ request }: { readonly request: ThreadWorkspaceD
     }
     toastManager.add({
       type: "success",
-      title: gt`Thread workspace updated`,
+      title: gt`thread workspace updated`,
     });
     close();
   };
@@ -153,7 +153,7 @@ function ThreadWorkspaceDialog({ request }: { readonly request: ThreadWorkspaceD
       <DialogPopup showCloseButton={!pending}>
         <DialogHeader>
           <DialogTitle>
-            {mode === "scratch" ? <T>Continue without project</T> : <T>Move thread to project</T>}
+            {mode === "scratch" ? <T>continue without project</T> : <T>move thread to project</T>}
           </DialogTitle>
           <DialogDescription>
             {mode === "scratch" ? (
@@ -175,14 +175,14 @@ function ThreadWorkspaceDialog({ request }: { readonly request: ThreadWorkspaceD
             {mode === "project" && source ? (
               <div className="space-y-1 text-sm">
                 <div className="font-medium">
-                  <T>Current folder</T>
+                  <T>current folder</T>
                 </div>
                 <code className="block break-all text-xs text-muted-foreground">{source}</code>
               </div>
             ) : null}
             {mode === "project" ? (
               <RadioGroup
-                aria-label={gt`Destination project`}
+                aria-label={gt`destination project`}
                 value={selection ?? ""}
                 onValueChange={(value) => setSelection(value as ProjectId | "scratch")}
                 disabled={pending}
@@ -227,7 +227,7 @@ function ThreadWorkspaceDialog({ request }: { readonly request: ThreadWorkspaceD
             form="thread-workspace-form"
             disabled={pending || (mode === "project" && selection === null)}
           >
-            {pending ? <T>Saving…</T> : mode === "scratch" ? <T>Continue</T> : <T>Move thread</T>}
+            {pending ? <T>Saving…</T> : mode === "scratch" ? <T>Continue</T> : <T>move thread</T>}
           </Button>
         </DialogFooter>
       </DialogPopup>

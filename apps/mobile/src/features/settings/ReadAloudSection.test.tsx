@@ -175,13 +175,13 @@ it.each(["retry", "source change"])("clears a failed key operation after %s", as
   mocks.pendingKey = null;
   mocks.catalogError = "";
   await using screen = await mount();
-  await click(screen.host, "Remove shared API key");
+  await click(screen.host, "remove shared API key");
   expect(screen.host.querySelector('[role="alert"]')?.textContent).toContain("Could not remove");
   if (action === "retry") {
     mocks.catalogError = "Later catalog error";
-    await click(screen.host, "Remove shared API key");
+    await click(screen.host, "remove shared API key");
   } else {
-    await click(screen.host, "Speech provider");
+    await click(screen.host, "speech provider");
     await click(screen.host, "Off");
   }
   if (action === "retry")
@@ -203,15 +203,15 @@ it.each(["save", "remove"])(
     mocks.pendingKey = pending.promise;
     await using screen = await mount();
     const draft = () =>
-      screen.host.querySelector<HTMLInputElement>('input[aria-label="Read-aloud API key"]')!;
+      screen.host.querySelector<HTMLInputElement>('input[aria-label="read-aloud API key"]')!;
     const enter = async (value: string) =>
       act(async () => {
         draft().value = value;
         draft().dispatchEvent(new Event("input", { bubbles: true }));
       });
     await enter("original key");
-    await click(screen.host, operation === "save" ? "Save key" : "Remove shared API key");
-    await click(screen.host, "Speech provider");
+    await click(screen.host, operation === "save" ? "save key" : "remove shared API key");
+    await click(screen.host, "speech provider");
     await click(screen.host, READ_ALOUD_LABELS.elevenlabs);
     await enter("new provider draft");
     await act(async () => {
@@ -240,8 +240,8 @@ it("warns when the hosted provider has no key, with nothing to remove", async ()
       "Voice host has no xAI API key. Add one under Speech API key.",
     );
     const labels = [...screen.host.querySelectorAll("button")].map((entry) => entry.textContent);
-    expect(labels).toContain("Save key");
-    expect(labels).not.toContain("Remove shared API key");
+    expect(labels).toContain("save key");
+    expect(labels).not.toContain("remove shared API key");
   } finally {
     mocks.xaiKey = true;
   }

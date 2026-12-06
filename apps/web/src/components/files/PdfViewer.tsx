@@ -634,10 +634,10 @@ export default function PdfViewer(props: {
               scroll.current?.scrollTo({ left: 0 });
             }}
           >
-            {zoom === null ? gt`Fit width` : `${Math.round(scale * 100)}%`}
+            {zoom === null ? gt`fit width` : `${Math.round(scale * 100)}%`}
           </Button>
           <FileSurfaceAction
-            label={gt`Zoom in`}
+            label={gt`zoom in`}
             disabled={scale >= PDF_MAX_ZOOM}
             onPress={() => stepZoom(1)}
           >
@@ -649,14 +649,14 @@ export default function PdfViewer(props: {
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         {ready && findOpen ? (
           <div className="absolute top-2 right-3 z-10 w-[min(18rem,calc(100%-1.5rem))]">
-            <InputGroup variant="popover" size="lg" role="search" aria-label={gt`Find in PDF`}>
+            <InputGroup variant="popover" size="lg" role="search" aria-label={gt`find in PDF`}>
               <InputGroupInput
                 ref={find}
                 size="sm"
                 type="text"
                 role="searchbox"
-                aria-label={gt`Find in PDF`}
-                placeholder={gt`Find in PDF`}
+                aria-label={gt`find in PDF`}
+                placeholder={gt`find in PDF`}
                 spellCheck={false}
                 autoComplete="off"
                 value={query}
@@ -699,7 +699,7 @@ export default function PdfViewer(props: {
                 <Button
                   size="icon-xs"
                   variant="ghost"
-                  aria-label={gt`Close find`}
+                  aria-label={gt`close find`}
                   onClick={closeFind}
                 >
                   <XIcon />

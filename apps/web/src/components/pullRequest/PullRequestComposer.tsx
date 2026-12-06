@@ -90,7 +90,7 @@ export function PullRequestComposer({
             ? gt`${plural(
                 { count: pendingComments.length },
                 {
-                  one: part`Review ${select(
+                  one: part`review ${select(
                     { term },
                     {
                       mr: "merge request",
@@ -98,7 +98,7 @@ export function PullRequestComposer({
                       other: "pull request",
                     },
                   )}, ${{ count: pendingComments.length }} comment pending`,
-                  other: part`Review ${select(
+                  other: part`review ${select(
                     { term },
                     {
                       mr: "merge request",

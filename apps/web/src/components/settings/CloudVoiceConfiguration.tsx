@@ -155,11 +155,11 @@ export function OpenRouterDictationModel({
     );
   return AsyncResult.isFailure(models) ? (
     <Button size="sm" variant="outline" type="button" onClick={reload}>
-      <T>Retry loading models</T>
+      <T>retry loading models</T>
     </Button>
   ) : (
     <p role="status" className="text-sm text-muted-foreground">
-      <T>Loading transcription models…</T>
+      <T>loading transcription models…</T>
     </p>
   );
 }

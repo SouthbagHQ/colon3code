@@ -301,7 +301,7 @@ function ThreadUnavailableScreen(props: {
   if (props.reason === "unknown-environment") {
     return (
       <ThreadRouteMessage
-        title={gt`Environment not added`}
+        title={gt`environment not added`}
         detail={gt`Add it to open this thread.`}
       >
         <ThreadRouteButton
@@ -365,7 +365,7 @@ function ThreadConnectionWaitScreen(props: {
       title={
         props.connecting
           ? gt`Connecting to ${{ environment: props.environment }}`
-          : gt`Can't reach ${{ environment: props.environment }}`
+          : gt`can't reach ${{ environment: props.environment }}`
       }
       detail={gt`The thread opens once it connects.`}
       subtitle={props.environment}

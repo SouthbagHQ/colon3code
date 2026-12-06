@@ -135,7 +135,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
             <EditControl lockedReason={addLockedReason} disabledReason={editDisabledReason}>
               <Button size="sm" variant="outline" disabled={!canEdit} onClick={servers.add}>
                 <PlusIcon aria-hidden />
-                <T>Add server</T>
+                <T>add server</T>
               </Button>
             </EditControl>
           ) : null
@@ -209,7 +209,7 @@ function McpServerRows({
             title={
               <span className="inline-flex items-center gap-2">
                 <Spinner size="sm" tone="muted" />
-                <T>Checking your MCP servers…</T>
+                <T>checking your MCP servers…</T>
               </span>
             }
             role="status"
@@ -218,7 +218,7 @@ function McpServerRows({
           />
         ) : (
           <SettingsRow
-            title={<T>Couldn't check your MCP servers</T>}
+            title={<T>couldn't check your MCP servers</T>}
             description={<span role="alert">{query.error}</span>}
             control={
               <Button variant="outline" size="sm" onClick={() => query.refresh()}>
@@ -235,7 +235,7 @@ function McpServerRows({
       <>
         {notice}
         <SettingsRow
-          title={<T>No MCP servers</T>}
+          title={<T>no MCP servers</T>}
           description={
             canManage ? (
               <T>Add one here, or from the servers your agents use below.</T>
@@ -273,7 +273,7 @@ function McpServerRows({
               <T context="table column heading for MCP server name">Server</T>
             </span>
             <span>
-              <T context="table column heading for MCP server URL or command">Address or command</T>
+              <T context="table column heading for MCP server URL or command">address or command</T>
             </span>
             <span />
             {canManage ? <span /> : null}
@@ -345,7 +345,7 @@ function McpGatewayOffRow({
           <Link to="/settings/labs" search={{ machine: environmentId }} hash="mcp-gateway-beta" />
         }
       >
-        <T>Open Labs</T>
+        <T>open Labs</T>
       </Button>
     </div>
   );
@@ -356,9 +356,9 @@ function ServerGroupLabel({ group }: { readonly group: McpServerGroup }) {
     case "signed-in":
       return <T context="MCP server group heading">Signed in</T>;
     case "needs-sign-in":
-      return <T context="MCP server group heading">Needs sign-in</T>;
+      return <T context="MCP server group heading">needs sign-in</T>;
     case "other":
-      return <T context="MCP server group heading">Other servers</T>;
+      return <T context="MCP server group heading">other servers</T>;
   }
 }
 
@@ -430,7 +430,7 @@ function McpGatewayServerRow({
       result._tag === "Failure"
         ? {
             type: "error",
-            title: gt`Couldn't sign out of ${{ server: server.name }}`,
+            title: gt`couldn't sign out of ${{ server: server.name }}`,
             description: formatEnvironmentQueryError(result.cause, m),
           }
         : { type: "success", title: gt`Signed out of ${{ server: server.name }}` },
@@ -454,7 +454,7 @@ function McpGatewayServerRow({
       result._tag === "Failure"
         ? {
             type: "error",
-            title: gt`Couldn't remove ${{ server: server.name }}`,
+            title: gt`couldn't remove ${{ server: server.name }}`,
             description: formatEnvironmentQueryError(result.cause, m),
           }
         : { type: "success", title: gt`Removed ${{ server: server.name }}` },
@@ -483,7 +483,7 @@ function McpGatewayServerRow({
         aria-label={gt`Sign out of ${{ server: server.name }}`}
         onClick={() => void leave()}
       >
-        {signingOut ? <T>Signing out…</T> : <T>Sign out</T>}
+        {signingOut ? <T>signing out…</T> : <T>Sign out</T>}
       </Button>
     ) : group === "needs-sign-in" ? (
       <Button
@@ -504,7 +504,7 @@ function McpGatewayServerRow({
         aria-label={gt`Check ${{ server: server.name }} again`}
         onClick={onRecheck}
       >
-        {isRefreshing ? <T>Checking…</T> : <T>Check again</T>}
+        {isRefreshing ? <T>Checking…</T> : <T>check again</T>}
       </Button>
     ) : null;
 
@@ -522,7 +522,7 @@ function McpGatewayServerRow({
                   size="icon-sm"
                   variant="ghost"
                   disabled={!canEdit}
-                  aria-label={gt`More for ${{ server: server.name }}`}
+                  aria-label={gt`more for ${{ server: server.name }}`}
                 />
               }
             >
@@ -682,7 +682,7 @@ function mcpServerNoteCopy(
   switch (note.kind) {
     case "signed-in-turned-off":
       return {
-        label: gt({ context: "MCP server status" })`Turned off`,
+        label: gt({ context: "MCP server status" })`turned off`,
         detail: gt`Turned off in settings. :3 Code still holds its sign-in.`,
       };
     case "signed-in-local":
@@ -702,12 +702,12 @@ function mcpServerNoteCopy(
       };
     case "headers":
       return {
-        label: gt({ context: "MCP server authenticates via custom HTTP headers" })`Uses headers`,
+        label: gt({ context: "MCP server authenticates via custom HTTP headers" })`uses headers`,
         detail: gt`Uses the headers set here. Every agent gets it.`,
       };
     case "no-sign-in":
       return {
-        label: gt({ context: "MCP server needs no OAuth sign-in" })`No sign-in`,
+        label: gt({ context: "MCP server needs no OAuth sign-in" })`no sign-in`,
         detail: gt`Needs no sign-in. Every agent gets it.`,
       };
     case "local":
@@ -722,7 +722,7 @@ function mcpServerNoteCopy(
       };
     case "turned-off":
       return {
-        label: gt({ context: "MCP server status" })`Turned off`,
+        label: gt({ context: "MCP server status" })`turned off`,
         detail: gt`Turned off in settings.`,
       };
   }
@@ -799,7 +799,7 @@ function AgentMcpServerRows({
   const section = (children: ReactNode, filter?: ReactNode) => (
     <SettingsSection
       id="agent-mcp-servers"
-      title={gt`Found in your agents`}
+      title={gt`found in your agents`}
       description={
         <T>
           Servers from your agents' own configs. Adding one copies it to :3 Code without changing
@@ -818,7 +818,7 @@ function AgentMcpServerRows({
           title={
             <span className="inline-flex items-center gap-2">
               <Spinner size="sm" tone="muted" />
-              <T>Reading your agents' configs…</T>
+              <T>reading your agents' configs…</T>
             </span>
           }
           role="status"
@@ -827,7 +827,7 @@ function AgentMcpServerRows({
         />
       ) : (
         <SettingsRow
-          title={<T>Couldn't read your agents' configs</T>}
+          title={<T>couldn't read your agents' configs</T>}
           description={<span role="alert">{query.error}</span>}
           control={
             <Button variant="outline" size="sm" onClick={() => query.refresh()}>
@@ -857,7 +857,7 @@ function AgentMcpServerRows({
   if (servers.length === 0) {
     return section(
       <SettingsRow
-        title={<T>No MCP servers found</T>}
+        title={<T>no MCP servers found</T>}
         description={
           <T>None of Claude, Codex, Grok Build, Kiro, Antigravity or fx names one in its config.</T>
         }
@@ -872,10 +872,10 @@ function AgentMcpServerRows({
           if (value !== null) setAgentFilter(value);
         }}
       >
-        <SelectTrigger aria-label={gt`Show servers from`} className="min-w-40" size="sm">
+        <SelectTrigger aria-label={gt`show servers from`} className="min-w-40" size="sm">
           <SelectValue>
             {shown === "all" ? (
-              <T>All agents</T>
+              <T>all agents</T>
             ) : (
               <AgentOption source={agents.find((source) => source.driver === shown)} />
             )}
@@ -883,7 +883,7 @@ function AgentMcpServerRows({
         </SelectTrigger>
         <SelectPopup>
           <SelectItem value="all">
-            <T>All agents</T>
+            <T>all agents</T>
           </SelectItem>
           {agents.map((source) => (
             <SelectItem key={source.driver} value={source.driver}>
@@ -908,7 +908,7 @@ function AgentMcpServerRows({
             <T context="table column heading for MCP server name">Server</T>
           </span>
           <span>
-            <T context="table column heading for MCP server URL or command">Address or command</T>
+            <T context="table column heading for MCP server URL or command">address or command</T>
           </span>
           <span>
             <T context="table column heading for which agents configure an MCP server">From</T>

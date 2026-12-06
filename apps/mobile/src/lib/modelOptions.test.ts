@@ -45,7 +45,7 @@ describe("mobile model options", () => {
       ],
     } as unknown as ServerConfig;
     expect(buildModelOptions(pushed, null, undefined, null).map((option) => option.label)).toEqual([
-      "GPT-7",
+      cuteModelName("GPT-7", "gpt-7"),
     ]);
   });
 

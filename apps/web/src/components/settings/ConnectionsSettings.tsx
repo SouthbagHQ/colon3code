@@ -1366,7 +1366,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                     />
                     <MenuItem onClick={() => setRenameEnvironmentId(accessEnvironmentId)}>
                       <PencilIcon />
-                      <T>Rename…</T>
+                      <T>rename…</T>
                     </MenuItem>
                   </MenuPopup>
                 </Menu>
@@ -1938,7 +1938,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                   ) : null}
                   {showOtherHeading ? (
                     <div className="bg-muted/20 px-3 py-1.5 text-xs font-medium text-muted-foreground sm:px-4">
-                      <T context="section heading for unpinned environments">Other environments</T>
+                      <T context="section heading for unpinned environments">other environments</T>
                     </div>
                   ) : null}
                   <SavedBackendListRow

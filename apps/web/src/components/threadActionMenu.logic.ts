@@ -258,7 +258,7 @@ export function buildThreadActionMenuItems(
       ? [
           {
             id: "move-workspace" as const,
-            label: resolve(msg("Move to project…")),
+            label: resolve(msg("move to project…")),
             icon: "folder",
             disabled: state.isRunning,
           },
@@ -268,7 +268,7 @@ export function buildThreadActionMenuItems(
       ? [
           {
             id: "continue-elsewhere" as const,
-            label: resolve(msg("Continue on another machine…")),
+            label: resolve(msg("continue on another machine…")),
             icon: "monitor-up",
             // A move waits for nothing: the server refuses one while a turn runs.
             disabled: state.isRunning,

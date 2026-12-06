@@ -1222,7 +1222,7 @@ export function PullRequestDetailPanel({
     const toastId = toastManager.add({
       type: "loading",
       title: m(
-        msg`Preparing the ${select(
+        msg`preparing the ${select(
           { term: changeRequestTermKind(terminology) },
           {
             mr: "merge request",
@@ -1541,7 +1541,7 @@ export function PullRequestDetailPanel({
         toastManager.add({
           type: "error",
           title: m(
-            msg`Could not load ${select(
+            msg`could not load ${select(
               { term: changeRequestTermKind(terminology) },
               {
                 mr: "merge request",
@@ -2444,7 +2444,7 @@ export function PullRequestDetailPanel({
                     // Loading placeholders hold panel focus until the tab's scroller replaces them.
                     <div tabIndex={-1} data-workspace-focus-default className="h-full outline-none">
                       <DiffPanelLoadingState
-                        label={gt`Loading ${select(
+                        label={gt`loading ${select(
                           { term: changeRequestTermKind(terminology) },
                           {
                             mr: "merge request",

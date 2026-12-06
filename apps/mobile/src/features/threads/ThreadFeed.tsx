@@ -5106,7 +5106,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
               right: contentRightInset + 12,
             }}
           >
-            <Toast message={gt`Saved to Photos`} singleLine />
+            <Toast message={gt`saved to Photos`} singleLine />
           </View>
         ) : null}
       </View>
@@ -5120,9 +5120,9 @@ function ThreadFeedGapControl(props: { loading?: boolean; onLoad: () => Promise<
   return (
     <View className="mb-3 items-center px-2">
       <Button
-        label={loading ? gt`Loading skipped activity…` : gt`Load skipped activity`}
+        label={loading ? gt`loading skipped activity…` : gt`load skipped activity`}
         tone="secondary"
-        accessibilityLabel={gt`Load skipped activity`}
+        accessibilityLabel={gt`load skipped activity`}
         disabled={loading}
         onPress={() => {
           void props.onLoad();

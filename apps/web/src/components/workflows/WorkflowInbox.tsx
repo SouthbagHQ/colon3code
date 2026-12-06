@@ -953,7 +953,7 @@ export function WorkflowInbox({
   };
 
   if (live.error) {
-    return <WorkflowsEmpty title={gt`Could not load workflow runs`} description={live.error} />;
+    return <WorkflowsEmpty title={gt`could not load workflow runs`} description={live.error} />;
   }
   // A broken file is said even where nothing has run, or its workflows would just seem missing.
   const problemAlert =
@@ -980,7 +980,7 @@ export function WorkflowInbox({
   const runProblem = namedMissing
     ? lookupFailed
       ? unlisted.error
-      : gt`This run is not here`
+      : gt`this run is not here`
     : selectedRunId === null
       ? gt`This link does not say which run this is from.`
       : null;
@@ -1015,7 +1015,7 @@ export function WorkflowInbox({
   };
   const notHere = (
     <WorkflowsEmpty
-      title={gt`This run is not here`}
+      title={gt`this run is not here`}
       description={
         !lookupFailed ? (
           <T>
@@ -1036,7 +1036,7 @@ export function WorkflowInbox({
               className="cursor-pointer underline underline-offset-2 hover:text-foreground"
               onClick={leaveNamed}
             >
-              <T>Back to the list</T>
+              <T>back to the list</T>
             </button>
           </>
         )
@@ -1106,7 +1106,7 @@ export function WorkflowInbox({
   );
   const loadingRun = (
     <p className="p-4 text-xs text-muted-foreground" role="status">
-      <T>Loading the run…</T>
+      <T>loading the run…</T>
     </p>
   );
 
@@ -1115,7 +1115,7 @@ export function WorkflowInbox({
       {problemAlert}
       <div className="flex min-h-0 min-w-0 flex-1">
         <section
-          aria-label={allRuns ? gt`Workflow runs` : gt`Questions waiting on you`}
+          aria-label={allRuns ? gt`Workflow runs` : gt`questions waiting on you`}
           // An attribute, not a class: focus returns to the list once it is no longer hidden.
           hidden={listHidden}
           className="flex min-h-0 w-full flex-col border-r md:w-[42%] md:max-w-[620px] md:min-w-[340px]"
@@ -1128,7 +1128,7 @@ export function WorkflowInbox({
                 type="search"
                 value={filter.text}
                 placeholder={gt`Filter`}
-                aria-label={allRuns ? gt`Filter runs` : gt`Filter questions`}
+                aria-label={allRuns ? gt`filter runs` : gt`filter questions`}
                 onChange={(event) => setFilter({ ...filter, text: event.currentTarget.value })}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === "ArrowDown") {
@@ -1156,11 +1156,11 @@ export function WorkflowInbox({
                     className="w-auto"
                     aria-label={gt({ context: "picker that filters runs by workflow" })`Workflow`}
                   >
-                    <SelectValue>{section === null ? gt`All workflows` : section.name}</SelectValue>
+                    <SelectValue>{section === null ? gt`all workflows` : section.name}</SelectValue>
                   </SelectTrigger>
                   <SelectPopup>
                     <SelectItem value={EVERY_WORKFLOW}>
-                      <T>All workflows</T>
+                      <T>all workflows</T>
                     </SelectItem>
                     {workflowNames.map((candidate) => (
                       <SelectItem key={candidate.name} value={candidate.name}>
@@ -1186,7 +1186,7 @@ export function WorkflowInbox({
                     });
                   }}
                 >
-                  <SelectTrigger size="sm" className="w-auto" aria-label={gt`Kind of question`}>
+                  <SelectTrigger size="sm" className="w-auto" aria-label={gt`kind of question`}>
                     <SelectValue>
                       {filter.kind === null ? gt`All kinds` : kindLabel(filter.kind)}
                     </SelectValue>
@@ -1233,7 +1233,7 @@ export function WorkflowInbox({
           {/* A pane scrolled by the keys of what is in it: its own focus ring would only outline
               the whole pane, clipped at its edges. */}
           {snapshot === undefined ? (
-            <div role="status" aria-label={gt`Loading workflow runs`} className="flex-1 py-1">
+            <div role="status" aria-label={gt`loading workflow runs`} className="flex-1 py-1">
               {SKELETON_ROWS.map((index) => (
                 <div key={index} className="flex h-8 items-center gap-2 px-3">
                   <span className="size-3.5 rounded-full bg-muted" />
@@ -1285,7 +1285,7 @@ export function WorkflowInbox({
                       current={row.key === current?.key}
                       answered={
                         answered.get(askKey)?.choice ??
-                        (row.key === closedElsewhere?.key ? gt`Closed elsewhere` : null)
+                        (row.key === closedElsewhere?.key ? gt`closed elsewhere` : null)
                       }
                       pending={pending.get(askKey) ?? null}
                       failed={errors.has(askKey)}
@@ -1312,7 +1312,7 @@ export function WorkflowInbox({
         </section>
         <section
           ref={detailSection}
-          aria-label={allRuns ? gt`The picked run` : gt`The picked question`}
+          aria-label={allRuns ? gt`the picked run` : gt`the picked question`}
           className={cn("min-h-0 min-w-0 flex-1 flex-col", previewHidden ? "hidden" : "flex")}
         >
           {snapshot === undefined ? (
@@ -1348,7 +1348,7 @@ export function WorkflowInbox({
                           onClick={() => setReading(false)}
                         >
                           <ArrowLeftIcon aria-hidden />
-                          <T>Back to the list</T>
+                          <T>back to the list</T>
                         </Button>
                       ),
                     )}
@@ -1649,7 +1649,7 @@ function InboxPreview({
           button that opened the run takes focus back when it closes. */}
       <header hidden={runOpen} className="flex shrink-0 items-start gap-2 border-b px-4 py-2.5">
         {narrow ? (
-          <Button size="icon-sm" variant="ghost" aria-label={gt`Back to the list`} onClick={onBack}>
+          <Button size="icon-sm" variant="ghost" aria-label={gt`back to the list`} onClick={onBack}>
             <ArrowLeftIcon />
           </Button>
         ) : null}
@@ -1795,7 +1795,7 @@ function InboxPreview({
               className="mt-2"
               value={reason}
               disabled={locked}
-              aria-label={gt`Reason for ${{ title: view.title }}`}
+              aria-label={gt`reason for ${{ title: view.title }}`}
               placeholder={gt`Reason (r). Goes with whichever answer you pick.`}
               onChange={(event) => onReason(event.currentTarget.value)}
             />
@@ -1809,7 +1809,7 @@ function InboxPreview({
               ) : error !== null ? (
                 <span className="text-destructive-foreground">
                   <T>
-                    Not answered: <Var>{error}</Var>. Nothing changed; try again.
+                    not answered: <Var>{error}</Var>. Nothing changed; try again.
                   </T>
                 </span>
               ) : armedChoice !== null ? (
@@ -1879,7 +1879,7 @@ function RunContext({
       <div className="-ms-2.5 flex items-center gap-1">
         <Button size="compact" variant="ghost" onClick={onBack}>
           <ArrowLeftIcon aria-hidden />
-          <T>Back to decision</T>
+          <T>back to decision</T>
           <Kbd>Esc</Kbd>
         </Button>
       </div>
@@ -2002,7 +2002,7 @@ function LinkedViewer({
       <div className="flex h-9 shrink-0 items-center gap-1 border-b px-2">
         <Button size="compact" variant="ghost" onClick={onBack}>
           <ArrowLeftIcon aria-hidden />
-          {backTo === "run" ? <T>Back to run</T> : <T>Back to question</T>}
+          {backTo === "run" ? <T>back to run</T> : <T>back to question</T>}
           <Kbd>Esc</Kbd>
         </Button>
         <span className="flex-1" />
@@ -2020,7 +2020,7 @@ function LinkedViewer({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt`Open on the web`}
+            aria-label={gt`open on the web`}
             render={<a href={reference.url} target="_blank" rel="noreferrer" />}
           >
             <ExternalLinkIcon />
@@ -2066,7 +2066,7 @@ function Evidence({ steps: all }: { readonly steps: ReadonlyArray<WorkflowStep> 
   return (
     <section className="mt-4 border-t pt-3">
       <h4 className="text-xs font-medium text-muted-foreground">
-        <T>What the run did</T>
+        <T>what the run did</T>
       </h4>
       <ul className="mt-1.5 space-y-1 text-xs">
         {steps.map((step) => (

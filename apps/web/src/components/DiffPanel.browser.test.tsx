@@ -503,7 +503,7 @@ it("opens a tool call diff expanded and uses the path its agent recorded", async
     </RegistryContext.Provider>,
   );
   await expect
-    .element(screen.getByRole("button", { name: "Collapse src/a.ts", exact: true }))
+    .element(screen.getByRole("button", { name: "collapse src/a.ts", exact: true }))
     .toHaveAttribute("aria-expanded", "true");
   await userEvent.click(screen.getByText("src/a.ts", { exact: true }));
   await vi.waitFor(() =>

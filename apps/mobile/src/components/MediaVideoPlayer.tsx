@@ -173,7 +173,7 @@ function VideoActionBar(props: {
 
   const savedAccessibilityLabel =
     Platform.OS === "ios"
-      ? gt`Saved to Photos`
+      ? gt`saved to Photos`
       : gt({ context: "confirmation after saving media" })`Saved`;
 
   return (
@@ -292,7 +292,7 @@ function VideoActionBar(props: {
           <View
             accessible
             accessibilityRole="button"
-            accessibilityLabel={gt`Media actions`}
+            accessibilityLabel={gt`media actions`}
             className="size-[44px] items-center justify-center active:opacity-60 android:size-[48px]"
           >
             <SymbolView name="ellipsis" size={16} tintColorClassName="accent-foreground-muted" />

@@ -116,7 +116,7 @@ it("pins from an open selector without selecting or jumping rows, then reorders 
     { router: false },
   );
 
-  const trigger = screen.getByRole("combobox", { name: "Run on" });
+  const trigger = screen.getByRole("combobox", { name: "run on" });
   await trigger.click();
 
   const optionLabels = () =>
@@ -128,7 +128,7 @@ it("pins from an open selector without selecting or jumping rows, then reorders 
   await expect.poll(optionLabels).toEqual(["VPS", "This machine", "Studio"]);
   expect(document.querySelectorAll('[data-slot="select-separator"]')).toHaveLength(1);
 
-  const pinStudio = document.querySelector<HTMLButtonElement>('button[title^="Pin Studio"]');
+  const pinStudio = document.querySelector<HTMLButtonElement>('button[title^="pin Studio"]');
   expect(pinStudio).not.toBeNull();
   await userEvent.click(pinStudio!);
 

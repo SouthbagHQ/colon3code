@@ -626,8 +626,8 @@ describe("ChatMarkdown model mentions", () => {
 
     const paragraph = screen.container.querySelector("p")!;
     const cell = screen.container.querySelector("td")!;
-    expect(buttonsLabelled(paragraph, "Model GPT-6.1. Show details")).toHaveLength(1);
-    expect(buttonsLabelled(cell, "Model GPT-6.1. Show details")).toHaveLength(1);
+    expect(buttonsLabelled(paragraph, "Model gpt-6.1 ^-^. Show details")).toHaveLength(1);
+    expect(buttonsLabelled(cell, "Model gpt-6.1 ^-^. Show details")).toHaveLength(1);
     expect(cell.textContent).not.toContain("model:codex/gpt-6.1");
   });
 });

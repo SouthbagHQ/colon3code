@@ -100,7 +100,7 @@ export function ConnectionsRouteScreen() {
               {pinnedEnvironments.length > 0 ? (
                 <View className="px-1">
                   <Text className="text-sm font-t3-bold uppercase text-foreground-muted">
-                    <T context="section heading for unpinned environments">Other environments</T>
+                    <T context="section heading for unpinned environments">other environments</T>
                   </Text>
                 </View>
               ) : null}

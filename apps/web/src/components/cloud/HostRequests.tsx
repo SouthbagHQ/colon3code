@@ -43,7 +43,7 @@ export function T3ConnectHostRequests() {
     const cause = squashAtomCommandFailure(result);
     toastManager.add({
       type: "error",
-      title: decision === "approve" ? gt`Could not add machine` : gt`Could not reject machine`,
+      title: decision === "approve" ? gt`could not add machine` : gt`could not reject machine`,
       description:
         relayFailureReason(cause) ?? thrownErrorMessage(cause, m) ?? gt`Try again in a moment.`,
     });
@@ -54,7 +54,7 @@ export function T3ConnectHostRequests() {
   return (
     <section className="border-t py-4" aria-labelledby="t3-connect-host-requests">
       <h3 id="t3-connect-host-requests" className="text-sm font-medium text-foreground">
-        <T>Machines waiting to join</T>
+        <T>machines waiting to join</T>
       </h3>
       {requests.error ? (
         <div className="mt-2 flex items-start justify-between gap-4 text-xs" role="alert">
@@ -80,14 +80,14 @@ export function T3ConnectHostRequests() {
                   <h4 className="truncate text-sm font-medium text-foreground">{hostName}</h4>
                   <p className="mt-1">
                     <T>
-                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, :3 Code{" "}
+                      reported: <Var>{platform}</Var> <Var>{arch}</Var>, :3 Code{" "}
                       <Var>{version}</Var>
                     </T>
                   </p>
                   {observed ? (
                     <p>
                       <T>
-                        Seen from <Var>{observed}</Var>
+                        seen from <Var>{observed}</Var>
                       </T>
                     </p>
                   ) : null}
@@ -108,7 +108,7 @@ export function T3ConnectHostRequests() {
                   </Button>
                   {request.status === "pending" && code ? (
                     <Button size="sm" disabled={busy} onClick={() => void run(request, "approve")}>
-                      <T>Add machine</T>
+                      <T>add machine</T>
                     </Button>
                   ) : null}
                 </div>
@@ -125,7 +125,7 @@ export function T3ConnectHostRequests() {
                   {request.status === "pending" ? (
                     <T>Add it only if the machine shows this code.</T>
                   ) : (
-                    <T>Waiting for the machine to connect</T>
+                    <T>waiting for the machine to connect</T>
                   )}
                 </p>
               ) : null}

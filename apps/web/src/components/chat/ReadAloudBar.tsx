@@ -43,7 +43,7 @@ export function ReadAloudBar() {
   }, [shown]);
   if (!shown) return null;
   const paused = state.status === "paused";
-  const toggle = paused ? gt`Resume reading` : gt`Pause reading`;
+  const toggle = paused ? gt`resume reading` : gt`pause reading`;
   return (
     <ComposerBanner.Attachment className="transition-opacity duration-150 ease-out starting:opacity-0 motion-reduce:transition-none">
       <ComposerBanner.Root role="toolbar" aria-label={gt`Read aloud`}>
@@ -64,10 +64,10 @@ export function ReadAloudBar() {
             {/* Trimmed to its capitals, so centering lines the letters up with the icon, not the line box. */}
             <span className="min-w-0 truncate py-1 font-medium [text-box:trim-both_cap_alphabetic]">
               {state.status === "loading"
-                ? gt`Preparing to read`
+                ? gt`preparing to read`
                 : paused
                   ? gt`Paused`
-                  : gt`Reading aloud`}
+                  : gt`reading aloud`}
             </span>
           </ComposerBanner.Content>
           <ComposerBanner.Actions className="flex-nowrap">
@@ -78,7 +78,7 @@ export function ReadAloudBar() {
                 render={<button type="button" onClick={returnToReadAloud} />}
               >
                 {away === "above" ? <ArrowUpIcon /> : <ArrowDownIcon />}
-                {gt`Jump to current`}
+                {gt`jump to current`}
               </Badge>
             ) : null}
             <div className="flex w-12 items-center">
@@ -94,7 +94,7 @@ export function ReadAloudBar() {
                   void readAloudController.setSpeed(speed);
                 }}
               >
-                <SelectTrigger size="compact" variant="ghost" aria-label={gt`Read-aloud speed`}>
+                <SelectTrigger size="compact" variant="ghost" aria-label={gt`read-aloud speed`}>
                   <SelectValue>{speedFormat.format(settings.speed)}×</SelectValue>
                 </SelectTrigger>
                 <SelectPopup>
@@ -106,7 +106,7 @@ export function ReadAloudBar() {
                 </SelectPopup>
               </Select>
             </div>
-            <BarButton label={gt`Stop reading`} onClick={() => readAloudController.stop()}>
+            <BarButton label={gt`stop reading`} onClick={() => readAloudController.stop()}>
               <SquareIcon className="fill-current" />
             </BarButton>
           </ComposerBanner.Actions>

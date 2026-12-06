@@ -772,7 +772,7 @@ function ManagedCodexSetup({
                     ? gt`Setting up...`
                     : hasSavedAccount
                       ? gt`Reconnect account`
-                      : gt`Continue with ChatGPT`}
+                      : gt`continue with ChatGPT`}
                 </ChatGptConnectionButton>
                 {hasSavedAccount ? (
                   <Button

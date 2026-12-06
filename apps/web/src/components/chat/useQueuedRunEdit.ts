@@ -434,7 +434,7 @@ export function useQueuedRunEdit(input: {
       finishRemoval(false);
       toastManager.add({
         type: "error",
-        title: m(msg("Could not move the queued message to the stash")),
+        title: m(msg("could not move the queued message to the stash")),
         description: m(msg("The message is still queued.")),
       });
       return false;

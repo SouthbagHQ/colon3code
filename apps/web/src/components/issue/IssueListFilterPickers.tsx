@@ -236,8 +236,8 @@ function ProjectChoices(props: {
         render={<MenuPrimitive.Input />}
         value={query}
         onChange={(event) => setQuery(event.currentTarget.value)}
-        placeholder={gt`Search projects`}
-        aria-label={gt`Search projects`}
+        placeholder={gt`search projects`}
+        aria-label={gt`search projects`}
       />
       <MenuPrimitive.List>{choices}</MenuPrimitive.List>
     </>

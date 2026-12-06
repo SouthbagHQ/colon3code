@@ -520,7 +520,7 @@ export function useThreadComposerState(input: {
     const draftKey = queuedEditDraftKey(threadKey, edit.runId);
     if (hasComposerDraftOperations(draftKey)) {
       Dialog.alert(
-        m(msg("Could not save the queued message")),
+        m(msg("could not save the queued message")),
         m(msg("Wait for draft changes to finish before saving.")),
       );
       return;
@@ -1104,7 +1104,7 @@ export function useThreadComposerState(input: {
     onNativePasteImages,
     onAttachPreviewFile: async (loadFile: Parameters<typeof onAttachPreviewFile>[0]) => {
       if (selectedThreadKey !== null && isQueuedRunEditSaving(selectedThreadKey)) {
-        Dialog.alert(m(msg("Could not attach photo or video")), m(msg("Try again.")));
+        Dialog.alert(m(msg("could not attach photo or video")), m(msg("Try again.")));
         return;
       }
       await onAttachPreviewFile(loadFile);

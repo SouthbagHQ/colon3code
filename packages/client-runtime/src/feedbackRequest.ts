@@ -120,7 +120,7 @@ export function feedbackTraceSummary(trace: Trace, resolve: M = mFallback): stri
   const { turns } = trace;
   const textTurns = textSpan(trace);
   return resolve(
-    msg`Outline of ${plural(
+    msg`outline of ${plural(
       { turns },
       { one: gtPart`${{ turns }} recent turn`, other: gtPart`${{ turns }} recent turns` },
     )}, ${plural(
@@ -144,7 +144,7 @@ export function feedbackTraceSummary(trace: Trace, resolve: M = mFallback): stri
 export function feedbackConversationHint(trace: Trace, resolve: M = mFallback): string {
   const textTurns = textSpan(trace);
   return resolve(
-    msg`Adds the text of your messages and the agent's replies in the last ${plural(
+    msg`adds the text of your messages and the agent's replies in the last ${plural(
       { textTurns },
       { one: "turn", other: gtPart`${{ textTurns }} turns` },
     )}.`,

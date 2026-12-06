@@ -132,7 +132,7 @@ const PERSISTENCE_FAILURE = {
   "list-disabled-targets": ({ cause }: { cause: string }) =>
     msg`could not list disabled targets: ${{ cause }}`,
   "list-pinned-targets": ({ cause }: { cause: string }) =>
-    msg`Could not list pinned targets: ${{ cause }}`,
+    msg`could not list pinned targets: ${{ cause }}`,
   "register-connection": ({ cause }: { cause: string }) =>
     msg`could not register connection: ${{ cause }}`,
   "set-connection-routes": ({ cause }: { cause: string }) =>
@@ -142,7 +142,7 @@ const PERSISTENCE_FAILURE = {
   "set-connection-enabled": ({ cause }: { cause: string }) =>
     msg`could not set connection enabled: ${{ cause }}`,
   "set-connection-pinned": ({ cause }: { cause: string }) =>
-    msg`Could not set connection pinned: ${{ cause }}`,
+    msg`could not set connection pinned: ${{ cause }}`,
   "load-shell": ({ cause }: { cause: string }) => msg`could not load shell: ${{ cause }}`,
   "save-shell": ({ cause }: { cause: string }) => msg`could not save shell: ${{ cause }}`,
   "load-thread": ({ cause }: { cause: string }) => msg`could not load thread: ${{ cause }}`,

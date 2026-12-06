@@ -59,7 +59,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
           onClick={(event) => {
             const reading = jumpReadAloudOnClick(readAloudId, text, event.nativeEvent);
             if (reading)
-              void reading.then(() => toastReadAloudError(readAloudId, gt`Could not read aloud`));
+              void reading.then(() => toastReadAloudError(readAloudId, gt`could not read aloud`));
           }}
         >
           <AssistantCitationSource

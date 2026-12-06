@@ -646,8 +646,8 @@ describe("mobile task permissions", () => {
   );
 
   it.each([
-    ["the thread draft has no room for it", "Too many attachments", 0],
-    ["a two-image batch is still being prepared", "Attachments are not ready", 1],
+    ["the thread draft has no room for it", "too many attachments", 0],
+    ["a two-image batch is still being prepared", "attachments are not ready", 1],
   ])(
     "does not take an option over an image-only answer while %s",
     async (_reason, alert, preparing) => {

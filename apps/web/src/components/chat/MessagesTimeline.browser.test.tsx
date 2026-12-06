@@ -326,11 +326,11 @@ it("opens Edit on the first destination prompt and only offers a conversation re
       />
     </RegistryContext>,
   );
-  const edits = screen.getByRole("button", { name: "Edit from here" });
+  const edits = screen.getByRole("button", { name: "edit from here" });
   await expect.element(edits.nth(1)).toBeEnabled();
   await edits.first().click();
-  await expect.element(page.getByRole("button", { name: "Revert files too" })).toBeDisabled();
-  await page.getByRole("button", { name: "Revert and keep changes" }).click();
+  await expect.element(page.getByRole("button", { name: "revert files too" })).toBeDisabled();
+  await page.getByRole("button", { name: "revert and keep changes" }).click();
   expect(onConfirm).toHaveBeenCalledWith(1, MessageId.make("destination"), false);
 });
 
@@ -553,7 +553,7 @@ describe("MessagesTimeline work rows", () => {
       { workspaceRoot: "/repo" },
     );
     screen.container.style.width = "390px";
-    const toggle = screen.button(/^Read .*worker\.ts/);
+    const toggle = screen.button(/^read .*worker\.ts/);
     await click(toggle);
     const output = await vi.waitFor(() => {
       const region = screen.container.querySelector<HTMLElement>('[aria-label="File contents"]');
@@ -623,7 +623,7 @@ describe("MessagesTimeline work rows", () => {
       }),
       { workspaceRoot: "/repo", markdownCwd: "/worktrees/feature" },
     );
-    const toggle = screen.button(/^Read .*missing\.txt/);
+    const toggle = screen.button(/^read .*missing\.txt/);
     await click(toggle);
     const details = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
     await vi.waitFor(() => {
@@ -675,7 +675,7 @@ describe("MessagesTimeline work rows", () => {
         }),
         { workspaceRoot: "/repo" },
       );
-      const toggle = screen.button(/^Read /);
+      const toggle = screen.button(/^read /);
       await click(toggle);
       const details = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
       const region = details?.querySelector('[aria-label="File contents"]');
@@ -1181,13 +1181,13 @@ describe("MessagesTimeline citations", () => {
       expect(
         Math.abs(row!.getBoundingClientRect().top - viewport.getBoundingClientRect().top),
       ).toBeLessThanOrEqual(2);
-      expect(screen.button("Next turn")).not.toBeDisabled();
+      expect(screen.button("next turn")).not.toBeDisabled();
     });
-    await expect.element(screen.getByRole("button", { name: "Scroll to end" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "scroll to end" })).toBeVisible();
 
     viewport.scrollTop = viewport.scrollHeight;
     await expect
-      .element(screen.getByRole("button", { name: "Scroll to end" }))
+      .element(screen.getByRole("button", { name: "scroll to end" }))
       .not.toBeInTheDocument();
   });
 });
@@ -1351,13 +1351,13 @@ describe("MessagesTimeline attachments", () => {
         },
       ),
     ]);
-    await click(screen.button(/^Preview annotation,/));
+    await click(screen.button(/^preview annotation,/));
     if (inAnnotation) {
       await expect.element(page.getByRole("dialog").getByRole("img")).toBeVisible();
-      expect(screen.buttons(`Preview ${name}`)).toHaveLength(0);
+      expect(screen.buttons(`preview ${name}`)).toHaveLength(0);
     } else {
-      await expect.element(page.getByText("Screenshot unavailable")).toBeVisible();
-      expect(screen.buttons(`Preview ${name}`)).toHaveLength(1);
+      await expect.element(page.getByText("screenshot unavailable")).toBeVisible();
+      expect(screen.buttons(`preview ${name}`)).toHaveLength(1);
     }
   });
 
@@ -1589,7 +1589,7 @@ describe("MessagesTimeline thread find", () => {
       />,
     );
     const buttons = await vi.waitFor(() => {
-      const controls = screen.buttons("Load skipped turns");
+      const controls = screen.buttons("load skipped turns");
       expect(controls).toHaveLength(2);
       return controls;
     });

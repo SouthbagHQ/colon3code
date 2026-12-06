@@ -104,7 +104,7 @@ function WorkspaceRoot() {
           title={
             tab === "issues"
               ? gt({ context: "screen title, list of issues" })`Issues`
-              : gt`Pull requests`
+              : gt`pull requests`
           }
         />
         <WorkspaceEmptyDetail tab={tab} />

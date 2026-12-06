@@ -55,7 +55,7 @@ export function SettingsLabsRouteScreen() {
           <SettingsSection title={gt`Sidebar`}>
             <SettingsSwitchRow
               icon="folder"
-              label={gt`Boring sidebar (group by project)`}
+              label={gt`boring sidebar (group by project)`}
               value={boringSidebarEnabled}
               onValueChange={(value) => {
                 void savePreferences({ boringSidebarEnabled: value });

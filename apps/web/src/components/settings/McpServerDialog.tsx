@@ -165,7 +165,7 @@ function McpServerForm({
       <DialogHeader>
         <DialogTitle>
           {mode.kind === "add"
-            ? gt`Add an MCP server`
+            ? gt`add an MCP server`
             : mode.kind === "edit"
               ? gt`Edit ${{ server: mode.name }}`
               : gt`Add ${{ server: mode.name }} to :3 Code`}
@@ -200,7 +200,7 @@ function McpServerForm({
           </Field>
           {mode.kind === "add" ? (
             <ToggleGroup
-              aria-label={gt`How :3 Code reaches it`}
+              aria-label={gt`how :3 Code reaches it`}
               value={[draft.kind]}
               onValueChange={(values) => {
                 const kind = values[0];
@@ -242,7 +242,7 @@ function McpServerForm({
                   onChange={(event) => update({ command: event.target.value })}
                 />
               </Field>
-              <Field label={<T>Arguments, one per line</T>}>
+              <Field label={<T>arguments, one per line</T>}>
                 <Textarea
                   value={draft.args}
                   rows={3}
@@ -264,7 +264,7 @@ function McpServerForm({
                 onClick={() => update({ variables: [...draft.variables, newVariableDraft()] })}
               >
                 <PlusIcon aria-hidden />
-                {http ? <T>Add header</T> : <T>Add variable</T>}
+                {http ? <T>add header</T> : <T>add variable</T>}
               </Button>
             </div>
             {draft.variables.map((variable) => (
@@ -292,10 +292,10 @@ function McpServerForm({
             <div className="grid gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label render={<span />}>
-                  <T>Client registration</T>
+                  <T>client registration</T>
                 </Label>
                 <ToggleGroup
-                  aria-label={gt`Client registration`}
+                  aria-label={gt`client registration`}
                   value={[draft.oauth.manual ? "manual" : "automatic"]}
                   onValueChange={(values) => {
                     const choice = values[0];
@@ -328,7 +328,7 @@ function McpServerForm({
               {draft.oauth.manual ? (
                 <>
                   <Field
-                    label={<T>Client ID</T>}
+                    label={<T>client ID</T>}
                     problem={problem?.field === "clientId" ? problem : undefined}
                   >
                     <Input
@@ -341,7 +341,7 @@ function McpServerForm({
                       }
                     />
                   </Field>
-                  <Field label={<T>Client secret</T>}>
+                  <Field label={<T>client secret</T>}>
                     <Input
                       type="password"
                       value={draft.oauth.clientSecret}
@@ -350,7 +350,7 @@ function McpServerForm({
                       placeholder={
                         draft.oauth.secretSaved
                           ? gt`Saved. Type to replace it.`
-                          : gt`Only if the client has one`
+                          : gt`only if the client has one`
                       }
                       onChange={(event) =>
                         update({ oauth: { ...draft.oauth, clientSecret: event.target.value } })
@@ -358,7 +358,7 @@ function McpServerForm({
                     />
                   </Field>
                   <Field
-                    label={<T>Issuer, if not the server's own</T>}
+                    label={<T>issuer, if not the server's own</T>}
                     problem={problem?.field === "issuer" ? problem : undefined}
                   >
                     <Input
@@ -374,7 +374,7 @@ function McpServerForm({
                     />
                   </Field>
                   <Field
-                    label={<T>Token endpoint, if not on the issuer's address</T>}
+                    label={<T>token endpoint, if not on the issuer's address</T>}
                     problem={problem?.field === "tokenEndpoint" ? problem : undefined}
                   >
                     <Input
@@ -410,7 +410,7 @@ function McpServerForm({
           <T>Cancel</T>
         </Button>
         <Button type="submit" form={formId} disabled={saving} aria-busy={saving}>
-          {mode.kind === "edit" ? <T>Save</T> : <T>Add server</T>}
+          {mode.kind === "edit" ? <T>Save</T> : <T>add server</T>}
         </Button>
       </DialogFooter>
     </>
@@ -500,7 +500,7 @@ function VariableRow({
           spellCheck={false}
           // oxlint-disable-next-line colon3code/no-untranslated-copy -- example names, which stay English
           placeholder={http ? "Authorization" : "API_KEY"}
-          aria-label={http ? gt`Header name` : gt`Variable name`}
+          aria-label={http ? gt`Header name` : gt`variable name`}
           aria-invalid={problem?.reason === "name" || problem?.reason === "duplicate"}
           onChange={(event) => onChange({ name: event.target.value })}
         />
@@ -514,7 +514,7 @@ function VariableRow({
           placeholder={saved ? gt`Saved. Type to replace it.` : gt`Value`}
           aria-label={
             http
-              ? gt`Value of header ${{ name: variable.name }}`
+              ? gt`value of header ${{ name: variable.name }}`
               : gt`Value of ${{ name: variable.name }}`
           }
           aria-invalid={problem?.reason === "value"}
@@ -533,7 +533,7 @@ function VariableRow({
           type="button"
           size="icon-sm"
           variant="ghost-destructive"
-          aria-label={http ? gt`Remove header` : gt`Remove variable`}
+          aria-label={http ? gt`remove header` : gt`remove variable`}
           onClick={onRemove}
         >
           <XIcon aria-hidden />

@@ -2387,8 +2387,8 @@ function OpenCommandPaletteDialog(props: {
         type: "success",
         title:
           workspaceFolder.mode === "project-directory"
-            ? gt`Project folder updated`
-            : gt`Thread workspace updated`,
+            ? gt`project folder updated`
+            : gt`thread workspace updated`,
       });
       close();
       return;
@@ -2885,7 +2885,7 @@ function OpenCommandPaletteDialog(props: {
 
   const inputPlaceholder =
     workspaceFolder !== null
-      ? gt`Choose a workspace folder`
+      ? gt`choose a workspace folder`
       : newProjectFlow !== null
         ? gt`project name`
         : (remoteProjectInputPlaceholder(addProjectCloneFlow, messages) ??
@@ -2921,7 +2921,7 @@ function OpenCommandPaletteDialog(props: {
   const submitModifierLabel = useMetaForMod ? "\u2318" : "Ctrl";
   const submitActionLabel =
     workspaceFolder !== null
-      ? gt`Use folder`
+      ? gt`use folder`
       : isCloneDestinationStep
         ? willCreateProjectPath
           ? gt`create & clone`

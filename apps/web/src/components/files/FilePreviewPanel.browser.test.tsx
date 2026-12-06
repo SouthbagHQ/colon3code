@@ -405,13 +405,13 @@ describe("source file focus", () => {
     await using screen = await render(file("const a = 1;\nconst b = 2;\nconst c = 3;\n"));
     await vi.waitFor(() => expect(lineNumber(3)).toBeDefined());
     await userEvent.click(lineNumber(3)!);
-    await screen.getByRole("textbox", { name: "Comment on lines L3" }).fill("Unsent note");
+    await screen.getByRole("textbox", { name: "comment on lines L3" }).fill("Unsent note");
 
     await screen.rerender(file("const a = 1;\n"));
     await vi.waitFor(() => expect(lineNumber(3)).toBeUndefined());
     await userEvent.click(lineNumber(1)!);
     await expect
-      .element(screen.getByRole("textbox", { name: "Comment on lines L1" }))
+      .element(screen.getByRole("textbox", { name: "comment on lines L1" }))
       .toBeInTheDocument();
   });
 });

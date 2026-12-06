@@ -42,8 +42,8 @@ export function threadHandoffSendBlockReason(
   const handoff = shell?.handoff;
   if (!threadHandoffClosesComposer(handoff)) return null;
   return handoff.state === "departing"
-    ? resolve(msg`Moving to ${{ machine: handoff.label }}`)
-    : resolve(msg`Continues on ${{ machine: handoff.label }}`);
+    ? resolve(msg`moving to ${{ machine: handoff.label }}`)
+    : resolve(msg`continues on ${{ machine: handoff.label }}`);
 }
 
 /**
@@ -101,7 +101,7 @@ export function useThreadHandoffBannerItem(
       id: `thread-handoff:${shell.id}:adopt`,
       variant: "info",
       icon: <MonitorUpIcon />,
-      title: gt`This thread was moved here over a limited link`,
+      title: gt`this thread was moved here over a limited link`,
       description: gt`Its agent can change only what ${{ origin }} started here and cannot use this machine's links, until you make it a normal thread.`,
       ...(canAdopt
         ? {
@@ -122,14 +122,14 @@ export function useThreadHandoffBannerItem(
                     toastManager.add(
                       stackedThreadToast({
                         type: "error",
-                        title: gt`Could not make it a normal thread`,
+                        title: gt`could not make it a normal thread`,
                         ...(error instanceof Error ? { description: error.message } : {}),
                       }),
                     );
                   });
                 }}
               >
-                {gt`Make it a normal thread`}
+                {gt`make it a normal thread`}
               </Button>
             ),
           }
@@ -146,7 +146,7 @@ export function useThreadHandoffBannerItem(
         id,
         variant: "info",
         icon,
-        title: gt`Moving to ${{ machine }} when this turn ends`,
+        title: gt`moving to ${{ machine }} when this turn ends`,
         description: gt`Sending a message keeps it here instead.`,
         actions: (
           <Button
@@ -165,26 +165,26 @@ export function useThreadHandoffBannerItem(
                 toastManager.add(
                   stackedThreadToast({
                     type: "error",
-                    title: gt`Could not cancel the move`,
+                    title: gt`could not cancel the move`,
                     ...(error instanceof Error ? { description: error.message } : {}),
                   }),
                 );
               });
             }}
           >
-            {gt`Keep it here`}
+            {gt`keep it here`}
           </Button>
         ),
       };
     case "departing":
-      return { id, variant: "info", icon, title: gt`Moving to ${{ machine }}…` };
+      return { id, variant: "info", icon, title: gt`moving to ${{ machine }}…` };
     case "departed": {
       const there = scopeThreadRef(handoff.environmentId, handoff.threadId);
       return {
         id,
         variant: "info",
         icon,
-        title: gt`This thread continues on ${{ machine }}`,
+        title: gt`this thread continues on ${{ machine }}`,
         description: gt`This copy is read-only.`,
         actions: (
           <Button
@@ -218,7 +218,7 @@ export function useThreadHandoffBannerItem(
         id,
         variant: "error",
         icon: <TriangleAlertIcon />,
-        title: gt`Could not move to ${{ machine }}`,
+        title: gt`could not move to ${{ machine }}`,
         description: handoff.lastError,
         ...(canMove
           ? {

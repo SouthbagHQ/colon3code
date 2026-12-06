@@ -52,7 +52,7 @@ export function useMcpSignInDialog(options: {
   };
   const done = () => {
     close();
-    toastManager.add({ type: "success", title: gt`Signed in to ${{ server }}` });
+    toastManager.add({ type: "success", title: gt`signed in to ${{ server }}` });
   };
   const begin = async () => {
     const current = ++attempt.current;
@@ -102,7 +102,7 @@ export function useMcpSignInDialog(options: {
         <DialogPanel>
           {signIn?.phase === "starting" ? (
             <p className="text-sm text-muted-foreground">
-              <T>Starting the sign-in…</T>
+              <T>starting the sign-in…</T>
             </p>
           ) : null}
           {url !== null ? (
@@ -121,15 +121,15 @@ export function useMcpSignInDialog(options: {
                   onClick={() => void ensureLocalApi().shell.openExternal(url)}
                 >
                   <ExternalLinkIcon aria-hidden />
-                  <T>Open sign-in page</T>
+                  <T>open sign-in page</T>
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => copyToClipboard(url)}>
                   {isCopied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-                  <T>Copy link</T>
+                  <T>copy link</T>
                 </Button>
               </div>
               <label className="grid gap-1.5 text-sm">
-                <T>Address of the page your browser opened</T>
+                <T>address of the page your browser opened</T>
                 <Input
                   // Browsers can hide `http://`, which the environment adds back.
                   inputMode="url"

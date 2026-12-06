@@ -186,14 +186,18 @@ async function saveCapture(kind: "screenshot" | "recording") {
   if (kind === "recording") {
     desktop.stopBrowserRecording.mockResolvedValue(artifact);
     desktop.preview.readArtifact.mockResolvedValue(new Uint8Array([1, 2, 3]));
-    await userEvent.click(page.getByRole("button", { name: "Stop recording" }));
+    await userEvent.click(page.getByRole("button", { name: "stop recording" }));
   } else {
     desktop.preview.captureScreenshot.mockResolvedValue(artifact);
     desktop.preview.readArtifact.mockResolvedValue(PNG_BYTES);
-    await userEvent.click(page.getByRole("button", { name: "Capture screenshot" }));
+    await userEvent.click(page.getByRole("button", { name: "capture screenshot" }));
   }
   await expect
-    .element(page.getByText(kind === "screenshot" ? "Screenshot saved" : "Recording saved"))
+    .element(
+      page.getByText(
+        kind === "screenshot" ? "screenshot saved, meow :3" : "recording saved, purr :3",
+      ),
+    )
     .toBeVisible();
   return artifact;
 }
@@ -206,7 +210,7 @@ it.each(["screenshot", "recording"] as const)(
     await using _app = app;
     const artifact = await saveCapture(kind);
 
-    await userEvent.click(page.getByRole("button", { name: "Attach to chat" }));
+    await userEvent.click(page.getByRole("button", { name: "attach to chat" }));
 
     await vi.waitFor(() => {
       const draft = draftOf(threads[0]!.id);
@@ -216,6 +220,6 @@ it.each(["screenshot", "recording"] as const)(
       ]);
     });
     expect(desktop.preview.readArtifact).toHaveBeenLastCalledWith(artifact.id, expect.any(Number));
-    await expect.element(page.getByText("Unable to add to chat")).not.toBeInTheDocument();
+    await expect.element(page.getByText("unable to add to chat")).not.toBeInTheDocument();
   },
 );
