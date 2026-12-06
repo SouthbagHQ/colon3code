@@ -36,7 +36,7 @@ export function mobileClientNotificationDetail(
     device.notifications[preference] ? [resolve(label)] : [],
   );
   return enabledPreferences.length > 0
-    ? resolve(msg("alerts enabled for {alerts}.", { alerts: enabledPreferences.join(", ") }))
+    ? resolve(msg`alerts enabled for ${{ alerts: enabledPreferences.join(", ") }}.`)
     : resolve(msg("push notifications are on, but no alert types are picked yet ^w^"));
 }
 
@@ -50,12 +50,12 @@ export function mobileClientUpdatedAtLabel(
   return Number.isNaN(date.getTime())
     ? resolve(msg("update time unavailable"))
     : resolve(
-        msg("updated {date}", {
+        msg`updated ${{
           date: new Intl.DateTimeFormat(locale, {
             dateStyle: "medium",
             timeStyle: "short",
             ...(timestampFormat === "locale" ? {} : { hour12: timestampFormat === "12-hour" }),
           }).format(date),
-        }),
+        }}`,
       );
 }

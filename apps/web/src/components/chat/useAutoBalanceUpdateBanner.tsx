@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages, plural, part } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
 import type { ServerUpdateState } from "@t3tools/client-runtime/state/server";
 import { useState } from "react";
@@ -84,18 +84,28 @@ export function useAutoBalanceUpdateBanner(
   const count = running || failed || machines.length;
   const status = running ? "running" : failed ? "failed" : "idle";
   const title = running
-    ? gt("{count, plural, one {Updating {count} machine} other {Updating {count} machines}}", {
-        count,
-      })
+    ? gt`${plural(
+        { count },
+        {
+          one: part`Updating ${{ count }} machine`,
+          other: part`Updating ${{ count }} machines`,
+        },
+      )}`
     : failed
-      ? gt(
-          "{count, plural, one {Could not update {count} machine} other {Could not update {count} machines}}",
+      ? gt`${plural(
           { count },
-        )
-      : gt(
-          "{count, plural, one {Update available for {count} machine} other {Update available for {count} machines}}",
+          {
+            one: part`Could not update ${{ count }} machine`,
+            other: part`Could not update ${{ count }} machines`,
+          },
+        )}`
+      : gt`${plural(
           { count },
-        );
+          {
+            one: part`Update available for ${{ count }} machine`,
+            other: part`Update available for ${{ count }} machines`,
+          },
+        )}`;
   return {
     id: `auto-balance-server-updates-${dismissedNotices.size}`,
     variant: failed ? "error" : "default",
@@ -106,7 +116,7 @@ export function useAutoBalanceUpdateBanner(
         <PopoverTrigger
           render={<InlineButton />}
           className="max-w-full"
-          aria-label={gt("{title}. View machines", { title })}
+          aria-label={gt`${{ title }}. View machines`}
         >
           <span className="min-w-0 truncate">{title}</span>
         </PopoverTrigger>
@@ -127,10 +137,8 @@ export function useAutoBalanceUpdateBanner(
                 ) : (
                   <div className="text-muted-foreground">
                     {machine.connected
-                      ? gt("ready to update to {version} whenever you are :3", {
-                          version: machine.targetVersion,
-                        })
-                      : gt("reconnect this machine and we'll update it :3")}
+                      ? gt`ready to update to ${{ version: machine.targetVersion }} whenever you are :3`
+                      : gt`reconnect this machine and we'll update it :3`}
                   </div>
                 )}
               </div>
@@ -141,10 +149,13 @@ export function useAutoBalanceUpdateBanner(
     ),
     description:
       manual > 0
-        ? gt(
-            "{manual, plural, one {{manual} needs a manual update} other {{manual} need a manual update}}",
+        ? gt`${plural(
             { manual },
-          )
+            {
+              one: part`${{ manual }} needs a manual update`,
+              other: part`${{ manual }} need a manual update`,
+            },
+          )}`
         : undefined,
     actions:
       running === 0 && targets.length > 0 ? (
@@ -153,17 +164,20 @@ export function useAutoBalanceUpdateBanner(
           variant="ghost"
           label={
             failed > 0
-              ? gt("retry", { $context: "verb, retries the server updates" })
+              ? gt({ context: "verb, retries the server updates" })`retry`
               : targets.length === machines.length
-                ? gt("update all")
-                : gt(
-                    "{count, plural, one {Update {count} machine} other {Update {count} machines}}",
+                ? gt`update all`
+                : gt`${plural(
                     { count: targets.length },
-                  )
+                    {
+                      one: part`Update ${{ count: targets.length }} machine`,
+                      other: part`Update ${{ count: targets.length }} machines`,
+                    },
+                  )}`
           }
         />
       ) : undefined,
-    dismissLabel: gt("dismiss update notice"),
+    dismissLabel: gt`dismiss update notice`,
     ...(running
       ? {}
       : {

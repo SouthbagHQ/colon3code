@@ -36,7 +36,7 @@ export function ProposedPlanCard(props: {
     const relativePath = path.trim();
     if (!canWrite || !props.workspaceRoot || inFlight.current) return;
     if (!relativePath) {
-      Dialog.alert(gt("enter a workspace path"));
+      Dialog.alert(gt`enter a workspace path`);
       return;
     }
     inFlight.current = true;
@@ -50,10 +50,10 @@ export function ProposedPlanCard(props: {
       setSaving(false);
     });
     if (result._tag === "Success") {
-      Dialog.alert(gt("plan saved to workspace"), result.value.relativePath);
+      Dialog.alert(gt`plan saved to workspace`, result.value.relativePath);
     } else if (!isAtomCommandInterrupted(result)) {
       const error = squashAtomCommandFailure(result);
-      Dialog.alert(gt("could not save plan 3:"), errorDisplayMessage(error, m) ?? String(error));
+      Dialog.alert(gt`could not save plan 3:`, errorDisplayMessage(error, m) ?? String(error));
     }
   };
 
@@ -61,25 +61,23 @@ export function ProposedPlanCard(props: {
     <View className="mb-3 gap-3 rounded-[20px] border border-border bg-card-alt p-4">
       <View className="flex-row items-center gap-2">
         <Text accessibilityRole="header" className="flex-1 font-t3-bold text-base text-foreground">
-          {proposedPlanTitle(props.markdown) ?? gt("proposed plan")}
+          {proposedPlanTitle(props.markdown) ?? gt`proposed plan`}
         </Text>
-        <CopyTextButton accessibilityLabel={gt("copy plan")} text={contents} />
+        <CopyTextButton accessibilityLabel={gt`copy plan`} text={contents} />
       </View>
       {props.renderMarkdown(stripDisplayedPlanMarkdown(props.markdown))}
       <View className="flex-row">
         <Button
-          label={saving ? gt("saving…") : gt("save to workspace")}
+          label={saving ? gt`saving…` : gt`save to workspace`}
           tone="secondary"
           disabled={!canWrite || !props.workspaceRoot || saving}
           onPress={() =>
             Dialog.prompt({
-              title: gt("save plan to workspace"),
+              title: gt`save plan to workspace`,
               // The write replaces an existing file, and the RPC has no create-only mode.
-              message: gt(
-                "Enter a path relative to the thread's workspace. A file already at that path is replaced.",
-              ),
+              message: gt`Enter a path relative to the thread's workspace. A file already at that path is replaced.`,
               initialValue: lastPath,
-              confirmText: gt("Save", { $context: "verb, confirm button" }),
+              confirmText: gt({ context: "verb, confirm button" })`Save`,
               onConfirm: (path) => void save(path),
             })
           }

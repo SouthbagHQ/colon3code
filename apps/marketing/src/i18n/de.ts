@@ -5,8 +5,9 @@ export const de: Messages = {
     defaultTitle: ":3 Code",
     defaultDescription: ":3 Code. Die Open-Source-Steuerzentrale für Coding-Agenten.",
     socialImageAlt:
-      ":3 Code: die Open-Source-Steuerzentrale für Coding-Agenten, mit Claude Code, Codex, Cursor, OpenCode, Grok und Antigravity.",
+      ":3 Code: die Open-Source-Steuerzentrale für Coding-Agenten, mit Claude Code, Codex, OpenCode, Grok Build, Muse Code und Antigravity.",
     homeLabel: "Startseite von :3 Code",
+    docs: "Doku",
     download: "Download",
     starsLabel: ":3 Code auf GitHub einen Stern geben, {stars} Sterne",
     githubStars: "{stars} GitHub-Sterne",
@@ -23,7 +24,7 @@ export const de: Messages = {
     description: ":3 Code. Die Open-Source-Steuerzentrale für Coding-Agenten.",
     heroTitle: ["Die Open-Source-", "Steuerzentrale", "für Coding-Agenten."],
     heroSub:
-      "Steuere Claude Code, Codex, Antigravity, OpenCode, Cursor und Grok von einer Oberfläche aus. Nutze dein eigenes Abo. Forke das ganze Ding.",
+      "Steuere Claude Code, Codex, Antigravity, OpenCode, Grok Build und Muse Code von einer Oberfläche aus. Nutze dein eigenes Abo. Forke das ganze Ding.",
     downloadForMac: "Für macOS herunterladen",
     downloadForWindows: "Für Windows herunterladen",
     downloadForLinux: "Für Linux herunterladen",
@@ -39,7 +40,7 @@ export const de: Messages = {
     readPost: "Beitrag von {handle} auf X lesen",
     harnessTitle: "Bring dein eigenes Abo mit",
     harnessBody:
-      ":3 Code verkauft keine Tokens weiter. Verbinde Claude Code, Codex, Antigravity, OpenCode, Cursor oder Grok mit den Zugangsdaten, die du schon hast. Wir orchestrieren sie, du behältst dein Abo.",
+      ":3 Code verkauft keine Tokens weiter. Verbinde Claude Code, Codex, Antigravity, OpenCode, Grok Build oder Muse Code mit den Zugangsdaten, die du schon hast. Wir orchestrieren sie, du behältst dein Abo.",
     googleSignIn: "Google-Anmeldung",
     harnessPoints: [
       "Keine weiterverkauften Keys. Keine Kontingentgrenzen.",

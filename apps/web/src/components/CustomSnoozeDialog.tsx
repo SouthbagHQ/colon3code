@@ -98,8 +98,8 @@ function CustomSnoozeDialog() {
             if (!snoozedUntil) {
               setError(
                 mode === "date"
-                  ? gt("hmm, choose a date and time in the future ^w^")
-                  : gt("hmm, the duration needs to be positive ;3"),
+                  ? gt`hmm, choose a date and time in the future ^w^`
+                  : gt`hmm, the duration needs to be positive ;3`,
               );
               return;
             }
@@ -117,7 +117,7 @@ function CustomSnoozeDialog() {
           <DialogPanel>
             <div className="flex flex-col gap-4">
               <ToggleGroup
-                aria-label={gt("schedule type")}
+                aria-label={gt`schedule type`}
                 className="w-full *:flex-1"
                 value={[mode]}
                 onValueChange={(next) => {
@@ -157,7 +157,7 @@ function CustomSnoozeDialog() {
                           })}
                           <CalendarIcon className="size-4 text-muted-foreground" />
                         </PopoverTrigger>
-                        <PopoverPopup align="start" aria-label={gt("choose snooze date")}>
+                        <PopoverPopup align="start" aria-label={gt`choose snooze date`}>
                           <Calendar
                             mode="single"
                             required
@@ -206,16 +206,16 @@ function CustomSnoozeDialog() {
                         <T>snooze for</T>
                       </Label>
                       <NumberFieldGroup>
-                        <NumberFieldDecrement aria-label={gt("decrease duration")} />
+                        <NumberFieldDecrement aria-label={gt`decrease duration`} />
                         <NumberFieldInput required />
-                        <NumberFieldIncrement aria-label={gt("increase duration")} />
+                        <NumberFieldIncrement aria-label={gt`increase duration`} />
                       </NumberFieldGroup>
                     </NumberField>
                     <Label className="flex min-w-0 flex-col items-stretch" htmlFor={`${id}-unit`}>
                       <T context="unit of time">Unit</T>
                       <Select
                         value={unit}
-                        items={{ minutes: gt("minutes"), hours: gt("hours"), days: gt("days") }}
+                        items={{ minutes: gt`minutes`, hours: gt`hours`, days: gt`days` }}
                         onValueChange={(value) => {
                           if (value === "minutes" || value === "hours" || value === "days")
                             setUnit(value);

@@ -83,7 +83,7 @@ export function useUsageLimitRecoveryBannerItem(
   return usageLimitRecoveryBannerItem({ ...props, resetPassed, displayPassed }, resolve);
 }
 
-export function usageLimitRecoveryBannerItem(
+function usageLimitRecoveryBannerItem(
   props: RecoveryProps,
   resolve: MessageResolver = m,
 ): ComposerBannerStackItem {
@@ -106,10 +106,10 @@ export function usageLimitRecoveryBannerItem(
   const resetDescription =
     formattedTime !== null
       ? resumesUpcoming
-        ? resolve(msg("resumes {time}", { time: formattedTime }))
+        ? resolve(msg`resumes ${{ time: formattedTime }}`)
         : resetPassed
-          ? resolve(msg("reset {time}", { time: formattedTime }))
-          : resolve(msg("resets {time}", { time: formattedTime }))
+          ? resolve(msg`reset ${{ time: formattedTime }}`)
+          : resolve(msg`resets ${{ time: formattedTime }}`)
       : resolve(msg("reset time unavailable; retry manually"));
   if (!chatGptLimit) {
     return {
@@ -196,19 +196,19 @@ function RecoveryActions({ runId, resetAt, recovery, snoozedUntil, onChange }: R
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1">
       <InlineButton touchTarget="padded" disabled={pending} onClick={() => void toggle("resume")}>
         {pending
-          ? gt("saving…")
+          ? gt`saving…`
           : scheduled
-            ? gt("cancel auto-resume")
+            ? gt`cancel auto-resume`
             : resetPassed
-              ? gt("resume now")
-              : gt("resume at reset")}
+              ? gt`resume now`
+              : gt`resume at reset`}
       </InlineButton>
       <InlineButton
         touchTarget="padded"
         disabled={pending || (!snoozed && resetPassed)}
         onClick={() => void toggle("snooze")}
       >
-        {pending ? gt("saving…") : snoozed ? gt("wake now") : gt("snooze until reset")}
+        {pending ? gt`saving…` : snoozed ? gt`wake now` : gt`snooze until reset`}
       </InlineButton>
     </span>
   );

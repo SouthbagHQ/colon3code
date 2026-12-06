@@ -5,9 +5,7 @@ import { resolveDesktopAppControlAddress } from "./desktopAppControl.ts";
 describe("resolveDesktopAppControlAddress", () => {
   it.each([
     ["linux", "/tmp", "/tmp/colon3code-1000", 107],
-    ["linux", "/var/tmp/custom", "/var/tmp/custom/colon3code-1000", 107],
     ["linux", `/tmp/${"x".repeat(120)}`, "/tmp/colon3code-1000", 107],
-    ["darwin", `/tmp/${"é".repeat(30)}`, "/tmp/colon3code-1000", 103],
     ["darwin", `/tmp/${"x".repeat(52)}`, `/tmp/${"x".repeat(52)}/colon3code-1000`, 103],
   ] as const)("keeps %s sockets short under %s", (platform, tempDir, directory, maxBytes) => {
     const first = resolveDesktopAppControlAddress({

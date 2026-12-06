@@ -11,18 +11,18 @@ export const THREAD_DETAILS_ITEMS = [
   { id: "gitActions", label: msg("Git actions"), defaultVisible: true },
   {
     id: "changes",
-    label: msg("changes", { $context: "thread details item: version control changes" }),
+    label: msg({ context: "thread details item: version control changes" })`changes`,
     defaultVisible: true,
   },
   {
     id: "servers",
-    label: msg("servers", { $context: "thread details item: running dev servers" }),
+    label: msg({ context: "thread details item: running dev servers" })`servers`,
     defaultVisible: true,
   },
   { id: "automations", label: msg("automations"), defaultVisible: true },
   {
     id: "lineage",
-    label: msg("Lineage", { $context: "thread details item: parent and child agents" }),
+    label: msg({ context: "thread details item: parent and child agents" })`Lineage`,
     defaultVisible: true,
   },
   { id: "sideChats", label: msg("side chats"), defaultVisible: true },
@@ -31,7 +31,7 @@ export const THREAD_DETAILS_ITEMS = [
   { id: "context", label: msg("context window"), defaultVisible: false },
   {
     id: "machineLoad",
-    label: msg("machine load", { $context: "thread details item: CPU, memory and disk use" }),
+    label: msg({ context: "thread details item: CPU, memory and disk use" })`machine load`,
     defaultVisible: false,
   },
 ] as const;
@@ -89,7 +89,7 @@ export const THREAD_DETAILS_BLOCKS = [
   {
     id: "servers",
     group: null,
-    label: msg("servers", { $context: "thread details item: running dev servers" }),
+    label: msg({ context: "thread details item: running dev servers" })`servers`,
   },
   { id: "automations", group: null, label: msg("automations") },
   { id: "relationships", group: null, label: msg("lineage and side chats") },
@@ -99,7 +99,7 @@ export const THREAD_DETAILS_BLOCKS = [
   {
     id: "machineLoad",
     group: null,
-    label: msg("machine load", { $context: "thread details item: CPU, memory and disk use" }),
+    label: msg({ context: "thread details item: CPU, memory and disk use" })`machine load`,
   },
 ] as const;
 

@@ -84,18 +84,19 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
     const result = await settlePromise(() => store.flush());
     pending.current = false;
     setBusy(false);
-    if (AsyncResult.isSuccess(result) && result.value) navigation.goBack();
+    if (AsyncResult.isSuccess(result) && result.value && navigation.isFocused())
+      navigation.goBack();
   };
   return (
     <PullRequestSheetContent
       busy={busy}
-      title={saved ? gt("edit review comment") : gt("review comment")}
+      title={saved ? gt`edit review comment` : gt`review comment`}
       subtitle={`#${params.number} · ${reviewPositionLabel(params.position, m)}`}
       footer={
         <Button
           fullWidth
           tone="contrast"
-          label={busy ? gt("saving…") : gt("save draft")}
+          label={busy ? gt`saving…` : gt`save draft`}
           loading={busy}
           disabled={
             !store.ready ||
@@ -123,8 +124,8 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
         onBlur={completions.onBlur}
         editable={store.ready && !busy}
         autoFocus
-        accessibilityLabel={gt("inline review comment")}
-        placeholder={gt("write feedback on this line…")}
+        accessibilityLabel={gt`inline review comment`}
+        placeholder={gt`write feedback on this line…`}
         placeholderTextColorClassName="accent-foreground-muted"
         maxLength={65536}
         value={body}
@@ -145,12 +146,12 @@ export function PullRequestInlineCommentScreen({ route }: StaticScreenProps<Inli
       ) : null}
       {saved ? (
         <Button
-          label={gt("delete draft")}
+          label={gt`delete draft`}
           onPress={() =>
-            Dialog.alert(gt("delete this draft?"), gt("Your other review comments will be kept."), [
-              { text: gt("Cancel"), style: "cancel" },
+            Dialog.alert(gt`delete this draft?`, gt`Your other review comments will be kept.`, [
+              { text: gt`Cancel`, style: "cancel" },
               {
-                text: gt("delete"),
+                text: gt`delete`,
                 style: "destructive",
                 onPress: () => {
                   store.update((draft) => ({

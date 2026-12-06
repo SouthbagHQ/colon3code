@@ -90,19 +90,24 @@ export function ProjectFaviconPickerDialog(props: {
     run: async () => onSelect(match.path),
   }));
 
+  // Kept rows never re-trigger the primitive's auto-highlight event, so default to the first row.
+  const activeItemValue = items.some((item) => item.value === highlightedItemValue)
+    ? highlightedItemValue
+    : (items[0]?.value ?? null);
+
   return (
     <CommandDialog open={props.open} onOpenChange={props.onOpenChange}>
       {props.open ? (
         <CommandDialogPopup
-          aria-label={gt("choose project icon")}
+          aria-label={gt`choose project icon`}
           className="overflow-hidden"
           onBackdropPointerDown={() => props.onOpenChange(false)}
         >
           <CommandPaletteContent
-            aria-label={gt("choose project icon")}
+            aria-label={gt`choose project icon`}
             autoHighlight="always"
-            escapeLabel={gt("close")}
-            footerActionLabel={gt("select icon")}
+            escapeLabel={gt`close`}
+            footerActionLabel={gt`select icon`}
             footerTrailing={
               pickExternal ? (
                 <CommandFooterAction
@@ -118,22 +123,23 @@ export function ProjectFaviconPickerDialog(props: {
                       .catch((error: unknown) => {
                         toastManager.add({
                           type: "error",
-                          title: gt("oops, couldn't open the image picker 3:"),
+                          title: gt`oops, couldn't open the image picker 3:`,
                           description:
                             error instanceof Error
                               ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
-                              : gt("an error occurred."),
+                              : gt`an error occurred.`,
                         });
                       })
                       .finally(() => setIsPickingExternal(false));
                   }}
                 >
-                  {gt("open in {fileManager}", { fileManager: fileManagerName })}
+                  {gt`open in ${{ fileManager: fileManagerName }}`}
                 </CommandFooterAction>
               ) : null
             }
-            inputProps={{ placeholder: gt("search image files… :3") }}
+            inputProps={{ placeholder: gt`search image files… :3` }}
             mode="none"
+            items={items.map((item) => item.value)}
             onItemHighlighted={(value) => {
               setHighlightedItemValue(typeof value === "string" ? value : null);
             }}
@@ -151,11 +157,11 @@ export function ProjectFaviconPickerDialog(props: {
                   ? [{ value: "project-favicon-files", label: props.projectName, items }]
                   : []
               }
-              highlightedItemValue={highlightedItemValue}
+              highlightedItemValue={activeItemValue}
               isActionsOnly={false}
               keybindings={keybindings}
               onExecuteItem={(item) => {
-                if (item.kind !== "action") return;
+                if (item.kind !== "action" || result.isPending) return;
                 props.onOpenChange(false);
                 void item.run();
               }}

@@ -194,12 +194,12 @@ function FirstRunRecovery({
     <main className="flex h-dvh min-h-0 items-center justify-center bg-background px-6 text-foreground">
       <div className="flex max-w-sm flex-col items-center text-center">
         <h1 className="text-lg font-semibold">
-          {settingsReadFailed ? gt("hmm, couldn't read your settings 3:") : gt("hang tight… :3")}
+          {settingsReadFailed ? gt`hmm, couldn't read your settings 3:` : gt`hang tight… :3`}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {settingsReadFailed
-            ? gt("your saved settings didn't load, let's retry 3:")
-            : gt(":3 Code couldn't confirm this workspace yet, so let's reload.")}
+            ? gt`your saved settings didn't load, let's retry 3:`
+            : gt`:3 Code couldn't confirm this workspace yet, so let's reload.`}
         </p>
         <Button
           className="mt-5"
@@ -215,7 +215,7 @@ function FirstRunRecovery({
           }}
         >
           <RefreshIcon refreshing={retrying} />
-          {settingsReadFailed ? gt("retry") : gt("reload")}
+          {settingsReadFailed ? gt`retry` : gt`reload`}
         </Button>
       </div>
     </main>

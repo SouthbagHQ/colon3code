@@ -1,7 +1,7 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { T, useGT } from "gt-react";
+import { T, useGT, select } from "gt-react";
 import { ArrowLeftIcon, ExternalLinkIcon } from "~/icons";
 import type { MouseEvent as ReactMouseEvent } from "react";
 
@@ -46,7 +46,7 @@ function BackButton({ onBack, focusable }: { onBack: () => void; focusable: bool
           {...(focusable ? {} : { tabIndex: -1 })}
           onClick={onBack}
           className="-ml-1.5"
-          aria-label={gt("back to this thread's pull requests")}
+          aria-label={gt`back to this thread's pull requests`}
         >
           <ArrowLeftIcon aria-hidden className="size-3.5" />
         </Button>
@@ -90,13 +90,16 @@ function NumberLink({
             "inline-flex shrink-0 cursor-pointer items-center gap-0.5 font-medium underline-offset-2 hover:underline",
             toneClassName,
           )}
-          aria-label={gt(
-            "open {term, select, mr {merge request} cr {change request} other {pull request}} #{number} on host",
+          aria-label={gt`open ${select(
             {
               term: changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest),
-              number: detail.number,
             },
-          )}
+            {
+              mr: "merge request",
+              cr: "change request",
+              other: "pull request",
+            },
+          )} #${{ number: detail.number }} on host`}
         >
           #{detail.number}
           <ExternalLinkIcon aria-hidden className="size-2.5" />
@@ -171,7 +174,7 @@ export function PullRequestDetailCrumbs({
               }
               label={
                 repositoryUrl
-                  ? gt("open {repository} repository", { repository: detail.repository })
+                  ? gt`open ${{ repository: detail.repository }} repository`
                   : detail.repository
               }
             />

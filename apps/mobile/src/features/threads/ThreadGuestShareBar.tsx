@@ -88,9 +88,9 @@ export function ThreadGuestShareBar(props: {
   const disabled = busy || !props.canOperateThread;
   const stopSharing = () =>
     Dialog.confirm({
-      title: gt("stop sharing?"),
-      message: gt("The guest loses access and the link stops working."),
-      confirmText: gt("stop sharing"),
+      title: gt`stop sharing?`,
+      message: gt`The guest loses access and the link stops working.`,
+      confirmText: gt`stop sharing`,
       destructive: true,
       onConfirm: () => {
         if (disabled) return;
@@ -100,7 +100,7 @@ export function ThreadGuestShareBar(props: {
           input: { threadId: threadRef.threadId },
         }).then((result) => {
           setBusy(false);
-          alertOnFailure(gt("could not stop sharing 3:"), result);
+          alertOnFailure(gt`could not stop sharing 3:`, result);
         });
       },
     });
@@ -110,12 +110,12 @@ export function ThreadGuestShareBar(props: {
       <SymbolView name="person.2" size={12} tintColorClassName="accent-foreground-muted" />
       <Text className="min-w-0 flex-1 text-xs text-foreground-muted" numberOfLines={1}>
         {expiredAt === share.expiresAt
-          ? gt("guest link expired")
+          ? gt`guest link expired`
           : share.guestName === null
-            ? gt("guest link active")
-            : gt("{guestName} is a guest", { guestName: share.guestName })}
+            ? gt`guest link active`
+            : gt`${{ guestName: share.guestName }} is a guest`}
       </Text>
-      <Button label={gt("stop sharing")} tone="text" disabled={disabled} onPress={stopSharing} />
+      <Button label={gt`stop sharing`} tone="text" disabled={disabled} onPress={stopSharing} />
     </View>
   );
 }
@@ -157,8 +157,8 @@ export function ThreadGuestPendingMessage(props: {
     setBusy(false);
     alertOnFailure(
       decision === "send"
-        ? gt("could not send guest message 3:")
-        : gt("could not dismiss guest message 3:"),
+        ? gt`could not send guest message 3:`
+        : gt`could not dismiss guest message 3:`,
       result,
     );
   };
@@ -177,16 +177,16 @@ export function ThreadGuestPendingMessage(props: {
       {canOperate ? (
         <View className="mt-1.5 flex-row gap-2">
           <Button
-            label={gt("dismiss")}
+            label={gt`dismiss`}
             tone="secondary"
-            accessibilityLabel={gt("dismiss message from {guestName}", { guestName })}
+            accessibilityLabel={gt`dismiss message from ${{ guestName }}`}
             disabled={busy}
             onPress={() => void resolve("dismiss")}
           />
           <Button
-            label={gt("send", { $context: "verb, button" })}
+            label={gt({ context: "verb, button" })`send`}
             tone="primary"
-            accessibilityLabel={gt("send message from {guestName}", { guestName })}
+            accessibilityLabel={gt`send message from ${{ guestName }}`}
             disabled={busy}
             onPress={() => void resolve("send")}
           />

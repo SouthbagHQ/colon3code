@@ -39,7 +39,7 @@ export function LocalEnvironmentSetting() {
       setError(
         cause instanceof Error
           ? (thrownErrorMessage(cause, m) ?? cause.message)
-          : gt("mrrp, couldn't change that setting 3:"),
+          : gt`mrrp, couldn't change that setting 3:`,
       );
       setIsUpdating(false);
     }
@@ -51,17 +51,15 @@ export function LocalEnvironmentSetting() {
         {...searchableSetting("local-environment")}
         description={
           enabled
-            ? gt(
-                "run agents right here on this computer. turn off to use :3 Code with remote environments only.",
-              )
-            : gt("off for now: agents only run in remote environments ^w^")
+            ? gt`run agents right here on this computer. turn off to use :3 Code with remote environments only.`
+            : gt`off for now: agents only run in remote environments ^w^`
         }
         control={
           <Switch
             checked={enabled}
             disabled={isUpdating}
             onCheckedChange={() => setConfirmOpen(true)}
-            aria-label={gt("local environment")}
+            aria-label={gt`local environment`}
           />
         }
       />
@@ -77,15 +75,13 @@ export function LocalEnvironmentSetting() {
           <AlertDialogHeader>
             <AlertDialogTitle>
               {enabled
-                ? gt("turn off the local environment? :3")
-                : gt("turn the local environment back on? ^w^")}
+                ? gt`turn off the local environment? :3`
+                : gt`turn the local environment back on? ^w^`}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {enabled
-                ? gt(
-                    ":3 Code will restart without running a server on this computer. any agents and terminals running here will stop, and other devices won't be able to connect to this computer anymore. your projects, history, and remote environments stay safe and sound",
-                  )
-                : gt(":3 Code will restart and wake up a server on this computer again.")}
+                ? gt`:3 Code will restart without running a server on this computer. any agents and terminals running here will stop, and other devices won't be able to connect to this computer anymore. your projects, history, and remote environments stay safe and sound`
+                : gt`:3 Code will restart and wake up a server on this computer again.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {error ? <p className="px-6 pb-4 text-sm text-destructive">{error}</p> : null}
@@ -104,9 +100,9 @@ export function LocalEnvironmentSetting() {
                   <T>restarting…</T>
                 </>
               ) : enabled ? (
-                gt("restart and turn off")
+                gt`restart and turn off`
               ) : (
-                gt("restart and turn on")
+                gt`restart and turn on`
               )}
             </Button>
           </AlertDialogFooter>

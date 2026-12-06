@@ -16,7 +16,7 @@ import {
   type WorkspaceFolderState,
 } from "@t3tools/contracts";
 import { FolderIcon, PlusIcon } from "~/icons";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { useId, useState } from "react";
 
 import { checkProjectAccess, reportProjectFailure } from "../../hooks/useProjectGroupUpdate";
@@ -26,6 +26,7 @@ import { filesystemEnvironment, useFilesystemReadAccess } from "../../state/file
 import { projectEnvironment } from "../../state/projects";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentScope } from "../../state/session";
+import { useAtomQueryRunner } from "../../state/use-atom-query-runner";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { getEnvironmentBrowsePlatform } from "../CommandPalette.logic";
 import { resolveTrackedFolderInput, trackedFolderDisplayPath } from "./trackedFolders.logic";
@@ -47,10 +48,10 @@ import { SettingsRow, SettingsSection } from "./settingsLayout";
 const NO_TRACKED_FOLDERS: ReadonlyArray<ProjectTrackedFolder> = [];
 const BROWSE_SUGGESTION_LIMIT = 100;
 
-const FOLDER_STATE_LABELS: Record<WorkspaceFolderState, string> = {
+const FOLDER_STATE_LABELS: Record<WorkspaceFolderState, string | Msg> = {
   git: msg("Git repository"),
-  plain: msg("folder", { $context: "a plain folder that is not a Git repository" }),
-  missing: msg("missing", { $context: "folder state: not found on disk" }),
+  plain: msg({ context: "a plain folder that is not a Git repository" })`folder`,
+  missing: msg({ context: "folder state: not found on disk" })`missing`,
 };
 
 /** Tracked folder paths belong to one checkout's machine, so each checkout has its own list. */
@@ -63,7 +64,7 @@ export function ProjectRepositoriesSettings({
   const gt = useGT();
   if (checkouts.length === 0) return null;
   return (
-    <SettingsSection id="project-repositories" title={gt("repositories")}>
+    <SettingsSection id="project-repositories" title={gt`repositories`}>
       {checkouts.map((member) => (
         <CheckoutRepositories key={member.physicalProjectKey} member={member} />
       ))}
@@ -85,6 +86,7 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
       ? filesystemEnvironment.listFolders({ environmentId, input: { projectId: member.id } })
       : null,
   );
+  const waitList = useAtomQueryRunner(filesystemEnvironment.listFolders, { reportFailure: false });
   const folders: ReadonlyArray<ProjectTrackedFolder & { state?: WorkspaceFolderState }> =
     listQuery.data?.folders ?? tracked;
   // Only a workspace file's folders are offered: the rest is found without asking.
@@ -134,13 +136,16 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
   };
 
   const addFolder = async (folder: ProjectTrackedFolder) => {
-    if (await save({ track: folder }, gt("failed to add folder"))) setIsAddingFolder(false);
+    if (!(await save({ track: folder }, gt`failed to add folder`))) return;
+    // Wait for save's refresh so Add folder is enabled when the dialog returns focus.
+    if (access.canReadFiles) await waitList({ environmentId, input: { projectId: member.id } });
+    setIsAddingFolder(false);
   };
 
   return (
     <>
       <SettingsRow
-        title={member.environmentLabel ?? gt("Environment")}
+        title={member.environmentLabel ?? gt`Environment`}
         description={member.workspaceRoot}
         control={
           <Button
@@ -188,8 +193,8 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
                   size="xs"
                   variant="ghost"
                   disabled={disabled}
-                  aria-label={gt("remove {name} from the project", { name: folder.name })}
-                  onClick={() => void save({ untrack: folder.path }, gt("failed to remove folder"))}
+                  aria-label={gt`remove ${{ name: folder.name }} from the project`}
+                  onClick={() => void save({ untrack: folder.path }, gt`failed to remove folder`)}
                 >
                   <T>Remove</T>
                 </Button>
@@ -220,8 +225,8 @@ function CheckoutRepositories({ member }: { member: SidebarProjectGroupMember })
               size="xs"
               variant="ghost"
               disabled={disabled}
-              aria-label={gt("add {name} to the project", { name: folder.name })}
-              onClick={() => void save({ track: folder }, gt("failed to add folder"))}
+              aria-label={gt`add ${{ name: folder.name }} to the project`}
+              onClick={() => void save({ track: folder }, gt`failed to add folder`)}
             >
               <T>Add</T>
             </Button>
@@ -282,6 +287,7 @@ function AddTrackedFolderDialog(props: {
     query,
     listedDirectoryPath: browseQuery.data?.parentPath ?? null,
     exactEntryPath: exactEntry?.fullPath ?? null,
+    platform: props.platform,
   });
   const parentPath = browsePath.canBrowseUp ? browsePath.parentPath : null;
   const hiddenCount = Math.max(0, visibleEntries.length - BROWSE_SUGGESTION_LIMIT);

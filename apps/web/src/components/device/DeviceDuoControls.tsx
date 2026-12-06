@@ -39,11 +39,11 @@ export function DeviceDuoControls(props: {
   // correct display frame.
   const foldWaits = props.state.pending && (stand || props.state.requested?.control === "pose");
   const foldLabels = {
-    closed: gt("closed", { $context: "iPhone Duo fold shape" }),
+    closed: gt({ context: "iPhone Duo fold shape" })`closed`,
     half: phoneVertical
-      ? gt("book", { $context: "iPhone Duo fold shape" })
-      : gt("laptop", { $context: "iPhone Duo fold shape" }),
-    open: gt("open", { $context: "iPhone Duo fold shape" }),
+      ? gt({ context: "iPhone Duo fold shape" })`book`
+      : gt({ context: "iPhone Duo fold shape" })`laptop`,
+    open: gt({ context: "iPhone Duo fold shape" })`open`,
   };
   const button = (
     key: string,
@@ -75,8 +75,8 @@ export function DeviceDuoControls(props: {
   const group =
     "pointer-events-auto flex shrink-0 flex-col items-center gap-1 rounded-full border border-border/50 bg-background/80 p-1 shadow-sm";
   return (
-    <div aria-label={gt("iPhone Duo stands")} className="flex flex-col items-center gap-2">
-      <div role="group" aria-label={gt("fold shape")} className={group}>
+    <div aria-label={gt`iPhone Duo stands`} className="flex flex-col items-center gap-2">
+      <div role="group" aria-label={gt`fold shape`} className={group}>
         {FOLDS.map(({ id, angle: value }) =>
           button(
             id,
@@ -95,7 +95,7 @@ export function DeviceDuoControls(props: {
           ),
         )}
       </div>
-      <div role="group" aria-label={gt("device stance")} className={group}>
+      <div role="group" aria-label={gt`device stance`} className={group}>
         {STANDS.map(({ id, label }) =>
           button(
             id,

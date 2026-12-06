@@ -40,7 +40,7 @@ export function OpenMediaLink(props: {
       }
     >
       {isBlob ? <DownloadIcon /> : <ExternalLinkIcon />}
-      {originalUrl ? gt("open original") : isBlob ? gt("download video") : gt("open in browser")}
+      {originalUrl ? gt`open original` : isBlob ? gt`download video` : gt`open in browser`}
     </Button>
   );
 }

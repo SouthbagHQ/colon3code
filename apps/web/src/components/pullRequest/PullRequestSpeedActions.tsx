@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { PullRequestAction, PullRequestSummary } from "@t3tools/contracts";
-import { msg, useGT, useMessages } from "gt-react";
+import { msg, useGT, useMessages, select } from "gt-react";
 import { createContext, use, type ReactNode } from "react";
 import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
 
@@ -90,17 +90,29 @@ export function PullRequestSpeedActions<Entry extends PullRequestSpeedActionEntr
     <SpeedModeGroup
       busy={busy}
       pending={actionPending || closing}
-      label={gt(
-        "quick actions for {term, select, mr {merge request} cr {change request} other {pull request}} #{number}",
+      label={gt`quick actions for ${select(
+        { term: changeRequestTermKind(terminology) },
         {
-          term: changeRequestTermKind(terminology),
-          number: entry.number,
+          mr: "merge request",
+          cr: "change request",
+          other: "pull request",
         },
-      )}
+      )} #${{ number: entry.number }}`}
     >
       {actions.map((action) => {
         const label = resolve(ACTIONS[action].label);
         const Icon = ACTIONS[action].Icon;
+        const stackTooltip =
+          action === "merge" && entry.stack !== undefined
+            ? gt`Open this ${select(
+                { term: changeRequestTermKind(terminology) },
+                {
+                  mr: "merge request",
+                  cr: "change request",
+                  other: "pull request",
+                },
+              )} to merge its stack`
+            : undefined;
         return (
           <SharedTooltipTrigger
             key={action}
@@ -108,9 +120,11 @@ export function PullRequestSpeedActions<Entry extends PullRequestSpeedActionEntr
               <Button
                 variant={action === "close" ? "destructive-outline" : "outline"}
                 size="xs"
-                disabled={!canWrite || busy || (action === "merge" && entry.stack !== undefined)}
-                aria-label={resolve(ACTIONS[action].numbered, { number: entry.number })}
-                onClick={() => void perform(action)}
+                disabled={!canWrite || busy}
+                aria-disabled={stackTooltip !== undefined || undefined}
+                aria-description={stackTooltip}
+                aria-label={resolve(ACTIONS[action].numbered({ number: entry.number }))}
+                onClick={stackTooltip === undefined ? () => void perform(action) : undefined}
                 onPointerDown={(event) => {
                   if (action !== "close" || !event.isPrimary || event.button !== 0) return;
                   event.stopPropagation();
@@ -119,14 +133,10 @@ export function PullRequestSpeedActions<Entry extends PullRequestSpeedActionEntr
               />
             }
             label={
-              action === "merge" && entry.stack
-                ? gt(
-                    "open this {term, select, mr {merge request} cr {change request} other {pull request}} to merge its stack",
-                    { term: changeRequestTermKind(terminology) },
-                  )
-                : action === "close" && onCloseSweepStart
-                  ? gt("close immediately, or drag across rows to close several")
-                  : resolve(ACTIONS[action].immediate)
+              stackTooltip ??
+              (action === "close" && onCloseSweepStart
+                ? gt`close immediately, or drag across rows to close several`
+                : resolve(ACTIONS[action].immediate))
             }
           >
             {busy ? <Spinner size="xs" /> : <Icon aria-hidden className="size-3" />}
@@ -179,26 +189,26 @@ function SpeedModeGroup({
 
 const ACTIONS = {
   close: {
-    label: msg("close", { $context: "verb, close a pull request" }),
-    numbered: msg("close #{number}"),
+    label: msg({ context: "verb, close a pull request" })`close`,
+    numbered: ({ number }: { number: number }) => msg`close #${{ number }}`,
     immediate: msg("close immediately"),
     Icon: PullRequestGlyph.closed,
   },
   merge: {
-    label: msg("merge", { $context: "verb, merge a pull request" }),
-    numbered: msg("merge #{number}"),
+    label: msg({ context: "verb, merge a pull request" })`merge`,
+    numbered: ({ number }: { number: number }) => msg`merge #${{ number }}`,
     immediate: msg("merge immediately"),
     Icon: PullRequestGlyph.merged,
   },
   ready: {
     label: msg("ready for review"),
-    numbered: msg("ready for review #{number}"),
+    numbered: ({ number }: { number: number }) => msg`ready for review #${{ number }}`,
     immediate: msg("ready for review immediately"),
     Icon: PullRequestGlyph.pullRequest,
   },
   reopen: {
     label: msg("reopen"),
-    numbered: msg("reopen #{number}"),
+    numbered: ({ number }: { number: number }) => msg`reopen #${{ number }}`,
     immediate: msg("reopen immediately"),
     Icon: PullRequestGlyph.reopen,
   },

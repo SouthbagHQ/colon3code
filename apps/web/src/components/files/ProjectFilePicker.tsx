@@ -68,10 +68,10 @@ function EmptyProjectFilePicker() {
   const gt = useGT();
   return (
     <CommandPaletteContent
-      aria-label={gt("file picker")}
-      escapeLabel={gt("back", { $context: "button, leaves the file picker" })}
-      footerActionLabel={gt("open file")}
-      inputProps={{ disabled: true, placeholder: gt("search files…") }}
+      aria-label={gt`file picker`}
+      escapeLabel={gt({ context: "button, leaves the file picker" })`back`}
+      footerActionLabel={gt`open file`}
+      inputProps={{ disabled: true, placeholder: gt`search files…` }}
       mode="none"
       testId="project-file-picker"
       value=""
@@ -125,16 +125,22 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
     },
   }));
 
+  // Kept rows never re-trigger the primitive's auto-highlight event, so default to the first row.
+  const activeItemValue = items.some((item) => item.value === highlightedItemValue)
+    ? highlightedItemValue
+    : (items[0]?.value ?? null);
+
   const emptyStateMessage = getEmptyStateMessage(query, result.error, result.isPending, messages);
 
   return (
     <CommandPaletteContent
-      aria-label={gt("file picker")}
+      aria-label={gt`file picker`}
       autoHighlight="always"
-      escapeLabel={gt("back", { $context: "button, leaves the file picker" })}
-      footerActionLabel={gt("open file")}
-      inputProps={{ placeholder: gt("search files…") }}
+      escapeLabel={gt({ context: "button, leaves the file picker" })`back`}
+      footerActionLabel={gt`open file`}
+      inputProps={{ placeholder: gt`search files…` }}
       mode="none"
+      items={items.map((item) => item.value)}
       onItemHighlighted={(value) => {
         setHighlightedItemValue(typeof value === "string" ? value : null);
       }}
@@ -150,11 +156,11 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
         groups={
           items.length > 0 ? [{ value: "project-files", label: target.projectName, items }] : []
         }
-        highlightedItemValue={highlightedItemValue}
+        highlightedItemValue={activeItemValue}
         isActionsOnly={false}
         keybindings={keybindings}
         onExecuteItem={(item) => {
-          if (item.kind !== "action") return;
+          if (item.kind !== "action" || result.isPending) return;
           props.setOpen(false);
           void item.run();
         }}

@@ -16,9 +16,7 @@ export function editorLabelForPlatform(
     return getLocalFileManagerName(platform, resolve);
   }
 
-  return (
-    editorLabels.get(editorId) ?? resolve(msg("editor", { $context: "noun, a code editor app" }))
-  );
+  return editorLabels.get(editorId) ?? resolve(msg({ context: "noun, a code editor app" })`editor`);
 }
 
 export function openInEditorMenuLabel(
@@ -28,10 +26,10 @@ export function openInEditorMenuLabel(
   return editorId === null || editorId === "file-manager"
     ? resolve(msg("open in editor"))
     : resolve(
-        msg("open in {editor}", {
+        msg`open in ${{
           editor:
             editorLabels.get(editorId) ??
-            resolve(msg("editor", { $context: "noun, a code editor app" })),
-        }),
+            resolve(msg({ context: "noun, a code editor app" })`editor`),
+        }}`,
       );
 }

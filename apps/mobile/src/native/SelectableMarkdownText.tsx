@@ -52,10 +52,10 @@ export function SelectableMarkdownText(props: SelectableMarkdownTextProps) {
             ? (href) =>
                 parseAssistantCitationHref(href)
                   ? {
-                      title: gt("assistant quote"),
+                      title: gt`assistant quote`,
                       actions: [
-                        { id: "open-quote", title: gt("open quote") },
-                        { id: "copy-quote", title: gt("copy quote") },
+                        { id: "open-quote", title: gt`open quote` },
+                        { id: "copy-quote", title: gt`copy quote` },
                       ],
                     }
                   : props.fileContextMenu?.(href)

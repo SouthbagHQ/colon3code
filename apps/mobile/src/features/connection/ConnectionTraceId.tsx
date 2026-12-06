@@ -17,16 +17,14 @@ export function ConnectionTraceId({
   return (
     <>
       {" "}
-      {gt("Trace ID:")}{" "}
+      {gt`Trace ID:`}{" "}
       <Text
         accessibilityHint={
-          activation === "longPress"
-            ? gt("Long press to copy the trace ID")
-            : gt("Copies the trace ID")
+          activation === "longPress" ? gt`Long press to copy the trace ID` : gt`Copies the trace ID`
         }
-        accessibilityLabel={gt("copy trace ID {traceId}", { traceId })}
+        accessibilityLabel={gt`copy trace ID ${{ traceId }}`}
         accessibilityRole="button"
-        accessibilityActions={[{ name: "activate", label: gt("copy trace ID") }]}
+        accessibilityActions={[{ name: "activate", label: gt`copy trace ID` }]}
         onAccessibilityAction={(event) => {
           event.stopPropagation();
           if (event.nativeEvent.actionName === "activate") copy();

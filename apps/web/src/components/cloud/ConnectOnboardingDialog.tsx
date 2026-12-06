@@ -225,10 +225,10 @@ function ConfiguredConnectOnboardingDialog() {
     if (!ok) return;
     toastManager.add({
       type: "success",
-      title: gt("T3 Connect enabled, purr :3"),
+      title: gt`T3 Connect enabled, purr :3`,
       description: exposeEnvironment
-        ? gt("your other devices can now reach this environment through T3 Connect ;3")
-        : gt("this environment publishes agent activity to your mobile clients."),
+        ? gt`your other devices can now reach this environment through T3 Connect ;3`
+        : gt`this environment publishes agent activity to your mobile clients.`,
     });
     setStep("devices");
   };
@@ -251,7 +251,7 @@ function ConfiguredConnectOnboardingDialog() {
     >
       <WizardPopup>
         <WizardHeader
-          title={gt("set up T3 Connect")}
+          title={gt`set up T3 Connect`}
           description={
             <T>
               Mesh your devices together. Publish this environment and connect the rest, all in one
@@ -317,7 +317,7 @@ function ConfiguredConnectOnboardingDialog() {
                 disabled={isApplying || !canManageRelay || linkStateData === null}
                 onClick={() => void applyPublishSelection()}
               >
-                {isApplying ? gt("enabling…") : gt("continue")}
+                {isApplying ? gt`enabling…` : gt`continue`}
               </Button>
             </>
           ) : (
@@ -369,27 +369,23 @@ function PublishStep({
     <div className="space-y-3">
       <div className="rounded-lg border">
         <OnboardingToggleRow
-          title={gt("publish this environment")}
-          description={gt("let your other devices reach this environment through T3 Connect ^w^")}
+          title={gt`publish this environment`}
+          description={gt`let your other devices reach this environment through T3 Connect ^w^`}
           checked={exposeEnvironment}
           disabled={disabled}
           onCheckedChange={onExposeEnvironmentChange}
         />
         <OnboardingToggleRow
-          title={gt("publish agent activity")}
-          description={gt(
-            "send this environment’s activity to your mobile clients for push notifications and Live Activities :3",
-          )}
+          title={gt`publish agent activity`}
+          description={gt`send this environment’s activity to your mobile clients for push notifications and Live Activities :3`}
           checked={publishAgentActivity}
           disabled={disabled}
           onCheckedChange={onPublishAgentActivityChange}
         />
         {requireDeviceApproval !== null ? (
           <OnboardingToggleRow
-            title={gt("require approval for new devices")}
-            description={gt(
-              "Devices that sign in to your T3 Connect account wait until someone already connected here approves them.",
-            )}
+            title={gt`require approval for new devices`}
+            description={gt`Devices that sign in to your T3 Connect account wait until someone already connected here approves them.`}
             checked={requireDeviceApproval}
             disabled={disabled || requireDeviceApprovalLocked}
             onCheckedChange={onRequireDeviceApprovalChange}

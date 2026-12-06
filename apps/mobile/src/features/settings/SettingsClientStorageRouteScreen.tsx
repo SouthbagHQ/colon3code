@@ -22,7 +22,7 @@ import { useSavedRemoteConnections } from "../../state/use-remote-environment-re
 import { ListActionRow as SettingsActionRow } from "../../components/ui/ListActionRow";
 import { SettingsSection } from "./components/SettingsSection";
 import { SettingsScreen } from "./components/SettingsScreen";
-import { formatBytes } from "../../lib/formatBytes";
+import { formatBytes } from "@t3tools/shared/formatBytes";
 
 export function SettingsClientStorageRouteScreen() {
   const gt = useGT();
@@ -49,11 +49,9 @@ export function SettingsClientStorageRouteScreen() {
       savedConnectionsById[environment.environmentId]?.environmentLabel ??
       environment.environmentId;
     Dialog.confirm({
-      title: gt("clear cache for {environment}?", { environment: label }),
-      message: gt(
-        "this removes offline threads, server metadata, and cached branches for this environment. the saved connection and credentials stay intact.",
-      ),
-      confirmText: gt("clear cache"),
+      title: gt`clear cache for ${{ environment: label }}?`,
+      message: gt`this removes offline threads, server metadata, and cached branches for this environment. the saved connection and credentials stay intact.`,
+      confirmText: gt`clear cache`,
       destructive: true,
       onConfirm: () =>
         clearCache({ type: "environment", environmentId: environment.environmentId }),
@@ -62,18 +60,16 @@ export function SettingsClientStorageRouteScreen() {
 
   const confirmClearAll = () => {
     Dialog.confirm({
-      title: gt("clear all client caches?"),
-      message: gt(
-        "this removes offline data for every environment. connections, credentials, account data, and app preferences stay intact.",
-      ),
-      confirmText: gt("clear all caches"),
+      title: gt`clear all client caches?`,
+      message: gt`this removes offline data for every environment. connections, credentials, account data, and app preferences stay intact.`,
+      confirmText: gt`clear all caches`,
       destructive: true,
       onConfirm: () => clearCache({ type: "all" }),
     });
   };
 
   return (
-    <SettingsScreen title={gt("client storage")}>
+    <SettingsScreen title={gt`client storage`}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -81,7 +77,7 @@ export function SettingsClientStorageRouteScreen() {
         contentContainerClassName="gap-6 px-5 pt-4"
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
       >
-        <SettingsSection title={gt("environment caches")}>
+        <SettingsSection title={gt`environment caches`}>
           {AsyncResult.isFailure(summaryResult) ? (
             <View className="items-center gap-2 px-6 py-8">
               <SymbolView
@@ -142,13 +138,13 @@ export function SettingsClientStorageRouteScreen() {
         </SettingsSection>
 
         <View className="gap-3">
-          <SettingsSection title={gt("actions")}>
+          <SettingsSection title={gt`actions`}>
             <SettingsActionRow
               icon="trash"
               label={
                 summary
-                  ? gt("clear {size}", { size: formatBytes(summary.payloadBytes) })
-                  : gt("Clear caches")
+                  ? gt`clear ${{ size: formatBytes(summary.payloadBytes) }}`
+                  : gt`Clear caches`
               }
               tone="danger"
               disabled={isClearing || !summary || summary.recordCount === 0}
@@ -187,9 +183,7 @@ function CacheEnvironmentRow(props: {
       <SettingsActionRow
         icon={ENVIRONMENT_MACHINE_SYMBOLS[props.machine]}
         label={props.environmentLabel}
-        description={gt("clear {size} of cached data", {
-          size: formatBytes(props.environment.payloadBytes),
-        })}
+        description={gt`clear ${{ size: formatBytes(props.environment.payloadBytes) }} of cached data`}
         tone="danger"
         disabled={props.disabled}
         onPress={props.onClear}

@@ -39,7 +39,7 @@ export const ComposerStashBadge = memo(function ComposerStashBadge(props: {
       <ComposerBanner.Row
         render={<button type="button" />}
         data-prompt-stash-badge="true"
-        aria-label={gt("stashed prompts: {count}. open stash.", { count: props.count })}
+        aria-label={gt`stashed prompts: ${{ count: props.count }}. open stash.`}
         aria-expanded={props.menuOpen}
         className={cn(
           "transition-colors duration-200",
@@ -57,7 +57,7 @@ export const ComposerStashBadge = memo(function ComposerStashBadge(props: {
           <BookmarkIcon />
         </ComposerBanner.Icon>
         <ComposerBanner.Content>
-          {gt("stash", { $context: "noun, saved prompts set aside for later" })}
+          {gt({ context: "noun, saved prompts set aside for later" })`stash`}
         </ComposerBanner.Content>
         <ComposerBanner.Actions>{count}</ComposerBanner.Actions>
       </ComposerBanner.Row>

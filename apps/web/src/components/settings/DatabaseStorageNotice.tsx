@@ -78,15 +78,13 @@ export function DatabaseStorageNotice({
     }));
   if (visible.length === 0) return null;
   return (
-    <SettingsSection id="storage-database" title={gt("database")}>
+    <SettingsSection id="storage-database" title={gt`database`}>
       <SettingsRow
-        title={gt("reclaim freed database space")}
+        title={gt`reclaim freed database space`}
         description={
           visible.every((recommendation) => recommendation.reclaimable)
-            ? gt("These databases still hold space freed by history cleanup.")
-            : gt(
-                "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
-              )
+            ? gt`These databases still hold space freed by history cleanup.`
+            : gt`These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.`
         }
       />
       {visible.map(({ environmentId, status, label, reclaimable }) => {
@@ -110,10 +108,7 @@ export function DatabaseStorageNotice({
         ) : (
           <SettingsRow
             key={environmentId}
-            title={gt("{amount} on {environment}", {
-              amount: formatGiB(status.reclaimableBytes),
-              environment: label,
-            })}
+            title={gt`${{ amount: formatGiB(status.reclaimableBytes) }} on ${{ environment: label }}`}
             description={<code className="select-text break-all">{status.compactCommand}</code>}
             control={
               <div className="flex flex-wrap items-center gap-1.5">
@@ -160,10 +155,8 @@ function ReclaimRow({
     if (result._tag === "Success") {
       toastManager.add({
         type: "success",
-        title: gt("reclaiming {amount} on {environment}", { amount, environment: label }),
-        description: gt(":3 Code there restarts and is back in about {minutes} min.", {
-          minutes,
-        }),
+        title: gt`reclaiming ${{ amount }} on ${{ environment: label }}`,
+        description: gt`:3 Code there restarts and is back in about ${{ minutes }} min.`,
       });
       return;
     }
@@ -172,20 +165,20 @@ function ReclaimRow({
     const error = squashAtomCommandFailure(result);
     toastManager.add({
       type: "error",
-      title: gt("aw, couldn't reclaim space on {environment} 3:", { environment: label }),
+      title: gt`aw, couldn't reclaim space on ${{ environment: label }} 3:`,
       description:
         error instanceof Error
           ? (thrownErrorMessage(error, m) ?? error.message)
-          : gt("An error occurred."),
+          : gt`An error occurred.`,
     });
   };
   return (
     <SettingsRow
-      title={gt("{amount} on {environment}", { amount, environment: label })}
+      title={gt`${{ amount }} on ${{ environment: label }}`}
       description={
         status.reclaimFailure === undefined
-          ? gt("Restarts :3 Code there. It will be offline for about {minutes} min.", { minutes })
-          : gt("the last attempt failed: {reason}", { reason: status.reclaimFailure })
+          ? gt`Restarts :3 Code there. It will be offline for about ${{ minutes }} min.`
+          : gt`the last attempt failed: ${{ reason: status.reclaimFailure }}`
       }
       control={
         <div className="flex flex-wrap items-center gap-1.5">
@@ -195,7 +188,7 @@ function ReclaimRow({
             disabled={restarting}
             onClick={() => setConfirming(true)}
           >
-            {restarting ? gt("restarting…") : gt("reclaim")}
+            {restarting ? gt`restarting…` : gt`reclaim`}
           </Button>
           {dismiss}
           <AlertDialog open={confirming} onOpenChange={setConfirming}>

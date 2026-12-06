@@ -2,7 +2,7 @@
 
 :3 Code is an "agent harness control surface" (＾• ω •＾). It lets you pet, poke, and direct every agent on your machine from a best-in-class mobile app ([iOS](https://apps.apple.com/us/app/colon3-code-remote-claude-more/id6787819824), [Android](https://play.google.com/store/apps/details?id=com.t3tools.colon3code)), [web app](https://app.t3.codes) and [Electron-based desktop app](https://t3.codes). Start a thread at your desk, then approve the next step from your phone.
 
-Works with your subscriptions on Claude Code, Codex, Cursor, OpenCode, Grok Build, Google Antigravity, Kiro, Pi, Muse Code, fx, Southbag Code, and any [ACP](./docs/user/providers-acp.md) agent. If they're set up on your computer, :3 Code can control them.
+Works with your subscriptions on Claude Code, Codex, OpenCode, Grok Build, Google Antigravity, Kiro, Pi, Muse Code, fx, Southbag Code, and any [ACP](./docs/user/providers-acp.md) agent. If they're set up on your computer, :3 Code can control them.
 
 ## what you get
 

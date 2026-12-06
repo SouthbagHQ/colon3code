@@ -134,11 +134,11 @@ export function FileMarkdownPreview(props: {
       (!props.captured && fileLink.kind === "file" && fileLink.line !== undefined)
     ) {
       const name =
-        preview?.source.name ?? (fileLink.kind === "file" ? fileLink.label : gt("open file"));
+        preview?.source.name ?? (fileLink.kind === "file" ? fileLink.label : gt`open file`);
       return (
         <Text
           accessibilityRole="link"
-          accessibilityLabel={gt("open {name}", { name })}
+          accessibilityLabel={gt`open ${{ name }}`}
           onPress={() => openMedia(image.href, true)}
           style={{ color: styles.nativeTextStyle.linkColor }}
         >

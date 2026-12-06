@@ -192,7 +192,6 @@ export function useThreadPreviewCanvasSource(
     key: sourceKey,
     width: miniPlayer.width,
     position: miniPlayer.position,
-    lastInteraction: miniPlayer.lastInteraction,
     source:
       heldSource ??
       (source.kind === "browser"
@@ -262,10 +261,8 @@ function BrowserMiniPlayer({ threadRef, tabId, miniPlayer }: Props & { readonly 
     } catch (error) {
       toastManager.add({
         type: "error",
-        title: serverTab
-          ? gt("unable to pop out preview")
-          : gt("unable to update popped-out preview"),
-        description: thrownErrorMessage(error, m) ?? gt("An error occurred."),
+        title: serverTab ? gt`unable to pop out preview` : gt`unable to update popped-out preview`,
+        description: thrownErrorMessage(error, m) ?? gt`An error occurred.`,
       });
     }
   };
@@ -286,7 +283,7 @@ function BrowserMiniPlayer({ threadRef, tabId, miniPlayer }: Props & { readonly 
       threadRef={threadRef}
       miniPlayer={miniPlayer}
       sourceSize={sourceSize}
-      label={gt("floating browser preview")}
+      label={gt`floating browser preview`}
       recording={recording}
       onOpenInPanel={openInPanel}
       pillActions={
@@ -297,16 +294,14 @@ function BrowserMiniPlayer({ threadRef, tabId, miniPlayer }: Props & { readonly 
                 variant={poppedOut ? "secondary" : "ghost"}
                 size="icon-xs"
                 aria-label={
-                  poppedOut
-                    ? gt("close popped-out preview")
-                    : gt("pop preview into separate window")
+                  poppedOut ? gt`close popped-out preview` : gt`pop preview into separate window`
                 }
                 disabled={!serverTab && !desktopOverlay?.hasWebContents}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={toggleNativePictureInPicture}
               />
             }
-            label={poppedOut ? gt("close separate window") : gt("pop into separate window")}
+            label={poppedOut ? gt`close separate window` : gt`pop into separate window`}
           >
             <PictureInPictureIcon />
           </SharedTooltipTrigger>
@@ -389,7 +384,7 @@ function DeviceMiniPlayer({
     (entry) => entry.hostId === source.hostId && entry.id === source.deviceId,
   );
   const host = deviceState.hosts.find((entry) => entry.id === source.hostId);
-  const hostLabel = host?.label ?? gt("device host");
+  const hostLabel = host?.label ?? gt`device host`;
   const cornerRadius = (player: PreviewMiniPlayerSize) =>
     resolveDeviceMiniPlayerCornerRadius(source.platform, player);
 
@@ -408,7 +403,7 @@ function DeviceMiniPlayer({
       threadRef={threadRef}
       miniPlayer={miniPlayer}
       sourceSize={sourceSize}
-      label={gt("floating device preview")}
+      label={gt`floating device preview`}
       onOpenInPanel={openInPanel}
       cornerRadius={cornerRadius}
     >
@@ -624,7 +619,7 @@ function MiniPlayerShell({
           >
             <div
               role={recording ? "status" : undefined}
-              aria-label={recording ? gt("recording preview") : undefined}
+              aria-label={recording ? gt`recording preview` : undefined}
               aria-hidden={!recording}
               className="absolute right-0 top-0 size-2 transition-opacity group-hover:opacity-0 group-focus-within:opacity-0 group-data-pill-open:opacity-0 pointer-coarse:right-2.5 pointer-coarse:top-2.5"
             >
@@ -648,7 +643,7 @@ function MiniPlayerShell({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label={gt("open preview in right panel")}
+                    aria-label={gt`open preview in right panel`}
                     onPointerDown={(event) => event.stopPropagation()}
                     onClick={onOpenInPanel}
                   />
@@ -667,7 +662,7 @@ function MiniPlayerShell({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label={gt("close floating preview")}
+                    aria-label={gt`close floating preview`}
                     onPointerDown={(event) => event.stopPropagation()}
                     onClick={close}
                   />

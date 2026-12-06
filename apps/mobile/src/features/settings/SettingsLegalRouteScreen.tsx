@@ -6,7 +6,7 @@ export function SettingsLegalRouteScreen() {
   const gt = useGT();
   return (
     <SettingsLegalDocumentRouteScreen
-      documentName={gt("legal", { $context: "legal documents page title" })}
+      documentName={gt({ context: "legal documents page title" })`legal`}
       documentUrl={LEGAL_URL}
     />
   );

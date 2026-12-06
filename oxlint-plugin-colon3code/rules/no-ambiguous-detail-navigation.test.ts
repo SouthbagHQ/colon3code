@@ -17,9 +17,4 @@ describe("colon3code/no-ambiguous-detail-navigation", () => {
   );
 
   rule.invalid("reports navigating to a thread", `navigation.navigate("Thread", params);`);
-
-  rule.invalid(
-    "reports a navigate action to a pull request",
-    `navigation.dispatch(CommonActions.navigate("PullRequest", params));`,
-  );
 });

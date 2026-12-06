@@ -356,7 +356,7 @@ function SecretRequestField(props: {
             type="button"
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("show {label}", { label: input.label })}
+            aria-label={gt`show ${{ label: input.label }}`}
             aria-pressed={revealed}
             disabled={props.disabled}
             // Keep focus, and the caret, in the input.

@@ -24,7 +24,7 @@ export function SettingsVoiceModelsRouteScreen({
   const { environments } = useEnvironments();
   const label =
     environments.find((environment) => environment.environmentId === route.params.environmentId)
-      ?.label ?? gt("This environment");
+      ?.label ?? gt`This environment`;
   const voice = useVoiceModels(route.params.environmentId, label);
   const benchmarks = new Map(
     (
@@ -50,10 +50,10 @@ export function SettingsVoiceModelsRouteScreen({
     );
   return (
     <PullRequestSearchSheet
-      title={gt("transcription models")}
-      placeholder={gt("search models or languages")}
-      closeAccessibilityLabel={gt("close transcription models")}
-      clearAccessibilityLabel={gt("clear model search")}
+      title={gt`transcription models`}
+      placeholder={gt`search models or languages`}
+      closeAccessibilityLabel={gt`close transcription models`}
+      clearAccessibilityLabel={gt`clear model search`}
       query={query}
       onQueryChange={setQuery}
     >
@@ -97,11 +97,11 @@ export function SettingsVoiceModelsRouteScreen({
               <AppActivityIndicator className="my-8" />
             ) : (
               <EmptyState
-                title={needle ? gt("no models match") : gt("no transcription models")}
+                title={needle ? gt`no models match` : gt`no transcription models`}
                 detail={
                   needle
-                    ? gt("Try another name or language.")
-                    : gt("{environment} has no models to list.", { environment: label })
+                    ? gt`Try another name or language.`
+                    : gt`${{ environment: label }} has no models to list.`
                 }
                 variant="plain"
               />

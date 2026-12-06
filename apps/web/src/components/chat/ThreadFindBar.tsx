@@ -53,8 +53,8 @@ export function ThreadFindBar(props: ThreadFindBarProps) {
   if (hasQuery) {
     label = props.counting ? "1/…" : formatThreadFindCount(props.activeIndex, props.matchCount);
   }
-  if (props.status === "loading") label = gt("searching…");
-  if (props.status === "error") label = gt("search failed");
+  if (props.status === "loading") label = gt`searching…`;
+  if (props.status === "error") label = gt`search failed`;
   const [storedAnnouncement, setAnnouncement] = useState<ThreadFindAnnouncement | null>(null);
   const announcement = nextThreadFindAnnouncement(storedAnnouncement, {
     navigationId: props.navigationId,
@@ -88,7 +88,7 @@ export function ThreadFindBar(props: ThreadFindBarProps) {
         size="lg"
         onContextMenu={(event) => event.stopPropagation()}
         role="search"
-        aria-label={gt("find in thread")}
+        aria-label={gt`find in thread`}
         aria-busy={props.status === "loading" || props.counting === true}
         className="w-full"
       >
@@ -97,8 +97,8 @@ export function ThreadFindBar(props: ThreadFindBarProps) {
           type="search"
           size="sm"
           value={props.query}
-          aria-label={gt("find in thread")}
-          placeholder={gt("find in thread")}
+          aria-label={gt`find in thread`}
+          placeholder={gt`find in thread`}
           maxLength={200}
           spellCheck={false}
           autoComplete="off"
@@ -126,7 +126,7 @@ export function ThreadFindBar(props: ThreadFindBarProps) {
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("previous match")}
+            aria-label={gt`previous match`}
             disabled={navigationDisabled}
             onClick={props.onPrevious}
           >
@@ -135,7 +135,7 @@ export function ThreadFindBar(props: ThreadFindBarProps) {
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("next match")}
+            aria-label={gt`next match`}
             disabled={navigationDisabled}
             onClick={props.onNext}
           >
@@ -144,7 +144,7 @@ export function ThreadFindBar(props: ThreadFindBarProps) {
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("close find")}
+            aria-label={gt`close find`}
             onClick={props.onClose}
           >
             <XIcon />

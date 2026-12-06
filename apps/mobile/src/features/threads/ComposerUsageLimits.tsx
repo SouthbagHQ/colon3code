@@ -22,7 +22,7 @@ export function ComposerUsageLimits({
   const now = Date.parse(report.createdAt);
   const close = (
     <Pressable
-      accessibilityLabel={gt("dismiss usage limits")}
+      accessibilityLabel={gt`dismiss usage limits`}
       accessibilityRole="button"
       hitSlop={12}
       onPress={onClose}

@@ -27,7 +27,7 @@ import {
   cuteOptionDescription,
   cuteOptionLabel,
 } from "@t3tools/client-runtime/cuteTraits";
-import { msg, T, useMessages } from "gt-react";
+import { msg, T, useMessages, type Msg } from "gt-react";
 import { memo } from "react";
 import { GaugeIcon } from "~/icons";
 import {
@@ -61,11 +61,11 @@ export function readPromptUltrathink(prompt: string): PromptUltrathink {
   return isClaudeUltrathinkPrompt(prompt.replace(/^Ultrathink:\s*/i, "")) ? "body" : "prefix";
 }
 
-const SAVED_OPTION_LABELS: Readonly<Record<string, string>> = {
-  agent: msg("agent", { $context: "model option name" }),
-  effort: msg("effort", { $context: "model option name" }),
+const SAVED_OPTION_LABELS: Readonly<Record<string, string | Msg>> = {
+  agent: msg({ context: "model option name" })`agent`,
+  effort: msg({ context: "model option name" })`effort`,
   reasoningEffort: msg("reasoning effort"),
-  variant: msg("reasoning", { $context: "model option name" }),
+  variant: msg({ context: "model option name" })`reasoning`,
 };
 
 function savedOptionLabel(id: string, resolve: MessageResolver): string {

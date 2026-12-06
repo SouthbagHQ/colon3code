@@ -40,18 +40,16 @@ export function BranchNamingSettings() {
         serverScoped
         settingKeys={["branchNamingMode"]}
         {...searchableSetting("worktree-branch-naming")}
-        description={gt("Choose how new worktree branches are named from your first message.")}
+        description={gt`Choose how new worktree branches are named from your first message.`}
         status={
           !modeMixed && settings.branchNamingMode === "semantic"
-            ? gt(
-                "The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth.",
-              )
+            ? gt`The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth.`
             : undefined
         }
         resetAction={
           settings.branchNamingMode !== DEFAULT_SERVER_SETTINGS.branchNamingMode || modeMixed ? (
             <SettingResetButton
-              ariaLabel={gt("reset branch naming to default")}
+              ariaLabel={gt`reset branch naming to default`}
               onClick={() =>
                 updateSettings({ branchNamingMode: DEFAULT_SERVER_SETTINGS.branchNamingMode })
               }
@@ -67,11 +65,11 @@ export function BranchNamingSettings() {
               }
             }}
           >
-            <SelectTrigger size="sm" aria-label={gt("worktree branch naming")}>
+            <SelectTrigger size="sm" aria-label={gt`worktree branch naming`}>
               <SelectValue>
                 {(value: BranchNamingMode | null) =>
                   value === null
-                    ? gt("mixed", { $context: "values differ across targets" })
+                    ? gt({ context: "values differ across targets" })`mixed`
                     : m(MODES[value])
                 }
               </SelectValue>
@@ -90,15 +88,13 @@ export function BranchNamingSettings() {
         <SettingsRow
           serverScoped
           settingKeys={["branchNamePrefix"]}
-          title={gt("branch prefix")}
-          description={gt(
-            "For example, t3 or t3/ produces t3/add-search. Leave empty for no prefix.",
-          )}
+          title={gt`branch prefix`}
+          description={gt`For example, t3 or t3/ produces t3/add-search. Leave empty for no prefix.`}
           resetAction={
             prefixMixed ||
             settings.branchNamePrefix !== DEFAULT_SERVER_SETTINGS.branchNamePrefix ? (
               <SettingResetButton
-                ariaLabel={gt("reset branch prefix to default")}
+                ariaLabel={gt`reset branch prefix to default`}
                 onClick={() =>
                   updateSettings({ branchNamePrefix: DEFAULT_SERVER_SETTINGS.branchNamePrefix })
                 }
@@ -108,16 +104,14 @@ export function BranchNamingSettings() {
           control={
             <Input
               key={`${scopeKey}:${prefixMixed}:${settings.branchNamePrefix}`}
-              aria-label={gt("branch prefix")}
+              aria-label={gt`branch prefix`}
               autoCapitalize="none"
               spellCheck={false}
               onChange={() => {
                 prefixEdited.current = true;
               }}
               placeholder={
-                prefixMixed
-                  ? gt("mixed", { $context: "values differ across targets" })
-                  : gt("no prefix")
+                prefixMixed ? gt({ context: "values differ across targets" })`mixed` : gt`no prefix`
               }
               defaultValue={prefixMixed ? "" : settings.branchNamePrefix}
               onBlur={(event) => {
@@ -134,14 +128,12 @@ export function BranchNamingSettings() {
         <SettingsRow
           serverScoped
           settingKeys={["branchNameInstructions"]}
-          title={gt("branch naming instructions")}
-          description={gt(
-            "Appended to the naming prompt. The model returns the complete branch name; no prefix or suffix is added.",
-          )}
+          title={gt`branch naming instructions`}
+          description={gt`Appended to the naming prompt. The model returns the complete branch name; no prefix or suffix is added.`}
           resetAction={
             instructionsMixed || settings.branchNameInstructions !== "" ? (
               <SettingResetButton
-                ariaLabel={gt("reset branch naming instructions to default")}
+                ariaLabel={gt`reset branch naming instructions to default`}
                 onClick={() => updateSettings({ branchNameInstructions: "" })}
               />
             ) : null
@@ -150,7 +142,7 @@ export function BranchNamingSettings() {
           <div className="mt-3 max-w-2xl pb-3.5">
             <Textarea
               key={`${scopeKey}:${instructionsMixed}:${settings.branchNameInstructions}`}
-              aria-label={gt("branch naming instructions")}
+              aria-label={gt`branch naming instructions`}
               onChange={() => {
                 instructionsEdited.current = true;
               }}
@@ -158,8 +150,8 @@ export function BranchNamingSettings() {
               defaultValue={instructionsMixed ? "" : settings.branchNameInstructions}
               placeholder={
                 instructionsMixed
-                  ? gt("Mixed. Enter instructions to apply to all selected targets.")
-                  : gt("Use julius/ followed by the issue ID and a short description.")
+                  ? gt`Mixed. Enter instructions to apply to all selected targets.`
+                  : gt`Use julius/ followed by the issue ID and a short description.`
               }
               onBlur={(event) => {
                 const value = event.target.value.trim();

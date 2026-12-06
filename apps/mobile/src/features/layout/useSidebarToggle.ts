@@ -15,9 +15,9 @@ export function useSidebarToggle() {
     visible: panes.primarySidebarVisible,
     accessibilityLabel: panes.primarySidebarVisible
       ? maximizes
-        ? gt("maximize content")
-        : gt("hide sidebar")
-      : gt("show sidebar"),
+        ? gt`maximize content`
+        : gt`hide sidebar`
+      : gt`show sidebar`,
     icon: maximizes ? "arrow.up.left.and.arrow.down.right" : "sidebar.left",
     onPress: togglePrimarySidebar,
   } as const;

@@ -56,7 +56,7 @@ function useProviderInstanceMutation(environment: SettingsTarget) {
       setError(
         failure instanceof Error
           ? (errorDisplayMessage(failure, m) ?? failure.message)
-          : gt("Could not save the {provider} account.", { provider: "Claude" }),
+          : gt`Could not save the ${{ provider: "Claude" }} account.`,
       );
     }
     return false;
@@ -78,13 +78,13 @@ export function ClaudeAccount({
   const configDir = claudeConfigDir(instance);
   const name = provider.displayName ?? "Claude";
   const status = !provider.enabled
-    ? gt("turned off")
+    ? gt`turned off`
     : provider.auth.status === "authenticated"
-      ? gt("signed in")
+      ? gt`signed in`
       : provider.auth.status === "unauthenticated"
-        ? gt("not signed in")
+        ? gt`not signed in`
         : !provider.installed
-          ? gt("not installed")
+          ? gt`not installed`
           : null;
   const removable =
     provider.instanceId !== DEFAULT_CLAUDE_INSTANCE_ID &&
@@ -93,12 +93,12 @@ export function ClaudeAccount({
       `providerInstances.${provider.instanceId}`,
     );
   const actions: MenuAction[] = [
-    { id: "edit", title: gt("edit"), image: "pencil" },
+    { id: "edit", title: gt`edit`, image: "pencil" },
     ...(removable
       ? [
           {
             id: "remove",
-            title: gt("remove"),
+            title: gt`remove`,
             image: "trash",
             attributes: { destructive: true },
           } satisfies MenuAction,
@@ -107,15 +107,12 @@ export function ClaudeAccount({
   ];
   function remove() {
     Dialog.alert(
-      gt("remove {account}?", { account: name }),
-      gt(
-        "It leaves the model picker on {environment}. The config folder and its sign-in stay on the server.",
-        { environment: environment.label },
-      ),
+      gt`remove ${{ account: name }}?`,
+      gt`It leaves the model picker on ${{ environment: environment.label }}. The config folder and its sign-in stay on the server.`,
       [
-        { text: gt("cancel"), style: "cancel" },
+        { text: gt`cancel`, style: "cancel" },
         {
-          text: gt("remove"),
+          text: gt`remove`,
           style: "destructive",
           onPress: () => {
             void run({ operation: "remove", instanceId: provider.instanceId });
@@ -132,14 +129,14 @@ export function ClaudeAccount({
             {name}
           </Text>
           <Text textRole="footnote" className="text-foreground-muted" numberOfLines={2}>
-            {[status, configDir || gt("default config folder")].filter(Boolean).join(" · ")}
+            {[status, configDir || gt`default config folder`].filter(Boolean).join(" · ")}
           </Text>
         </View>
         {editing ? null : (
           <Menu
             accessible
             accessibilityRole="button"
-            accessibilityLabel={gt("{account} options", { account: name })}
+            accessibilityLabel={gt`${{ account: name }} options`}
             title={name}
             actions={actions}
             onPressAction={({ nativeEvent }) => {
@@ -150,7 +147,7 @@ export function ClaudeAccount({
           >
             <ControlPill
               icon="ellipsis"
-              accessibilityLabel={gt("{account} options", { account: name })}
+              accessibilityLabel={gt`${{ account: name }} options`}
               disabled={pending}
             />
           </Menu>
@@ -187,11 +184,8 @@ export function AddClaudeAccount({ environment }: { readonly environment: Settin
       ) : (
         <ListActionRow
           icon="plus"
-          label={gt("add {provider} account", { provider: "Claude" })}
-          description={gt(
-            "Use a {provider} config folder that is already signed in on this server.",
-            { provider: "Claude" },
-          )}
+          label={gt`add ${{ provider: "Claude" }} account`}
+          description={gt`Use a ${{ provider: "Claude" }} config folder that is already signed in on this server.`}
           onPress={() => setAdding(true)}
         />
       )}
@@ -246,21 +240,13 @@ function ClaudeAccountForm({
   return (
     <View className="gap-2 px-4 py-3">
       <Text textRole="footnote" className="text-foreground-muted">
-        {gt(
-          "Point at a {variable} folder on {environment} where {product} is already signed in. Sign in there with the {cli} first.",
-          {
-            variable: "CLAUDE_CONFIG_DIR",
-            environment: environment.label,
-            product: "Claude Code",
-            cli: "Claude CLI",
-          },
-        )}
+        {gt`Point at a ${{ variable: "CLAUDE_CONFIG_DIR" }} folder on ${{ environment: environment.label }} where ${{ product: "Claude Code" }} is already signed in. Sign in there with the ${{ cli: "Claude CLI" }} first.`}
       </Text>
-      {field("name", gt("account name"), gt("name, e.g. Work"))}
+      {field("name", gt`account name`, gt`name, e.g. Work`)}
       {field(
         "configDir",
-        gt("{provider} config folder", { provider: "Claude" }),
-        gt("config folder, e.g. {path}", { path: "~/.claude-work" }),
+        gt`${{ provider: "Claude" }} config folder`,
+        gt`config folder, e.g. ${{ path: "~/.claude-work" }}`,
       )}
       {error ? (
         <Text accessibilityRole="alert" className="text-danger-foreground">
@@ -268,10 +254,10 @@ function ClaudeAccountForm({
         </Text>
       ) : null}
       <View className="flex-row justify-end gap-2">
-        <ControlPill variant="pill" label={gt("cancel")} disabled={pending} onPress={onDone} />
+        <ControlPill variant="pill" label={gt`cancel`} disabled={pending} onPress={onDone} />
         <ControlPill
           variant="primary"
-          label={instanceId === null ? gt("add") : gt("Save")}
+          label={instanceId === null ? gt`add` : gt`Save`}
           disabled={pending}
           onPress={save}
         />

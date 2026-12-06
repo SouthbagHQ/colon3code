@@ -1,6 +1,7 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
+import { scopedSettingsTargetMember } from "./scopedSettings";
 import { AuthSettingsWriteScope } from "@t3tools/contracts";
 import { EnvironmentId, type T3ProjectFileScript } from "@t3tools/contracts";
 import {
@@ -40,7 +41,6 @@ export function ProjectActionsSettings() {
   const gt = useGT();
   const { scope, targets, target } = useSettingsScope();
   const { environments } = useEnvironments();
-  const isProjectScope = scope.kind === "project" || scope.kind === "checkout";
   const representativeConfig = target
     ? environments.find((environment) => environment.environmentId === target.environmentId)
         ?.serverConfig
@@ -53,16 +53,13 @@ export function ProjectActionsSettings() {
   );
   const canWriteSettings = useScopedSettingsWriteAllowed();
   const [request, setRequest] = useState<ProjectScriptEditorRequest | null>(null);
-  const memberById = new Map(
-    isProjectScope ? scope.members.map((member) => [member.id, member]) : [],
-  );
   const { saving, persist, submit } = useProjectScriptSettings(
     targets.flatMap((candidate) => {
       const environment = environments.find(
         (entry) => entry.environmentId === candidate.environmentId,
       );
       if (!environment?.serverConfig) return [];
-      const member = candidate.projectId ? memberById.get(candidate.projectId) : undefined;
+      const member = scopedSettingsTargetMember(scope, candidate);
       return [
         {
           environmentId: candidate.environmentId,
@@ -74,7 +71,7 @@ export function ProjectActionsSettings() {
     }),
   );
 
-  const representativeMember = target?.projectId ? memberById.get(target.projectId) : undefined;
+  const representativeMember = target ? scopedSettingsTargetMember(scope, target) : undefined;
   const t3File = useT3ProjectFileState(
     representativeMember?.environmentId ?? EnvironmentId.make("none"),
     representativeMember?.workspaceRoot ?? null,
@@ -113,21 +110,19 @@ export function ProjectActionsSettings() {
         error:
           error instanceof Error
             ? (thrownErrorMessage(error, m) ?? error.message)
-            : gt("Failed to import action."),
+            : gt`Failed to import action.`,
       });
     }
   };
 
   return (
-    <SettingsSection id="project-actions" title={gt("actions")}>
+    <SettingsSection id="project-actions" title={gt`actions`}>
       <SettingsRow
         serverScoped
         settingKeys={["defaultProjectScripts"]}
         mixed={mixed}
-        title={gt("actions")}
-        description={gt(
-          "little commands that run in this project's checkout or its worktree, with optional shortcuts :3",
-        )}
+        title={gt`actions`}
+        description={gt`little commands that run in this project's checkout or its worktree, with optional shortcuts :3`}
         onResetOverride={() => void persist(() => null)}
         control={
           <div className="flex flex-wrap items-center gap-1.5">
@@ -188,10 +183,8 @@ export function ProjectActionsSettings() {
       />
       {mixed ? (
         <SettingsRow
-          title={gt("different actions across checkouts")}
-          description={gt(
-            "Narrow the selection above to one checkout to edit its list. Adding an action here adds it to every selected checkout ^w^",
-          )}
+          title={gt`different actions across checkouts`}
+          description={gt`Narrow the selection above to one checkout to edit its list. Adding an action here adds it to every selected checkout ^w^`}
         />
       ) : (
         <ProjectActionsList
@@ -203,10 +196,8 @@ export function ProjectActionsSettings() {
       )}
       {t3File.status === "invalid" ? (
         <SettingsRow
-          title={gt("hmm, t3.json is invalid 3:")}
-          description={gt(
-            "this checkout has a t3.json that won't parse, so every action and icon it declares is ignored. check the JSON syntax and icon values :3",
-          )}
+          title={gt`hmm, t3.json is invalid 3:`}
+          description={gt`this checkout has a t3.json that won't parse, so every action and icon it declares is ignored. check the JSON syntax and icon values :3`}
           className="text-warning"
         />
       ) : null}

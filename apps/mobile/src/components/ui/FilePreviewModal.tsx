@@ -51,8 +51,8 @@ function NativeFilePreview(props: FilePreviewViewerProps) {
     if (props.onOpenError) props.onOpenError(error);
     else
       Dialog.alert(
-        gt("could not open preview 3:"),
-        gt("the file could not be loaded. please try again."),
+        gt`could not open preview 3:`,
+        gt`the file could not be loaded. please try again.`,
       );
   });
 
@@ -67,7 +67,7 @@ function NativeFilePreview(props: FilePreviewViewerProps) {
       presentation = NativeControls.presentFiles(
         images.map((image) => image.uri ?? null),
         images.map(
-          (image) => image.name ?? m(msg("preview", { $context: "noun, preview window title" })),
+          (image) => image.name ?? m(msg({ context: "noun, preview window title" })`preview`),
         ),
         selectedIndex,
         images.map((image) => image.sourceIdentifier ?? ""),
@@ -77,7 +77,7 @@ function NativeFilePreview(props: FilePreviewViewerProps) {
       const { uri, name, sourceIdentifier } = presented;
       presentation = NativeControls.presentFile(
         uri,
-        name ?? m(msg("preview", { $context: "noun, preview window title" })),
+        name ?? m(msg({ context: "noun, preview window title" })`preview`),
         sourceIdentifier ?? "",
         identifier,
       );

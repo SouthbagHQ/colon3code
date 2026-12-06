@@ -1,8 +1,8 @@
-import { sanitizeNewRefName } from "@t3tools/shared/git";
+import { foldRefSearchText, sanitizeNewRefName } from "@t3tools/shared/git";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { resolveSendEnvMode } from "@t3tools/shared/projectSettings";
-import { msg } from "gt-react-native";
+import { msg, select, part } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { ComposerDraftWorkspaceSelection } from "../../state/use-composer-drafts";
@@ -104,13 +104,14 @@ export function resolveNewTaskBranchLabel(
     const parsed = sourceControlClients.parseChangeRequestUrl(input.pullRequestReference);
     if (parsed)
       return resolve(
-        msg(
-          "{term, select, mr {from MR #{number}} cr {from change request #{number}} other {from PR #{number}}}",
+        msg`${select(
+          { term: changeRequestTermKind(parsed.definition.changeRequest) },
           {
-            term: changeRequestTermKind(parsed.definition.changeRequest),
-            number: parsed.link.number,
+            mr: part`From MR #${{ number: parsed.link.number }}`,
+            cr: part`From change request #${{ number: parsed.link.number }}`,
+            other: part`From PR #${{ number: parsed.link.number }}`,
           },
-        ),
+        )}`,
       );
   }
   if (!input.branchName) {
@@ -123,8 +124,8 @@ export function resolveNewTaskBranchLabel(
 
   // Only the server can determine a local branch's configured remote.
   return input.startFromOrigin
-    ? resolve(msg("from {branchName} (remote)", { branchName: input.branchName }))
-    : resolve(msg("from {branchName}", { branchName: input.branchName }));
+    ? resolve(msg`from ${{ branchName: input.branchName }} (remote)`)
+    : resolve(msg`from ${{ branchName: input.branchName }}`);
 }
 
 export function shouldCheckoutNewTaskBranch(input: {
@@ -139,10 +140,10 @@ export function filterNewTaskBranches<T extends { readonly name: string }>(
   branches: ReadonlyArray<T>,
   rawQuery: string,
 ): ReadonlyArray<T> {
-  const query = sanitizeNewRefName(rawQuery).toLowerCase();
+  const query = foldRefSearchText(sanitizeNewRefName(rawQuery));
   return query.length === 0
     ? branches
-    : branches.filter((branch) => branch.name.toLowerCase().includes(query));
+    : branches.filter((branch) => foldRefSearchText(branch.name).includes(query));
 }
 
 /**

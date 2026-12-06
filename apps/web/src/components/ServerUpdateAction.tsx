@@ -133,7 +133,7 @@ export function useServerUpdate() {
       if (!quiet) {
         toastManager.add({
           type: "error",
-          title: m(msg("{serverLabel} not updated", { serverLabel })),
+          title: m(msg`${{ serverLabel }} not updated`),
           description: denial,
         });
       }
@@ -162,7 +162,7 @@ export function useServerUpdate() {
       if (!quiet) {
         toastManager.add({
           type: "error",
-          title: m(msg("aw, {serverLabel} update failed 3:", { serverLabel })),
+          title: m(msg`aw, ${{ serverLabel }} update failed 3:`),
           description: message,
         });
       }
@@ -171,15 +171,11 @@ export function useServerUpdate() {
     if (!quiet) {
       toastManager.add({
         type: "success",
-        title: m(msg("{serverLabel} updated, yay :3", { serverLabel })),
+        title: m(msg`${{ serverLabel }} updated, yay :3`),
         description:
           selfUpdate === "desktop-managed"
-            ? m(
-                msg("desktop app relaunched on {version}.", {
-                  version: result.value.targetVersion,
-                }),
-              )
-            : m(msg("reconnected on t3@{version}.", { version: result.value.targetVersion })),
+            ? m(msg`desktop app relaunched on ${{ version: result.value.targetVersion }}.`)
+            : m(msg`reconnected on t3@${{ version: result.value.targetVersion }}.`),
       });
     }
     return { status: "updated" };
@@ -221,10 +217,7 @@ export function ServerUpdatesAction({
       if (desktopTargets.length > 0) {
         const confirmed =
           (await requestConfirmDialog(
-            gt(
-              "update the :3 Code desktop apps on {servers}? they'll close and pop back up on those machines ;3",
-              { servers: desktopTargets.map((target) => target.serverLabel).join(", ") },
-            ),
+            gt`update the :3 Code desktop apps on ${{ servers: desktopTargets.map((target) => target.serverLabel).join(", ") }}? they'll close and pop back up on those machines ;3`,
             { initialFocus: "confirm" },
           )) ?? true;
         if (!confirmed) return;
@@ -242,7 +235,7 @@ export function ServerUpdatesAction({
       disabled={isPending || eligible.length === 0}
       onClick={() => void handleUpdate()}
     >
-      {label ?? gt("update all")}
+      {label ?? gt`update all`}
     </Button>
   );
 }
@@ -322,23 +315,17 @@ export function ServerUpdateAction({
       toastManager.add({
         type: "success",
         title: updatesInstall
-          ? gt("copied the update command for you :3")
-          : gt("copied the relaunch command for you :3"),
+          ? gt`copied the update command for you :3`
+          : gt`copied the relaunch command for you :3`,
         description: updatesInstall
-          ? gt("Run `{command}` on {serverLabel}, then restart t3 with your usual options.", {
-              command,
-              serverLabel,
-            })
-          : gt(
-              "Stop t3 on {serverLabel}, then relaunch with `{command}` using the same subcommand and options. This does not update an installed t3 command.",
-              { command, serverLabel },
-            ),
+          ? gt`Run \`${{ command }}\` on ${{ serverLabel }}, then restart t3 with your usual options.`
+          : gt`Stop t3 on ${{ serverLabel }}, then relaunch with \`${{ command }}\` using the same subcommand and options. This does not update an installed t3 command.`,
       });
     },
     onError: (error) => {
       toastManager.add({
         type: "error",
-        title: gt("aw, couldn't copy the update command 3:"),
+        title: gt`aw, couldn't copy the update command 3:`,
         description: error.message,
       });
     },
@@ -354,10 +341,7 @@ export function ServerUpdateAction({
     if (isDesktopAppUpdate) {
       const confirmed =
         (await requestConfirmDialog(
-          gt(
-            "update the :3 Code desktop app that runs the {serverLabel}? it'll close and pop back up on that machine :3",
-            { serverLabel },
-          ),
+          gt`update the :3 Code desktop app that runs the ${{ serverLabel }}? it'll close and pop back up on that machine :3`,
           { initialFocus: "confirm" },
         )) ?? true;
       if (!confirmed) {
@@ -403,9 +387,9 @@ export function ServerUpdateAction({
   const actionLabel =
     manualCommand !== null
       ? updatesInstall
-        ? gt("copy update command")
-        : gt("copy relaunch command")
-      : (label ?? gt("update", { $context: "verb, updates the server" }));
+        ? gt`copy update command`
+        : gt`copy relaunch command`
+      : (label ?? gt({ context: "verb, updates the server" })`update`);
   const onClick =
     manualCommand !== null
       ? () => copyToClipboard(manualCommand, { command: manualCommand })
@@ -419,7 +403,7 @@ export function ServerUpdateAction({
             size="icon-xs"
             variant="ghost-muted"
             className={className}
-            aria-label={gt("{action} for {serverLabel}", { action: actionLabel, serverLabel })}
+            aria-label={gt`${{ action: actionLabel }} for ${{ serverLabel }}`}
             disabled={manualCommand === null && !canUpdate}
             onClick={onClick}
           />
@@ -473,15 +457,15 @@ export function OutdatedServerUpdateAction({
       if (isAtomCommandInterrupted(result)) return;
       toastManager.add({
         type: "error",
-        title: m(msg("{serverLabel} update failed", { serverLabel })),
+        title: m(msg`${{ serverLabel }} update failed`),
         description: updateFailureMessage(squashAtomCommandFailure(result)),
       });
       return;
     }
     toastManager.add({
       type: "success",
-      title: m(msg("{serverLabel} updated", { serverLabel })),
-      description: m(msg("Reconnected on t3@{version}.", { version: result.value.targetVersion })),
+      title: m(msg`${{ serverLabel }} updated`),
+      description: m(msg`Reconnected on t3@${{ version: result.value.targetVersion }}.`),
     });
   };
   if (fromVersion !== undefined && crossesReleaseTrack(fromVersion, targetVersion)) {
@@ -489,7 +473,7 @@ export function OutdatedServerUpdateAction({
   }
   return (
     <Button size="xs" variant="outline" onClick={() => void handleUpdate()}>
-      {label ?? gt("update", { $context: "verb, updates the server" })}
+      {label ?? gt({ context: "verb, updates the server" })`update`}
     </Button>
   );
 }

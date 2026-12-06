@@ -64,9 +64,9 @@ export function McpAppFullscreenScreen({ route }: McpAppFullscreenScreenProps) {
     return (
       <View className="flex-1 bg-screen">
         <AppBar
-          title={gt("app")}
+          title={gt`app`}
           onClose={() => navigation.goBack()}
-          closeAccessibilityLabel={gt("exit full screen")}
+          closeAccessibilityLabel={gt`exit full screen`}
         />
         <Text className="m-6 text-sm text-foreground-muted">
           <T>This app cannot be shown.</T>
@@ -146,9 +146,9 @@ function McpAppFullscreen({
   return (
     <View className="flex-1 bg-screen">
       <AppBar
-        title={app?.server ?? gt("App")}
+        title={app?.server ?? gt`App`}
         onClose={onClose}
-        closeAccessibilityLabel={gt("exit full screen")}
+        closeAccessibilityLabel={gt`exit full screen`}
       />
       <View
         className="flex-1"

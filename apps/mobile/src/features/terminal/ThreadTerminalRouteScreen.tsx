@@ -1,4 +1,5 @@
 import * as Dialog from "../../components/ui/Dialog";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { m } from "../../i18n/messages";
 import {
   AuthTerminalReadScope,
@@ -112,20 +113,25 @@ function TerminalHeader(props: {
 }) {
   const gt = useGT();
   const resolveMessage = useMessages();
+  const locale = useFormattingLocale();
+  const fontSizeFormat = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
   return (
     <AppBar
-      title={gt("terminal", { $context: "screen title" })}
+      title={gt({ context: "screen title" })`terminal`}
       subtitle={props.subtitle}
       onBack={props.onBack}
       backInSplitView={{
-        accessibilityLabel: gt("back to chat"),
+        accessibilityLabel: gt`back to chat`,
         icon: "chevron.left",
       }}
       actions={
         Platform.OS === "android" && props.isEnvironmentReady
           ? [
               {
-                accessibilityLabel: gt("close terminal"),
+                accessibilityLabel: gt`close terminal`,
                 icon: "trash",
                 // Tabler's trash is 18 units tall; the terminal glyph beside it is 16.
                 iconScale: 16 / 18,
@@ -140,35 +146,39 @@ function TerminalHeader(props: {
         props.isEnvironmentReady
           ? [
               {
-                title: gt("terminal options"),
+                title: gt`terminal options`,
                 icon: "terminal",
                 status: getTerminalStatusLabel(props.status, resolveMessage),
                 items: [
                   {
                     id: "text-size",
-                    title: gt("text size"),
+                    title: gt`text size`,
                     icon: "textformat.size",
                     inline: true,
                     items: [
                       {
                         id: "font-decrease",
-                        title: gt("a- {size} pt", {
-                          size: Math.max(
-                            MIN_TERMINAL_FONT_SIZE,
-                            props.fontSize - TERMINAL_FONT_SIZE_STEP,
-                          ).toFixed(1),
-                        }),
+                        title: gt`a- ${{
+                          size: fontSizeFormat.format(
+                            Math.max(
+                              MIN_TERMINAL_FONT_SIZE,
+                              props.fontSize - TERMINAL_FONT_SIZE_STEP,
+                            ),
+                          ),
+                        }} pt`,
                         disabled: props.fontSize <= MIN_TERMINAL_FONT_SIZE,
                         onPress: props.onDecreaseFontSize,
                       },
                       {
                         id: "font-increase",
-                        title: gt("a+ {size} pt", {
-                          size: Math.min(
-                            MAX_TERMINAL_FONT_SIZE,
-                            props.fontSize + TERMINAL_FONT_SIZE_STEP,
-                          ).toFixed(1),
-                        }),
+                        title: gt`a+ ${{
+                          size: fontSizeFormat.format(
+                            Math.min(
+                              MAX_TERMINAL_FONT_SIZE,
+                              props.fontSize + TERMINAL_FONT_SIZE_STEP,
+                            ),
+                          ),
+                        }} pt`,
                         disabled: props.fontSize >= MAX_TERMINAL_FONT_SIZE,
                         onPress: props.onIncreaseFontSize,
                       },
@@ -196,13 +206,11 @@ function TerminalHeader(props: {
                   {
                     id: "terminal-new",
                     disabled: !props.canOperateTerminal,
-                    title: gt("open new terminal"),
+                    title: gt`open new terminal`,
                     icon: "plus",
                     subtitle: basename(props.workspaceRoot)
-                      ? gt("start another shell in {folder}", {
-                          folder: basename(props.workspaceRoot),
-                        })
-                      : gt("start another shell in this workspace"),
+                      ? gt`start another shell in ${{ folder: basename(props.workspaceRoot) }}`
+                      : gt`start another shell in this workspace`,
                     onPress: props.onOpenNewTerminal,
                   },
                 ],
@@ -349,14 +357,14 @@ export function ThreadTerminalRouteScreen(props: ThreadTerminalRouteScreenProps)
 
   if (!selectedThread) {
     if (!connectionsReady) {
-      return <LoadingScreen message={gt("opening terminal… :3")} />;
+      return <LoadingScreen message={gt`opening terminal… :3`} />;
     }
 
     return (
       <View className="flex-1 bg-screen">
         <EmptyState
-          title={gt("thread unavailable 3:")}
-          detail={gt("This terminal route needs an active thread and workspace.")}
+          title={gt`thread unavailable 3:`}
+          detail={gt`This terminal route needs an active thread and workspace.`}
           face="sad"
         />
       </View>
@@ -753,11 +761,9 @@ function ThreadTerminal(props: {
 
   const handleCloseTerminal = () => {
     Dialog.confirm({
-      title: gt('Close terminal "{label}"?', {
-        label: resolveTerminalSessionLabel(terminalId, terminal.summary),
-      }),
-      message: gt("This stops the running process and clears its history."),
-      confirmText: gt("Confirm"),
+      title: gt`Close terminal "${{ label: resolveTerminalSessionLabel(terminalId, terminal.summary) }}"?`,
+      message: gt`This stops the running process and clears its history.`,
+      confirmText: gt`Confirm`,
       destructive: true,
       onConfirm: async () => {
         if (!readEnvironmentScope(selectedThread.environmentId, AuthTerminalOperateScope)) return;
@@ -766,7 +772,7 @@ function ThreadTerminal(props: {
           input: { threadId: selectedThread.id, terminalId, deleteHistory: true },
         });
         if (AsyncResult.isSuccess(result)) exitNavigation.exited();
-        else Dialog.alert(gt("couldn't close terminal"), gt("Check the connection and try again."));
+        else Dialog.alert(gt`couldn't close terminal`, gt`Check the connection and try again.`);
       },
     });
   };
@@ -860,10 +866,8 @@ function ThreadTerminal(props: {
     return (
       <View className="flex-1 bg-screen">
         <EmptyState
-          title={gt("terminal unavailable 3:")}
-          detail={gt(
-            "this thread does not have a workspace root yet, so there is nowhere to open a shell.",
-          )}
+          title={gt`terminal unavailable 3:`}
+          detail={gt`this thread does not have a workspace root yet, so there is nowhere to open a shell.`}
           face="sad"
         />
       </View>
@@ -871,7 +875,7 @@ function ThreadTerminal(props: {
   }
 
   if (!environment.isReady && environment.presentation === null) {
-    return <LoadingScreen message={gt("opening terminal… :3")} />;
+    return <LoadingScreen message={gt`opening terminal… :3`} />;
   }
 
   return (
@@ -928,7 +932,7 @@ function ThreadTerminal(props: {
               environmentLabel={
                 environment.presentation?.entry.target.label ??
                 selectedEnvironmentConnection?.environmentLabel ??
-                gt("Environment", { $context: "fallback environment name" })
+                gt({ context: "fallback environment name" })`Environment`
               }
               connection={
                 environment.presentation?.connection ?? {
@@ -942,44 +946,44 @@ function ThreadTerminal(props: {
             />
           ) : terminalSession.data === null && terminalSession.error === null ? (
             <EmptyState
-              title={gt("checking terminal access")}
-              detail={gt("Waiting for this connection's permissions.")}
+              title={gt`checking terminal access`}
+              detail={gt`Waiting for this connection's permissions.`}
             />
           ) : !canReadTerminal && !canOperateTerminal ? (
             <EmptyState
               title={
                 terminalSession.error
-                  ? gt("could not check terminal access 3:")
-                  : gt("terminal access unavailable")
+                  ? gt`could not check terminal access 3:`
+                  : gt`terminal access unavailable`
               }
               detail={
                 terminalSession.error ??
-                gt("This connection does not have permission to view terminals.")
+                gt`This connection does not have permission to view terminals.`
               }
             />
           ) : canOperateTerminal && launchLocation === null ? (
             sessionsError !== null ? (
-              <EmptyState title={gt("could not load terminals 3:")} detail={sessionsError} />
+              <EmptyState title={gt`could not load terminals 3:`} detail={sessionsError} />
             ) : (
               <EmptyState
-                title={gt("loading terminals")}
-                detail={gt("Reading existing terminal sessions.")}
+                title={gt`loading terminals`}
+                detail={gt`Reading existing terminal sessions.`}
               />
             )
           ) : !canOperateTerminal && !hasTerminalTarget && sessionsPending ? (
             <EmptyState
-              title={gt("loading terminals")}
-              detail={gt("Reading existing terminal sessions.")}
+              title={gt`loading terminals`}
+              detail={gt`Reading existing terminal sessions.`}
             />
           ) : !canOperateTerminal && !hasTerminalTarget && sessionsError !== null ? (
-            <EmptyState title={gt("could not load terminals 3:")} detail={sessionsError} />
+            <EmptyState title={gt`could not load terminals 3:`} detail={sessionsError} />
           ) : !canOperateTerminal && !hasTerminalTarget ? (
             <EmptyState
-              title={gt("no terminal sessions")}
-              detail={gt("Existing terminals will appear here when another client opens one.")}
+              title={gt`no terminal sessions`}
+              detail={gt`Existing terminals will appear here when another client opens one.`}
             />
           ) : terminal.error !== null && (!canOperateTerminal || terminal.status === "error") ? (
-            <EmptyState title={gt("terminal unavailable")} detail={terminal.error} />
+            <EmptyState title={gt`terminal unavailable`} detail={terminal.error} />
           ) : (
             <>
               <View
@@ -1028,17 +1032,19 @@ function ThreadTerminal(props: {
               {Platform.OS === "android" && !isKeyboardVisible ? (
                 <View className="min-h-14 flex-row items-center gap-2 bg-card-alt px-2">
                   {hasNativeTerminalSurface() ? (
-                    <Button label={gt("attach output")} tone="text" onPress={requestCapture} />
+                    <Button label={gt`attach output`} tone="text" onPress={requestCapture} />
                   ) : null}
                   <View className="flex-1" />
                   <IconButton
-                    accessibilityLabel={gt("show keyboard")}
+                    accessibilityLabel={gt`show keyboard`}
                     disabled={!canOperateTerminal}
                     icon="keyboard"
                     onPress={handleShowKeyboard}
                   />
                 </View>
-              ) : Platform.OS !== "android" && hasNativeTerminalSurface() ? (
+              ) : Platform.OS !== "android" && !isKeyboardVisible && hasNativeTerminalSurface() ? (
+                // Under the keyboard this row is unreachable, and the surface's keyboard inset
+                // already reserves that space, so keeping it would leave a gap above the toolbar.
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => {
@@ -1047,11 +1053,7 @@ function ThreadTerminal(props: {
                   }}
                   className="min-h-[44px] justify-center px-4 pt-2"
                   style={{
-                    paddingBottom:
-                      8 +
-                      (isKeyboardVisible
-                        ? 0
-                        : (nativeColumnMetrics?.safeArea.bottom ?? insets.bottom)),
+                    paddingBottom: 8 + (nativeColumnMetrics?.safeArea.bottom ?? insets.bottom),
                   }}
                 >
                   <Text style={{ color: terminalTheme.foreground }}>
@@ -1105,13 +1107,13 @@ function ThreadTerminal(props: {
                         })}
                       </ComposerToolbarScroller>
                       <ComposerToolbarButton
-                        accessibilityLabel={gt("paste", { $context: "verb" })}
+                        accessibilityLabel={gt({ context: "verb" })`paste`}
                         icon={{ ios: "doc.on.clipboard", android: "content_paste" }}
                         onPress={() => handlePaste(Clipboard.getStringAsync)}
                         showChevron={false}
                       />
                       <ComposerToolbarButton
-                        accessibilityLabel={gt("dismiss keyboard")}
+                        accessibilityLabel={gt`dismiss keyboard`}
                         icon={{ ios: "keyboard.chevron.compact.down", android: "keyboard_hide" }}
                         onPress={handleDismissKeyboard}
                         showChevron={false}
@@ -1121,7 +1123,7 @@ function ThreadTerminal(props: {
                 </KeyboardStickyView>
               ) : canOperateTerminal && !isKeyboardVisible && Platform.OS !== "android" ? (
                 <Pressable
-                  accessibilityLabel={gt("show keyboard")}
+                  accessibilityLabel={gt`show keyboard`}
                   accessibilityRole="button"
                   onPress={handleShowKeyboard}
                   style={({ pressed }) => ({

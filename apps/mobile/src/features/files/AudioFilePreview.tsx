@@ -51,17 +51,17 @@ export function AudioFilePreview(props: { uri: string; onRetry: () => void }) {
         <Button
           label="−15s"
           tone="text"
-          accessibilityLabel={gt("back 15 seconds")}
+          accessibilityLabel={gt`back 15 seconds`}
           disabled={!status.isLoaded}
           onPress={() => seek(Math.max(0, status.currentTime - 15))}
         />
         <Button
           label={
             playbackRequested || status.playing
-              ? gt("pause")
+              ? gt`pause`
               : !status.isLoaded
-                ? gt("loading…")
-                : gt("play")
+                ? gt`loading…`
+                : gt`play`
           }
           tone="secondary"
           disabled={!status.isLoaded && !playbackRequested}
@@ -82,7 +82,7 @@ export function AudioFilePreview(props: { uri: string; onRetry: () => void }) {
         <Button
           label="+15s"
           tone="text"
-          accessibilityLabel={gt("forward 15 seconds")}
+          accessibilityLabel={gt`forward 15 seconds`}
           disabled={!status.isLoaded}
           onPress={() => seek(Math.min(status.duration, status.currentTime + 15))}
         />
@@ -93,7 +93,7 @@ export function AudioFilePreview(props: { uri: string; onRetry: () => void }) {
             <T>this audio could not be played. try again or save it to open in another app.</T>
           </Text>
           <View className="items-center">
-            <Button label={gt("try again")} tone="secondary" onPress={props.onRetry} />
+            <Button label={gt`try again`} tone="secondary" onPress={props.onRetry} />
           </View>
         </View>
       ) : null}

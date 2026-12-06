@@ -68,13 +68,8 @@ export function UpdateTrackSwitchDialog({
             {AsyncResult.isFailure(release)
               ? npmReleaseFailureMessage(release.cause, m)
               : AsyncResult.isSuccess(release)
-                ? gt(
-                    "Could not find the latest {label} release in this environment's npm registry.",
-                    {
-                      label,
-                    },
-                  )
-                : gt("checking releases…")}
+                ? gt`Could not find the latest ${{ label }} release in this environment's npm registry.`
+                : gt`checking releases…`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -139,7 +134,7 @@ function SwitchPlan({
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("aw, couldn't switch to {label} 3:", { label }),
+          title: gt`aw, couldn't switch to ${{ label }} 3:`,
           description,
         }),
       );
@@ -173,15 +168,10 @@ function SwitchPlan({
                   !acceptsTrackSwitchRelease(downloadedVersion, release.channel, release.version)
                 ) {
                   reportError(
-                    gt("aw, couldn't install the update 3:"),
+                    gt`aw, couldn't install the update 3:`,
                     downloadedVersion === null
-                      ? gt("This app downloaded nothing, not {version} or newer.", {
-                          version: release.version,
-                        })
-                      : gt("This app downloaded {downloaded}, not {version} or newer.", {
-                          downloaded: downloadedVersion,
-                          version: release.version,
-                        }),
+                      ? gt`This app downloaded nothing, not ${{ version: release.version }} or newer.`
+                      : gt`This app downloaded ${{ downloaded: downloadedVersion }}, not ${{ version: release.version }} or newer.`,
                   );
                   return false;
                 }
@@ -195,7 +185,7 @@ function SwitchPlan({
       fail(
         error instanceof Error
           ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
-          : gt("An unexpected error occurred."),
+          : gt`An unexpected error occurred.`,
       );
     }
   };
@@ -204,21 +194,21 @@ function SwitchPlan({
     <UpdateEverythingDialog
       open
       onOpenChange={(open) => !open && !checking && onClose()}
-      title={gt("switch to {label}?", { label })}
+      title={gt`switch to ${{ label }}?`}
       version={release.version}
       providerCount={0}
       rows={everything.rows}
       notes={[
         ...(idle.note === null ? [] : [idle.note]),
         ...(crossesLocal && updatesOff
-          ? [gt("This app's updates are off here, so reinstall it yourself to switch.")]
+          ? [gt`This app's updates are off here, so reinstall it yourself to switch.`]
           : []),
         ...(switchesLocal && isMacPlatform(navigator.platform)
-          ? [gt("If :3 Code does not reopen after it restarts, open it again.")]
+          ? [gt`If :3 Code does not reopen after it restarts, open it again.`]
           : []),
       ]}
       restarts={everything.restarts}
-      confirmLabel={checking ? gt("checking…") : gt("switch to {label}", { label })}
+      confirmLabel={checking ? gt`checking…` : gt`switch to ${{ label }}`}
       busy={checking}
       disabledReason={switchesLocal && localBlocked !== null ? localBlocked : idle.disabledReason}
       onConfirm={() => void run()}

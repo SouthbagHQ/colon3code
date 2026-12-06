@@ -99,7 +99,7 @@ export function PreviewChromeRow({
         className="flex h-10 min-h-10 shrink-0 items-center gap-1 border-b border-border/60 bg-background px-2 in-data-[preview-panel-mode=inline]:mb-3 in-data-[preview-panel-mode=inline]:h-7 in-data-[preview-panel-mode=inline]:min-h-7 in-data-[preview-panel-mode=inline]:border-b-transparent"
         data-surface-subheader
       >
-        <div className="flex items-center gap-0.5" role="group" aria-label={gt("navigation")}>
+        <div className="flex items-center gap-0.5" role="group" aria-label={gt`navigation`}>
           <SharedTooltipTrigger
             render={
               <Button
@@ -107,7 +107,7 @@ export function PreviewChromeRow({
                 size="icon-xs"
                 onClick={canGoBack ? onBack : NOOP}
                 disabled={!canGoBack}
-                aria-label={gt("back", { $context: "browser navigation" })}
+                aria-label={gt({ context: "browser navigation" })`back`}
                 type="button"
               />
             }
@@ -126,7 +126,7 @@ export function PreviewChromeRow({
                 size="icon-xs"
                 onClick={canGoForward ? onForward : NOOP}
                 disabled={!canGoForward}
-                aria-label={gt("forward", { $context: "browser navigation" })}
+                aria-label={gt({ context: "browser navigation" })`forward`}
                 type="button"
               />
             }
@@ -145,13 +145,11 @@ export function PreviewChromeRow({
                 size="icon-xs"
                 onClick={refreshDisabled ? NOOP : loading ? onStopLoading : onRefresh}
                 disabled={refreshDisabled}
-                aria-label={
-                  loading ? gt("stop", { $context: "stop loading the page" }) : gt("refresh")
-                }
+                aria-label={loading ? gt({ context: "stop loading the page" })`stop` : gt`refresh`}
                 type="button"
               />
             }
-            label={loading ? gt("stop", { $context: "stop loading the page" }) : gt("refresh")}
+            label={loading ? gt({ context: "stop loading the page" })`stop` : gt`refresh`}
           >
             <RefreshIcon refreshing={loading} />
           </SharedTooltipTrigger>
@@ -188,8 +186,8 @@ export function PreviewChromeRow({
                       inputRef.current?.blur();
                     }
                   }}
-                  placeholder={gt("search or type a URL :3")}
-                  aria-label={gt("search or type a URL :3")}
+                  placeholder={gt`search or type a URL :3`}
+                  aria-label={gt`search or type a URL :3`}
                   data-workspace-focus-default
                   spellCheck={false}
                   disabled={inputDisabled}
@@ -209,7 +207,7 @@ export function PreviewChromeRow({
                       variant="ghost"
                       size="icon-xs"
                       onClick={onOpenInBrowser}
-                      aria-label={gt("open in system browser")}
+                      aria-label={gt`open in system browser`}
                       type="button"
                     />
                   }
@@ -234,7 +232,7 @@ export function PreviewChromeRow({
                 size="icon-xs"
                 onClick={onPickElement}
                 disabled={pickDisabled}
-                aria-label={pickActive ? gt("cancel annotation") : gt("annotate preview")}
+                aria-label={pickActive ? gt`cancel annotation` : gt`annotate preview`}
                 aria-pressed={pickActive ? "true" : "false"}
                 type="button"
               />
@@ -243,8 +241,8 @@ export function PreviewChromeRow({
               pickDisabled && pickDisabledReason
                 ? pickDisabledReason
                 : pickActive
-                  ? gt("cancel annotation (Esc)")
-                  : gt("annotate elements, regions, and little drawings ^w^")
+                  ? gt`cancel annotation (Esc)`
+                  : gt`annotate elements, regions, and little drawings ^w^`
             }
           >
             <MousePointerClickIcon className={cn(pickActive && "text-primary")} />
@@ -257,13 +255,13 @@ export function PreviewChromeRow({
                 variant={recording ? "secondary" : "ghost"}
                 size="icon-xs"
                 onClick={(event) => onCapture(event.shiftKey)}
-                aria-label={recording ? gt("stop recording") : gt("capture screenshot")}
+                aria-label={recording ? gt`stop recording` : gt`capture screenshot`}
                 type="button"
                 className="relative"
                 disabled={captureDisabled}
               />
             }
-            label={recording ? gt("stop recording") : gt("screenshot · Shift-click to record")}
+            label={recording ? gt`stop recording` : gt`screenshot · Shift-click to record`}
           >
             <CameraIcon className={cn(recording && "text-destructive")} />
             {recording ? (
@@ -279,14 +277,14 @@ export function PreviewChromeRow({
                 size="icon-xs"
                 onClick={onPictureInPicture}
                 aria-label={
-                  pictureInPicture ? gt("close floating preview") : gt("float preview over chat")
+                  pictureInPicture ? gt`close floating preview` : gt`float preview over chat`
                 }
                 aria-pressed={pictureInPicture ? "true" : "false"}
                 type="button"
                 disabled={pictureInPictureDisabled}
               />
             }
-            label={pictureInPicture ? gt("close floating preview") : gt("float preview over chat")}
+            label={pictureInPicture ? gt`close floating preview` : gt`float preview over chat`}
           >
             <PictureInPictureIcon className={cn(pictureInPicture && "text-primary")} />
           </SharedTooltipTrigger>

@@ -77,7 +77,7 @@ export function useSnapShotShortcutRecorder({
       onError(
         error instanceof Error
           ? (thrownErrorMessage(error, m) ?? error.message)
-          : gt("oops, couldn't start recording your shortcut 3:"),
+          : gt`oops, couldn't start recording your shortcut 3:`,
       );
     }
   };
@@ -104,7 +104,7 @@ export function useSnapShotShortcutRecorder({
       const [left, right] = MODIFIER_CODES[modifier];
       if (held.has(left) && held.has(right)) {
         if (!allowModifierPairs) {
-          onError(gt("hmm, add a letter, number, or function key to your shortcut :3"));
+          onError(gt`hmm, add a letter, number, or function key to your shortcut :3`);
           return;
         }
         stopRecording();
@@ -135,24 +135,22 @@ export function useSnapShotShortcutRecorder({
         disabled={disabled}
         aria-label={
           displayShortcut
-            ? gt("record snapshot shortcut, currently {shortcut}", {
-                shortcut: formatSnapShotShortcutLabel(displayShortcut),
-              })
-            : gt("change snapshot shortcut")
+            ? gt`record snapshot shortcut, currently ${{ shortcut: formatSnapShotShortcutLabel(displayShortcut) }}`
+            : gt`change snapshot shortcut`
         }
         aria-pressed={recording}
-        data-keybinding-capture=""
+        data-keybinding-capture={recording ? "" : undefined}
         onClick={() => void startRecording()}
         onKeyDown={recordShortcut}
         onKeyUp={(event) => heldModifierCodes.current.delete(event.code)}
         onBlur={stopRecording}
       >
         {recording ? (
-          gt("press shortcut…")
+          gt`press shortcut…`
         ) : !displayShortcut ? (
-          gt("change shortcut")
+          gt`change shortcut`
         ) : !allowModifierPairs && isModifierPairShortcut(displayShortcut) ? (
-          gt("choose shortcut")
+          gt`choose shortcut`
         ) : (
           <SnapShotShortcutKeys shortcut={displayShortcut} />
         )}

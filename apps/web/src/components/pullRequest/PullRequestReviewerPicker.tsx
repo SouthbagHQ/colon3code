@@ -48,9 +48,7 @@ const TRUNCATED_LABELS: Record<
     ),
   "search-failed": (error, resolve) =>
     resolve(
-      msg("only the people already listed are matched: the host search failed. {error}", {
-        error: error ?? "",
-      }),
+      msg`only the people already listed are matched: the host search failed. ${{ error: error ?? "" }}`,
     ),
   "search-truncated": (_error, resolve) =>
     resolve(msg("More people match than the host returned. Keep typing to narrow it down.")),
@@ -118,8 +116,8 @@ export function PullRequestReviewerPicker({
     toastManager.add({
       type: "error",
       title: requested
-        ? m(msg("aw, couldn't ask {logins} for a review 3:", { logins }))
-        : m(msg("oops, couldn't take back the review request to {logins} 3:", { logins })),
+        ? m(msg`aw, couldn't ask ${{ logins }} for a review 3:`)
+        : m(msg`oops, couldn't take back the review request to ${{ logins }} 3:`),
       description: readableFailure(
         squashAtomCommandFailure(result),
         m(
@@ -158,16 +156,14 @@ export function PullRequestReviewerPicker({
   return (
     <PullRequestCandidatePicker
       icon={<UserPlusIcon className="size-3.5" />}
-      label={gt("request a review")}
+      label={gt`request a review`}
       allowed={allowed}
-      disabledReason={gt(
-        "to ask someone for a review, you'll need write access on this repository ;3",
-      )}
+      disabledReason={gt`to ask someone for a review, you'll need write access on this repository ;3`}
       open={open}
       onOpenChange={onOpenChange}
       query={query}
       onQueryChange={setQuery}
-      searchLabel={gt("search people with access")}
+      searchLabel={gt`search people with access`}
       isPending={(candidatesQuery.isPending && candidatesQuery.data === null) || searchPending}
       error={
         candidatesQuery.data === null
@@ -177,9 +173,9 @@ export function PullRequestReviewerPicker({
             : null
       }
       candidates={candidates}
-      emptyLabel={gt("looks like nobody else has access to this repository ^w^")}
-      noMatchLabel={gt("hmm, nobody with access matches that :3")}
-      errorLabel={gt("aw, couldn't read who has access 3:")}
+      emptyLabel={gt`looks like nobody else has access to this repository ^w^`}
+      noMatchLabel={gt`hmm, nobody with access matches that :3`}
+      errorLabel={gt`aw, couldn't read who has access 3:`}
       truncated={truncation !== null}
       truncatedLabel={truncation === null ? "" : TRUNCATED_LABELS[truncation](searchError, resolve)}
       candidateKey={(candidate) => `${candidate.kind}:${candidate.id}`}
@@ -201,7 +197,7 @@ export function PullRequestReviewerPicker({
             <span className="shrink-0 text-muted-foreground">team</span>
           ) : null}
           {isSelected(draft, `${candidate.kind}:${candidate.id}`, candidate.isRequested) ? (
-            <CheckIcon aria-label={gt("already asked")} className="size-3.5 shrink-0" />
+            <CheckIcon aria-label={gt`already asked`} className="size-3.5 shrink-0" />
           ) : null}
         </>
       )}

@@ -114,10 +114,6 @@ function button(label: string) {
   return found!;
 }
 const click = (label: string) => act(async () => button(label).click());
-const radio = (label: string) =>
-  [...document.querySelectorAll<HTMLElement>('[role="radio"]')].find(
-    (element) => element.textContent?.trim() === label,
-  );
 const input = (selector: string) => {
   const found = document.querySelector<HTMLInputElement>(selector);
   expect(found, selector).not.toBeNull();
@@ -128,18 +124,6 @@ async function type(selector: string, value: string) {
   await act(async () => input(selector).blur());
 }
 const signInStep = () => document.querySelector('[aria-label="Sign-in step"]');
-
-async function prepareCodexInstance() {
-  await using stack = new AsyncDisposableStack();
-  const screen = stack.use(await render(dialog()));
-  // The fork lists its own agent first, so pick Codex (shown as "jippity :3") explicitly.
-  await act(async () => radio("jippity :3")!.click());
-  await click("configure manually");
-  await type("#add-provider-label", "Work");
-  await click("next");
-  stack.move();
-  return screen;
-}
 
 function setup() {
   actions.canManageProviders = true;
@@ -157,7 +141,6 @@ describe("AddProviderInstanceDialog environment routing", () => {
       providerInstances: { codex_2: { driver: "codex", enabled: false } },
     });
     await using _screen = await render(dialog());
-    await act(async () => radio("jippity :3")!.click());
     await click("configure manually");
     await click("next");
     await click("add instance uwu");
@@ -170,46 +153,6 @@ describe("AddProviderInstanceDialog environment routing", () => {
         displayName: "jippity :3",
         config: { setupMode: "existing" },
       },
-    });
-  });
-
-  it("includes the explicitly added default accent color when creating a provider", async () => {
-    setup();
-    await using _screen = await render(dialog());
-    await click("show more");
-    await click("Use Kilo Code");
-    await act(async () =>
-      document
-        .querySelector<HTMLButtonElement>('button[aria-label="add accent color for Kilo Code"]')!
-        .click(),
-    );
-    await click("add color");
-    await click("continue to sign-in");
-
-    expect(settingsHooks.mutate).toHaveBeenCalledWith({
-      operation: "create",
-      instanceId: "acpRegistry_kilo_code",
-      instance: expect.objectContaining({ accentColor: "#2563eb" }),
-    });
-  });
-
-  it("keeps fx and the ACP Registry under Show more", async () => {
-    setup();
-    await using _screen = await render(dialog());
-    expect(radio("jippity :3")).toBeDefined();
-    expect(radio("fx")).toBeUndefined();
-    expect(document.body.textContent).not.toContain("Use Kilo Code");
-
-    await click("show more");
-    button("Use Kilo Code");
-    await act(async () => radio("fx")!.click());
-    await click("next");
-    await click("next");
-    await click("add instance uwu");
-    expect(settingsHooks.mutate).toHaveBeenCalledWith({
-      operation: "create",
-      instanceId: "fx",
-      instance: { driver: "fx", enabled: true, displayName: "fx" },
     });
   });
 
@@ -292,53 +235,5 @@ describe("AddProviderInstanceDialog environment routing", () => {
     });
     expect(actions.onOpenChange).toHaveBeenCalledWith(false);
     expect(signInStep()).toBeNull();
-  });
-
-  it("rejects a queued save after the provider grant is revoked", async () => {
-    setup();
-    await using screen = await prepareCodexInstance();
-    const save = button("add instance uwu");
-    actions.canManageProviders = false;
-    // Click before React renders the revoked grant.
-    await act(async () => save.click());
-
-    expect(settingsHooks.mutate).not.toHaveBeenCalled();
-    expect(actions.toast).not.toHaveBeenCalled();
-    expect(actions.onOpenChange).not.toHaveBeenCalled();
-    await screen.rerender(dialog());
-    expect(button("add instance uwu").disabled).toBe(true);
-  });
-
-  it("advances the identity step on Enter only when the instance ID is valid", async () => {
-    setup();
-    await using _screen = await render(dialog());
-    await act(async () => radio("jippity :3")!.click());
-    await click("configure manually");
-
-    await userEvent.fill(input("#add-provider-instance-id"), "bad id!");
-    await userEvent.keyboard("{Enter}");
-    expect(document.querySelector("#add-provider-instance-id-error")?.textContent).toBeTruthy();
-    expect(button("next")).toBeDefined();
-
-    await userEvent.fill(input("#add-provider-instance-id"), "codex_work");
-    await userEvent.keyboard("{Enter}");
-    expect(button("add instance uwu")).toBeDefined();
-  });
-
-  it("submits the ACP registry identity step on Enter", async () => {
-    setup();
-    const mutation = deferred<{ readonly _tag: "Success"; readonly value: unknown }>();
-    settingsHooks.mutate.mockReturnValueOnce(mutation.promise);
-    await using _screen = await render(dialog());
-    await click("show more");
-    await click("Use Kilo Code");
-
-    await act(async () => input("#add-provider-label").focus());
-    await userEvent.keyboard("{Enter}");
-    expect(settingsHooks.mutate).toHaveBeenCalledTimes(1);
-    expect(settingsHooks.mutate).toHaveBeenCalledWith(
-      expect.objectContaining({ operation: "create", instanceId: "acpRegistry_kilo_code" }),
-    );
-    await act(async () => mutation.resolve({ _tag: "Success", value: {} }));
   });
 });

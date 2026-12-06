@@ -64,10 +64,7 @@ export function ReviewGuideExcerpt({
       <View className="overflow-hidden rounded-lg border border-border-subtle">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("open {path} at line {line} in full diff", {
-            path: excerpt.path,
-            line: excerpt.start,
-          })}
+          accessibilityLabel={gt`open ${{ path: excerpt.path }} at line ${{ line: excerpt.start }} in full diff`}
           onPress={onOpen}
           className="min-h-11 flex-row items-center gap-3 border-b border-border-subtle px-3 py-2 active:opacity-60"
         >
@@ -121,10 +118,8 @@ export function ReviewGuideExcerpt({
         ) : (
           <Text className="p-3 text-xs text-foreground-muted">
             {loading
-              ? gt("loading {path}…", { path: excerpt.path })
-              : gt("{location} is not in the loaded diff.", {
-                  location: `${excerpt.path}:${excerpt.start}–${excerpt.end}`,
-                })}
+              ? gt`loading ${{ path: excerpt.path }}…`
+              : gt`${{ location: `${excerpt.path}:${excerpt.start}–${excerpt.end}` }} is not in the loaded diff.`}
           </Text>
         )}
       </View>

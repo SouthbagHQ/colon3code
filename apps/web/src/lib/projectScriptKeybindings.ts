@@ -9,7 +9,7 @@ import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";
 
-export const PROJECT_SCRIPT_KEYBINDING_INVALID_MESSAGE = msg("invalid keybinding.");
+const PROJECT_SCRIPT_KEYBINDING_INVALID_MESSAGE = msg("invalid keybinding.");
 
 const decodeKeybindingRule = Schema.decodeUnknownOption(KeybindingRuleSchema);
 

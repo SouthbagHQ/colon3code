@@ -66,10 +66,10 @@ function ConfiguredConnectOnboardingRouteScreen() {
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
       <AppBar
-        title={gt("set up {product}", { product: "T3 Connect" })}
+        title={gt`set up ${{ product: "T3 Connect" }}`}
         onClose={handleClose}
         refresh={{
-          accessibilityLabel: gt("refresh environments"),
+          accessibilityLabel: gt`refresh environments`,
           disabled: isRefreshing,
           onPress: handleRefresh,
         }}
@@ -98,7 +98,7 @@ function ConfiguredConnectOnboardingRouteScreen() {
         ) : (
           <View collapsable={false} className="rounded-[24px] bg-grouped-card p-5">
             <Text className="text-sm leading-normal text-foreground-muted">
-              {gt("Sign in to your T3 account to set up {product}.", { product: "T3 Connect" })}
+              {gt`Sign in to your T3 account to set up ${{ product: "T3 Connect" }}.`}
             </Text>
           </View>
         )}
@@ -109,15 +109,13 @@ function ConfiguredConnectOnboardingRouteScreen() {
               <ConnectionTracesSwitch />
             </View>
             <Text className="px-2 text-sm leading-normal text-foreground-muted">
-              {gt(
-                "Helps the :3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About :3 Code > Diagnostics.",
-              )}
+              {gt`Helps the :3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About :3 Code > Diagnostics.`}
             </Text>
           </View>
         ) : null}
 
         {userId ? (
-          <Button label={gt("don't show this again")} tone="text" onPress={handleDontShowAgain} />
+          <Button label={gt`don't show this again`} tone="text" onPress={handleDontShowAgain} />
         ) : null}
       </ScrollView>
     </View>

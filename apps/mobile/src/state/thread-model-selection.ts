@@ -63,9 +63,7 @@ export function selectThreadModel(
       Dialog.alert(
         m(msg("Could not apply model selection")),
         m(
-          msg("this model pick was not saved. {detail}", {
-            detail: errorDisplayMessage(error, m) ?? m(msg("Try again.")),
-          }),
+          msg`this model pick was not saved. ${{ detail: errorDisplayMessage(error, m) ?? m(msg("Try again.")) }}`,
         ),
       );
     }

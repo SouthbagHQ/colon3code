@@ -23,8 +23,8 @@ export function PairingPendingSurface() {
   return (
     <StandalonePage>
       <StandalonePageHeader
-        title={gt("pairing with this environment")}
-        description={gt("Validating the pairing link and preparing your session.")}
+        title={gt`pairing with this environment`}
+        description={gt`Validating the pairing link and preparing your session.`}
       />
     </StandalonePage>
   );
@@ -91,7 +91,7 @@ export function PairingRouteSurface({
   return (
     <StandalonePage>
       <StandalonePageHeader
-        title={gt("pair with this environment")}
+        title={gt`pair with this environment`}
         description={describeAuthGate(auth.bootstrapMethods, messages)}
       />
 
@@ -108,7 +108,7 @@ export function PairingRouteSurface({
             disabled={isSubmitting}
             nativeInput
             onChange={(event) => setCredential(event.currentTarget.value)}
-            placeholder={gt("paste a one-time token or pairing secret")}
+            placeholder={gt`paste a one-time token or pairing secret`}
             spellCheck={false}
             value={credential}
           />
@@ -122,7 +122,7 @@ export function PairingRouteSurface({
 
         <div className="flex flex-wrap gap-2">
           <Button disabled={isSubmitting} size="sm" type="submit">
-            {isSubmitting ? gt("Pairing...") : gt("Continue")}
+            {isSubmitting ? gt`Pairing...` : gt`Continue`}
           </Button>
           <Button
             disabled={isSubmitting}
@@ -177,20 +177,20 @@ export function HostedPairingRouteSurface() {
   const submitHostedPairingRequest = async () => {
     if (!request) {
       setStatus("error");
-      setMessage(gt("hmm, this pairing link is missing its backend host or token 3:"));
+      setMessage(gt`hmm, this pairing link is missing its backend host or token 3:`);
       setCanRetry(false);
       return;
     }
 
     if (tokenSubmittedRef.current) {
       setStatus("error");
-      setMessage(gt("this one-time pairing token was already used, grab a fresh pairing link ;3"));
+      setMessage(gt`this one-time pairing token was already used, grab a fresh pairing link ;3`);
       setCanRetry(false);
       return;
     }
 
     setStatus("pairing");
-    setMessage(gt("connecting to this backend, just a sec… :3"));
+    setMessage(gt`connecting to this backend, just a sec… :3`);
     setCanRetry(false);
     tokenSubmittedRef.current = true;
     stripPairingTokenFromUrl();
@@ -203,10 +203,8 @@ export function HostedPairingRouteSurface() {
       setStatus("paired");
       setMessage(
         request.label
-          ? gt("{environment} is saved in this browser, all done :3", {
-              environment: request.label,
-            })
-          : gt("the environment is saved in this browser, all done :3"),
+          ? gt`${{ environment: request.label }} is saved in this browser, all done :3`
+          : gt`the environment is saved in this browser, all done :3`,
       );
       return;
     }
@@ -215,10 +213,7 @@ export function HostedPairingRouteSurface() {
     setStatus("error");
     setCanRetry(true);
     setMessage(
-      gt(
-        "{error} if the backend accepted this one-time token, request a new pairing link before retrying.",
-        { error: errorMessageFromUnknown(squashAtomCommandFailure(result)) },
-      ),
+      gt`${{ error: errorMessageFromUnknown(squashAtomCommandFailure(result)) }} if the backend accepted this one-time token, request a new pairing link before retrying.`,
     );
   };
 
@@ -227,12 +222,12 @@ export function HostedPairingRouteSurface() {
       <StandalonePageHeader
         title={
           status === "paired"
-            ? gt("Backend paired")
+            ? gt`Backend paired`
             : status === "error"
-              ? gt("Pairing failed")
+              ? gt`Pairing failed`
               : status === "confirm"
-                ? gt("add this backend?")
-                : gt("Pairing backend")
+                ? gt`add this backend?`
+                : gt`Pairing backend`
         }
         description={message}
       />

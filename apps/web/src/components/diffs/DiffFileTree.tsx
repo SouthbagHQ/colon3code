@@ -209,14 +209,14 @@ export function DiffFileTree({
                 size="icon-xs"
                 variant="ghost"
                 aria-label={
-                  allDirectoriesExpanded ? gt("collapse all folders") : gt("expand all folders")
+                  allDirectoriesExpanded ? gt`collapse all folders` : gt`expand all folders`
                 }
                 onClick={() =>
                   setAllDirectoriesExpanded(model, directoryPaths, !allDirectoriesExpanded)
                 }
               />
             }
-            label={allDirectoriesExpanded ? gt("collapse all folders") : gt("expand all folders")}
+            label={allDirectoriesExpanded ? gt`collapse all folders` : gt`expand all folders`}
           >
             {allDirectoriesExpanded ? (
               <ChevronsDownUpIcon className="size-3.5" />

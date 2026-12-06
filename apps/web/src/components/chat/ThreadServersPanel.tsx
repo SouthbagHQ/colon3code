@@ -117,7 +117,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
         ? await forwardPort(props.environmentId, server.port).then(
             (forward) => forwardedUrl(forward, server.url),
             (error: unknown) => {
-              reportFailure(gt("could not forward port {port}", { port: server.port }), error);
+              reportFailure(gt`could not forward port ${{ port: server.port }}`, error);
               return null;
             },
           )
@@ -131,24 +131,21 @@ function ThreadServersList(props: ThreadServersPanelProps) {
         isLoopbackHost(new URL(url).hostname)
       ) {
         reportFailure(
-          gt("unable to open in browser"),
+          gt`unable to open in browser`,
           new Error(
-            gt(
-              "localhost:{port} runs on another machine, and port forwarding isn't available for it right now.",
-              { port: server.port },
-            ),
+            gt`localhost:${{ port: server.port }} runs on another machine, and port forwarding isn't available for it right now.`,
           ),
         );
         return;
       }
       await readLocalApi()
         ?.shell.openExternal(url)
-        .catch((error: unknown) => reportFailure(gt("couldn't open that in the browser"), error));
+        .catch((error: unknown) => reportFailure(gt`couldn't open that in the browser`, error));
       return;
     }
     const result = await openDiscoveredPort({ threadRef, port: server, openPreview });
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      reportFailure(gt("couldn't open the preview"), squashAtomCommandFailure(result));
+      reportFailure(gt`couldn't open the preview`, squashAtomCommandFailure(result));
     }
   };
 
@@ -161,7 +158,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
     });
     setStoppingKey(null);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      reportFailure(gt("couldn't stop that server"), squashAtomCommandFailure(result));
+      reportFailure(gt`couldn't stop that server`, squashAtomCommandFailure(result));
     }
   };
 
@@ -173,7 +170,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
         ? stopPortForward(props.environmentId, server.port)
         : forwardPort(props.environmentId, server.port)
     ).catch((error: unknown) =>
-      reportFailure(gt("could not forward port {port}", { port: server.port }), error),
+      reportFailure(gt`could not forward port ${{ port: server.port }}`, error),
     );
     setForwardingPort(null);
   };
@@ -181,7 +178,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
   return (
     <ThreadDetailsSection
       headingId="thread-details-servers-heading"
-      title={gt("servers", { $context: "thread details section: running dev servers" })}
+      title={gt({ context: "thread details section: running dev servers" })`servers`}
     >
       <ul className="m-0 list-none p-0">
         {servers.slice(0, visibleCount).map((server, index) => {
@@ -226,14 +223,13 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                       {[
                         // First, so the narrow panel truncates the less useful parts.
                         forward
-                          ? gt("forwarded to :{port}", {
-                              $context: "a remote dev server reachable on this machine's port",
-                              port: forward.localPort,
-                            })
+                          ? gt({
+                              context: "a remote dev server reachable on this machine's port",
+                            })`forwarded to :${{ port: forward.localPort }}`
                           : null,
                         server.terminal === null
-                          ? gt("agent", { $context: "who started a dev server" })
-                          : gt("terminal", { $context: "who started a dev server" }),
+                          ? gt({ context: "who started a dev server" })`agent`
+                          : gt({ context: "who started a dev server" })`terminal`,
                         server.processName,
                       ]
                         .filter(Boolean)
@@ -266,10 +262,8 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                           aria-pressed={forward !== undefined}
                           aria-label={
                             forward
-                              ? gt("stop forwarding localhost:{port}", { port: server.port })
-                              : gt("forward localhost:{port} to this machine", {
-                                  port: server.port,
-                                })
+                              ? gt`stop forwarding localhost:${{ port: server.port }}`
+                              : gt`forward localhost:${{ port: server.port }} to this machine`
                           }
                           disabled={forwardingPort !== null}
                           onClick={() => void toggleForward(server, forward !== undefined)}
@@ -305,7 +299,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                           variant="ghost"
                           part="icon"
                           tone="destructive"
-                          aria-label={gt("stop localhost:{port}", { port: server.port })}
+                          aria-label={gt`stop localhost:${{ port: server.port }}`}
                           disabled={stoppingKey !== null}
                           onClick={() => void stop(server)}
                         />

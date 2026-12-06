@@ -72,7 +72,7 @@ export function getProviderSummary(
   }
   if (!provider.enabled || provider.status === "disabled") {
     return {
-      headline: resolve(msg("disabled", { $context: "provider status" })),
+      headline: resolve(msg({ context: "provider status" })`disabled`),
       detail:
         provider.message ??
         resolve(msg("this provider is installed but disabled for new sessions in :3 Code")),
@@ -80,7 +80,7 @@ export function getProviderSummary(
   }
   if (!provider.installed) {
     return {
-      headline: resolve(msg("not found", { $context: "provider status, CLI is missing" })),
+      headline: resolve(msg({ context: "provider status, CLI is missing" })`not found`),
       detail: provider.message ?? resolve(msg("CLI not detected on PATH.")),
     };
   }
@@ -88,7 +88,7 @@ export function getProviderSummary(
     const authLabel = providerAuthLabel(provider.auth, resolve);
     return {
       headline: authLabel
-        ? resolve(msg("not authenticated · {method}", { method: authLabel }))
+        ? resolve(msg`not authenticated · ${{ method: authLabel }}`)
         : resolve(msg("not authenticated")),
       detail: provider.message ?? null,
     };
@@ -109,7 +109,7 @@ export function getProviderSummary(
   }
   if (provider.status === "error") {
     return {
-      headline: resolve(msg("unavailable", { $context: "provider status" })),
+      headline: resolve(msg({ context: "provider status" })`unavailable`),
       detail:
         provider.message ?? resolve(msg("aw, the provider didn't pass its startup checks 3:")),
     };
@@ -118,13 +118,13 @@ export function getProviderSummary(
     const authLabel = providerAuthLabel(provider.auth, resolve);
     return {
       headline: authLabel
-        ? resolve(msg("authenticated · {method}", { method: authLabel }))
+        ? resolve(msg`authenticated · ${{ method: authLabel }}`)
         : resolve(msg("authenticated")),
       detail: provider.message ?? null,
     };
   }
   return {
-    headline: resolve(msg("available", { $context: "provider status" })),
+    headline: resolve(msg({ context: "provider status" })`available`),
     detail: provider.message ?? null,
   };
 }
@@ -176,7 +176,7 @@ export function getProviderVersionAdvisoryPresentation(
       detail:
         compatibility.message ??
         (recommendation
-          ? resolve(msg("Use {version} for full support.", { version: recommendation }))
+          ? resolve(msg`Use ${{ version: recommendation }} for full support.`)
           : resolve(msg("Update for full support."))),
       updateCommand:
         targetVersion || latestIsIncompatible || isAlreadyLatest
@@ -203,7 +203,7 @@ export function getProviderVersionAdvisoryPresentation(
     detail:
       advisory.message ??
       (versionLabel
-        ? resolve(msg("Update available: install {version}.", { version: versionLabel }))
+        ? resolve(msg`Update available: install ${{ version: versionLabel }}.`)
         : resolve(msg("Update available: install the latest provider version."))),
     updateCommand: advisory.updateCommand,
     emphasis: "normal" as const,

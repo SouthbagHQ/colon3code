@@ -83,7 +83,7 @@ export function AndroidScreenHeader(props: {
             <View collapsable={false} className="flex-row items-center">
               {props.onBack ? (
                 <IconButton
-                  accessibilityLabel={gt("navigate up")}
+                  accessibilityLabel={gt`navigate up`}
                   icon="arrow.left"
                   tintColorClassName="accent-header-foreground"
                   onPress={props.onBack}
@@ -173,7 +173,7 @@ export function AndroidScreenHeader(props: {
                 >
                   {(open) => (
                     <IconButton
-                      accessibilityLabel={gt("more actions")}
+                      accessibilityLabel={gt`more actions`}
                       icon="ellipsis"
                       tintColorClassName="accent-header-foreground"
                       onPress={open}

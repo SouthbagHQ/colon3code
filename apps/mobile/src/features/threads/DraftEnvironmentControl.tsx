@@ -22,8 +22,8 @@ export function DraftEnvironmentControl(props: {
       accessibilityRole="button"
       accessibilityLabel={
         disconnected
-          ? gt("choose environment, {label}, Offline", { label: props.label })
-          : gt("choose environment, {label}, Connected", { label: props.label })
+          ? gt`choose environment, ${{ label: props.label }}, Offline`
+          : gt`choose environment, ${{ label: props.label }}, Connected`
       }
       disabled={props.disabled}
       onPress={props.onChooseEnvironment}

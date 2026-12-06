@@ -60,7 +60,7 @@ function threadShortcutLabel(thread: RecentThreadShortcut): string {
   const title = thread.title.trim();
   return title.length > 0
     ? title
-    : m(msg("thread", { $context: "fallback name for an untitled thread" }));
+    : m(msg({ context: "fallback name for an untitled thread" })`thread`);
 }
 
 /** Launcher shortcuts survive updates; allowlist destinations so malformed or stale paths cannot navigate. */

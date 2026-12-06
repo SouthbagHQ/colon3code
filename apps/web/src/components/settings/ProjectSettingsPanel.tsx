@@ -17,7 +17,7 @@ import {
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { InfoIcon, Trash2Icon } from "~/icons";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages, plural, part } from "gt-react";
 
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { releaseProjectDraftUploads } from "../../lib/composerDraftUploads";
@@ -66,6 +66,7 @@ import { useSettingsProjectGroups } from "./useSettingsProjectGroups";
 import { readUnloadedThreadCount } from "../../state/olderSettledShelf";
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { TooltipPath } from "../ui/tooltip";
 
 const ProjectIconPickerDialog = lazy(() =>
   import("./ProjectIconPickerDialog").then((module) => ({
@@ -108,11 +109,11 @@ function CheckoutGroupingSelect({ member }: { member: SidebarProjectGroupMember 
           toastManager.add(
             stackedThreadToast({
               type: "error",
-              title: gt("couldn't save grouping rule 3:"),
+              title: gt`couldn't save grouping rule 3:`,
               description:
                 error instanceof Error
                   ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
-                  : gt("An error occurred."),
+                  : gt`An error occurred.`,
             }),
           );
         });
@@ -120,16 +121,15 @@ function CheckoutGroupingSelect({ member }: { member: SidebarProjectGroupMember 
     >
       <SelectTrigger
         size="sm"
-        aria-label={gt("grouping rule for {path} on {environment}", {
-          path: member.workspaceRoot,
+        aria-label={gt`grouping rule for ${{ path: member.workspaceRoot }} on ${{
           environment: member.environmentLabel
             ? `${member.environmentLabel} (${member.environmentId})`
             : member.environmentId,
-        })}
+        }}`}
       >
         <SelectValue>
           {selection === "inherit"
-            ? gt("default ({mode})", { mode: m(PROJECT_GROUPING_MODE_LABELS[globalMode]) })
+            ? gt`default (${{ mode: m(PROJECT_GROUPING_MODE_LABELS[globalMode]) }})`
             : m(PROJECT_GROUPING_MODE_LABELS[selection])}
         </SelectValue>
       </SelectTrigger>
@@ -238,8 +238,8 @@ export function ProjectSettingsPanel({
     return (
       <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
         {groups.length === 0
-          ? gt("add a project from the sidebar and we'll set it up here :3")
-          : gt("aw, this project isn't around anymore 3:")}
+          ? gt`add a project from the sidebar and we'll set it up here :3`
+          : gt`aw, this project isn't around anymore 3:`}
       </div>
     );
   }
@@ -322,11 +322,11 @@ function ProjectDetail({
     const title = input.value.trim();
     if (!title) {
       input.value = group.displayName;
-      toastManager.add({ type: "warning", title: gt("hmm, the project title can't be empty 3:") });
+      toastManager.add({ type: "warning", title: gt`hmm, the project title can't be empty 3:` });
       return;
     }
     if (!projectGroupTitleNeedsUpdate(group.memberProjects, title, wasEdited)) return;
-    await updateAllMembers({ title }, gt("couldn't rename the project"));
+    await updateAllMembers({ title }, gt`couldn't rename the project`);
   };
 
   const [faviconPickerOpen, setFaviconPickerOpen] = useComposerMenuState(!canEditGroup);
@@ -337,7 +337,7 @@ function ProjectDetail({
     if (savingFaviconRef.current) return;
     savingFaviconRef.current = true;
     setIsSavingFavicon(true);
-    await updateAllMembers(input, gt("couldn't update the project icon"));
+    await updateAllMembers(input, gt`couldn't update the project icon`);
     for (const member of group.memberProjects) {
       const update = typeof input === "function" ? input(member) : input;
       if (update.faviconPath === undefined || update.projectIcon) continue;
@@ -357,7 +357,7 @@ function ProjectDetail({
     group.memberProjects.some((member) => member.title !== SCRATCH_PROJECT_TITLE);
 
   const removeMembers = async (members: ReadonlyArray<SidebarProjectGroupMember>) => {
-    if (checkProjectAccess(members, gt("couldn't remove project 3:"))) return;
+    if (checkProjectAccess(members, gt`couldn't remove project 3:`)) return;
     const api = readLocalApi();
     if (!api) return;
 
@@ -376,7 +376,7 @@ function ProjectDetail({
       api.dialogs.confirm(confirmationMessage, { variant: "destructive" }),
     );
     if (confirmed._tag === "Failure" || !confirmed.value) return;
-    if (checkProjectAccess(members, gt("couldn't remove project 3:"))) return;
+    if (checkProjectAccess(members, gt`couldn't remove project 3:`)) return;
 
     const draftStore = useComposerDraftStore.getState();
     const remainingMember = allMembers.find(
@@ -387,7 +387,7 @@ function ProjectDetail({
         ),
     );
     for (const member of members) {
-      if (checkProjectAccess([member], gt("couldn't remove project 3:"))) return;
+      if (checkProjectAccess([member], gt`couldn't remove project 3:`)) return;
       const memberThreads = projectThreads.filter(
         (thread) => thread.environmentId === member.environmentId && thread.projectId === member.id,
       );
@@ -402,7 +402,7 @@ function ProjectDetail({
         () => undefined,
       );
       if (result._tag === "Failure") {
-        reportProjectFailure(gt('couldn\'t remove "{title}"', { title: member.title }), result);
+        reportProjectFailure(gt`couldn\'t remove "${{ title: member.title }}"`, result);
         return;
       }
       const projectRef = scopeProjectRef(member.environmentId, member.id);
@@ -452,15 +452,15 @@ function ProjectDetail({
           variant="outline"
           disabled={!editableIds.has(member.environmentId)}
           onClick={() => void removeMembers([member])}
-          aria-label={gt("remove checkout {path}", { path: member.workspaceRoot })}
+          aria-label={gt`remove checkout ${{ path: member.workspaceRoot }}`}
         >
-          {gt("remove", { $context: "verb, removes a checkout" })}
+          {gt({ context: "verb, removes a checkout" })`remove`}
         </Button>
       ) : null}
     </div>
   );
   const checkoutChoices = (
-    <SettingsSection title={gt("checkouts")}>
+    <SettingsSection title={gt`checkouts`}>
       <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
         <T>
           Grouping rule decides how each checkout joins project groups in the sidebar. Changing it
@@ -472,7 +472,7 @@ function ProjectDetail({
           return members.map((member) => (
             <SettingsRow
               key={member.physicalProjectKey}
-              title={member.environmentLabel ?? gt("environment")}
+              title={member.environmentLabel ?? gt`environment`}
               description={member.workspaceRoot}
               control={checkoutControls(member)}
             />
@@ -484,7 +484,7 @@ function ProjectDetail({
         const labels = environment
           ? settingsScopeEnvironmentLabels(environment, environments)
           : {
-              primary: firstMember.environmentLabel ?? gt("environment"),
+              primary: firstMember.environmentLabel ?? gt`environment`,
               secondary: environmentId,
             };
         return (
@@ -499,7 +499,7 @@ function ProjectDetail({
                 {!hasMultiple ? (
                   <SharedTooltipTrigger
                     render={<span className="block truncate" />}
-                    label={firstMember.workspaceRoot}
+                    label={<TooltipPath>{firstMember.workspaceRoot}</TooltipPath>}
                   >
                     {firstMember.workspaceRoot}
                   </SharedTooltipTrigger>
@@ -519,7 +519,7 @@ function ProjectDetail({
                       render={
                         <span className="min-w-0 max-w-full truncate text-xs text-muted-foreground/80" />
                       }
-                      label={member.workspaceRoot}
+                      label={<TooltipPath>{member.workspaceRoot}</TooltipPath>}
                     >
                       {member.workspaceRoot}
                     </SharedTooltipTrigger>
@@ -546,28 +546,26 @@ function ProjectDetail({
             </T>
           </AlertDescription>
         </Alert>
-        <SettingsSection id="project-overview" title={gt("project")} hideTitle>
+        <SettingsSection id="project-overview" title={gt`project`} hideTitle>
           {!canEditGroup ? (
             <p className="px-3 py-2 text-sm text-muted-foreground sm:px-4">
               {group.memberProjects.length > 1
-                ? gt("Shared settings require permission to change every checkout in this group.")
-                : gt("This connection cannot change this project.")}
+                ? gt`Shared settings require permission to change every checkout in this group.`
+                : gt`This connection cannot change this project.`}
             </p>
           ) : null}
           <SettingsRow
-            title={gt("name")}
-            description={gt(
-              "the shared name this project group goes by in the sidebar and thread lists :3",
-            )}
+            title={gt`name`}
+            description={gt`the shared name this project group goes by in the sidebar and thread lists :3`}
             resetAction={
               canResetScratchTitle ? (
                 <SettingResetButton
-                  ariaLabel={gt("reset project name to default")}
+                  ariaLabel={gt`reset project name to default`}
                   disabled={!canEditGroup}
                   onClick={() =>
                     void updateAllMembers(
                       { title: SCRATCH_PROJECT_TITLE },
-                      gt("failed to rename project"),
+                      gt`failed to rename project`,
                     )
                   }
                 />
@@ -578,7 +576,7 @@ function ProjectDetail({
                 key={`${group.projectKey}:${group.displayName}`}
                 size="sm"
                 className="w-full sm:w-64"
-                aria-label={gt("project name")}
+                aria-label={gt`project name`}
                 disabled={!canEditGroup}
                 defaultValue={group.displayName}
                 onChange={() => {
@@ -597,7 +595,7 @@ function ProjectDetail({
             }
           />
           <SettingsRow
-            title={gt("project icon")}
+            title={gt`project icon`}
             description={
               projectIcon?.kind === "lucide"
                 ? `${projectIcon.name} · ${projectIcon.color}`
@@ -605,12 +603,12 @@ function ProjectDetail({
                   ? `${projectIcon.text} · ${projectIcon.color}`
                   : projectIcon?.kind === "emoji"
                     ? projectIcon.emoji
-                    : (faviconPath ?? gt("Automatic"))
+                    : (faviconPath ?? gt`Automatic`)
             }
             resetAction={
               group.memberProjects.some((member) => !hasDefaultProjectIcon(member)) ? (
                 <SettingResetButton
-                  ariaLabel={gt("reset project icon to default")}
+                  ariaLabel={gt`reset project icon to default`}
                   disabled={isSavingFavicon || !canEditGroup}
                   onClick={() => void setProjectIcon(defaultProjectIcon)}
                 />
@@ -623,7 +621,7 @@ function ProjectDetail({
                   size="sm"
                   variant="outline"
                   type="button"
-                  aria-label={gt("choose a project icon")}
+                  aria-label={gt`choose a project icon`}
                   disabled={isSavingFavicon || !canEditGroup}
                   onClick={() => setIconPickerOpen(true)}
                 >
@@ -633,7 +631,7 @@ function ProjectDetail({
                   size="sm"
                   variant="outline"
                   type="button"
-                  aria-label={gt("choose a project icon file")}
+                  aria-label={gt`choose a project icon file`}
                   disabled={isSavingFavicon || !canEditGroup}
                   onClick={() => setFaviconPickerOpen(true)}
                 >
@@ -645,8 +643,8 @@ function ProjectDetail({
           {canOrganize ? (
             <>
               <SettingsRow
-                title={gt("pin")}
-                description={gt("Pinned projects come first in project pickers.")}
+                title={gt`pin`}
+                description={gt`Pinned projects come first in project pickers.`}
                 control={
                   <Switch
                     checked={group.pinned}
@@ -654,19 +652,19 @@ function ProjectDetail({
                     onCheckedChange={(checked) =>
                       void organize(
                         { pinned: Boolean(checked) },
-                        checked ? gt("Failed to pin project") : gt("Failed to unpin project"),
+                        checked ? gt`Failed to pin project` : gt`Failed to unpin project`,
                       )
                     }
-                    aria-label={gt("pin project")}
+                    aria-label={gt`pin project`}
                   />
                 }
               />
               <SettingsRow
-                title={gt("archive")}
+                title={gt`archive`}
                 description={
                   group.archived
-                    ? gt("Hidden from project pickers. Threads and files are kept.")
-                    : gt("Hides the project from project pickers. Threads and files are kept.")
+                    ? gt`Hidden from project pickers. Threads and files are kept.`
+                    : gt`Hides the project from project pickers. Threads and files are kept.`
                 }
                 control={
                   <Button
@@ -677,14 +675,14 @@ function ProjectDetail({
                       void organize(
                         { archived: !group.archived },
                         group.archived
-                          ? gt("Failed to unarchive project")
-                          : gt("failed to archive project"),
+                          ? gt`Failed to unarchive project`
+                          : gt`failed to archive project`,
                       )
                     }
                   >
                     {group.archived
-                      ? gt("unarchive")
-                      : gt("archive", { $context: "verb, archives a project" })}
+                      ? gt`unarchive`
+                      : gt({ context: "verb, archives a project" })`archive`}
                   </Button>
                 }
               />
@@ -696,28 +694,26 @@ function ProjectDetail({
         <ProjectRepositoriesSettings members={group.memberProjects} />
         <ProjectWorktreeLayoutSettings members={group.memberProjects} />
         {checkoutChoices}
-        <SettingsSection title={gt("danger")}>
+        <SettingsSection title={gt`danger`}>
           <SettingsRow
             title={
               hasOtherMembers
-                ? gt("remove checkout")
+                ? gt`remove checkout`
                 : group.memberProjects.length > 1
-                  ? gt("remove this project everywhere")
-                  : gt("remove project")
+                  ? gt`remove this project everywhere`
+                  : gt`remove project`
             }
             description={
               hasOtherMembers
-                ? gt(
-                    "Deletes the selected machine's checkout entries and their threads. Other machines and files on disk are not touched.",
-                  )
+                ? gt`Deletes the selected machine's checkout entries and their threads. Other machines and files on disk are not touched.`
                 : group.memberProjects.length > 1
-                  ? gt(
-                      "{count, plural, other {Deletes all {count} checkout entries and their threads on every machine. Files on disk are not touched.}}",
+                  ? gt`${plural(
                       { count: group.memberProjects.length },
-                    )
-                  : gt(
-                      "deletes the project entry and its threads. files on disk stay untouched ^w^",
-                    )
+                      {
+                        other: part`Deletes all ${{ count: group.memberProjects.length }} checkout entries and their threads on every machine. Files on disk are not touched.`,
+                      },
+                    )}`
+                  : gt`deletes the project entry and its threads. files on disk stay untouched ^w^`
             }
             control={
               <Button
@@ -728,10 +724,10 @@ function ProjectDetail({
               >
                 <Trash2Icon />
                 {hasOtherMembers
-                  ? gt("remove checkout")
+                  ? gt`remove checkout`
                   : group.memberProjects.length > 1
-                    ? gt("remove all entries")
-                    : gt("remove project")}
+                    ? gt`remove all entries`
+                    : gt`remove project`}
               </Button>
             }
           />

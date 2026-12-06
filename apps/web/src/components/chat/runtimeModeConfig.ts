@@ -7,18 +7,18 @@ import type {
   ProviderRuntimeModeLimit,
   RuntimeMode,
 } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { msg, type Msg } from "gt-react";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { type IconComponent, LockIcon, PenLineIcon, ShieldCheckIcon, ShieldOffIcon } from "~/icons";
 
 export const runtimeModeConfig: Record<
   RuntimeMode,
-  { label: string; description: string; icon: IconComponent }
+  { label: string | Msg; description: string; icon: IconComponent }
 > = {
   // Same voice as mobile's thread-settings-options.ts, kept as literal msg() calls so
   // `gt generate` can find them.
   "approval-required": {
-    label: msg("supervised", { $context: "permission mode, agent asks before acting" }),
+    label: msg({ context: "permission mode, agent asks before acting" })`supervised`,
     description: msg("i'll ask before running commands or touching files :3"),
     icon: LockIcon,
   },
@@ -28,7 +28,7 @@ export const runtimeModeConfig: Record<
     icon: PenLineIcon,
   },
   auto: {
-    label: msg("auto", { $context: "permission mode, provider approves routine actions" }),
+    label: msg({ context: "permission mode, provider approves routine actions" })`auto`,
     description: msg(
       "routine stuff just happens where the provider allows it, the rest still asks",
     ),
@@ -126,10 +126,7 @@ export function runtimeModeDenial(
     return undefined;
   }
   return resolve(
-    msg("{organization} limits threads to {mode}.", {
-      organization: managedPolicy!.organization,
-      mode: resolve(runtimeModeConfig[ceiling].label),
-    }),
+    msg`${{ organization: managedPolicy!.organization }} limits threads to ${{ mode: resolve(runtimeModeConfig[ceiling].label) }}.`,
   );
 }
 

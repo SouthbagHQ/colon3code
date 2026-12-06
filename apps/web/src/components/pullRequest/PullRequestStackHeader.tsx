@@ -26,7 +26,7 @@ export function PullRequestStackHeader({
             render={<span role="status" className="text-xs font-normal" />}
             label={notice}
           >
-            {stale ? gt("may be stale") : gt("refreshing…")}
+            {stale ? gt`may be stale` : gt`refreshing…`}
           </SharedTooltipTrigger>
         ) : null}
       </div>

@@ -87,7 +87,7 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
         variant="popover"
         size="lg"
         role="search"
-        aria-label={gt("find in page")}
+        aria-label={gt`find in page`}
         className="w-full"
       >
         <InputGroupInput
@@ -95,8 +95,8 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
           type="search"
           size="sm"
           value={query}
-          aria-label={gt("find in page")}
-          placeholder={gt("find in page")}
+          aria-label={gt`find in page`}
+          placeholder={gt`find in page`}
           maxLength={200}
           spellCheck={false}
           autoComplete="off"
@@ -116,7 +116,7 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("previous match")}
+            aria-label={gt`previous match`}
             disabled={navigationDisabled}
             onClick={() => step(false)}
           >
@@ -125,13 +125,13 @@ export function PreviewFindBar({ tabId, focusRequestId, onClose }: PreviewFindBa
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("next match")}
+            aria-label={gt`next match`}
             disabled={navigationDisabled}
             onClick={() => step(true)}
           >
             <ChevronDownIcon />
           </Button>
-          <Button size="icon-xs" variant="ghost" aria-label={gt("close find")} onClick={onClose}>
+          <Button size="icon-xs" variant="ghost" aria-label={gt`close find`} onClick={onClose}>
             <XIcon />
           </Button>
         </InputGroupAddon>

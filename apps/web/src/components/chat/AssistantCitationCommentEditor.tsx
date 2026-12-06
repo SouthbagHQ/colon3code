@@ -106,12 +106,10 @@ export function AssistantCitationCommentEditor({
       <textarea
         ref={textareaRef}
         readOnly={speech.freezesEditor}
-        aria-label={gt("comment on selected text")}
-        aria-description={gt(
-          "Enter to save the citation comment; Command/Ctrl+Enter to save and send; Shift+Enter for a new line.",
-        )}
+        aria-label={gt`comment on selected text`}
+        aria-description={gt`Enter to save the citation comment; Command/Ctrl+Enter to save and send; Shift+Enter for a new line.`}
         aria-invalid={commentTooLong || undefined}
-        placeholder={gt("add a little note if you like ^w^")}
+        placeholder={gt`add a little note if you like ^w^`}
         rows={2}
         dir={textDirection(comment)}
         className="field-sizing-content block max-h-40 min-h-16 w-full resize-none bg-transparent px-1 py-1.5 text-base outline-none placeholder:text-muted-foreground sm:text-sm"
@@ -162,8 +160,8 @@ export function AssistantCitationCommentEditor({
             onClick={submit}
           >
             {commentTooLong
-              ? gt("shorten comment")
-              : gt("save", { $context: "verb, saves the comment" })}
+              ? gt`shorten comment`
+              : gt({ context: "verb, saves the comment" })`save`}
           </Button>
         </div>
       </div>

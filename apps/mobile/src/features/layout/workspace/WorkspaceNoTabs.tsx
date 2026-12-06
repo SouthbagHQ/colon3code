@@ -10,9 +10,9 @@ export function WorkspaceNoTabs() {
   return (
     <View className="flex-1 items-center justify-center bg-screen">
       <EmptyState
-        title={gt("all sections are hidden")}
-        detail={gt("Show a section to add it back to navigation.")}
-        actionLabel={gt("edit navigation tabs")}
+        title={gt`all sections are hidden`}
+        detail={gt`Show a section to add it back to navigation.`}
+        actionLabel={gt`edit navigation tabs`}
         variant="plain"
         onAction={() => openSettings(navigation, "SettingsNavigation")}
       />

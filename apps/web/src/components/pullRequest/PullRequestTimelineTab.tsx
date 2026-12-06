@@ -23,7 +23,7 @@ import {
   MessageSquarePlusIcon,
   GitCommitIcon,
 } from "~/icons";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
 
 import { m } from "~/i18n/messages";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
@@ -203,7 +203,7 @@ function AddToChatButton({
           size="icon-xs"
           variant="ghost-muted"
           className="-mt-1 shrink-0"
-          aria-label={gt("add to chat")}
+          aria-label={gt`add to chat`}
           onClick={() => onAddToChat(comment)}
         />
       }
@@ -230,7 +230,7 @@ function OpenOnHostButton({ url, onOpen }: { url: string | null; onOpen: OpenOnH
       size="icon-xs"
       variant="ghost-muted"
       className="-mr-1 shrink-0"
-      aria-label={gt("open activity on host")}
+      aria-label={gt`open activity on host`}
       onClick={(event) => onOpen(url, event)}
     >
       <ExternalLinkIcon className="size-3" />
@@ -333,10 +333,7 @@ function ConversationCard({
             </PullRequestMetaLine>
           </div>
           {editable !== null && !editing ? (
-            <PullRequestEditButton
-              aria-label={gt("edit comment")}
-              onClick={() => setEditing(true)}
-            />
+            <PullRequestEditButton aria-label={gt`edit comment`} onClick={() => setEditing(true)} />
           ) : null}
           {resolveButton}
           {event.body && event.comment && !reply ? (
@@ -364,7 +361,7 @@ function ConversationCard({
             environmentId={reactions.environmentId}
             completionScope={reactions.completionScope}
             threadRef={reactions.threadRef}
-            label={gt("edit comment")}
+            label={gt`edit comment`}
             saving={saving}
             onSave={(body) => void save(body)}
             onCancel={() => setEditing(false)}
@@ -437,16 +434,22 @@ function ConversationGroup({
           >
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-semibold">
-                {gt("{count, plural, one {{formatted} comment} other {{formatted} comments}}", {
-                  count: events.length,
-                  formatted: events.length.toLocaleString(),
-                })}
+                {gt`${plural(
+                  { count: events.length },
+                  {
+                    one: part`${{ formatted: events.length.toLocaleString() }} comment`,
+                    other: part`${{ formatted: events.length.toLocaleString() }} comments`,
+                  },
+                )}`}
               </span>
               <span className="block truncate text-3xs text-muted-foreground">
-                {gt("{count, plural, one {{formatted} author} other {{formatted} authors}}", {
-                  count: actors.length,
-                  formatted: actors.length.toLocaleString(),
-                })}{" "}
+                {gt`${plural(
+                  { count: actors.length },
+                  {
+                    one: part`${{ formatted: actors.length.toLocaleString() }} author`,
+                    other: part`${{ formatted: actors.length.toLocaleString() }} authors`,
+                  },
+                )}`}{" "}
                 · <RelativeTime timestamp={first.at} />
               </span>
             </span>
@@ -561,10 +564,13 @@ function ReviewThreadEvent({
               <>
                 {" "}
                 ·{" "}
-                {gt("{count, plural, one {{formatted} reply} other {{formatted} replies}}", {
-                  count: replyCount,
-                  formatted: replyCount.toLocaleString(),
-                })}
+                {gt`${plural(
+                  { count: replyCount },
+                  {
+                    one: part`${{ formatted: replyCount.toLocaleString() }} reply`,
+                    other: part`${{ formatted: replyCount.toLocaleString() }} replies`,
+                  },
+                )}`}
               </>
             ) : null}
           </span>
@@ -632,7 +638,7 @@ function CommitEvent({
     <button
       type="button"
       className="group relative mb-5 block w-full cursor-pointer rounded-sm pl-12 text-left outline-none [contain-intrinsic-block-size:48px] [content-visibility:auto] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-      aria-label={gt("view commit {sha}", { sha: event.id })}
+      aria-label={gt`view commit ${{ sha: event.id }}`}
       onClick={() => onOpen(event.id)}
     >
       <ActorTimelineMarker
@@ -642,7 +648,7 @@ function CommitEvent({
       <div className="flex min-w-0 items-center gap-2.5 py-1.5">
         <div className="min-w-0 flex-1">
           <div className="truncate text-xs font-semibold text-foreground transition-colors group-hover:text-primary">
-            {event.body ?? gt("untitled commit")}
+            {event.body ?? gt`untitled commit`}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-3xs text-muted-foreground">
             <code className="font-mono">{event.id.slice(0, 7)}</code>
@@ -675,25 +681,37 @@ function LifecycleEvent({
     event.kind === "opened"
       ? {
           icon: <PullRequestGlyph.pullRequest className="size-3.5" />,
-          label: gt(
-            "{term, select, mr {merge request} cr {change request} other {pull request}} opened",
+          label: gt`${select(
             { term },
-          ),
+            {
+              mr: "Merge request",
+              cr: "Change request",
+              other: "Pull request",
+            },
+          )} opened`,
         }
       : event.kind === "merged"
         ? {
             icon: <PullRequestGlyph.merged className="size-3.5" />,
-            label: gt(
-              "{term, select, mr {merge request} cr {change request} other {pull request}} merged",
+            label: gt`${select(
               { term },
-            ),
+              {
+                mr: "Merge request",
+                cr: "Change request",
+                other: "Pull request",
+              },
+            )} merged`,
           }
         : {
             icon: <PullRequestGlyph.closed className="size-3.5" />,
-            label: gt(
-              "{term, select, mr {merge request} cr {change request} other {pull request}} closed",
+            label: gt`${select(
               { term },
-            ),
+              {
+                mr: "Merge request",
+                cr: "Change request",
+                other: "Pull request",
+              },
+            )} closed`,
           };
 
   return (
@@ -718,11 +736,11 @@ function staleReviewOutcomeLabel(
 ): string {
   switch (outcome) {
     case "approved":
-      return gt("approved, before the latest commits");
+      return gt`approved, before the latest commits`;
     case "changes-requested":
-      return gt("changes requested, before the latest commits");
+      return gt`changes requested, before the latest commits`;
     case "dismissed":
-      return gt("review dismissed, before the latest commits");
+      return gt`review dismissed, before the latest commits`;
   }
 }
 
@@ -933,8 +951,11 @@ export function PullRequestTimelineTab({
   };
 
   const rowKey = (row: PullRequestTimelineRow) => {
-    if (row.kind === "comments")
-      return `comments:${row.events[0]?.id ?? "empty"}:${row.events.some(matches) ? (linked?.count ?? "") : ""}`;
+    if (row.kind === "comments") {
+      // A new comment joins a group at its newest end; the oldest keeps an open group mounted.
+      const oldest = order === "newest" ? row.events.at(-1) : row.events[0];
+      return `comments:${oldest?.id ?? "empty"}:${row.events.some(matches) ? (linked?.count ?? "") : ""}`;
+    }
     const event = row.event;
     // A thread's resolution or dismissal remounts it, so its disclosure starts in the new state.
     return event.thread === undefined

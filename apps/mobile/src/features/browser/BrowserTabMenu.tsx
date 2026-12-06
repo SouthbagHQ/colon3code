@@ -25,10 +25,10 @@ import { useOpenLocalPreview } from "./useOpenLocalPreview";
 const APPEARANCES = [
   {
     id: "system",
-    title: msg("system", { $context: "appearance option, follow the system theme" }),
+    title: msg({ context: "appearance option, follow the system theme" })`system`,
   },
-  { id: "light", title: msg("light", { $context: "appearance option" }) },
-  { id: "dark", title: msg("dark", { $context: "appearance option" }) },
+  { id: "light", title: msg({ context: "appearance option" })`light` },
+  { id: "dark", title: msg({ context: "appearance option" })`dark` },
 ] as const;
 
 const VIEWPORTS = [
@@ -44,10 +44,10 @@ const VIEWPORTS = [
     };
     const title =
       category === "Phone"
-        ? msg("phone ({device})", { device: preset.label })
+        ? msg`phone (${{ device: preset.label }})`
         : category === "Tablet"
-          ? msg("tablet ({device})", { device: preset.label })
-          : msg("desktop ({device})", { device: preset.label });
+          ? msg`tablet (${{ device: preset.label }})`
+          : msg`desktop (${{ device: preset.label }})`;
     return [{ id: `preset:${preset.id}`, title, setting }];
   }),
 ];
@@ -90,27 +90,27 @@ export function BrowserTabMenu({
 
   const closeAction: MenuAction = {
     id: "close",
-    title: gt("close tab"),
+    title: gt`close tab`,
     image: "xmark",
     attributes: { destructive: true, disabled: !canClose },
   };
   const deviceUrl = tunnelOff ? null : loopbackUrlForDevice(browserTabUrl(tab));
   // The device preview has its own webview and tunnel, so it doesn't wait for the stream.
   const openOnDevice: MenuAction[] = deviceUrl
-    ? [{ id: "open-on-device", title: gt("open on this device"), image: "iphone" }]
+    ? [{ id: "open-on-device", title: gt`open on this device`, image: "iphone" }]
     : [];
   const actions: MenuAction[] = [
     ...openOnDevice,
     ...(onPaste
-      ? [{ id: "paste", title: gt("paste", { $context: "verb" }), image: "doc.on.clipboard" }]
+      ? [{ id: "paste", title: gt({ context: "verb" })`paste`, image: "doc.on.clipboard" }]
       : []),
     ...(onReleaseControl
-      ? [{ id: "release-control", title: gt("release control"), image: "hand.raised" }]
+      ? [{ id: "release-control", title: gt`release control`, image: "hand.raised" }]
       : []),
-    { id: "hard-reload", title: gt("hard reload"), image: "arrow.clockwise.circle" },
+    { id: "hard-reload", title: gt`hard reload`, image: "arrow.clockwise.circle" },
     {
       id: "appearance",
-      title: gt("appearance"),
+      title: gt`appearance`,
       image: "circle.lefthalf.filled",
       subactions: APPEARANCES.map((option) => ({
         id: `appearance:${option.id}`,
@@ -120,17 +120,17 @@ export function BrowserTabMenu({
     },
     {
       id: "zoom",
-      title: gt("zoom ({percent}%)", { percent: Math.round(zoomFactor * 100) }),
+      title: gt`zoom (${{ percent: Math.round(zoomFactor * 100) }}%)`,
       image: "plus.magnifyingglass",
       subactions: [
-        { id: "zoom:in", title: gt("zoom in"), image: "plus.magnifyingglass" },
-        { id: "zoom:out", title: gt("zoom out"), image: "minus.magnifyingglass" },
-        { id: "zoom:reset", title: gt("actual size"), image: "1.magnifyingglass" },
+        { id: "zoom:in", title: gt`zoom in`, image: "plus.magnifyingglass" },
+        { id: "zoom:out", title: gt`zoom out`, image: "minus.magnifyingglass" },
+        { id: "zoom:reset", title: gt`actual size`, image: "1.magnifyingglass" },
       ],
     },
     {
       id: "viewport",
-      title: gt("viewport"),
+      title: gt`viewport`,
       image: "rectangle.and.arrow.up.right.and.arrow.down.left",
       subactions: VIEWPORTS.map((option) => ({
         id: `viewport:${option.id}`,
@@ -140,11 +140,11 @@ export function BrowserTabMenu({
     },
     {
       id: "site-data",
-      title: gt("site data"),
+      title: gt`site data`,
       image: "trash",
       subactions: [
-        { id: "clear:cookies", title: gt("clear cookies"), attributes: { destructive: true } },
-        { id: "clear:cache", title: gt("clear cache"), attributes: { destructive: true } },
+        { id: "clear:cookies", title: gt`clear cookies`, attributes: { destructive: true } },
+        { id: "clear:cache", title: gt`clear cache`, attributes: { destructive: true } },
       ],
     },
     closeAction,
@@ -195,12 +195,12 @@ export function BrowserTabMenu({
       // the other state's actions.
       key={streaming ? "streaming" : "idle"}
       accessible
-      accessibilityLabel={gt("browser tab options")}
+      accessibilityLabel={gt`browser tab options`}
       accessibilityRole="button"
       actions={streaming ? actions : [...openOnDevice, closeAction]}
       onPressAction={({ nativeEvent }) => onAction(nativeEvent.event)}
     >
-      <ControlPill icon="ellipsis" accessibilityLabel={gt("browser tab options")} />
+      <ControlPill icon="ellipsis" accessibilityLabel={gt`browser tab options`} />
     </Menu>
   );
 }

@@ -30,7 +30,7 @@ export function VideoAttachmentTile(props: {
       identifier={props.sourceIdentifier}
       accessible={Platform.OS === "ios"}
       accessibilityRole="button"
-      accessibilityLabel={gt("play {name}", { name: props.name })}
+      accessibilityLabel={gt`play ${{ name: props.name }}`}
       accessibilityState={{ disabled: props.disabled ?? false }}
       onAccessibilityTap={() => {
         if (!props.disabled) props.onPress(props.sourceIdentifier);
@@ -47,8 +47,8 @@ export function VideoAttachmentTile(props: {
       <MediaActionsMenu media={mediaActions}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("play {name}", { name: props.name })}
-          accessibilityHint={hasActions ? gt("touch and hold for media actions") : undefined}
+          accessibilityLabel={gt`play ${{ name: props.name }}`}
+          accessibilityHint={hasActions ? gt`touch and hold for media actions` : undefined}
           accessibilityState={{ disabled: props.disabled ?? false }}
           disabled={props.disabled}
           onPress={() => props.onPress(props.sourceIdentifier)}

@@ -139,7 +139,7 @@ export function AddUsageLimitSourceDialog({
               </Label>
               <SecretSourceInput
                 id="usage-source-key"
-                aria-label={http ? gt("bearer token (optional)") : gt("management key")}
+                aria-label={http ? gt`bearer token (optional)` : gt`management key`}
                 value={keyDraft}
                 sources={secretSources}
                 environmentId={environmentId}
@@ -154,7 +154,7 @@ export function AddUsageLimitSourceDialog({
               </Label>
               <Input
                 id="usage-source-label"
-                placeholder={gt("defaults to the hub's host name")}
+                placeholder={gt`defaults to the hub's host name`}
                 value={label}
                 onChange={(event) => setLabel(event.target.value)}
               />

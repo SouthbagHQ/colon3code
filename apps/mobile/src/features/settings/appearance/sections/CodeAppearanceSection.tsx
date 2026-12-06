@@ -23,7 +23,7 @@ export function CodeAppearanceSection() {
   };
 
   return (
-    <SettingsSection title={gt("code & diffs")}>
+    <SettingsSection title={gt`code & diffs`}>
       <CodeAppearancePreview
         fontSize={appearance.codeFontSize}
         wordBreak={appearance.codeWordBreak}
@@ -32,7 +32,7 @@ export function CodeAppearanceSection() {
       <SettingsSwitchRow
         disabled={!isReady}
         icon="chevron.left.forwardslash.chevron.right"
-        label={gt("custom font size")}
+        label={gt`custom font size`}
         onValueChange={handleToggleCustom}
         value={custom}
       />
@@ -40,19 +40,19 @@ export function CodeAppearanceSection() {
         <FontSizeSliderRow
           disabled={!isReady}
           icon="textformat.size"
-          label={gt("font size")}
+          label={gt`font size`}
           max={MAX_CODE_FONT_SIZE}
           min={MIN_CODE_FONT_SIZE}
           onChange={setCodeFontSize}
           step={CODE_FONT_SIZE_STEP}
           value={appearance.codeFontSize}
-          valueLabel={gt("{size} pt", { size: appearance.codeFontSize })}
+          valueLabel={gt`${{ size: appearance.codeFontSize }} pt`}
         />
       ) : null}
       <SettingsSwitchRow
         disabled={!isReady}
         icon="text.word.spacing"
-        label={gt("word break")}
+        label={gt`word break`}
         onValueChange={setCodeWordBreak}
         value={appearance.codeWordBreak}
       />

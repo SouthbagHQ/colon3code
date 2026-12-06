@@ -1,7 +1,7 @@
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId, PullRequestRef, PullRequestReviewVerdict } from "@t3tools/contracts";
 import { CheckIcon, MessageSquareIcon, XCircleIcon } from "~/icons";
-import { msg, useGT, useMessages } from "gt-react";
+import { msg, useGT, useMessages, select, type Msg } from "gt-react";
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 
 import { m } from "~/i18n/messages";
@@ -29,25 +29,29 @@ import type { ChangeRequestTermKind } from "./changeRequestTerm";
 
 const VERDICTS: ReadonlyArray<{
   readonly value: PullRequestReviewVerdict;
-  readonly label: string;
+  readonly label: string | Msg;
   readonly sent: (term: ChangeRequestTermKind) => string;
   readonly icon: ReactNode;
 }> = [
   {
     value: "comment",
-    label: msg("comment", { $context: "review verdict" }),
+    label: msg({ context: "review verdict" })`comment`,
     sent: () => m(msg("review submitted, all done :3")),
     icon: <MessageSquareIcon className="size-3" />,
   },
   {
     value: "approve",
-    label: msg("approve", { $context: "review verdict" }),
+    label: msg({ context: "review verdict" })`approve`,
     sent: (term) =>
       m(
-        msg(
-          "{term, select, mr {merge request} cr {change request} other {pull request}} approved, yay :3",
+        msg`${select(
           { term },
-        ),
+          {
+            mr: "merge request",
+            cr: "change request",
+            other: "pull request",
+          },
+        )} approved, yay :3`,
       ),
     icon: <CheckIcon className="size-3" />,
   },
@@ -166,10 +170,10 @@ export function PullRequestReviewForm({
       : verdict === "approve" || summary.trim().length > 0 || commentCount > 0;
   const placeholder =
     selectedVerdict === undefined || canSubmit(selectedVerdict.value, "", comments.length)
-      ? gt("sum up your review (optional) ^w^")
+      ? gt`sum up your review (optional) ^w^`
       : selectedVerdict.value === "request-changes" && requestChangesSummaryRequired
-        ? gt("sum up your review (required to request changes) :3")
-        : gt("sum up your review or add line comments :3");
+        ? gt`sum up your review (required to request changes) :3`
+        : gt`sum up your review or add line comments :3`;
 
   return (
     <>
@@ -180,7 +184,7 @@ export function PullRequestReviewForm({
         readOnly={speech.freezesEditor}
         value={body}
         placeholder={placeholder}
-        aria-label={gt("review summary")}
+        aria-label={gt`review summary`}
         onValueChange={(next) => setSummary(reviewKey, next)}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing || event.keyCode === 229 || event.repeat) return;
@@ -204,7 +208,7 @@ export function PullRequestReviewForm({
               if (value !== null) setRequestedVerdict(value);
             }}
           >
-            <SelectTrigger size="xs" className="w-auto min-w-0" aria-label={gt("review verdict")}>
+            <SelectTrigger size="xs" className="w-auto min-w-0" aria-label={gt`review verdict`}>
               <span className="flex items-center gap-1.5">
                 {selectedVerdict?.icon}
                 {selectedVerdict ? resolve(selectedVerdict.label) : null}
@@ -235,7 +239,7 @@ export function PullRequestReviewForm({
               speech.submitAfterDictation((text) => void submit(selectedVerdict, text));
           }}
         >
-          {pending ? gt("submitting…") : gt("submit review")}
+          {pending ? gt`submitting…` : gt`submit review`}
         </Button>
       </div>
     </>

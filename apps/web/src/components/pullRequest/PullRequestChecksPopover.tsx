@@ -50,7 +50,7 @@ function LazyChecksBody({
   if (detailQuery.data === null) {
     return (
       <p className="text-muted-foreground text-xs">
-        {detailQuery.isPending ? gt("grabbing the checks… ^w^") : gt("no checks reported yet :3")}
+        {detailQuery.isPending ? gt`grabbing the checks… ^w^` : gt`no checks reported yet :3`}
       </p>
     );
   }
@@ -134,7 +134,7 @@ function ChecksBody({
           aria-expanded={showAll}
           onClick={() => setShowAll(!showAll)}
         >
-          {showAll ? gt("Show less") : gt("Show all")}
+          {showAll ? gt`Show less` : gt`Show all`}
         </Button>
       ) : null}
     </>
@@ -174,8 +174,8 @@ export function PullRequestChecksPopover({
         nativeButton={variant === "count"}
         aria-label={
           variant === "count"
-            ? gt("open checks: {summary}", { summary: summary ?? presentation.label })
-            : gt("checks: {summary}", { summary: presentation.label })
+            ? gt`open checks: ${{ summary: summary ?? presentation.label }}`
+            : gt`checks: ${{ summary: presentation.label }}`
         }
         render={
           variant === "count" ? (

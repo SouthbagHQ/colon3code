@@ -60,10 +60,10 @@ function useFontDefaultFamilies() {
   const gt = useGT();
   const settings = useScopedSettings();
   const [defaults] = useState(resolveFontDefaultFamilies);
-  const sans = defaults.sans ?? gt("System default");
+  const sans = defaults.sans ?? gt`System default`;
   return {
     sans,
-    code: defaults.code ?? gt("system monospace"),
+    code: defaults.code ?? gt`system monospace`,
     interfaceFamily: settings.fontFamilySans.trim() || sans,
   };
 }
@@ -77,8 +77,8 @@ function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
   return (
     <FontFamilySettingsRow
       {...searchableSetting("interface-font")}
-      resetLabel={gt("reset interface font to default")}
-      description={gt("all the text outside code blocks and the terminal :3")}
+      resetLabel={gt`reset interface font to default`}
+      description={gt`all the text outside code blocks and the terminal :3`}
       defaultFamily={defaults.sans}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilySans}
       value={settings.fontFamilySans}
@@ -90,7 +90,7 @@ function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
         })
       }
       size={{
-        label: gt("interface font size"),
+        label: gt`interface font size`,
         min: MIN_INTERFACE_FONT_SIZE,
         max: MAX_INTERFACE_FONT_SIZE,
         value: settings.fontSizeInterface,
@@ -111,8 +111,8 @@ function PromptFontRow() {
   return (
     <FontFamilySettingsRow
       {...searchableSetting("prompt-font")}
-      resetLabel={gt("reset prompt font to default")}
-      description={gt("just the box you write prompts in. mono feels nice here ;3")}
+      resetLabel={gt`reset prompt font to default`}
+      description={gt`just the box you write prompts in. mono feels nice here ;3`}
       defaultFamily={defaults.interfaceFamily}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyComposer}
       value={settings.fontFamilyComposer}
@@ -124,7 +124,7 @@ function PromptFontRow() {
         })
       }
       size={{
-        label: gt("prompt font size"),
+        label: gt`prompt font size`,
         min: MIN_PROMPT_FONT_SIZE,
         max: MAX_PROMPT_FONT_SIZE,
         value: settings.fontSizePrompt,
@@ -156,8 +156,8 @@ function CodeFontRow({
     <FontFamilySettingsRow
       {...searchableSetting("code-font")}
       {...(title !== undefined ? { title } : {})}
-      resetLabel={resetLabel ?? gt("reset code font to default")}
-      description={description ?? gt("Code blocks, diffs, and file previews.")}
+      resetLabel={resetLabel ?? gt`reset code font to default`}
+      description={description ?? gt`Code blocks, diffs, and file previews.`}
       defaultFamily={defaults.code}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyCode}
       value={settings.fontFamilyCode}
@@ -170,7 +170,7 @@ function CodeFontRow({
       }
       requireMonospace
       size={{
-        label: gt("code font size"),
+        label: gt`code font size`,
         min: MIN_CODE_FONT_SIZE,
         max: MAX_CODE_FONT_SIZE,
         value: settings.fontSizeCode,
@@ -191,8 +191,8 @@ function TerminalFontRow() {
   return (
     <FontFamilySettingsRow
       {...searchableSetting("terminal-font")}
-      resetLabel={gt("reset terminal font to default")}
-      description={gt("terminal output, separate from code blocks and diffs uwu")}
+      resetLabel={gt`reset terminal font to default`}
+      description={gt`terminal output, separate from code blocks and diffs uwu`}
       defaultFamily={defaults.code}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyTerminal}
       value={settings.fontFamilyTerminal}
@@ -205,7 +205,7 @@ function TerminalFontRow() {
       }
       requireMonospace
       size={{
-        label: gt("terminal font size"),
+        label: gt`terminal font size`,
         min: MIN_TERMINAL_FONT_SIZE,
         max: MAX_TERMINAL_FONT_SIZE,
         value: settings.fontSizeTerminal,
@@ -235,11 +235,11 @@ function FontSmoothingRow() {
   return (
     <SettingsRow
       {...searchableSetting("font-smoothing")}
-      description={gt("use thinner grayscale text smoothing instead of the macOS default ^w^")}
+      description={gt`use thinner grayscale text smoothing instead of the macOS default ^w^`}
       resetAction={
         settings.fontSmoothing !== DEFAULT_UNIFIED_SETTINGS.fontSmoothing ? (
           <SettingResetButton
-            ariaLabel={gt("reset font smoothing to default")}
+            ariaLabel={gt`reset font smoothing to default`}
             onClick={() =>
               updateSettings({ fontSmoothing: DEFAULT_UNIFIED_SETTINGS.fontSmoothing })
             }
@@ -250,7 +250,7 @@ function FontSmoothingRow() {
         <Switch
           checked={settings.fontSmoothing}
           onCheckedChange={(checked) => updateSettings({ fontSmoothing: Boolean(checked) })}
-          aria-label={gt("font smoothing")}
+          aria-label={gt`font smoothing`}
         />
       }
     />
@@ -265,11 +265,11 @@ function WordWrapRow() {
   return (
     <SettingsRow
       {...searchableSetting("word-wrap")}
-      description={gt("wraps long lines in code blocks, diffs, and file previews by default :3")}
+      description={gt`wraps long lines in code blocks, diffs, and file previews by default :3`}
       resetAction={
         settings.wordWrap !== DEFAULT_UNIFIED_SETTINGS.wordWrap ? (
           <SettingResetButton
-            ariaLabel={gt("reset word wrapping to default")}
+            ariaLabel={gt`reset word wrapping to default`}
             onClick={() => updateSettings({ wordWrap: DEFAULT_UNIFIED_SETTINGS.wordWrap })}
           />
         ) : null
@@ -278,7 +278,7 @@ function WordWrapRow() {
         <Switch
           checked={settings.wordWrap}
           onCheckedChange={(checked) => updateSettings({ wordWrap: Boolean(checked) })}
-          aria-label={gt("wrap code, diffs, and file previews by default")}
+          aria-label={gt`wrap code, diffs, and file previews by default`}
         />
       }
     />
@@ -308,14 +308,12 @@ function SeparateFontsRow({
   return (
     <SettingsRow
       {...searchableSetting("separate-fonts")}
-      description={gt(
-        "set the prompt, code, and terminal fonts separately instead of one monospace font.",
-      )}
+      description={gt`set the prompt, code, and terminal fonts separately instead of one monospace font.`}
       control={
         <Switch
           checked={checked}
           onCheckedChange={(next) => onCheckedChange(Boolean(next))}
-          aria-label={gt("separate fonts")}
+          aria-label={gt`separate fonts`}
         />
       }
     />
@@ -329,9 +327,9 @@ function SimpleFontRows() {
     <>
       <InterfaceFontRow preview={<PromptFontPreview />} />
       <CodeFontRow
-        title={gt("monospace font")}
-        resetLabel={gt("reset monospace font to default")}
-        description={gt("code blocks, diffs, file previews, and the terminal ;3")}
+        title={gt`monospace font`}
+        resetLabel={gt`reset monospace font to default`}
+        description={gt`code blocks, diffs, file previews, and the terminal ;3`}
         preview={
           <>
             <CodeFontPreview />
@@ -373,7 +371,7 @@ export function TypographySection() {
   const showAdvanced =
     advanced || (searchTargetId !== null && isAdvancedTypographyTarget(searchTargetId));
   return (
-    <SettingsSection id="typography" title={gt("typography :3")}>
+    <SettingsSection id="typography" title={gt`typography :3`}>
       {showAdvanced ? <FontSettingsGroup /> : <SimpleFontRows />}
       <WordWrapRow />
       <AdvancedSettings
@@ -479,7 +477,7 @@ function FontFamilySettingsRow({
   const familyControl =
     fontEnumeration.status === "granted" ? (
       <FontFamilyPicker
-        ariaLabel={gt("{title} family", { title })}
+        ariaLabel={gt`${{ title }} family`}
         defaultFamily={defaultFamily}
         selectedFamily={trimmed}
         requireMonospace={requireMonospace}
@@ -489,7 +487,7 @@ function FontFamilySettingsRow({
     ) : (
       <Input
         size="sm"
-        aria-label={gt("{title} family", { title })}
+        aria-label={gt`${{ title }} family`}
         aria-invalid={draftPending || undefined}
         autoCapitalize="off"
         autoComplete="off"
@@ -521,7 +519,10 @@ function FontFamilySettingsRow({
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing || event.keyCode === 229) return;
           if (event.key === "Enter") flushDraft();
-          if (event.key === "Escape" && draft !== value) {
+          if (
+            event.key === "Escape" &&
+            (draftTrimmed !== trimmed || (!draftSettled && draft !== value))
+          ) {
             // Discard uncommitted typing without closing the settings page,
             // which is what an unhandled Escape does.
             event.preventDefault();

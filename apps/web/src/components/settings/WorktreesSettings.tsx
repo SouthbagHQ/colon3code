@@ -26,14 +26,12 @@ function StartFromRemoteRow() {
       serverScoped
       settingKeys={["newWorktreesStartFromOrigin"]}
       {...searchableSetting("start-from-origin")}
-      description={gt(
-        "uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.",
-      )}
+      description={gt`uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.`}
       resetAction={
         settings.newWorktreesStartFromOrigin !==
         DEFAULT_UNIFIED_SETTINGS.newWorktreesStartFromOrigin ? (
           <SettingResetButton
-            ariaLabel={gt("reset new worktrees start from remote to default")}
+            ariaLabel={gt`reset new worktrees start from remote to default`}
             onClick={() =>
               updateSettings({
                 newWorktreesStartFromOrigin: DEFAULT_UNIFIED_SETTINGS.newWorktreesStartFromOrigin,
@@ -49,7 +47,7 @@ function StartFromRemoteRow() {
           onCheckedChange={(checked) =>
             updateSettings({ newWorktreesStartFromOrigin: Boolean(checked) })
           }
-          aria-label={gt("start new worktrees from remote by default")}
+          aria-label={gt`start new worktrees from remote by default`}
         />
       }
     />
@@ -66,7 +64,7 @@ export function WorktreesSettingsPanel() {
     <SettingsPageContainer>
       <SettingsSection
         id="worktree-creation"
-        title={gt("creation", { $context: "settings section about creating worktrees" })}
+        title={gt({ context: "settings section about creating worktrees" })`creation`}
       >
         {!isProjectScope && <WorktreesDirectoryRow />}
         <StartFromRemoteRow />
@@ -74,7 +72,7 @@ export function WorktreesSettingsPanel() {
           <WorktreeSubmodulesRow />
         </AdvancedSettings>
       </SettingsSection>
-      <SettingsSection id="worktree-branches" title={gt("branches")}>
+      <SettingsSection id="worktree-branches" title={gt`branches`}>
         <BranchNamingSettings />
       </SettingsSection>
       <WorktreeCleanupSection />

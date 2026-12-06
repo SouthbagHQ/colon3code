@@ -71,14 +71,14 @@ const ANDROID_PERMISSIONS: ReadonlyArray<{ value: DevicePermission; label: strin
 
 const LOCATION_PRESETS = [
   {
-    label: msg("San Francisco", { $context: "city name" }),
+    label: msg({ context: "city name" })`San Francisco`,
     latitude: 37.7749,
     longitude: -122.4194,
   },
-  { label: msg("New York", { $context: "city name" }), latitude: 40.7128, longitude: -74.006 },
-  { label: msg("London", { $context: "city name" }), latitude: 51.5074, longitude: -0.1278 },
-  { label: msg("Stockholm", { $context: "city name" }), latitude: 59.3293, longitude: 18.0686 },
-  { label: msg("Tokyo", { $context: "city name" }), latitude: 35.6762, longitude: 139.6503 },
+  { label: msg({ context: "city name" })`New York`, latitude: 40.7128, longitude: -74.006 },
+  { label: msg({ context: "city name" })`London`, latitude: 51.5074, longitude: -0.1278 },
+  { label: msg({ context: "city name" })`Stockholm`, latitude: 59.3293, longitude: 18.0686 },
+  { label: msg({ context: "city name" })`Tokyo`, latitude: 35.6762, longitude: 139.6503 },
 ] as const;
 
 export function DeviceToolsPanel(props: {
@@ -109,7 +109,7 @@ export function DeviceToolsPanel(props: {
         <Button
           size="icon-xs"
           variant="ghost-muted"
-          aria-label={gt("close tools")}
+          aria-label={gt`close tools`}
           className="ml-auto"
           onClick={props.onClose}
         >
@@ -127,15 +127,15 @@ export function DeviceToolsPanel(props: {
         ) : null}
 
         {props.hostDiagnostics ? (
-          <Section title={gt("host diagnostics")}>
+          <Section title={gt`host diagnostics`}>
             <p className="whitespace-pre-line text-xs text-muted-foreground">
               {props.hostDiagnostics}
             </p>
           </Section>
         ) : null}
 
-        <Section title={gt("app", { $context: "section heading for the foreground app" })}>
-          <Row label={gt("foreground", { $context: "the app currently in the foreground" })}>
+        <Section title={gt({ context: "section heading for the foreground app" })`app`}>
+          <Row label={gt({ context: "the app currently in the foreground" })`foreground`}>
             <span className="truncate font-mono text-xs">{foregroundApp?.id ?? "-"}</span>
           </Row>
           {foregroundApp ? (
@@ -159,23 +159,23 @@ export function DeviceToolsPanel(props: {
             </div>
           ) : null}
           <SubmitRow
-            placeholder={gt("https://… or myapp://")}
-            action={gt("open", { $context: "verb, opens a URL" })}
+            placeholder={gt`https://… or myapp://`}
+            action={gt({ context: "verb, opens a URL" })`open`}
             disabled={disabled}
             onSubmit={(url) => act({ type: "openUrl", url })}
           />
           <SubmitRow
-            placeholder={isIos ? gt("bundle ID to launch") : gt("package name to launch")}
-            action={gt("launch", { $context: "verb, launches an app" })}
+            placeholder={isIos ? gt`bundle ID to launch` : gt`package name to launch`}
+            action={gt({ context: "verb, launches an app" })`launch`}
             disabled={disabled}
             onSubmit={(appId) => act({ type: "launchApp", appId })}
           />
         </Section>
 
-        <Section title={isIos ? gt("simulator") : gt("emulator")}>
-          <Row label={gt("appearance")}>
+        <Section title={isIos ? gt`simulator` : gt`emulator`}>
+          <Row label={gt`appearance`}>
             <ToggleGroup
-              aria-label={gt("appearance")}
+              aria-label={gt`appearance`}
               value={settings?.appearance ? [settings.appearance] : []}
               disabled={disabled}
               onValueChange={(value) => {
@@ -192,9 +192,9 @@ export function DeviceToolsPanel(props: {
               </Toggle>
             </ToggleGroup>
           </Row>
-          <Row label={gt("text size")}>
+          <Row label={gt`text size`}>
             <ChoiceSelect
-              ariaLabel={gt("text size")}
+              ariaLabel={gt`text size`}
               value={settings?.textSize ?? null}
               options={TEXT_SIZES}
               disabled={disabled}
@@ -223,9 +223,9 @@ export function DeviceToolsPanel(props: {
                   </Toggle>
                 </ToggleGroup>
               </Row>
-              <Row label={gt("color filter")}>
+              <Row label={gt`color filter`}>
                 <ChoiceSelect
-                  ariaLabel={gt("color filter")}
+                  ariaLabel={gt`color filter`}
                   value={settings?.colorFilter ?? null}
                   options={COLOR_FILTERS}
                   disabled={disabled}
@@ -234,11 +234,11 @@ export function DeviceToolsPanel(props: {
               </Row>
             </>
           ) : (
-            <Row label={gt("orientation")}>
+            <Row label={gt`orientation`}>
               <ChoiceSelect
-                ariaLabel={gt("orientation")}
+                ariaLabel={gt`orientation`}
                 value={null}
-                placeholder={gt("rotate to…")}
+                placeholder={gt`rotate to…`}
                 options={ORIENTATIONS}
                 disabled={disabled}
                 onChange={(value) => act({ type: "setOrientation", value })}
@@ -246,7 +246,7 @@ export function DeviceToolsPanel(props: {
             </Row>
           )}
           <SwitchRow
-            label={gt("reduce motion")}
+            label={gt`reduce motion`}
             checked={settings?.reduceMotion}
             disabled={disabled}
             onChange={(value) => act({ type: "setToggle", setting: "reduceMotion", value })}
@@ -254,13 +254,13 @@ export function DeviceToolsPanel(props: {
           {isIos ? (
             <>
               <SwitchRow
-                label={gt("increase contrast")}
+                label={gt`increase contrast`}
                 checked={settings?.increaseContrast}
                 disabled={disabled}
                 onChange={(value) => act({ type: "setToggle", setting: "increaseContrast", value })}
               />
               <SwitchRow
-                label={gt("reduce transparency")}
+                label={gt`reduce transparency`}
                 checked={settings?.reduceTransparency}
                 disabled={disabled}
                 onChange={(value) =>
@@ -268,7 +268,7 @@ export function DeviceToolsPanel(props: {
                 }
               />
               <SwitchRow
-                label={gt("show borders")}
+                label={gt`show borders`}
                 checked={settings?.showBorders}
                 disabled={disabled}
                 onChange={(value) => act({ type: "setToggle", setting: "showBorders", value })}
@@ -282,7 +282,7 @@ export function DeviceToolsPanel(props: {
             </>
           ) : (
             <SwitchRow
-              label={gt("network")}
+              label={gt`network`}
               checked={settings?.networkEnabled}
               disabled={disabled}
               onChange={(value) => act({ type: "setToggle", setting: "networkEnabled", value })}
@@ -290,9 +290,9 @@ export function DeviceToolsPanel(props: {
           )}
         </Section>
 
-        <Section title={gt("accessibility")}>
+        <Section title={gt`accessibility`}>
           <SwitchRow
-            label={gt("overlay element frames")}
+            label={gt`overlay element frames`}
             checked={props.axOverlay}
             disabled={props.access === null}
             onChange={(value) => {
@@ -320,10 +320,10 @@ export function DeviceToolsPanel(props: {
         />
 
         {isIos ? (
-          <Section title={gt("push notification")}>
+          <Section title={gt`push notification`}>
             <SubmitRow
-              placeholder={gt("alert text")}
-              action={gt("send", { $context: "verb, sends a push notification" })}
+              placeholder={gt`alert text`}
+              action={gt({ context: "verb, sends a push notification" })`send`}
               disabled={disabled || !foregroundApp}
               onSubmit={(payload) =>
                 foregroundApp
@@ -406,7 +406,7 @@ function ChoiceSelect<V extends string>(props: {
           {current ? (
             m(current.label)
           ) : (
-            <span className="text-muted-foreground">{props.placeholder ?? gt("unknown")}</span>
+            <span className="text-muted-foreground">{props.placeholder ?? gt`unknown`}</span>
           )}
         </SelectValue>
       </SelectTrigger>
@@ -481,13 +481,13 @@ function LocationSection(props: {
     Math.abs(parsed.latitude) <= 90 &&
     Math.abs(parsed.longitude) <= 180;
   return (
-    <Section title={gt("location")}>
+    <Section title={gt`location`}>
       <div className="flex gap-1.5">
         <Input
           size="compact"
           font="mono"
           className="min-w-0 flex-1"
-          placeholder={gt("latitude")}
+          placeholder={gt`latitude`}
           inputMode="decimal"
           value={latitude}
           disabled={props.disabled}
@@ -497,7 +497,7 @@ function LocationSection(props: {
           size="compact"
           font="mono"
           className="min-w-0 flex-1"
-          placeholder={gt("longitude")}
+          placeholder={gt`longitude`}
           inputMode="decimal"
           value={longitude}
           disabled={props.disabled}
@@ -509,14 +509,14 @@ function LocationSection(props: {
           value={null}
           disabled={props.disabled}
           onValueChange={(value) => {
-            const preset = LOCATION_PRESETS.find((candidate) => candidate.label === value);
+            const preset = typeof value === "string" ? LOCATION_PRESETS[Number(value)] : undefined;
             if (!preset) return;
             setLatitude(String(preset.latitude));
             setLongitude(String(preset.longitude));
             void props.onSet(preset.latitude, preset.longitude);
           }}
         >
-          <SelectTrigger size="xs" className="w-32" aria-label={gt("location preset")}>
+          <SelectTrigger size="xs" className="w-32" aria-label={gt`location preset`}>
             <SelectValue>
               <span className="text-muted-foreground">
                 <T>preset…</T>
@@ -524,8 +524,9 @@ function LocationSection(props: {
             </SelectValue>
           </SelectTrigger>
           <SelectPopup align="start" alignItemWithTrigger={false}>
-            {LOCATION_PRESETS.map((preset) => (
-              <SelectItem key={preset.label} value={preset.label}>
+            {LOCATION_PRESETS.map((preset, index) => (
+              // oxlint-disable-next-line react/no-array-index-key -- a fixed list, and its labels are messages, not strings
+              <SelectItem key={index} value={String(index)}>
                 {m(preset.label)}
               </SelectItem>
             ))}
@@ -576,18 +577,18 @@ function PermissionsSection(props: {
   const decide = (decision: "grant" | "revoke" | "reset") =>
     void props.onDecide(resolvedAppId, permission, decision);
   return (
-    <Section title={gt("permissions")}>
+    <Section title={gt`permissions`}>
       <Input
         size="compact"
         font="mono"
-        placeholder={props.defaultAppId || gt("App ID")}
+        placeholder={props.defaultAppId || gt`App ID`}
         value={appId}
         disabled={props.disabled}
         onChange={(event) => setAppId(event.target.value)}
       />
       <div className="flex flex-wrap items-center gap-1.5">
         <ChoiceSelect
-          ariaLabel={gt("permission")}
+          ariaLabel={gt`permission`}
           value={permission}
           options={props.permissions}
           disabled={props.disabled}

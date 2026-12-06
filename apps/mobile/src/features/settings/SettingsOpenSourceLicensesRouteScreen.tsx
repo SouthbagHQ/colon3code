@@ -50,20 +50,21 @@ function LicenseRow(props: {
 
 export function SettingsOpenSourceLicensesRouteScreen() {
   const gt = useGT();
+  const messages = useMessages();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState("");
   const search = {
     value: query,
     onChangeText: setQuery,
-    placeholder: gt("search packages"),
-    accessibilityLabel: gt("Search open-source licenses"),
-    clearAccessibilityLabel: gt("Clear package search"),
+    placeholder: gt`search packages`,
+    accessibilityLabel: gt`Search open-source licenses`,
+    clearAccessibilityLabel: gt`Clear package search`,
   };
   const searchInset = useSearchToolbarInset(search);
   const manifest = useMobileThirdPartyLicenses();
   const entries = manifest?.entries ?? [];
-  const filteredEntries = filterThirdPartyLicenseEntries(entries, query);
+  const filteredEntries = filterThirdPartyLicenseEntries(entries, query, messages);
   const renderItem = ({ item }: { readonly item: ThirdPartyLicenseEntry }) => (
     <LicenseRow
       entry={item}
@@ -77,7 +78,7 @@ export function SettingsOpenSourceLicensesRouteScreen() {
 
   if (!manifest) {
     return (
-      <SettingsScreen title={gt("open source licenses")}>
+      <SettingsScreen title={gt`open source licenses`}>
         <View className="flex-1 items-center justify-center px-6">
           <Text className="text-center text-base text-foreground-muted">
             <T>license notices are unavailable in this build.</T>
@@ -88,7 +89,7 @@ export function SettingsOpenSourceLicensesRouteScreen() {
   }
 
   return (
-    <SettingsScreen title={gt("open source licenses")} search={search}>
+    <SettingsScreen title={gt`open source licenses`} search={search}>
       <LegendList
         renderScrollComponent={NativeScrollView}
         className="flex-1"
@@ -130,7 +131,7 @@ export function SettingsOpenSourceLicenseRouteScreen({ route }: LicenseDetailPro
 
   if (!entry) {
     return (
-      <SettingsScreen title={gt("license notice")}>
+      <SettingsScreen title={gt`license notice`}>
         <View className="flex-1 items-center justify-center px-6">
           <Text className="text-center text-base text-foreground-muted">
             <T>this license notice is unavailable.</T>
@@ -141,7 +142,7 @@ export function SettingsOpenSourceLicenseRouteScreen({ route }: LicenseDetailPro
   }
 
   return (
-    <SettingsScreen title={gt("license notice")}>
+    <SettingsScreen title={gt`license notice`}>
       <ScrollView
         className="flex-1"
         contentInsetAdjustmentBehavior="automatic"
@@ -158,7 +159,7 @@ export function SettingsOpenSourceLicenseRouteScreen({ route }: LicenseDetailPro
           </Text>
           {sourceUrl ? (
             <Pressable
-              accessibilityHint={gt("opens the project website")}
+              accessibilityHint={gt`opens the project website`}
               accessibilityRole="link"
               onPress={() => void tryOpenExternalUrl(sourceUrl)}
               className="min-h-12 flex-row items-center gap-2 self-start py-2 active:opacity-60"

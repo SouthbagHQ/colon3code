@@ -23,8 +23,8 @@ import {
 import { msg, T, useGT, useMessages } from "gt-react";
 
 const SETUP_STEPS = [
-  { id: "access", label: msg("access", { $context: "setup step: capture permissions" }) },
-  { id: "shortcut", label: msg("shortcut", { $context: "setup step: keyboard shortcut" }) },
+  { id: "access", label: msg({ context: "setup step: capture permissions" })`access` },
+  { id: "shortcut", label: msg({ context: "setup step: keyboard shortcut" })`shortcut` },
 ] as const;
 
 const GNOME_ACCESS_COPY = {
@@ -152,16 +152,14 @@ export function SnapShotSetupDialog({
   const accessCopy =
     state.message && !macPermissions
       ? {
-          title: gt("let's try that again :3"),
-          description: gt("hmm, couldn't check snapshots. try again to continue 3:"),
+          title: gt`let's try that again :3`,
+          description: gt`hmm, couldn't check snapshots. try again to continue 3:`,
         }
       : backend === "gnome" && extension
         ? extension.status === "enabled" && !accessReady
           ? {
-              title: gt("check capture access"),
-              description: gt(
-                "the extension isn't ready just yet. give it a moment and try again :3",
-              ),
+              title: gt`check capture access`,
+              description: gt`the extension isn't ready just yet. give it a moment and try again :3`,
             }
           : {
               title: messages(GNOME_ACCESS_COPY[extension.status].title),
@@ -170,57 +168,51 @@ export function SnapShotSetupDialog({
         : helperBackend
           ? helper?.status === "ready"
             ? {
-                title: gt("capture is ready, purr :3"),
-                description: gt("next up, let's pick your shortcut :3"),
+                title: gt`capture is ready, purr :3`,
+                description: gt`next up, let's pick your shortcut :3`,
               }
             : helper?.status === "error"
               ? {
-                  title: gt("let's fix capture access :3"),
-                  description: gt("try reinstalling the capture helper, then we'll check again :3"),
+                  title: gt`let's fix capture access :3`,
+                  description: gt`try reinstalling the capture helper, then we'll check again :3`,
                 }
               : {
                   title:
                     helper?.status === "update-required"
-                      ? gt("update the capture helper")
-                      : gt("allow snapshots"),
-                  description: gt(
-                    ":3 Code's capture helper lets you grab other apps and hop back to your draft. it's included with :3 Code.",
-                  ),
+                      ? gt`update the capture helper`
+                      : gt`allow snapshots`,
+                  description: gt`:3 Code's capture helper lets you grab other apps and hop back to your draft. it's included with :3 Code.`,
                 }
           : backend === "niri"
             ? {
-                title: gt("capture is ready, purr :3"),
-                description: gt("next up, let's pick your shortcut :3"),
+                title: gt`capture is ready, purr :3`,
+                description: gt`next up, let's pick your shortcut :3`,
               }
             : backend === "picker"
               ? {
-                  title: gt("choose a window each time"),
-                  description: gt(
-                    "your desktop doesn't support automatic capture, so you'll pick the window to capture instead :3",
-                  ),
+                  title: gt`choose a window each time`,
+                  description: gt`your desktop doesn't support automatic capture, so you'll pick the window to capture instead :3`,
                 }
               : {
-                  title: gt("allow snapshots"),
+                  title: gt`allow snapshots`,
                   description:
                     backend === "portal"
-                      ? gt("your desktop may ask for permission the first time you capture :3")
+                      ? gt`your desktop may ask for permission the first time you capture :3`
                       : macPermissions
                         ? macPermissionsReady
-                          ? gt(
-                              "let's test a snapshot of the current window. if macOS asks to bypass its window picker, choose Allow. the test image is tossed right after ^w^",
-                            )
-                          : gt("allow each permission, then let's continue ;3")
-                        : gt("allow access when prompted and we can start capturing windows ;3"),
+                          ? gt`let's test a snapshot of the current window. if macOS asks to bypass its window picker, choose Allow. the test image is tossed right after ^w^`
+                          : gt`allow each permission, then let's continue ;3`
+                        : gt`allow access when prompted and we can start capturing windows ;3`,
                 };
-  const title = step === "access" ? accessCopy.title : gt("choose your shortcut ^w^");
+  const title = step === "access" ? accessCopy.title : gt`choose your shortcut ^w^`;
   const description =
     step === "access"
       ? accessCopy.description
       : configShortcut
-        ? gt("click the shortcut, then press the keys you'd like ^w^")
+        ? gt`click the shortcut, then press the keys you'd like ^w^`
         : state.mode === "portal"
-          ? gt("pick your keys, then approve the permission prompt if asked :3")
-          : gt("use both Shift keys, or record a shortcut of your own :3");
+          ? gt`pick your keys, then approve the permission prompt if asked :3`
+          : gt`use both Shift keys, or record a shortcut of your own :3`;
   const stepIndex = SETUP_STEPS.findIndex(({ id }) => id === step);
   const details = [
     ...new Set(
@@ -249,9 +241,7 @@ export function SnapShotSetupDialog({
     >
       <WizardPopup showCloseButton={!busy}>
         <WizardHeader
-          title={
-            desktop ? gt("set up snapshots for {desktop}", { desktop }) : gt("set up snapshots")
-          }
+          title={desktop ? gt`set up snapshots for ${{ desktop }}` : gt`set up snapshots`}
         >
           <WizardSteps
             steps={SETUP_STEPS.map((item) => messages(item.label))}
@@ -287,18 +277,18 @@ export function SnapShotSetupDialog({
                       {
                         id: "screenRecording",
                         icon: <MacScreenRecordingIcon className="size-8 shrink-0 drop-shadow-sm" />,
-                        title: gt("screen recording"),
-                        description: gt("grab the window you're using :3"),
+                        title: gt`screen recording`,
+                        description: gt`grab the window you're using :3`,
                         granted: macPermissions.screenRecording,
                         onAllow: () => void onAction("allow-screen-recording"),
                       },
                       {
                         id: "accessibility",
                         icon: <MacAccessibilityIcon className="size-8 shrink-0 drop-shadow-sm" />,
-                        title: gt("accessibility"),
+                        title: gt`accessibility`,
                         description: includeAccessibility
-                          ? gt("grab text and controls from the captured app too ;3")
-                          : gt("optional: grab text and controls from the captured app too :3"),
+                          ? gt`grab text and controls from the captured app too ;3`
+                          : gt`optional: grab text and controls from the captured app too :3`,
                         granted: macPermissions.accessibility,
                         onAllow: () => void onAction("allow-accessibility"),
                       },
@@ -348,7 +338,7 @@ export function SnapShotSetupDialog({
                     disabled={busy}
                     onClick={() => void onAction("retry-shortcut")}
                   >
-                    {state.mode === "portal" ? gt("shortcut permissions") : gt("try again")}
+                    {state.mode === "portal" ? gt`shortcut permissions` : gt`try again`}
                   </Button>
                 ) : null}
               </div>
@@ -411,7 +401,7 @@ export function SnapShotSetupDialog({
             </Button>
           ) : null}
           <Button variant="ghost" disabled={busy} onClick={() => void onClose(false)}>
-            {wasEnabled ? gt("close") : gt("finish later")}
+            {wasEnabled ? gt`close` : gt`finish later`}
           </Button>
           {step === "access" ? (
             helperBackend && !accessReady && helper?.status !== "ready" ? (
@@ -423,14 +413,14 @@ export function SnapShotSetupDialog({
                 }
               >
                 {checking
-                  ? gt("checking…")
+                  ? gt`checking…`
                   : busy
-                    ? gt("installing…")
+                    ? gt`installing…`
                     : helper?.status === "error"
-                      ? gt("check again")
+                      ? gt`check again`
                       : helper?.status === "update-required"
-                        ? gt("update helper")
-                        : gt("install helper")}
+                        ? gt`update helper`
+                        : gt`install helper`}
               </Button>
             ) : backend === "gnome" && !accessReady && extension?.status !== "enabled" ? (
               <Button
@@ -445,20 +435,20 @@ export function SnapShotSetupDialog({
                 }
               >
                 {checking
-                  ? gt("checking…")
+                  ? gt`checking…`
                   : busy
                     ? install
-                      ? gt("installing…")
+                      ? gt`installing…`
                       : enable
-                        ? gt("enabling…")
-                        : gt("working…")
+                        ? gt`enabling…`
+                        : gt`working…`
                     : install
                       ? extension?.status === "update-required"
-                        ? gt("update extension")
-                        : gt("install extension")
+                        ? gt`update extension`
+                        : gt`install extension`
                       : enable
-                        ? gt("enable extension")
-                        : gt("check again")}
+                        ? gt`enable extension`
+                        : gt`check again`}
               </Button>
             ) : (
               <PermissionContinueButton
@@ -469,14 +459,14 @@ export function SnapShotSetupDialog({
                 }}
               >
                 {busy
-                  ? gt("working…")
+                  ? gt`working…`
                   : macPermissions
-                    ? gt("test capture and continue")
+                    ? gt`test capture and continue`
                     : backend === "direct"
-                      ? gt("allow capture")
+                      ? gt`allow capture`
                       : !accessReady && !macPermissions
-                        ? gt("try again")
-                        : gt("continue")}
+                        ? gt`try again`
+                        : gt`continue`}
               </PermissionContinueButton>
             )
           ) : !configShortcut ? (
@@ -488,7 +478,7 @@ export function SnapShotSetupDialog({
                 if (!shortcutChanged || (await onSaveShortcut())) await onClose(true);
               }}
             >
-              {busy ? gt("saving…") : shortcutChanged ? gt("save and finish") : gt("done")}
+              {busy ? gt`saving…` : shortcutChanged ? gt`save and finish` : gt`done`}
             </Button>
           ) : null}
         </WizardFooter>

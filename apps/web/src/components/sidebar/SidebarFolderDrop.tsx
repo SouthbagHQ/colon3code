@@ -9,7 +9,7 @@ import { useState, type DragEvent, type ReactNode } from "react";
 
 import { useOpenLocalWorkspace } from "../../hooks/useOpenLocalWorkspace";
 import { randomUUID } from "../../lib/utils";
-import { resolveDroppedFolderPath } from "../chat/folderDrop";
+import { resolveLocalFilePath } from "../chat/folderDrop";
 import { splitTransferredFiles } from "../chat/workspaceFileDrop";
 import { setFileDragActive } from "../Sidebar.logic";
 import { toastManager } from "../ui/toast";
@@ -39,10 +39,8 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
       toastManager.add(
         stackedThreadToast({
           type: "info",
-          title: gt("dropping folders needs the desktop app"),
-          description: gt(
-            "Browsers do not share folder paths. Use add project to choose a folder.",
-          ),
+          title: gt`dropping folders needs the desktop app`,
+          description: gt`Browsers do not share folder paths. Use add project to choose a folder.`,
         }),
       );
       return;
@@ -52,15 +50,15 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("this computer's server isn't connected yet"),
-          description: gt("Try again when it connects."),
+          title: gt`this computer's server isn't connected yet`,
+          description: gt`Try again when it connects.`,
         }),
       );
       return;
     }
     // One at a time, so the last folder is the one left open.
     for (const folder of folders) {
-      const workspaceRoot = resolveDroppedFolderPath(folder, bridge.getPathForFile);
+      const workspaceRoot = resolveLocalFilePath(folder, bridge.getPathForFile);
       const response =
         workspaceRoot === null
           ? null
@@ -75,8 +73,8 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt('aw, couldn\'t add "{name}" 3:', { name: folder.name }),
-          description: response?.message ?? gt(":3 Code could not read the folder's path."),
+          title: gt`aw, couldn't add "${{ name: folder.name }}" 3:`,
+          description: response?.message ?? gt`:3 Code could not read the folder's path.`,
         }),
       );
     }
@@ -114,8 +112,8 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
           toastManager.add(
             stackedThreadToast({
               type: "info",
-              title: gt("only folders can be added as projects"),
-              description: gt("Drop files on a thread to attach them."),
+              title: gt`only folders can be added as projects`,
+              description: gt`Drop files on a thread to attach them.`,
             }),
           );
         }
@@ -129,8 +127,8 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
         >
           <FolderPlusIcon className="size-5 text-sidebar-muted-foreground" />
           {bridge === undefined
-            ? gt("dropping folders needs the desktop app")
-            : gt("drop folders to add projects")}
+            ? gt`dropping folders needs the desktop app`
+            : gt`drop folders to add projects`}
         </div>
       ) : null}
     </div>

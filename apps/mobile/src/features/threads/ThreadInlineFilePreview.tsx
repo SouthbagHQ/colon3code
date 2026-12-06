@@ -1,5 +1,6 @@
 import { useIsFocused } from "@react-navigation/native";
 import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { useAudioPlayerStatus } from "expo-audio";
 import { useGT, useMessages } from "gt-react-native";
 import { useContext, useEffect, useRef, useState } from "react";
@@ -32,10 +33,11 @@ type PreviewProps = {
 function FileCardHeader(props: PreviewProps) {
   const gt = useGT();
   const messages = useMessages();
+  const locale = useFormattingLocale();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={gt("open {name}", { name: props.source.name })}
+      accessibilityLabel={gt`open ${{ name: props.source.name }}`}
       onPress={props.onOpen}
       onLongPress={props.onLongPress}
       className="h-[72px] flex-row items-center gap-3 p-3 active:bg-subtle"
@@ -49,8 +51,8 @@ function FileCardHeader(props: PreviewProps) {
         </Text>
         <Text className="text-xs text-foreground-muted" numberOfLines={1}>
           {props.sizeBytes !== undefined
-            ? gt("audio · {size}", { size: formatAttachmentSize(props.sizeBytes, messages) })
-            : gt("Audio")}
+            ? gt`audio · ${{ size: formatAttachmentSize(props.sizeBytes, messages, locale) }}`
+            : gt`Audio`}
         </Text>
       </View>
       <SymbolView name="chevron.right" size={12} tintColorClassName="accent-foreground-muted" />
@@ -210,11 +212,7 @@ function InlineAudio(
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={
-            playing
-              ? gt("pause audio")
-              : error || status.error
-                ? gt("retry audio")
-                : gt("play audio")
+            playing ? gt`pause audio` : error || status.error ? gt`retry audio` : gt`play audio`
           }
           accessibilityState={{ busy }}
           onPress={toggle}
@@ -236,9 +234,9 @@ function InlineAudio(
           </View>
           <Text className="text-xs text-foreground-muted" numberOfLines={1}>
             {error || status.error
-              ? gt("Unavailable · tap play to retry")
+              ? gt`Unavailable · tap play to retry`
               : busy
-                ? gt("Loading…")
+                ? gt`Loading…`
                 : `${timestamp(status.currentTime)} / ${status.isLoaded ? timestamp(status.duration) : "--:--"}`}
           </Text>
         </View>

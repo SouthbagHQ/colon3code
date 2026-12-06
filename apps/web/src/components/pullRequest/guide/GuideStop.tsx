@@ -108,7 +108,7 @@ export function GuideStop({
               <Button
                 size="icon-xs"
                 variant="outline"
-                aria-label={gt("previous stop")}
+                aria-label={gt`previous stop`}
                 disabled={index === 0}
                 onClick={() => onStep(-1)}
               >
@@ -117,7 +117,7 @@ export function GuideStop({
               <Button
                 size="icon-xs"
                 variant="outline"
-                aria-label={gt("next stop")}
+                aria-label={gt`next stop`}
                 disabled={index === stopCount - 1}
                 onClick={() => onStep(1)}
               >
@@ -181,7 +181,7 @@ export function GuideStop({
         {otherFiles.length > 0 ? (
           <section className="flex flex-col gap-1.5">
             <h3 className="text-xs font-medium text-muted-foreground">
-              {stop.excerpts.length > 0 ? gt("also in this stop") : gt("files in this stop")}
+              {stop.excerpts.length > 0 ? gt`also in this stop` : gt`files in this stop`}
             </h3>
             <DiffWorkerPoolProvider>
               <ul className="flex flex-col overflow-hidden rounded-lg border border-border/60">
@@ -227,8 +227,8 @@ export function GuideStop({
                           ) : (
                             <p className="px-3 py-2 text-xs text-muted-foreground">
                               {diffLoading
-                                ? gt("loading the diff…")
-                                : gt("This file is not in the loaded diff.")}
+                                ? gt`loading the diff…`
+                                : gt`This file is not in the loaded diff.`}
                             </p>
                           )}
                         </CollapsiblePanel>
@@ -265,7 +265,7 @@ export function GuideStop({
                       aria-hidden
                       className="size-3.5 h-lh shrink-0 text-muted-foreground"
                     />
-                    <span className="sr-only">{gt("ask an agent: ")}</span>
+                    <span className="sr-only">{gt`ask an agent: `}</span>
                     <span>
                       <GuideProse text={question} plain />
                     </span>

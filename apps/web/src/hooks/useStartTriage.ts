@@ -29,9 +29,7 @@ const copyTriageCliCommand = () =>
   }).catch(() =>
     toastManager.add({
       type: "error",
-      title: m(
-        msg("aw, couldn't copy. Type {command} instead 3:", { command: TRIAGE_CLI_COMMAND }),
-      ),
+      title: m(msg`aw, couldn't copy. Type ${{ command: TRIAGE_CLI_COMMAND }} instead 3:`),
     }),
   );
 
@@ -55,10 +53,7 @@ export function useStartTriage() {
         type: "error",
         title: m(msg("aw, couldn't start triage 3:")),
         description: m(
-          msg("{description} Run {command} in a terminal on that machine instead.", {
-            description,
-            command: TRIAGE_CLI_COMMAND,
-          }),
+          msg`${{ description }} Run ${{ command: TRIAGE_CLI_COMMAND }} in a terminal on that machine instead.`,
         ),
         timeout: 0,
         actionProps: {

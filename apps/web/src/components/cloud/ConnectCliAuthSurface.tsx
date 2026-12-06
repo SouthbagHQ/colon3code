@@ -79,12 +79,12 @@ export function ConnectCliAuthorizeSurface() {
   return (
     <StandalonePage>
       <StandalonePageHeader
-        context={gt("browser authorization")}
-        title={gt("let’s connect your terminal :3")}
+        context={gt`browser authorization`}
+        title={gt`let’s connect your terminal :3`}
         description={
           isSignedIn
-            ? gt("redirecting to authorize T3 Connect for your CLI…")
-            : gt("sign in and we'll finish authorizing T3 Connect for your CLI ^w^")
+            ? gt`redirecting to authorize T3 Connect for your CLI…`
+            : gt`sign in and we'll finish authorizing T3 Connect for your CLI ^w^`
         }
       />
       {loadFailed ? (

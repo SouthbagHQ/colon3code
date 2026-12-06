@@ -5,7 +5,7 @@ import {
   SOUTHBAG_CODE_DRIVER_KIND,
 } from "@t3tools/contracts";
 import { type CustomModelDefinition, createModelCapabilities } from "@t3tools/shared/model";
-import { msg } from "gt-react";
+import { mFallback, msg, type M, type Msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -33,120 +33,113 @@ export interface CustomModelDraft {
   readonly descriptors: ReadonlyArray<EditorDescriptor>;
 }
 
-export interface DescriptorPreset {
+/** `Label` is `string` once the labels are resolved; the table below holds `msg()` messages. */
+export interface DescriptorPreset<Label = string> {
   readonly id: string;
-  readonly label: string;
+  readonly label: Label;
   readonly type: "select" | "boolean";
-  readonly choices?: ReadonlyArray<{ id: string; label: string; isDefault?: boolean }>;
+  readonly choices?: ReadonlyArray<{ id: string; label: Label; isDefault?: boolean }>;
 }
 
 const EFFORT_CHOICES = [
-  { id: "low", label: msg("low", { $context: "reasoning level" }) },
-  { id: "medium", label: msg("medium", { $context: "reasoning level" }), isDefault: true },
-  { id: "high", label: msg("high", { $context: "reasoning level" }) },
-  { id: "xhigh", label: msg("extra high", { $context: "reasoning level" }) },
+  { id: "low", label: msg({ context: "reasoning level" })`low` },
+  { id: "medium", label: msg({ context: "reasoning level" })`medium`, isDefault: true },
+  { id: "high", label: msg({ context: "reasoning level" })`high` },
+  { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
 ] as const;
 
 export const DESCRIPTOR_PRESETS_BY_KIND: Partial<
-  Record<ProviderDriverKind, ReadonlyArray<DescriptorPreset>>
+  Record<ProviderDriverKind, ReadonlyArray<DescriptorPreset<string | Msg>>>
 > = {
   [ProviderDriverKind.make("codex")]: [
     {
       id: "reasoningEffort",
-      label: msg("reasoning", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
     {
       id: "serviceTier",
-      label: msg("speed", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`speed`,
       type: "select",
       choices: [
-        { id: "default", label: msg("standard", { $context: "speed tier" }), isDefault: true },
-        { id: "fast", label: msg("fast", { $context: "speed tier" }) },
+        { id: "default", label: msg({ context: "speed tier" })`standard`, isDefault: true },
+        { id: "fast", label: msg({ context: "speed tier" })`fast` },
       ],
     },
   ],
   [ProviderDriverKind.make("claudeAgent")]: [
     {
       id: "effort",
-      label: msg("reasoning", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: [
-        { id: "low", label: msg("low", { $context: "reasoning level" }) },
-        { id: "medium", label: msg("medium", { $context: "reasoning level" }) },
-        { id: "high", label: msg("high", { $context: "reasoning level" }), isDefault: true },
-        { id: "xhigh", label: msg("extra high", { $context: "reasoning level" }) },
-        { id: "max", label: msg("max", { $context: "reasoning level" }) },
+        { id: "low", label: msg({ context: "reasoning level" })`low` },
+        { id: "medium", label: msg({ context: "reasoning level" })`medium` },
+        { id: "high", label: msg({ context: "reasoning level" })`high`, isDefault: true },
+        { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
+        { id: "max", label: msg({ context: "reasoning level" })`max` },
       ],
     },
-    { id: "fastMode", label: msg("fast mode", { $context: "model option name" }), type: "boolean" },
-    { id: "thinking", label: msg("thinking", { $context: "model option name" }), type: "boolean" },
+    { id: "fastMode", label: msg({ context: "model option name" })`fast mode`, type: "boolean" },
+    { id: "thinking", label: msg({ context: "model option name" })`thinking`, type: "boolean" },
   ],
   [ProviderDriverKind.make("cursor")]: [
     {
       id: "reasoning",
-      label: msg("reasoning", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
-    { id: "fastMode", label: msg("fast mode", { $context: "model option name" }), type: "boolean" },
-    { id: "thinking", label: msg("thinking", { $context: "model option name" }), type: "boolean" },
-  ],
-  [ProviderDriverKind.make("grok")]: [
-    {
-      id: "reasoningEffort",
-      label: msg("reasoning", { $context: "model option name" }),
-      type: "select",
-      choices: EFFORT_CHOICES,
-    },
+    { id: "fastMode", label: msg({ context: "model option name" })`Fast Mode`, type: "boolean" },
+    { id: "thinking", label: msg({ context: "model option name" })`Thinking`, type: "boolean" },
   ],
   [SOUTHBAG_CODE_DRIVER_KIND]: [
     // Mirrors the RPC `set_thinking_level` levels.
     {
       id: "thinkingLevel",
-      label: msg("thinking", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`thinking`,
       type: "select",
       choices: [
-        { id: "off", label: msg("off", { $context: "reasoning level" }) },
-        { id: "minimal", label: msg("minimal", { $context: "reasoning level" }) },
-        { id: "low", label: msg("low", { $context: "reasoning level" }) },
-        { id: "medium", label: msg("medium", { $context: "reasoning level" }), isDefault: true },
-        { id: "high", label: msg("high", { $context: "reasoning level" }) },
-        { id: "xhigh", label: msg("extra high", { $context: "reasoning level" }) },
+        { id: "off", label: msg({ context: "reasoning level" })`off` },
+        { id: "minimal", label: msg({ context: "reasoning level" })`minimal` },
+        { id: "low", label: msg({ context: "reasoning level" })`low` },
+        { id: "medium", label: msg({ context: "reasoning level" })`medium`, isDefault: true },
+        { id: "high", label: msg({ context: "reasoning level" })`high` },
+        { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
       ],
     },
   ],
   [ProviderDriverKind.make("pi")]: [
     {
       id: "thinking",
-      label: msg("thinking", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`thinking`,
       type: "select",
       choices: [
-        { id: "off", label: msg("off", { $context: "reasoning level" }) },
-        { id: "minimal", label: msg("minimal", { $context: "reasoning level" }) },
-        { id: "low", label: msg("low", { $context: "reasoning level" }) },
-        { id: "medium", label: msg("medium", { $context: "reasoning level" }), isDefault: true },
-        { id: "high", label: msg("high", { $context: "reasoning level" }) },
-        { id: "xhigh", label: msg("extra high", { $context: "reasoning level" }) },
-        { id: "max", label: msg("max", { $context: "reasoning level" }) },
+        { id: "off", label: msg({ context: "reasoning level" })`off` },
+        { id: "minimal", label: msg({ context: "reasoning level" })`minimal` },
+        { id: "low", label: msg({ context: "reasoning level" })`low` },
+        { id: "medium", label: msg({ context: "reasoning level" })`medium`, isDefault: true },
+        { id: "high", label: msg({ context: "reasoning level" })`high` },
+        { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
+        { id: "max", label: msg({ context: "reasoning level" })`max` },
       ],
     },
   ],
   [ProviderDriverKind.make("opencode")]: [
     {
       id: "variant",
-      label: msg("reasoning", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
     {
       id: "agent",
-      label: msg("agent", { $context: "model option name" }),
+      label: msg({ context: "model option name" })`agent`,
       type: "select",
       choices: [
-        { id: "build", label: msg("build", { $context: "OpenCode agent name" }), isDefault: true },
-        { id: "plan", label: msg("plan", { $context: "OpenCode agent name" }) },
+        { id: "build", label: msg({ context: "OpenCode agent name" })`build`, isDefault: true },
+        { id: "plan", label: msg({ context: "OpenCode agent name" })`plan` },
       ],
     },
   ],
@@ -156,6 +149,21 @@ let nextKey = 0;
 function newEditorKey(): string {
   nextKey += 1;
   return `k${nextKey}`;
+}
+
+/** A preset with its labels in the UI language, which is what the editor copies into a model. */
+export function resolveDescriptorPreset(
+  preset: DescriptorPreset<string | Msg>,
+  resolve: M = mFallback,
+): DescriptorPreset {
+  const { choices, ...rest } = preset;
+  return {
+    ...rest,
+    label: resolve(preset.label),
+    ...(choices
+      ? { choices: choices.map((choice) => ({ ...choice, label: resolve(choice.label) })) }
+      : {}),
+  };
 }
 
 export function choiceFromPreset(choice: {
@@ -242,26 +250,19 @@ export function validateDraft(
   for (const [index, descriptor] of draft.descriptors.entries()) {
     const position = index + 1;
     const id = descriptor.id.trim();
-    if (!id) return resolve(msg("option {position} still needs an id ;3", { position }));
-    if (seenIds.has(id))
-      return resolve(msg('option {position}: id "{id}" is used twice.', { position, id }));
+    if (!id) return resolve(msg`option ${{ position }} still needs an id ;3`);
+    if (seenIds.has(id)) return resolve(msg`option ${{ position }}: id "${{ id }}" is used twice.`);
     seenIds.add(id);
-    if (!descriptor.label.trim())
-      return resolve(msg("option {position} needs a label.", { position }));
+    if (!descriptor.label.trim()) return resolve(msg`option ${{ position }} needs a label.`);
     if (descriptor.type !== "select") continue;
     if (descriptor.choices.length === 0)
-      return resolve(
-        msg("option {position} needs at least one choice to pick from :3", { position }),
-      );
+      return resolve(msg`option ${{ position }} needs at least one choice to pick from :3`);
     const seenChoices = new Set<string>();
     for (const choice of descriptor.choices) {
       const choiceId = choice.id.trim();
-      if (!choiceId)
-        return resolve(msg("option {position} has a choice without a value.", { position }));
+      if (!choiceId) return resolve(msg`option ${{ position }} has a choice without a value.`);
       if (seenChoices.has(choiceId)) {
-        return resolve(
-          msg('option {position}: choice "{choiceId}" is used twice.', { position, choiceId }),
-        );
+        return resolve(msg`option ${{ position }}: choice "${{ choiceId }}" is used twice.`);
       }
       seenChoices.add(choiceId);
     }

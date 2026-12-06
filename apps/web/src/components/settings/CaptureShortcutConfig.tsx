@@ -12,7 +12,7 @@ import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { useState } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
-import { resolveDiffThemeName } from "../../lib/diffRendering";
+import { useDiffThemeName } from "../../lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "../../lib/syntaxHighlighting";
 import { useRenderedAppearance } from "../../hooks/useTheme";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
@@ -39,6 +39,7 @@ export function CaptureShortcutConfig({
   const gt = useGT();
   const bridge = getDesktopSnapShotBridge();
   const resolvedTheme = useRenderedAppearance();
+  const diffThemeName = useDiffThemeName(resolvedTheme);
   const { copyToClipboard, isCopied } = useCopyToClipboard();
   const [preview, setPreview] = useState<DesktopCaptureConfigPreview | null>(null);
   const [result, setResult] = useState<DesktopCaptureConfigApplied | null>(null);
@@ -107,7 +108,7 @@ export function CaptureShortcutConfig({
     } else {
       const cause = Cause.squash(previewed.cause);
       setError({
-        message: gt("hmm, couldn't prepare the changes. peek at advanced for help 3:"),
+        message: gt`hmm, couldn't prepare the changes. peek at advanced for help 3:`,
         ...(cause instanceof Error ? { detail: cause.message } : {}),
       });
     }
@@ -123,10 +124,8 @@ export function CaptureShortcutConfig({
       if (!applied.warning && preview.operation === "install" && onComplete) {
         toastManager.add({
           type: "success",
-          title: gt("shortcut saved, purr :3"),
-          description: gt("press {shortcut} from any other app ^w^", {
-            shortcut: preview.shortcut,
-          }),
+          title: gt`shortcut saved, purr :3`,
+          description: gt`press ${{ shortcut: preview.shortcut }} from any other app ^w^`,
         });
         await onComplete();
       }
@@ -134,7 +133,7 @@ export function CaptureShortcutConfig({
     if (saved._tag === "Failure") {
       const cause = Cause.squash(saved.cause);
       setError({
-        message: gt("aw, couldn't save your shortcut. review the changes and try again 3:"),
+        message: gt`aw, couldn't save your shortcut. review the changes and try again 3:`,
         ...(cause instanceof Error ? { detail: cause.message } : {}),
       });
       setPreview(null);
@@ -160,34 +159,32 @@ export function CaptureShortcutConfig({
       {result ? (
         <p role="status">
           {result.warning
-            ? gt("saved, but the shortcut needs a little attention. peek at advanced for help 3:")
+            ? gt`saved, but the shortcut needs a little attention. peek at advanced for help 3:`
             : preview?.operation === "remove"
-              ? gt("shortcut removed, all tidy ;3")
-              : gt("press {shortcut} from any other app to capture a window ^w^", {
-                  shortcut: preview?.shortcut,
-                })}
+              ? gt`shortcut removed, all tidy ;3`
+              : gt`press ${{ shortcut: preview?.shortcut }} from any other app to capture a window ^w^`}
         </p>
       ) : preview ? (
         <>
           <p className="text-muted-foreground">
             {changed
               ? preview.operation === "remove"
-                ? gt("take a peek at the change below, then we'll remove your shortcut ^w^")
-                : gt("take a peek at the change below, then save your shortcut :3")
+                ? gt`take a peek at the change below, then we'll remove your shortcut ^w^`
+                : gt`take a peek at the change below, then save your shortcut :3`
               : preview.operation === "remove"
-                ? gt("there's no capture shortcut to remove, nothing to do :3")
-                : gt("this shortcut is already set up, nice :3")}
+                ? gt`there's no capture shortcut to remove, nothing to do :3`
+                : gt`this shortcut is already set up, nice :3`}
           </p>
           {diff ? (
             <div
               className="max-h-80 overflow-auto rounded-lg border text-xs"
-              aria-label={gt("shortcut changes")}
+              aria-label={gt`shortcut changes`}
             >
               <FileDiff
                 fileDiff={diff}
                 options={{
                   diffStyle: "unified",
-                  theme: resolveDiffThemeName(resolvedTheme),
+                  theme: diffThemeName,
                   overflow: "wrap",
                   preferredHighlighter: PREFERRED_HIGHLIGHTER,
                 }}
@@ -210,12 +207,12 @@ export function CaptureShortcutConfig({
                 onClick={() => void apply()}
               >
                 {working === "writing"
-                  ? gt("saving…")
+                  ? gt`saving…`
                   : changed
                     ? preview.operation === "install"
-                      ? gt("save shortcut")
-                      : gt("remove shortcut")
-                    : gt("done")}
+                      ? gt`save shortcut`
+                      : gt`remove shortcut`
+                    : gt`done`}
               </Button>
             ) : null}
             <Button variant="ghost" disabled={actionBusy} onClick={() => setPreview(null)}>
@@ -236,7 +233,7 @@ export function CaptureShortcutConfig({
             aria-busy={working === "reading"}
             onClick={() => void read()}
           >
-            {working === "reading" ? gt("preparing changes…") : gt("review changes")}
+            {working === "reading" ? gt`preparing changes…` : gt`review changes`}
           </Button>
         </>
       )}
@@ -248,8 +245,8 @@ export function CaptureShortcutConfig({
       {state.shortcutActionRegistered === false && state.shortcutMessage ? (
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
-            ? gt("connecting to your desktop…")
-            : gt("restart :3 Code and we'll finish connecting your shortcut.")}
+            ? gt`connecting to your desktop…`
+            : gt`restart :3 Code and we'll finish connecting your shortcut.`}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
@@ -317,28 +314,19 @@ export function CaptureShortcutConfig({
           </div>
           <p>
             {niri
-              ? gt(
-                  "use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location. ^w^",
-                )
-              : gt(
-                  "use your desktop's shortcut settings file. on Omarchy, use your own bindings file, not its defaults. ^w^",
-                )}
+              ? gt`use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location. ^w^`
+              : gt`use your desktop's shortcut settings file. on Omarchy, use your own bindings file, not its defaults. ^w^`}
           </p>
           {result?.backupPath ? (
-            <p className="break-all">{gt("backup: {path}", { path: result.backupPath })}</p>
+            <p className="break-all">{gt`backup: ${{ path: result.backupPath }}`}</p>
           ) : null}
           <p className="font-medium text-foreground">
             <T>manual setup</T>
           </p>
           <p>
             {niri
-              ? gt(
-                  "paste this inside {block} in your Niri config, then save. change the keys if you like ;3",
-                  { block: "binds { … }" },
-                )
-              : gt(
-                  "add this binding to your Hyprland config, then save. change the keys if you like ;3",
-                )}
+              ? gt`paste this inside ${{ block: "binds { … }" }} in your Niri config, then save. change the keys if you like ;3`
+              : gt`add this binding to your Hyprland config, then save. change the keys if you like ;3`}
           </p>
           <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-muted/50 p-3">
             {state.shortcutBinding}
@@ -351,7 +339,7 @@ export function CaptureShortcutConfig({
               if (state.shortcutBinding) copyToClipboard(state.shortcutBinding);
             }}
           >
-            {isCopied ? gt("copied") : gt("copy shortcut")}
+            {isCopied ? gt`copied` : gt`copy shortcut`}
           </Button>
           <p>
             <T>

@@ -42,7 +42,7 @@ export function resolveVoiceComposerPresentation(
         trailingAction: "confirm",
         showsSend: false,
         statusKind: "active",
-        statusLabel: resolve(msg("preparing…", { $context: "voice input status" })),
+        statusLabel: resolve(msg({ context: "voice input status" })`preparing…`),
         confirmationEnabled: false,
       };
     case "recording": {
@@ -53,9 +53,7 @@ export function resolveVoiceComposerPresentation(
         showsSend: false,
         statusKind: "active",
         statusLabel: resolve(
-          msg("recording {time}", {
-            time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-          }),
+          msg`recording ${{ time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` }}`,
         ),
         confirmationEnabled: true,
       };
@@ -67,7 +65,7 @@ export function resolveVoiceComposerPresentation(
         trailingAction: "confirm",
         showsSend: false,
         statusKind: "active",
-        statusLabel: resolve(msg("transcribing…", { $context: "voice input status" })),
+        statusLabel: resolve(msg({ context: "voice input status" })`transcribing…`),
         confirmationEnabled: false,
       };
   }

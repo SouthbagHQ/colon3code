@@ -39,7 +39,7 @@ export function GitActionProgressOverlay(props: {
     >
       <Toast
         singleLine
-        message={progress.label ?? gt("source control")}
+        message={progress.label ?? gt`source control`}
         description={progress.description ?? undefined}
         tone={
           progress.phase === "error"
@@ -52,7 +52,7 @@ export function GitActionProgressOverlay(props: {
         action={
           progress.prUrl
             ? {
-                label: gt("view", { $context: "verb, opens the pull request" }),
+                label: gt({ context: "verb, opens the pull request" })`view`,
                 onPress: handlePress,
               }
             : undefined

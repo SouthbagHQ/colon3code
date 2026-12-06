@@ -44,7 +44,7 @@ export function ComposerContextAttachment(props: {
   const asset = useAssetUrlState(remoteEnvironmentId, resource);
   const refresh = useRefreshAssetUrl(remoteEnvironmentId, resource);
   const localPreview = useLocalAttachmentPreview(local ?? null);
-  const error = localPreview.error ? gt("the local file is unavailable. attach it again.") : null;
+  const error = localPreview.error ? gt`the local file is unavailable. attach it again.` : null;
   const [sharing, setSharing] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const uri = local
@@ -66,7 +66,7 @@ export function ComposerContextAttachment(props: {
         return;
       }
       const url = await refresh();
-      if (!url) throw new Error(gt("Reconnect to the environment and try again."));
+      if (!url) throw new Error(gt`Reconnect to the environment and try again.`);
       await downloadAndShareAttachment({
         url,
         attachment: record,
@@ -78,10 +78,8 @@ export function ComposerContextAttachment(props: {
     if (AsyncResult.isFailure(result)) {
       const cause = squashAtomCommandFailure(result);
       Dialog.alert(
-        gt("could not open attachment 3:"),
-        cause instanceof Error
-          ? (errorDisplayMessage(cause, m) ?? cause.message)
-          : gt("try again."),
+        gt`could not open attachment 3:`,
+        cause instanceof Error ? (errorDisplayMessage(cause, m) ?? cause.message) : gt`try again.`,
       );
     }
   };
@@ -90,7 +88,7 @@ export function ComposerContextAttachment(props: {
       {record.kind === "image" && uri ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("preview {name}", { name: record.name })}
+          accessibilityLabel={gt`preview ${{ name: record.name }}`}
           onPress={() => setPreviewOpen(true)}
         >
           <Image
@@ -112,7 +110,7 @@ export function ComposerContextAttachment(props: {
       ) : null}
       <PresentationSource identifier={shareSourceIdentifier}>
         <Button
-          label={sharing ? gt("opening attachment…") : gt("open or share attachment")}
+          label={sharing ? gt`opening attachment…` : gt`open or share attachment`}
           tone="secondary"
           disabled={sharing}
           onPress={() => void share()}

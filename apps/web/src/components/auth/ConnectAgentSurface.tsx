@@ -14,7 +14,7 @@ import { EyeIcon, type IconComponent } from "~/icons";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -37,7 +37,7 @@ import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
 
 export const accessConfig: Record<
   AuthMcpClientAccess,
-  { readonly label: string; readonly description: string; readonly icon: IconComponent }
+  { readonly label: string | Msg; readonly description: string; readonly icon: IconComponent }
 > = {
   "read-only": {
     label: msg("read only"),
@@ -223,7 +223,7 @@ export function McpConsent({
         ? answer.message
         : answer.kind === "redirect"
           ? messages(UNSAFE_REDIRECT)
-          : gt("The sign-in could not continue."),
+          : gt`The sign-in could not continue.`,
     );
   };
 
@@ -231,8 +231,8 @@ export function McpConsent({
     return (
       <StandalonePage>
         <ConnectAgentHeading
-          title={gt("checking the sign-in request")}
-          description={gt("One moment while this environment verifies the agent's request.")}
+          title={gt`checking the sign-in request`}
+          description={gt`One moment while this environment verifies the agent's request.`}
         />
         <Spinner className="mt-6" size="lg" tone="muted" />
       </StandalonePage>
@@ -243,7 +243,7 @@ export function McpConsent({
     return (
       <StandalonePage>
         <ConnectAgentHeading
-          title={gt("this sign-in cannot continue")}
+          title={gt`this sign-in cannot continue`}
           description={loaded.message}
         />
         <p className="mt-4 text-sm text-muted-foreground">
@@ -267,7 +267,7 @@ export function McpConsent({
   return (
     <StandalonePage>
       <ConnectAgentHeading
-        title={gt("connect {app}", { app: details.clientName })}
+        title={gt`connect ${{ app: details.clientName }}`}
         description={
           environmentLabel ? (
             <T>
@@ -345,7 +345,7 @@ export function McpConsent({
               disabled={pending !== null}
               nativeInput
               onChange={(event) => setPairingCode(event.currentTarget.value)}
-              placeholder={gt("paste a code")}
+              placeholder={gt`paste a code`}
               spellCheck={false}
               value={pairingCode}
             />
@@ -402,10 +402,10 @@ export function McpConsent({
         <div className="flex flex-wrap gap-2">
           <Button disabled={!canApprove} type="submit">
             {pending === "approve"
-              ? gt("approving…")
+              ? gt`approving…`
               : approveLevel === null
-                ? gt("choose what it may do")
-                : gt("approve {level}", { level: messages(accessConfig[approveLevel].label) })}
+                ? gt`choose what it may do`
+                : gt`approve ${{ level: messages(accessConfig[approveLevel].label) }}`}
           </Button>
           <Button
             disabled={pending !== null}
@@ -413,7 +413,7 @@ export function McpConsent({
             type="button"
             variant="outline"
           >
-            {pending === "deny" ? gt("denying…") : gt("deny")}
+            {pending === "deny" ? gt`denying…` : gt`deny`}
           </Button>
         </div>
       </form>
@@ -431,7 +431,7 @@ function ConnectAgentHeading({
 }) {
   const gt = useGT();
   return (
-    <StandalonePageHeader context={gt("agent sign-in")} title={title} description={description} />
+    <StandalonePageHeader context={gt`agent sign-in`} title={title} description={description} />
   );
 }
 

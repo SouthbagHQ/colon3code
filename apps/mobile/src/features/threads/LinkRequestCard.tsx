@@ -138,8 +138,8 @@ function PendingLinkRequest(props: {
       <View className="gap-1">
         <Text className="font-t3-bold text-base text-foreground">
           {item.url === undefined
-            ? gt("link a machine to this environment")
-            : gt("link {target} to this environment", { target: linkDestination(item.url) })}
+            ? gt`link a machine to this environment`
+            : gt`link ${{ target: linkDestination(item.url) }} to this environment`}
         </Text>
         {item.reason.trim() ? (
           <Text className="font-sans text-sm leading-5 text-foreground-muted">{item.reason}</Text>
@@ -157,7 +157,7 @@ function PendingLinkRequest(props: {
       {canAnswer ? (
         <>
           <Button
-            label={picksMachine(item) ? gt("choose machine…") : gt("review link…")}
+            label={picksMachine(item) ? gt`choose machine…` : gt`review link…`}
             disabled={declining}
             onPress={() => setOpen(true)}
             tone="primary"
@@ -173,7 +173,7 @@ function PendingLinkRequest(props: {
               onPress={() => void decline()}
             >
               <Text className="font-sans text-xs text-foreground-muted">
-                {gt("decline", { $context: "verb, refuses the link request" })}
+                {gt({ context: "verb, refuses the link request" })`decline`}
               </Text>
             </Pressable>
           </View>
@@ -296,11 +296,7 @@ function LinkRequestSheet(props: {
 
   return (
     <Sheet
-      title={
-        pickMachine || targetName === null
-          ? gt("link a machine")
-          : gt("link {targetName}", { targetName })
-      }
+      title={pickMachine || targetName === null ? gt`link a machine` : gt`link ${{ targetName }}`}
       onClose={props.onClose}
       // An answer that lands after a close would still link, and would close a reopened sheet.
       dismissDisabled={busy}
@@ -346,7 +342,7 @@ function LinkRequestSheet(props: {
           </View>
         ) : null}
         {pickMachine ? (
-          <SettingsSection title={gt("machine")}>
+          <SettingsSection title={gt`machine`}>
             {machines.map((machine, index) => (
               <MachineRow
                 key={machine.environmentId}
@@ -361,10 +357,8 @@ function LinkRequestSheet(props: {
               />
             ))}
             <SettingsChoiceRow
-              label={gt("another address…")}
-              description={gt(
-                "Link a machine this app does not know, by its https or Tailscale address.",
-              )}
+              label={gt`another address…`}
+              description={gt`Link a machine this app does not know, by its https or Tailscale address.`}
               selected={selected === ANOTHER_ADDRESS}
               separated={machines.length > 0}
               disabled={busy}
@@ -378,7 +372,7 @@ function LinkRequestSheet(props: {
         {needsAddress && item.url === undefined ? (
           <View className="gap-2">
             <TextInput
-              accessibilityLabel={gt("address")}
+              accessibilityLabel={gt`address`}
               placeholder="https://machine.tailnet.ts.net"
               value={address}
               onChangeText={setAddress}
@@ -410,8 +404,8 @@ function LinkRequestSheet(props: {
             {canMint ? null : (
               <View className="gap-2">
                 <TextInput
-                  accessibilityLabel={gt("pairing code")}
-                  placeholder={gt("paste the code")}
+                  accessibilityLabel={gt`pairing code`}
+                  placeholder={gt`paste the code`}
                   value={pairingCode}
                   onChangeText={setPairingCode}
                   editable={!busy}
@@ -436,7 +430,7 @@ function LinkRequestSheet(props: {
                 </Text>
               </View>
             )}
-            <SettingsSection title={gt("what agents here may do there")}>
+            <SettingsSection title={gt`what agents here may do there`}>
               {LINK_ACCESS_CHOICES.map((choice, index) => (
                 <SettingsChoiceRow
                   key={choice.access}
@@ -469,10 +463,10 @@ function LinkRequestSheet(props: {
         <Button
           label={
             busy
-              ? gt("linking…")
+              ? gt`linking…`
               : useExisting
-                ? gt("use this link")
-                : gt("link", { $context: "verb, confirms linking the machine" })
+                ? gt`use this link`
+                : gt({ context: "verb, confirms linking the machine" })`link`
           }
           disabled={busy || !ready}
           onPress={() => void submit()}
@@ -480,7 +474,7 @@ function LinkRequestSheet(props: {
           fullWidth
         />
         <Button
-          label={gt("cancel")}
+          label={gt`cancel`}
           tone="secondary"
           disabled={busy}
           onPress={props.onClose}
@@ -502,12 +496,12 @@ function MachineRow(props: {
   const gt = useGT();
   const { machine } = props;
   const status = machine.linked
-    ? gt("Linked")
+    ? gt`Linked`
     : machine.connected
       ? null
       : machine.connectOnly
         ? "T3 Connect"
-        : gt("not connected");
+        : gt`not connected`;
   return (
     <Pressable
       accessibilityRole="radio"

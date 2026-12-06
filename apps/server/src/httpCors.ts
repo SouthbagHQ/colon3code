@@ -7,8 +7,11 @@ export const browserApiCorsAllowedHeaders = [
   "traceparent",
   "content-type",
   "dpop",
+  "if-none-match",
+  "if-modified-since",
   ORCHESTRATION_PROTOCOL_HEADER,
 ] as const;
+export const browserApiCorsExposedHeaders = ["etag"] as const;
 
 export const DESKTOP_RENDERER_ORIGINS = ["colon3code://app", "colon3code-dev://app"] as const;
 

@@ -5,6 +5,7 @@ import {
   clampFileAttachmentUploadBytes,
   formatAttachmentSize,
 } from "@t3tools/client-runtime/state/attachments";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";
@@ -41,6 +42,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
   const navigation = useNavigation();
   const gt = useGT();
   const messages = useMessages();
+  const locale = useFormattingLocale();
   const { appearance, setCodeWordBreak } = useAppearancePreferences();
   const params = props.route.params;
   const environmentId = params.environmentId?.trim()
@@ -117,8 +119,8 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
           id: "preview",
           title:
             renderedMode === "table"
-              ? gt("table", { $context: "file view mode" })
-              : gt("preview", { $context: "file view mode" }),
+              ? gt({ context: "file view mode" })`table`
+              : gt({ context: "file view mode" })`preview`,
           icon: renderedMode === "table" ? "tablecells" : "eye",
           inline: true,
           onPress: () => setRendered(true),
@@ -127,7 +129,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     renderedMode
       ? ({
           id: "source",
-          title: gt("source", { $context: "file view mode, raw source text" }),
+          title: gt({ context: "file view mode, raw source text" })`source`,
           icon: "doc.text",
           inline: true,
           onPress: () => setRendered(false),
@@ -136,7 +138,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     content && activeMode === "source"
       ? ({
           id: "word-wrap",
-          title: appearance.codeWordBreak ? gt("disable word wrap") : gt("enable word wrap"),
+          title: appearance.codeWordBreak ? gt`disable word wrap` : gt`enable word wrap`,
           icon: "text.alignleft",
           inline: false,
           onPress: () => setCodeWordBreak(!appearance.codeWordBreak),
@@ -145,7 +147,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     content
       ? ({
           id: "copy",
-          title: content.truncated ? gt("copy preview") : gt("copy contents"),
+          title: content.truncated ? gt`copy preview` : gt`copy contents`,
           icon: "doc.on.doc",
           inline: false,
           onPress: () => copyTextWithHaptic(content.text),
@@ -154,7 +156,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     uri
       ? ({
           id: "share",
-          title: sharing ? gt("opening share sheet…") : gt("save or share"),
+          title: sharing ? gt`opening share sheet…` : gt`save or share`,
           icon: "square.and.arrow.up",
           inline: false,
           onPress: () => void share(),
@@ -163,7 +165,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     uri
       ? ({
           id: "open-viewer",
-          title: gt("open in file viewer"),
+          title: gt`open in file viewer`,
           icon: "arrow.up.left.and.arrow.down.right",
           inline: false,
           onPress: () => {
@@ -175,7 +177,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     draftKey
       ? ({
           id: "remove",
-          title: gt("remove from draft"),
+          title: gt`remove from draft`,
           icon: "trash",
           inline: false,
           destructive: true,
@@ -185,7 +187,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
   ].filter((action) => action !== null);
   const selectedAction = activeMode === "source" ? "source" : "preview";
   const fileMenu: AppBarMenu = {
-    title: gt("file actions"),
+    title: gt`file actions`,
     icon: "ellipsis",
     items: [
       ...(renderedMode
@@ -219,11 +221,11 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
   const subtitle =
     sizeBytes > 0
       ? draftKey
-        ? gt("draft attachment · {size}", { size: formatAttachmentSize(sizeBytes, messages) })
-        : gt("attachment · {size}", { size: formatAttachmentSize(sizeBytes, messages) })
+        ? gt`draft attachment · ${{ size: formatAttachmentSize(sizeBytes, messages, locale) }}`
+        : gt`attachment · ${{ size: formatAttachmentSize(sizeBytes, messages, locale) }}`
       : draftKey
-        ? gt("draft attachment")
-        : gt("attachment");
+        ? gt`draft attachment`
+        : gt`attachment`;
   const refresh = useRefreshAssetUrl(environmentId, resource);
   const capabilities = useEnvironmentServerConfig(environmentId)?.environment.capabilities;
 

@@ -23,6 +23,7 @@ import { useEnvironments } from "../state/environments";
 import {
   isProjectCloneToastSilenced,
   silenceProjectCloneToasts,
+  unsilenceProjectCloneToasts,
   useEnvironmentProjectClones,
   useProjectCloneToastHolds,
 } from "../state/projectClones";
@@ -156,7 +157,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
       if (clone.phase === "running") {
         const options = stackedThreadToast({
           type: "loading",
-          title: m(msg("cloning {name}", { name })),
+          title: m(msg`cloning ${{ name }}`),
           description: projectCloneProgressSummary(clone, m),
           timeout: 0,
           actionProps: {
@@ -176,7 +177,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
       if (clone.phase === "done") {
         const options = stackedThreadToast({
           type: "success",
-          title: m(msg("cloned {name}, all done :3", { name })),
+          title: m(msg`cloned ${{ name }}, all done :3`),
           description: clone.destinationPath,
           timeout: 8_000,
           actionProps: {
@@ -196,8 +197,8 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
       const options = stackedThreadToast({
         type: cancelled ? "info" : "error",
         title: cancelled
-          ? m(msg("cancelled cloning {name}", { name }))
-          : m(msg("aw, couldn't clone {name} 3:", { name })),
+          ? m(msg`cancelled cloning ${{ name }}`)
+          : m(msg`aw, couldn't clone ${{ name }} 3:`),
         description: cancelled
           ? clone.destinationPath
           : (clone.error ?? m(msg("the clone failed."))),
@@ -205,6 +206,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
         actionProps: {
           children: m(msg("retry")),
           onClick: () => {
+            unsilenceProjectCloneToasts(ref);
             void runCloneAction(m(msg("aw, couldn't retry the clone 3:")), () =>
               retryClone({ environmentId, input: { projectId: clone.projectId } }),
             );

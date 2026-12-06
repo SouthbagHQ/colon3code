@@ -135,7 +135,7 @@ function describeSchedule(
   if (task.schedule.type === "once") {
     const runAt = new Date(task.schedule.runAt);
     return resolve(
-      msg("once, {date} at {time}", { date: formatRunAtDate(runAt), time: formatRunAtTime(runAt) }),
+      msg`once, ${{ date: formatRunAtDate(runAt) }} at ${{ time: formatRunAtTime(runAt) }}`,
     );
   }
   if (task.schedule.type === "interval")
@@ -146,8 +146,8 @@ function describeSchedule(
   const zone = scheduleTimeZoneLabel(timeZone, task.nextRunAt);
   const time = formatTime(task.schedule.timeOfDay);
   return zone === undefined
-    ? resolve(msg("{days} at {time}", { days, time }))
-    : resolve(msg("{days} at {time} {zone}", { days, time, zone }));
+    ? resolve(msg`${{ days }} at ${{ time }}`)
+    : resolve(msg`${{ days }} at ${{ time }} ${{ zone }}`);
 }
 
 // A stored wall time names no date or zone, so format it in UTC where nothing can shift it.
@@ -277,7 +277,7 @@ function SelectRow(props: {
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={gt("{label}, {value}", { label: props.label, value: props.value })}
+        accessibilityLabel={gt`${{ label: props.label }}, ${{ value: props.value }}`}
         className={
           props.borderTop
             ? "min-h-14 flex-row items-center gap-3 border-t border-border-subtle px-4 py-3 active:opacity-70"
@@ -324,7 +324,7 @@ function WebhookFilterRows(props: {
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("remove filter {number}", { number: index + 1 })}
+              accessibilityLabel={gt`remove filter ${{ number: index + 1 }}`}
               disabled={props.disabled}
               hitSlop={8}
               onPress={() =>
@@ -336,14 +336,14 @@ function WebhookFilterRows(props: {
             </Pressable>
           </View>
           <FormField
-            label={gt("path", { $context: "webhook payload field path" })}
+            label={gt({ context: "webhook payload field path" })`path`}
             value={filter.path}
             placeholder="body.action"
             disabled={props.disabled}
             onChange={(path) => update(filter.id, { path })}
           />
           <SelectRow
-            label={gt("test", { $context: "noun, the comparison a webhook filter applies" })}
+            label={gt({ context: "noun, the comparison a webhook filter applies" })`test`}
             value={m(WEBHOOK_FILTER_OPS.find((option) => option.op === filter.op)?.label ?? "")}
             actions={WEBHOOK_FILTER_OPS.map((option) => ({
               id: option.op,
@@ -357,7 +357,7 @@ function WebhookFilterRows(props: {
           />
           {filter.op === "exists" ? null : (
             <FormField
-              label={filter.op === "in" ? gt("values, comma-separated") : gt("Value")}
+              label={filter.op === "in" ? gt`values, comma-separated` : gt`Value`}
               value={filter.value}
               // oxlint-disable-next-line colon3code/no-untranslated-copy -- webhook action values
               placeholder={filter.op === "in" ? "opened, reopened" : "opened"}
@@ -409,7 +409,7 @@ function PickerRow(props: {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={gt("{label}, {value}", { label: props.label, value: props.value })}
+      accessibilityLabel={gt`${{ label: props.label }}, ${{ value: props.value }}`}
       accessibilityState={{ disabled: props.disabled }}
       disabled={props.disabled}
       onPress={props.onPress}
@@ -473,10 +473,10 @@ export function SettingsScheduledTasksRouteScreen() {
 
   return (
     <SettingsScreen
-      title={gt("scheduled tasks")}
+      title={gt`scheduled tasks`}
       actions={[
         {
-          accessibilityLabel: gt("new task"),
+          accessibilityLabel: gt`new task`,
           icon: "plus",
           disabled: visibleEnvironments.length === 0,
           onPress: newTask,
@@ -521,8 +521,8 @@ export function SettingsScheduledTasksRouteScreen() {
         ) : (
           <Text className="px-2 text-base text-foreground-muted">
             {availableTargets.length === 0
-              ? gt("Connect an environment to view and create scheduled tasks.")
-              : gt("No environments match these filters. Change the filter above.")}
+              ? gt`Connect an environment to view and create scheduled tasks.`
+              : gt`No environments match these filters. Change the filter above.`}
           </Text>
         )}
       </ScrollView>
@@ -534,12 +534,12 @@ export function SettingsScheduledTasksRouteScreen() {
 // this screen opens, so it starts from the default target.
 export function SettingsScheduledTaskNewRouteScreen() {
   const gt = useGT();
-  return <SettingsScheduledTaskEditorScreen title={gt("new scheduled task")} />;
+  return <SettingsScheduledTaskEditorScreen title={gt`new scheduled task`} />;
 }
 
 export function SettingsScheduledTaskEditRouteScreen() {
   const gt = useGT();
-  return <SettingsScheduledTaskEditorScreen title={gt("edit scheduled task")} />;
+  return <SettingsScheduledTaskEditorScreen title={gt`edit scheduled task`} />;
 }
 
 function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }) {
@@ -602,13 +602,13 @@ function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }
       return;
     }
     if (saving) {
-      Dialog.alert(gt("saving task"), gt("Wait for the task to finish saving before leaving."));
+      Dialog.alert(gt`saving task`, gt`Wait for the task to finish saving before leaving.`);
       return;
     }
-    Dialog.alert(gt("discard changes?"), gt("Your unsaved changes will be lost."), [
-      { text: gt("keep editing"), style: "cancel" },
+    Dialog.alert(gt`discard changes?`, gt`Your unsaved changes will be lost.`, [
+      { text: gt`keep editing`, style: "cancel" },
       {
-        text: gt("discard changes"),
+        text: gt`discard changes`,
         style: "destructive",
         onPress: () => {
           if (voiceInput.isBusy) voiceInput.cancel();
@@ -696,10 +696,8 @@ function SettingsScheduledTaskEditorScreen({ title }: { readonly title: string }
         ) : (
           <Text className="px-2 text-base text-foreground-muted">
             {availableTargets.length === 0
-              ? gt("Connect an environment to create a scheduled task.")
-              : gt(
-                  "No environments match the current filters. Change the filters to create a task.",
-                )}
+              ? gt`Connect an environment to create a scheduled task.`
+              : gt`No environments match the current filters. Change the filters to create a task.`}
           </Text>
         )}
       </ScrollView>
@@ -831,34 +829,27 @@ function TaskForm({
       parseMaxDeliveryAge(draft.schedule.maxDeliveryAgeMinutes) === undefined
     ) {
       Dialog.alert(
-        gt("invalid age limit"),
-        gt("Enter whole minutes from 1 to {max}, or leave it blank.", {
-          max: MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
-        }),
+        gt`invalid age limit`,
+        gt`Enter whole minutes from 1 to ${{ max: MAX_WEBHOOK_DELIVERY_AGE_MINUTES }}, or leave it blank.`,
       );
       return;
     }
     if (draft.schedule.mode === "once" && !offersOnce) {
       Dialog.alert(
-        gt("once is not available here"),
-        gt(
-          "This environment runs an older {product}. Update it to schedule a one-time task, or pick another schedule.",
-          { product: ":3 Code" },
-        ),
+        gt`once is not available here`,
+        gt`This environment runs an older ${{ product: ":3 Code" }}. Update it to schedule a one-time task, or pick another schedule.`,
       );
       return;
     }
     const parsedFilters = parseWebhookFilterDrafts(draft.schedule.filters, m);
     if (draft.schedule.mode === "webhook" && "error" in parsedFilters) {
-      Dialog.alert(gt("invalid filter"), parsedFilters.error);
+      Dialog.alert(gt`invalid filter`, parsedFilters.error);
       return;
     }
     if (draft.schedule.mode === "webhook" && schedule === null) {
       Dialog.alert(
-        gt("invalid webhook settings"),
-        gt(
-          "Each dedupe key must contain a valid request placeholder. The coalesce window must be whole seconds from 10 to 3600, or blank.",
-        ),
+        gt`invalid webhook settings`,
+        gt`Each dedupe key must contain a valid request placeholder. The coalesce window must be whole seconds from 10 to 3600, or blank.`,
       );
       return;
     }
@@ -871,13 +862,13 @@ function TaskForm({
       (draft.workspace === "existing_worktree" && !draft.checkoutPath.trim())
     ) {
       Dialog.alert(
-        gt("incomplete task"),
-        gt("Add a name, prompt, project, model, valid schedule, and checkout path if needed."),
+        gt`incomplete task`,
+        gt`Add a name, prompt, project, model, valid schedule, and checkout path if needed.`,
       );
       return;
     }
     if (!projects.some((project) => project.id === draft.projectId)) {
-      Dialog.alert(gt("project unavailable"), gt("Choose a project in this environment."));
+      Dialog.alert(gt`project unavailable`, gt`Choose a project in this environment.`);
       return;
     }
     const input: ScheduledTaskUpsertInput = {
@@ -913,7 +904,7 @@ function TaskForm({
     setSaving(false);
     if (result._tag === "Failure") {
       submissionPending.current = false;
-      failure(gt("could not save task 3:"), result);
+      failure(gt`could not save task 3:`, result);
       return;
     }
     onSaved();
@@ -940,7 +931,7 @@ function TaskForm({
         ) : null}
         <SettingsSection>
           <SelectRow
-            label={gt("runs on")}
+            label={gt`runs on`}
             value={environmentLabel}
             valueIcon={
               <EnvironmentMachineSymbol
@@ -968,23 +959,23 @@ function TaskForm({
             }}
           />
         </SettingsSection>
-        <SettingsSection title={gt("task", { $context: "section heading for a scheduled task" })}>
+        <SettingsSection title={gt({ context: "section heading for a scheduled task" })`task`}>
           <FormField
-            label={gt("name")}
+            label={gt`name`}
             disabled={saving}
             value={draft.title}
-            placeholder={gt("check for issues")}
+            placeholder={gt`check for issues`}
             onChange={(title) => setDraft((current) => ({ ...current, title }))}
           />
           {promptField}
         </SettingsSection>
 
-        <SettingsSection title={gt("context", { $context: "section heading: project and model" })}>
+        <SettingsSection title={gt({ context: "section heading: project and model" })`context`}>
           <SelectRow
-            label={gt("project")}
+            label={gt`project`}
             value={
               projects.find((project) => project.id === draft.projectId)?.title ??
-              (projects.length ? gt("choose project") : gt("no projects available"))
+              (projects.length ? gt`choose project` : gt`no projects available`)
             }
             actions={projects.map((project) => ({
               id: project.id,
@@ -1015,7 +1006,7 @@ function TaskForm({
             }}
           />
           <PickerRow
-            label={gt("model")}
+            label={gt`model`}
             borderTop
             value={
               modelOptions.find(
@@ -1024,7 +1015,7 @@ function TaskForm({
                   option.selection.model === shownSelection?.model,
               )?.label ??
               shownSelection?.model ??
-              (modelOptions.length ? gt("choose model") : gt("no models available"))
+              (modelOptions.length ? gt`choose model` : gt`no models available`)
             }
             onPress={() => navigation.navigate("SettingsScheduledTaskModel")}
             // The saved selection only seeds new threads; bound runs ignore it.
@@ -1035,28 +1026,22 @@ function TaskForm({
         </SettingsSection>
 
         <SettingsSection
-          title={gt("destination")}
+          title={gt`destination`}
           footer={
             draft.threadMode === "new_thread"
-              ? gt("Each run starts a new thread.")
+              ? gt`Each run starts a new thread.`
               : draft.threadMode === "continue"
                 ? draft.threadId === null
-                  ? gt(
-                      "Runs continue one conversation. The first run starts the thread. Deleting it also deletes this task.",
-                    )
-                  : gt("Runs continue one conversation. Deleting it also deletes this task.")
+                  ? gt`Runs continue one conversation. The first run starts the thread. Deleting it also deletes this task.`
+                  : gt`Runs continue one conversation. Deleting it also deletes this task.`
                 : draft.threadId === null
-                  ? gt(
-                      "Runs share one thread, each in a fresh session without earlier runs' context. The first run starts the thread. Deleting it also deletes this task.",
-                    )
-                  : gt(
-                      "Runs share one thread, each in a fresh session without earlier runs' context. Deleting it also deletes this task.",
-                    )
+                  ? gt`Runs share one thread, each in a fresh session without earlier runs' context. The first run starts the thread. Deleting it also deletes this task.`
+                  : gt`Runs share one thread, each in a fresh session without earlier runs' context. Deleting it also deletes this task.`
           }
         >
           {offersThreadModes ? (
             <SelectRow
-              label={gt("runs go to")}
+              label={gt`runs go to`}
               value={m(THREAD_MODE_LABELS[draft.threadMode])}
               actions={(Object.keys(THREAD_MODE_LABELS) as ScheduledTaskThreadMode[]).map(
                 (mode) => ({
@@ -1075,11 +1060,11 @@ function TaskForm({
           ) : null}
           {!offersThreadModes || draft.threadMode !== "new_thread" ? (
             <PickerRow
-              label={gt("thread")}
+              label={gt`thread`}
               borderTop={offersThreadModes}
               value={
                 draft.threadId === null && draft.threadMode !== "new_thread"
-                  ? gt("started by the first run")
+                  ? gt`started by the first run`
                   : destinationLabel
               }
               onPress={() => navigation.navigate("SettingsScheduledTaskThread")}
@@ -1088,30 +1073,30 @@ function TaskForm({
           ) : null}
         </SettingsSection>
 
-        <SettingsSection title={gt("workspace")}>
+        <SettingsSection title={gt`workspace`}>
           <SelectRow
-            label={gt("run in")}
+            label={gt`run in`}
             value={
               draft.workspace === "worktree"
-                ? gt("new worktree")
+                ? gt`new worktree`
                 : draft.workspace === "root"
-                  ? gt("project checkout")
-                  : gt("specific checkout")
+                  ? gt`project checkout`
+                  : gt`specific checkout`
             }
             actions={[
               {
                 id: "worktree",
-                title: gt("new worktree"),
+                title: gt`new worktree`,
                 state: draft.workspace === "worktree" ? "on" : undefined,
               },
               {
                 id: "root",
-                title: gt("project checkout"),
+                title: gt`project checkout`,
                 state: draft.workspace === "root" ? "on" : undefined,
               },
               {
                 id: "existing_worktree",
-                title: gt("specific checkout"),
+                title: gt`specific checkout`,
                 state: draft.workspace === "existing_worktree" ? "on" : undefined,
               },
             ]}
@@ -1122,7 +1107,7 @@ function TaskForm({
           />
           {draft.workspace === "worktree" ? (
             <PickerRow
-              label={gt("base branch")}
+              label={gt`base branch`}
               value={resolveNewTaskBranchLabel(
                 {
                   branchName: automaticBaseRefLoading ? null : worktreeBaseRef,
@@ -1138,7 +1123,7 @@ function TaskForm({
           ) : null}
           {draft.workspace === "existing_worktree" ? (
             <FormField
-              label={gt("checkout path")}
+              label={gt`checkout path`}
               disabled={saving}
               value={draft.checkoutPath}
               borderTop
@@ -1152,24 +1137,24 @@ function TaskForm({
           ) : null}
         </SettingsSection>
 
-        <SettingsSection title={gt("schedule", { $context: "noun, section heading" })}>
+        <SettingsSection title={gt({ context: "noun, section heading" })`schedule`}>
           <View className="px-4 py-3">
             <SegmentedControl
               variant="card"
               options={[
-                { value: "fixed_time", label: gt("at a time") },
+                { value: "fixed_time", label: gt`at a time` },
                 // Older servers reject one-time schedules on save.
                 ...(offersOnce || draft.schedule.mode === "once"
                   ? [
                       {
                         value: "once" as const,
-                        label: gt("once", { $context: "one-time schedule option" }),
+                        label: gt({ context: "one-time schedule option" })`once`,
                       },
                     ]
                   : []),
-                { value: "interval", label: gt("interval") },
+                { value: "interval", label: gt`interval` },
                 ...(webhookDenial === undefined || draft.schedule.mode === "webhook"
-                  ? [{ value: "webhook" as const, label: gt("on webhook") }]
+                  ? [{ value: "webhook" as const, label: gt`on webhook` }]
                   : []),
               ]}
               selected={draft.schedule.mode}
@@ -1200,17 +1185,14 @@ function TaskForm({
                 accessibilityRole="button"
                 accessibilityLabel={
                   runAtZone
-                    ? gt("time, {time} {zone}", {
-                        time: formatTime(draft.schedule.timeOfDay),
-                        zone: runAtZone,
-                      })
-                    : gt("time, {time}", { time: formatTime(draft.schedule.timeOfDay) })
+                    ? gt`time, ${{ time: formatTime(draft.schedule.timeOfDay) }} ${{ zone: runAtZone }}`
+                    : gt`time, ${{ time: formatTime(draft.schedule.timeOfDay) }}`
                 }
                 onPress={() => setTimePickerOpen((open) => !open)}
                 className="min-h-14 flex-row items-center gap-3 border-t border-border-subtle px-4 py-3 active:opacity-70"
               >
                 <Text textRole="body" className="text-foreground">
-                  {gt("Time", { $context: "time of day" })}
+                  {gt({ context: "time of day" })`Time`}
                 </Text>
                 <Text
                   textRole="footnote"
@@ -1243,18 +1225,18 @@ function TaskForm({
                 />
               ) : null}
               <SelectRow
-                label={gt("repeat", { $context: "noun, which days a task repeats on" })}
+                label={gt({ context: "noun, which days a task repeats on" })`repeat`}
                 value={repeatLabel(draft.schedule.weekdays, m, locale)}
                 borderTop
                 actions={[
                   {
                     id: "every_day",
-                    title: gt("every day"),
+                    title: gt`every day`,
                     state: draft.schedule.weekdays.length === 7 ? "on" : undefined,
                   },
                   {
                     id: "weekdays",
-                    title: gt("weekdays"),
+                    title: gt`weekdays`,
                     state: isWeekdays(draft.schedule.weekdays) ? "on" : undefined,
                   },
                   ...DAYS.map((day) => ({
@@ -1287,9 +1269,7 @@ function TaskForm({
             </>
           ) : draft.schedule.mode === "webhook" && webhookDenial !== undefined && draft.enabled ? (
             <Text className="border-t border-border-subtle px-4 py-3 text-sm text-foreground-muted">
-              {gt("{reason} Switch the task to a timer, or turn it off, to save it.", {
-                reason: webhookDenial,
-              })}
+              {gt`${{ reason: webhookDenial }} Switch the task to a timer, or turn it off, to save it.`}
             </Text>
           ) : draft.schedule.mode === "once" ? (
             (["date", "time"] as const).map((field) => {
@@ -1300,15 +1280,13 @@ function TaskForm({
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={
-                      field === "date"
-                        ? gt("date, {date}", { date: label })
-                        : gt("time, {time}", { time: label })
+                      field === "date" ? gt`date, ${{ date: label }}` : gt`time, ${{ time: label }}`
                     }
                     onPress={() => setRunAtPicker((open) => (open === field ? null : field))}
                     className="min-h-14 flex-row items-center gap-3 border-t border-border-subtle px-4 py-3 active:opacity-70"
                   >
                     <Text textRole="body" className="text-foreground">
-                      {field === "date" ? gt("Date") : gt("Time", { $context: "time of day" })}
+                      {field === "date" ? gt`Date` : gt({ context: "time of day" })`Time`}
                     </Text>
                     <Text
                       textRole="footnote"
@@ -1356,9 +1334,9 @@ function TaskForm({
                 disabled={!canOperate || saving || environmentUnavailable}
               />
               <FormField
-                label={gt("skip requests older than (minutes)")}
+                label={gt`skip requests older than (minutes)`}
                 value={draft.schedule.maxDeliveryAgeMinutes}
-                placeholder={gt("run every request")}
+                placeholder={gt`run every request`}
                 keyboardType="number-pad"
                 disabled={saving}
                 borderTop
@@ -1380,7 +1358,7 @@ function TaskForm({
                 }
               />
               <FormField
-                label={gt("duplicate request key")}
+                label={gt`duplicate request key`}
                 value={draft.schedule.replayKey}
                 placeholder="{{headers.delivery-id}}"
                 disabled={saving}
@@ -1396,7 +1374,7 @@ function TaskForm({
                 <T>Requests with the same key run only once within 7 days.</T>
               </Text>
               <FormField
-                label={gt("coalesce key template")}
+                label={gt`coalesce key template`}
                 value={draft.schedule.coalesceKey}
                 placeholder="{{body.id}}"
                 disabled={saving}
@@ -1409,7 +1387,7 @@ function TaskForm({
                 }
               />
               <FormField
-                label={gt("coalesce window (seconds, 10–3600)")}
+                label={gt`coalesce window (seconds, 10–3600)`}
                 value={draft.schedule.coalesceWindowSeconds}
                 placeholder="120"
                 keyboardType="number-pad"
@@ -1432,7 +1410,7 @@ function TaskForm({
           ) : (
             <>
               <FormField
-                label={gt("minutes between runs")}
+                label={gt`minutes between runs`}
                 value={draft.schedule.intervalMinutes}
                 keyboardType="decimal-pad"
                 disabled={saving}
@@ -1461,10 +1439,10 @@ function TaskForm({
           )}
           <View className="min-h-14 flex-row items-center gap-3 border-t border-border-subtle px-4 py-3">
             <Text textRole="body" className="min-w-0 flex-1 text-foreground">
-              {gt("enabled", { $context: "switch label, whether the task runs" })}
+              {gt({ context: "switch label, whether the task runs" })`enabled`}
             </Text>
             <ThemedSwitch
-              accessibilityLabel={gt("task enabled")}
+              accessibilityLabel={gt`task enabled`}
               value={draft.enabled}
               onValueChange={(enabled) => setDraft((current) => ({ ...current, enabled }))}
             />
@@ -1490,7 +1468,7 @@ function TaskForm({
           (draft.enabled && draft.schedule.mode === "webhook" && webhookDenial !== undefined)
         }
         onPress={() => void save()}
-        label={saving ? gt("saving…") : draft.task ? gt("save changes") : gt("create task")}
+        label={saving ? gt`saving…` : draft.task ? gt`save changes` : gt`create task`}
       />
     </View>
   );
@@ -1522,16 +1500,7 @@ function WebhookScheduleDetails({
   return (
     <View className="gap-2 border-t border-border-subtle px-4 py-3">
       <Text className="text-sm text-foreground-muted">
-        {gt(
-          "The prompt can use {body}, {headers}, {query}, {wholeBody} and {request}. The filled-in prompt is all the agent sees.",
-          {
-            body: "{{body.a.b}}",
-            headers: "{{headers.name}}",
-            query: "{{query.name}}",
-            wholeBody: "{{body}}",
-            request: "{{request}}",
-          },
-        )}
+        {gt`The prompt can use ${{ body: "{{body.a.b}}" }}, ${{ headers: "{{headers.name}}" }}, ${{ query: "{{query.name}}" }}, ${{ wholeBody: "{{body}}" }} and ${{ request: "{{request}}" }}. The filled-in prompt is all the agent sees.`}
       </Text>
       {task === null || resolved === null ? (
         <Text className="text-sm text-foreground-muted">
@@ -1541,14 +1510,14 @@ function WebhookScheduleDetails({
         <>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("copy webhook URL")}
-            accessibilityHint={gt("copies the URL to the clipboard")}
+            accessibilityLabel={gt`copy webhook URL`}
+            accessibilityHint={gt`copies the URL to the clipboard`}
             disabled={!resolved.copyable}
             onPress={() => void tryCopyTextWithHaptic(resolved.address)}
             className="gap-1 active:opacity-70"
           >
             <Text textRole="body" className="text-foreground">
-              {resolved.copyable ? gt("webhook URL") : gt("webhook path")}
+              {resolved.copyable ? gt`webhook URL` : gt`webhook path`}
             </Text>
             <Text className="text-sm text-foreground-muted" numberOfLines={2} selectable>
               {resolved.address}
@@ -1558,14 +1527,14 @@ function WebhookScheduleDetails({
             <Text className="text-sm text-foreground-muted">{resolved.note}</Text>
           ) : null}
           <Button
-            label={rotating ? gt("rotating…") : gt("rotate URL")}
+            label={rotating ? gt`rotating…` : gt`rotate URL`}
             tone="danger"
             disabled={disabled || rotating}
             onPress={() =>
-              Dialog.alert(gt("Rotate URL?"), gt("The current URL stops working immediately."), [
-                { text: gt("Cancel"), style: "cancel" },
+              Dialog.alert(gt`Rotate URL?`, gt`The current URL stops working immediately.`, [
+                { text: gt`Cancel`, style: "cancel" },
                 {
-                  text: gt("rotate", { $context: "verb, replace the webhook URL" }),
+                  text: gt({ context: "verb, replace the webhook URL" })`rotate`,
                   style: "destructive",
                   onPress: () => {
                     setRotating(true);
@@ -1573,7 +1542,7 @@ function WebhookScheduleDetails({
                       setRotating(false);
                       if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
                         Dialog.alert(
-                          gt("could not rotate URL"),
+                          gt`could not rotate URL`,
                           String(squashAtomCommandFailure(result)),
                         );
                       }
@@ -1648,10 +1617,10 @@ function EnvironmentTasks({
           : await remove({ environmentId, input: { id: task.id } });
     failure(
       action === "run"
-        ? gt("could not run task")
+        ? gt`could not run task`
         : action === "toggle"
-          ? gt("could not update task")
-          : gt("could not delete task"),
+          ? gt`could not update task`
+          : gt`could not delete task`,
       result,
     );
   };
@@ -1677,7 +1646,7 @@ function EnvironmentTasks({
         </Text>
       ) : visibleTasks?.length === 0 ? (
         <Text className="p-4 text-base text-foreground-muted">
-          {projectIds === null ? gt("no scheduled tasks yet.") : gt("no tasks in this project.")}
+          {projectIds === null ? gt`no scheduled tasks yet.` : gt`no tasks in this project.`}
         </Text>
       ) : (
         visibleTasks?.map((task, index) => (
@@ -1691,7 +1660,7 @@ function EnvironmentTasks({
           >
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("edit {title}", { title: task.title })}
+              accessibilityLabel={gt`edit ${{ title: task.title }}`}
               onPress={() => {
                 onEdit(task);
               }}
@@ -1702,14 +1671,9 @@ function EnvironmentTasks({
               </Text>
               <Text className="text-sm text-foreground-muted" numberOfLines={2}>
                 {!task.enabled
-                  ? gt("{schedule} · Paused", {
-                      schedule: describeSchedule(task, tasks.data?.timeZone, m, locale),
-                    })
+                  ? gt`${{ schedule: describeSchedule(task, tasks.data?.timeZone, m, locale) }} · Paused`
                   : task.nextRunAt
-                    ? gt("{schedule} · {nextRun}", {
-                        schedule: describeSchedule(task, tasks.data?.timeZone, m, locale),
-                        nextRun: formatNextScheduledTaskRun(task.nextRunAt, now, m),
-                      })
+                    ? gt`${{ schedule: describeSchedule(task, tasks.data?.timeZone, m, locale) }} · ${{ nextRun: formatNextScheduledTaskRun(task.nextRunAt, now, m) }}`
                     : describeSchedule(task, tasks.data?.timeZone, m, locale)}
               </Text>
               {task.blockedByPolicy ? (
@@ -1727,21 +1691,21 @@ function EnvironmentTasks({
             </Pressable>
             <Menu
               actions={[
-                { id: "edit", title: gt("edit") },
+                { id: "edit", title: gt`edit` },
                 ...(task.threadId !== null && scheduledTaskThreadMode(task) !== "new_thread"
-                  ? [{ id: "thread", title: gt("open thread") }]
+                  ? [{ id: "thread", title: gt`open thread` }]
                   : []),
                 {
                   id: "toggle",
-                  title: task.enabled ? gt("Pause") : gt("Resume"),
+                  title: task.enabled ? gt`Pause` : gt`Resume`,
                   attributes: { disabled: !canOperate },
                 },
                 ...(task.schedule.type === "webhook"
                   ? []
-                  : [{ id: "run", title: gt("run now"), attributes: { disabled: !canOperate } }]),
+                  : [{ id: "run", title: gt`run now`, attributes: { disabled: !canOperate } }]),
                 {
                   id: "delete",
-                  title: gt("Delete"),
+                  title: gt`Delete`,
                   attributes: { destructive: true, disabled: !canOperate },
                 },
               ]}
@@ -1758,10 +1722,10 @@ function EnvironmentTasks({
                     },
                   });
                 } else if (action === "delete") {
-                  Dialog.alert(gt("delete task?"), task.title, [
-                    { text: gt("Cancel"), style: "cancel" },
+                  Dialog.alert(gt`delete task?`, task.title, [
+                    { text: gt`Cancel`, style: "cancel" },
                     {
-                      text: gt("Delete"),
+                      text: gt`Delete`,
                       style: "destructive",
                       onPress: () => void act(task, "delete"),
                     },
@@ -1773,7 +1737,7 @@ function EnvironmentTasks({
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("actions for {title}", { title: task.title })}
+                accessibilityLabel={gt`actions for ${{ title: task.title }}`}
                 className="h-11 w-11 items-center justify-center"
               >
                 <SymbolView

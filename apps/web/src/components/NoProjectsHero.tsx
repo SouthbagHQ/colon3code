@@ -19,7 +19,7 @@ const WINK_FACE_CLASS =
 
 export function NoProjectsHero() {
   const gt = useGT();
-  const contentArea = workspaceAreaProps("home", 1, gt("Home"));
+  const contentArea = workspaceAreaProps("home", 1, gt`Home`);
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const { scratchEnvironmentId, startScratchThread } = useScratchProject();
   const scratchTargetEnvironmentId = scratchEnvironmentId(primaryEnvironmentId);
@@ -42,7 +42,7 @@ export function NoProjectsHero() {
                 <T>meow! what should we make today? :3</T>
               </EmptyTitle>
               <EmptyDescription variant="hero">
-                {gt("add a project and we'll start your first thread together :3")}
+                {gt`add a project and we'll start your first thread together :3`}
               </EmptyDescription>
               <div className="mt-6 flex justify-center gap-2">
                 <Button size="sm" onClick={() => openCommandPalette({ open: "add-project" })}>

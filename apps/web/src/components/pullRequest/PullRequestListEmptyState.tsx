@@ -1,5 +1,4 @@
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
 import { T, useGT, Var } from "gt-react";
 import { PlusIcon, SearchIcon } from "~/icons";
 
@@ -7,6 +6,19 @@ import { openCommandPalette } from "../../commandPaletteBus";
 import { Button } from "../ui/button";
 import { PullRequestListGhost } from "./PullRequestGhosts";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
+
+const queryGraphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+function shortQuery(query: string): string {
+  if (query.length <= 48) return query;
+  // Cut between grapheme clusters so a flag or joined emoji is never left half drawn.
+  let shown = "";
+  for (const { segment } of queryGraphemes.segment(query)) {
+    if (shown.length + segment.length > 48) break;
+    shown += segment;
+  }
+  return `${shown.trimEnd()}…`;
+}
 
 function BranchMark({ joined }: { joined: boolean }) {
   return (
@@ -71,10 +83,7 @@ export function PullRequestListEmptyState({
   onRefresh: () => void;
 }) {
   const gt = useGT();
-  const shownQuery =
-    query.length > 48
-      ? `${query.slice(0, splitsSurrogatePair(query, 48) ? 47 : 48).trimEnd()}…`
-      : query;
+  const shownQuery = shortQuery(query);
   if (!hasProjects) {
     return (
       <Empty>
@@ -101,7 +110,7 @@ export function PullRequestListEmptyState({
     return (
       <PullRequestListGhost
         rows={5}
-        caption={gt("searching every host for “{query}”", { query: shownQuery })}
+        caption={gt`searching every host for “${{ query: shownQuery }}”`}
       />
     );
   }
@@ -130,7 +139,7 @@ export function PullRequestListEmptyState({
           </Button>
           <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
             <RefreshIcon size="sm" refreshing={refreshing} />
-            {refreshing ? gt("checking…") : gt("check again")}
+            {refreshing ? gt`checking…` : gt`check again`}
           </Button>
         </div>
       </Empty>
@@ -143,24 +152,24 @@ export function PullRequestListEmptyState({
       <EmptyHeader>
         <EmptyTitle>
           {filtered
-            ? gt("hmm, nothing under these filters 3:")
-            : gt("no pull requests yet, it's quiet in here :3")}
+            ? gt`hmm, nothing under these filters 3:`
+            : gt`no pull requests yet, it's quiet in here :3`}
         </EmptyTitle>
         <EmptyDescription>
           {filtered
-            ? gt("widen the state, involvement or project filter and more will show up ;3")
-            : gt("pull requests from every project in this workspace will gather here :3")}
+            ? gt`widen the state, involvement or project filter and more will show up ;3`
+            : gt`pull requests from every project in this workspace will gather here :3`}
         </EmptyDescription>
       </EmptyHeader>
       <div className="flex flex-wrap justify-center gap-2">
         {canLoadMore ? (
           <Button size="sm" variant="outline" disabled={loadingMore} onClick={onLoadMore}>
-            {loadingMore ? gt("loading…") : gt("load more pull requests")}
+            {loadingMore ? gt`loading…` : gt`load more pull requests`}
           </Button>
         ) : null}
         <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
           <RefreshIcon size="sm" refreshing={refreshing} />
-          {refreshing ? gt("checking…") : gt("check again")}
+          {refreshing ? gt`checking…` : gt`check again`}
         </Button>
       </div>
     </Empty>

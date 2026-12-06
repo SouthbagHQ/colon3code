@@ -58,7 +58,7 @@ export function PullRequestDescription(props: {
     .map((attachment) => {
       return {
         ...pullRequestImageSource(attachment.uri, mediaContext),
-        name: mediaReferenceFileName({ kind: "url", url: attachment.uri }) || gt("Image"),
+        name: mediaReferenceFileName({ kind: "url", url: attachment.uri }) || gt`Image`,
       };
     });
   const canCollapse = collapse !== undefined && bodyHeight > COLLAPSED_HEIGHT;
@@ -126,9 +126,7 @@ export function PullRequestDescription(props: {
               <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ expanded }}
-                accessibilityLabel={
-                  expanded ? gt("collapse description") : gt("expand description")
-                }
+                accessibilityLabel={expanded ? gt`collapse description` : gt`expand description`}
                 onPress={() => {
                   if (expanded) collapse.onCollapse();
                   collapse.onExpandedChange(!expanded);
@@ -141,7 +139,7 @@ export function PullRequestDescription(props: {
                 className="min-h-11 flex-row items-center justify-center gap-1 py-2 active:opacity-70"
               >
                 <Text className="text-xs font-t3-medium text-foreground">
-                  {expanded ? gt("show less") : gt("show more")}
+                  {expanded ? gt`show less` : gt`show more`}
                 </Text>
                 <SymbolView
                   name={expanded ? "chevron.up" : "chevron.down"}

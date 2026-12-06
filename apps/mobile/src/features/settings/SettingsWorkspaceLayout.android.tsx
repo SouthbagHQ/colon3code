@@ -49,7 +49,7 @@ export function SettingsWorkspaceLayout(props: { readonly children: ReactNode })
         {emptyDetail ? (
           <View className="absolute inset-0">
             <NavigationRouteContext value={route}>
-              <SettingsScreen title={gt("settings")} workspaceRoot>
+              <SettingsScreen title={gt`settings`} workspaceRoot>
                 <View className="flex-1 items-center justify-center p-6">
                   <AppText className="text-foreground-muted">
                     <T>select a setting</T>

@@ -19,9 +19,13 @@ import {
 import { classifyMarkdownImageSource } from "@t3tools/client-runtime/markdown-images";
 import { resolveMediaSource } from "@t3tools/client-runtime/media-source";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { isWorkspaceImagePreviewPath } from "@t3tools/shared/mediaPreview";
+import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
 import { formatTokens } from "@t3tools/shared/usageFormat";
-import { classifyToolActivity, collectToolFilePaths } from "@t3tools/shared/toolActivity";
+import {
+  classifyToolActivity,
+  collectToolFilePaths,
+  formatSearchToolLabel,
+} from "@t3tools/shared/toolActivity";
 import { toolOutputIndicatesFailure } from "@t3tools/shared/toolOutput";
 
 import {
@@ -30,9 +34,9 @@ import {
   t3ToolResultIndicatesFailure,
   type T3ToolSummaryCall,
 } from "@t3tools/client-runtime/t3ToolSummary";
-import { mFallback, msg } from "gt-i18n";
+import { mFallback, msg, plural, part } from "gt-i18n";
 import { t3ToolSentence } from "./t3ToolSentences.ts";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
 
@@ -73,17 +77,16 @@ export function contextCompactionTokenCounts(
   return { before: formatTokens(item.beforeTokenCount), after: formatTokens(item.afterTokenCount) };
 }
 
-export function contextCompactionLabel(
-  item: CompactionLabelItem,
-  resolve: MFunctionType = mFallback,
-): string {
+export function contextCompactionLabel(item: CompactionLabelItem, resolve: M = mFallback): string {
   if (item.status === "failed") return resolve(msg("Context compaction failed"));
   if (item.status === "cancelled" || item.status === "interrupted")
     return resolve(msg("Context compaction stopped"));
   if (isOrchestrationV2WorkActive(item.status)) return resolve(msg("Compacting context"));
   const tokens = contextCompactionTokenCounts(item);
   return tokens
-    ? resolve(msg("context compacted {before} → {after} tokens", tokens))
+    ? resolve(
+        msg`context compacted ${{ before: tokens.before }} → ${{ after: tokens.after }} tokens`,
+      )
     : resolve(msg("Context compacted"));
 }
 
@@ -121,6 +124,7 @@ export type ToolGroupAction =
   | "thread-create"
   | "browser"
   | "device"
+  | "file-search"
   | "code-search"
   | "search"
   | "other"
@@ -186,7 +190,7 @@ function resolveT3McpToolPresentation(
   definition: T3McpToolDefinition | null,
   status: string | undefined,
   data: unknown,
-  resolve: MFunctionType,
+  resolve: M,
 ) {
   if (!definition) return null;
   const detail = definition.labels[3];
@@ -235,12 +239,14 @@ function resolveT3McpToolPresentation(
     sentence === undefined
       ? `${fallbackVerb} ${pullRequestNumber === null ? detail : `${shortLabel} #${pullRequestNumber}`}`
       : pullRequestNumber !== null && sentence.changeRequest !== undefined
-        ? resolve(sentence.changeRequest, {
-            status: statusKey,
-            changeRequest: shortLabel,
-            number: String(pullRequestNumber),
-          })
-        : resolve(sentence.detail, { status: statusKey });
+        ? resolve(
+            sentence.changeRequest({
+              status: statusKey,
+              changeRequest: shortLabel,
+              number: String(pullRequestNumber),
+            }),
+          )
+        : resolve(sentence.detail({ status: statusKey }));
   return {
     displayName,
     icon: definition.icon,
@@ -258,7 +264,7 @@ export function liveActivityToolStatus(status: string | undefined, presentTense:
 
 export function genericCommandStatusLabel(
   status: ReturnType<typeof liveActivityToolStatus>,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ) {
   return resolve(
     status === "inProgress"
@@ -281,7 +287,7 @@ export function commandlessCommandLabel(
     "itemType" | "command" | "toolTitle" | "label" | "structuredPayload"
   >,
   status: ReturnType<typeof liveActivityToolStatus>,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): string | null {
   if (entry.itemType !== "command_execution" || entry.command?.trim()) return null;
   // The provider's own title, before a client substitutes its translated fallback.
@@ -299,7 +305,7 @@ export function resolveWorkEntryToolPresentation(
     "label" | "toolTitle" | "toolData" | "toolLifecycleStatus" | "structuredPayload"
   >,
   fallbackStatus?: "inProgress" | "completed",
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ) {
   const definition = resolveT3McpToolDefinition(
     workEntryToolName(entry),
@@ -440,10 +446,18 @@ function computeToolGroupAction(entry: WorkLogPresentationEntry): ToolGroupActio
   if (entry.itemType === "approval_request" || entry.itemType === "user_input_request") {
     return workLogEntryIsToolLike(entry) ? "other" : "update";
   }
+  const item = entry.structuredPayload;
+  if (item?.type === "file_search" && item.title && item.pattern) {
+    // File globs and content searches historically share the same wire item type.
+    const globLabel = formatSearchToolLabel({ globPattern: item.pattern });
+    if (globLabel && (item.title === globLabel || item.title.startsWith(`${globLabel} in `))) {
+      return "file-search";
+    }
+  }
   const data = asRecord(entry.toolData) ?? {};
   const toolName =
-    entry.structuredPayload?.type === "dynamic_tool"
-      ? entry.structuredPayload.toolName
+    item?.type === "dynamic_tool"
+      ? item.toolName
       : typeof data.toolName === "string"
         ? data.toolName
         : entry.toolTitle;
@@ -486,21 +500,11 @@ export function workEntryViewedImagePath(entry: WorkLogPresentationEntry): strin
 }
 
 function viewedImagePathOf(entry: WorkLogPresentationEntry): string | null {
-  const viewedImagePath = entry.viewedImagePath?.trim();
-  if (
-    viewedImagePath !== undefined &&
-    !/[\r\n]/.test(viewedImagePath) &&
-    isWorkspaceImagePreviewPath(viewedImagePath)
-  ) {
-    return viewedImagePath;
-  }
-  const detail = entry.detail?.trim();
-  return toolGroupAction(entry) === "read" &&
-    detail !== undefined &&
-    !/[\r\n]/.test(detail) &&
-    isWorkspaceImagePreviewPath(detail)
-    ? detail
-    : null;
+  return (
+    viewedImagePreviewPath(entry.viewedImagePath) ??
+    (toolGroupAction(entry) === "read" ? viewedImagePreviewPath(entry.detail) : undefined) ??
+    null
+  );
 }
 
 /** Distinct images the agent opened across a tool group, in viewing order. */
@@ -598,107 +602,169 @@ function toolGroupActionCount(
   return files.size + entriesWithoutFiles;
 }
 
-function toolGroupActionLabel(
-  action: ToolGroupAction,
-  count: number,
-  resolve: MFunctionType,
-): string {
+function toolGroupActionLabel(action: ToolGroupAction, count: number, resolve: M): string {
   switch (action) {
     case "link-pr":
       return resolve(
-        msg("{count, plural, =1 {linked a pull request} other {linked {count} pull requests}}", {
-          count,
-        }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "linked a pull request",
+            other: part`linked ${{ count }} pull requests`,
+          },
+        )}`,
       );
     case "unlink-pr":
       return resolve(
-        msg(
-          "{count, plural, =1 {unlinked a pull request} other {unlinked {count} pull requests}}",
+        msg`${plural(
           { count },
-        ),
+          {
+            "=1": "unlinked a pull request",
+            other: part`unlinked ${{ count }} pull requests`,
+          },
+        )}`,
       );
     case "watch-pr":
       return resolve(
-        msg(
-          "{count, plural, =1 {watching a pull request} other {watching {count} pull requests}}",
+        msg`${plural(
           { count },
-        ),
+          {
+            "=1": "watching a pull request",
+            other: part`watching ${{ count }} pull requests`,
+          },
+        )}`,
       );
     case "unwatch-pr":
       return resolve(
-        msg(
-          "{count, plural, =1 {stopped watching a pull request} other {stopped watching {count} pull requests}}",
+        msg`${plural(
           { count },
-        ),
+          {
+            "=1": "stopped watching a pull request",
+            other: part`stopped watching ${{ count }} pull requests`,
+          },
+        )}`,
       );
     case "list-prs":
       return resolve(
-        msg(
-          "{count, plural, =1 {checked linked pull requests} other {checked linked pull requests {count} times}}",
+        msg`${plural(
           { count },
-        ),
+          {
+            "=1": "checked linked pull requests",
+            other: part`checked linked pull requests ${{ count }} times`,
+          },
+        )}`,
       );
     case "read":
       return resolve(
-        msg("{count, plural, =1 {sniffed a file} other {sniffed {count} files}}", { count }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "sniffed a file",
+            other: part`sniffed ${{ count }} files`,
+          },
+        )}`,
       );
     case "edit":
       return resolve(
-        msg("{count, plural, =1 {scratched a file} other {scratched {count} files}}", { count }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "scratched a file",
+            other: part`scratched ${{ count }} files`,
+          },
+        )}`,
       );
     case "command":
       return resolve(
-        msg("{count, plural, =1 {pounced on a command} other {pounced on {count} commands}}", {
-          count,
-        }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "pounced on a command",
+            other: part`pounced on ${{ count }} commands`,
+          },
+        )}`,
       );
     case "thread-create":
       return resolve(
-        msg("{count, plural, =1 {spawned a thread} other {spawned {count} threads}}", { count }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "spawned a thread",
+            other: part`spawned ${{ count }} threads`,
+          },
+        )}`,
       );
     case "device":
       return resolve(
-        msg("{count, plural, =1 {poked the device} other {poked the device {count} times}}", {
-          count,
-        }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "poked the device",
+            other: part`poked the device ${{ count }} times`,
+          },
+        )}`,
       );
     case "browser":
       return resolve(
-        msg("{count, plural, =1 {poked the browser} other {poked the browser {count} times}}", {
-          count,
-        }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "poked the browser",
+            other: part`poked the browser ${{ count }} times`,
+          },
+        )}`,
       );
     case "search":
       return resolve(
-        msg("{count, plural, =1 {peeked at the web} other {peeked at the web {count} times}}", {
-          count,
-        }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "peeked at the web",
+            other: part`peeked at the web ${{ count }} times`,
+          },
+        )}`,
       );
+    case "file-search":
+      return resolve(msg("searched files"));
     case "code-search":
       return resolve(
-        msg("{count, plural, =1 {prowled the code} other {prowled the code {count} times}}", {
-          count,
-        }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "prowled the code",
+            other: part`prowled the code ${{ count }} times`,
+          },
+        )}`,
       );
     case "other":
       return resolve(
-        msg("{count, plural, =1 {batted at a tool} other {batted at {count} tools}}", { count }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "batted at a tool",
+            other: part`batted at ${{ count }} tools`,
+          },
+        )}`,
       );
     case "update":
       return resolve(
-        msg("{count, plural, =1 {got an update} other {got {count} updates}}", { count }),
+        msg`${plural(
+          { count },
+          {
+            "=1": "got an update",
+            other: part`got ${{ count }} updates`,
+          },
+        )}`,
       );
   }
 }
 
-function joinClauses(items: ReadonlyArray<string>, resolve: MFunctionType): string {
+function joinClauses(items: ReadonlyArray<string>, resolve: M): string {
   if (items.length < 2) return items[0] ?? "";
   if (items.length === 2) {
-    return resolve(msg("{first} and {second}", { first: items[0]!, second: items[1]! }));
+    return resolve(msg`${{ first: items[0]! }} and ${{ second: items[1]! }}`);
   }
-  return resolve(
-    msg("{items}, and {last}", { items: items.slice(0, -1).join(", "), last: items.at(-1)! }),
-  );
+  return resolve(msg`${{ items: items.slice(0, -1).join(", ") }}, and ${{ last: items.at(-1)! }}`);
 }
 
 function t3ToolSummaryCall(entry: WorkLogPresentationEntry): T3ToolSummaryCall {
@@ -748,6 +814,8 @@ function summaryActionPriority(action: ToolGroupAction | T3McpToolSummaryAction)
     case "project-clone":
     case "environment-update":
     case "theme-set":
+    case "mcp-server-update":
+    case "mcp-server-remove":
     case "attachment-prepare":
     case "attachment-discard":
     case "attachment-send":
@@ -770,7 +838,7 @@ function summarizedSteps(
 
 export function summarizeToolGroup(
   entries: ReadonlyArray<WorkLogPresentationEntry>,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): {
   summary: string;
   hasFailure: boolean;
@@ -780,8 +848,8 @@ export function summarizeToolGroup(
     return {
       summary:
         entries.length === 1
-          ? resolve(msg("Thought", { $context: "noun, a reasoning step" }))
-          : resolve(msg("Thought (×{count})", { count: entries.length })),
+          ? resolve(msg({ context: "noun, a reasoning step" })`Thought`)
+          : resolve(msg`Thought (×${{ count: entries.length }})`),
       hasFailure: false,
     };
   }
@@ -838,12 +906,15 @@ export function summarizeToolGroup(
     labels.unshift(
       allIntegrations
         ? resolve(
-            msg(
-              "{count, plural, =1 {used {names} integration} other {used {names} integrations}}",
-              { count: sourceNames.length, names },
-            ),
+            msg`${plural(
+              { count: sourceNames.length },
+              {
+                "=1": part`used ${{ names }} integration`,
+                other: part`used ${{ names }} integrations`,
+              },
+            )}`,
           )
-        : resolve(msg("used {names}", { names })),
+        : resolve(msg`used ${{ names }}`),
     );
   }
   const sourcedCount = entries.filter(
@@ -856,9 +927,13 @@ export function summarizeToolGroup(
   if (remainingCount > 0) {
     labels.push(
       resolve(
-        msg("{count, plural, one {did {count} other thing} other {did {count} other things}}", {
-          count: remainingCount,
-        }),
+        msg`${plural(
+          { count: remainingCount },
+          {
+            one: part`did ${{ count: remainingCount }} other thing`,
+            other: part`did ${{ count: remainingCount }} other things`,
+          },
+        )}`,
       ),
     );
   }
@@ -896,13 +971,96 @@ export function toolGroupSummaryKind(
   return fallbackKinds.size === 1 ? fallbackKinds.values().next().value! : "mixed";
 }
 
+const isBlank = (char: string) => char === "" || /\s/.test(char);
+const isPunctuation = (char: string) => /[\p{P}\p{S}]/u.test(char);
+const isPathSeparator = (char: string) => char === "/" || char === "\\";
+
+// Removes the `**` pairs Markdown reads as bold and keeps code spans, exponents (`2**3`) and
+// globstars (`src/**`). A pair whose ends could both be literal is bold around one word, or around
+// a path with no other asterisk in it (`**/my dir/**`), unless its paragraph has another globstar:
+// `**/*.ts, **/foo/** and dist/**` is three globs.
+function stripBoldMarkers(text: string): string {
+  if (!text.includes("**")) return text;
+  const codeSpans = [...text.matchAll(/(?<!`)(`+)(?!`)[^]*?(?<!`)\1(?!`)/g)].map(
+    (match) => [match.index, match.index + match[0].length] as const,
+  );
+  const removed = new Set<number>();
+  let pathPairs: number[] = [];
+  let pathRuns: number[] = [];
+  let openers: Array<{
+    index: number;
+    end: number;
+    certain: boolean;
+    path: boolean;
+    unclosed: boolean;
+  }> = [];
+  let scanned = 0;
+  // A thought is read while it streams, so bold that has not closed yet is still bold.
+  const endParagraph = () => {
+    for (const opener of openers) if (opener.unclosed) removed.add(opener.index);
+    if (pathRuns.every((index) => removed.has(index) || pathPairs.includes(index))) {
+      for (const index of pathPairs) removed.add(index);
+    }
+    openers = [];
+    pathPairs = [];
+    pathRuns = [];
+  };
+  for (const match of text.matchAll(/(?<!\*)\*{2,3}(?!\*)/g)) {
+    const index = match.index;
+    const end = index + match[0].length;
+    if (codeSpans.some(([start, stop]) => index > start && index < stop)) continue;
+    if (/\n[ \t]*\n/.test(text.slice(scanned, index))) endParagraph();
+    scanned = end;
+    const prev = text[index - 1] ?? "";
+    const next = text[end] ?? "";
+    if (isPathSeparator(prev) || isPathSeparator(next)) pathRuns.push(index);
+    // A backslash escapes the asterisk after it.
+    if (prev === "\\" || (prev === "/" && isPathSeparator(next))) continue;
+    const leftFlanking =
+      !isBlank(next) && (!isPunctuation(next) || isBlank(prev) || isPunctuation(prev));
+    const rightFlanking =
+      !isBlank(prev) && (!isPunctuation(prev) || isBlank(next) || isPunctuation(next));
+    const opener = openers.at(-1);
+    if (opener && rightFlanking) {
+      const inner = text.slice(opener.end, index);
+      const certain = opener.certain || (!leftFlanking && prev !== "/");
+      const aroundPath = opener.path && prev === "/" && !inner.includes("*");
+      if (certain || !/\s/.test(inner) || aroundPath) {
+        if (!certain && aroundPath) pathPairs.push(opener.index, index);
+        else removed.add(opener.index).add(index);
+        openers.pop();
+        continue;
+      }
+    }
+    if (!leftFlanking) continue;
+    openers.push({
+      index,
+      end,
+      // After a closing bracket it is an exponent: `(a+b)**2`.
+      certain: !rightFlanking && !isPathSeparator(next) && !/[)\]}]/.test(prev),
+      path: !rightFlanking && isPathSeparator(next),
+      unclosed: isBlank(prev) && /[\p{L}\p{N}`]/u.test(next),
+    });
+  }
+  endParagraph();
+  let stripped = "";
+  let from = 0;
+  for (const index of [...removed].sort((a, b) => a - b)) {
+    stripped += text.slice(from, index);
+    from = index + 2;
+  }
+  return stripped + text.slice(from);
+}
+
 export function liveThoughtLine(markdown: string): string {
   const heading = /^\s*\*\*([^*\r\n]+)\*\*[ \t]*\r?(?:\n|$)/.exec(markdown)?.[1];
-  const text = (heading ?? markdown)
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/^[ \t]*(?:#{1,6}|[-*+]|\d+\.)[ \t]+/gm, "")
-    .replace(/`+|\*\*|~~/g, "")
-    .replace(/(^|[^\w*])[*_]([^*_\n]+)[*_](?![\w*])/g, "$1$2")
+  const text = stripBoldMarkers(
+    (heading ?? markdown)
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/^[ \t]*(?:#{1,6}|[-*+]|\d+\.)[ \t]+/gm, ""),
+  )
+    .replace(/`+|~~/g, "")
+    .replace(/(^|[^\w*])[*_](?!\s)([^*_\n]+)(?<!\s)[*_](?![\w*])/g, "$1$2")
     .replace(/\s+/g, " ")
     .trim();
   if (heading !== undefined) return text;

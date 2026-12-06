@@ -30,7 +30,7 @@ export function ComposerFeedback({
           </Text>
           {submission.status !== "uploading" ? (
             <Pressable
-              accessibilityLabel={gt("dismiss feedback notice")}
+              accessibilityLabel={gt`dismiss feedback notice`}
               accessibilityRole="button"
               hitSlop={12}
               onPress={onDismiss}
@@ -52,7 +52,7 @@ export function ComposerFeedback({
         ) : null}
         {submission.status === "sent" ? (
           <Button
-            label={gt("copy ID")}
+            label={gt`copy ID`}
             tone="text"
             onPress={() =>
               copyTextWithHaptic(submission.feedbackId, { target: "Codex feedback thread ID" })

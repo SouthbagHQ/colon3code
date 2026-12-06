@@ -55,30 +55,30 @@ function ArchivedThreadsHeader(props: {
   const hasCustomFilter = props.selectedEnvironmentId !== null || props.sortOrder !== "newest";
   return (
     <AppBar
-      title={gt("archived threads")}
+      title={gt`archived threads`}
       onBack={() => navigation.goBack()}
       search={{
         value: props.searchQuery,
         onChangeText: props.onSearchQueryChange,
-        placeholder: gt("search archived threads"),
-        compactPlaceholder: gt("Search", { $context: "search field placeholder" }),
+        placeholder: gt`search archived threads`,
+        compactPlaceholder: gt({ context: "search field placeholder" })`Search`,
         mode: "inline",
         compactToolbar: width < 700,
       }}
       menus={[
         {
-          title: gt("archived thread options"),
+          title: gt`archived thread options`,
           icon: hasCustomFilter
             ? "line.3.horizontal.decrease.circle.fill"
             : "line.3.horizontal.decrease.circle",
           items: [
             {
               id: "environment",
-              title: gt("environment", { $context: "filter menu heading" }),
+              title: gt({ context: "filter menu heading" })`environment`,
               items: [
                 {
-                  id: "environment:all",
-                  title: gt("all environments"),
+                  id: "all-environments",
+                  title: gt`all environments`,
                   selected: props.selectedEnvironmentId === null,
                   onPress: () => props.onEnvironmentChange(null),
                 },
@@ -92,17 +92,17 @@ function ArchivedThreadsHeader(props: {
             },
             {
               id: "sort",
-              title: gt("sort by archived date"),
+              title: gt`sort by archived date`,
               items: [
                 {
                   id: "sort:newest",
-                  title: gt("newest first"),
+                  title: gt`newest first`,
                   selected: props.sortOrder === "newest",
                   onPress: () => props.onSortOrderChange("newest"),
                 },
                 {
                   id: "sort:oldest",
-                  title: gt("oldest first"),
+                  title: gt`oldest first`,
                   selected: props.sortOrder === "oldest",
                   onPress: () => props.onSortOrderChange("oldest"),
                 },
@@ -110,7 +110,7 @@ function ArchivedThreadsHeader(props: {
             },
             {
               id: "refresh",
-              title: gt("refresh archived threads"),
+              title: gt`refresh archived threads`,
               onPress: props.onRefresh,
             },
           ],
@@ -259,9 +259,9 @@ function ArchivedThreadRow(props: {
       onSwipeableClose={props.onSwipeableClose}
       onSwipeableWillOpen={props.onSwipeableWillOpen}
       primaryAction={{
-        accessibilityLabel: gt("unarchive {title}", { title: props.thread.title }),
+        accessibilityLabel: gt`unarchive ${{ title: props.thread.title }}`,
         icon: "arrow.uturn.backward",
-        label: gt("unarchive", { $context: "verb, swipe action" }),
+        label: gt({ context: "verb, swipe action" })`unarchive`,
         onPress: props.onUnarchive,
       }}
       simultaneousWith={props.simultaneousSwipeGesture}
@@ -281,7 +281,7 @@ function ArchiveError(props: { readonly message: string; readonly onRetry: () =>
       </Text>
       <Text className="mt-1 text-sm text-foreground-muted">{props.message}</Text>
       <View className="mt-3">
-        <Button label={gt("try again")} tone="secondary" onPress={props.onRetry} />
+        <Button label={gt`try again`} tone="secondary" onPress={props.onRetry} />
       </View>
     </View>
   );
@@ -397,10 +397,10 @@ export function ArchivedThreadsScreen(props: {
       <EmptyState
         detail={
           isFiltered
-            ? gt("try another search or environment ^w^")
-            : gt("threads you archive will rest here :3")
+            ? gt`try another search or environment ^w^`
+            : gt`threads you archive will rest here :3`
         }
-        title={isFiltered ? gt("no matching threads :3") : gt("nothing archived yet :3")}
+        title={isFiltered ? gt`no matching threads :3` : gt`nothing archived yet :3`}
       />
     );
   }, [gt, isFiltered, isInitialLoad]);

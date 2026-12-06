@@ -57,15 +57,12 @@ export function OutdatedServerUpdateSection({
     const targetVersion = release?.targetVersion;
     if (busy || !release || !targetVersion) return;
     Dialog.alert(
-      gt("update {environment}?", { environment: label }),
-      gt(
-        "Install {product} {version}. {product} restarts on that machine and reconnects. Running threads may be interrupted.",
-        { product: ":3 Code", version: targetVersion },
-      ),
+      gt`update ${{ environment: label }}?`,
+      gt`Install ${{ product: ":3 Code" }} ${{ version: targetVersion }}. ${{ product: ":3 Code" }} restarts on that machine and reconnects. Running threads may be interrupted.`,
       [
-        { text: gt("Cancel"), style: "cancel" },
+        { text: gt`Cancel`, style: "cancel" },
         {
-          text: gt("update", { $context: "verb, install an update" }),
+          text: gt({ context: "verb, install an update" })`update`,
           onPress: () => {
             setCheckErrorDismissed(true);
             void update({
@@ -83,24 +80,20 @@ export function OutdatedServerUpdateSection({
     <SettingsSection title=":3 Code">
       <View className="gap-1 p-4">
         <Text className="text-base text-foreground">
-          {release
-            ? gt("version {version}", { version: release.fromVersion })
-            : gt("update required")}
+          {release ? gt`version ${{ version: release.fromVersion }}` : gt`update required`}
         </Text>
         <Text className="text-sm text-foreground-muted">
           {state.status === "running"
             ? state.stage === "resuming"
-              ? gt("restarting and reconnecting…")
+              ? gt`restarting and reconnecting…`
               : state.stage === "installing"
-                ? gt("installing update…")
-                : gt("downloading update…")
+                ? gt`installing update…`
+                : gt`downloading update…`
             : release
               ? release.targetVersion
-                ? gt("Version {version} is available.", { version: release.targetVersion })
-                : gt("No newer version is available yet.")
-              : gt("This app needs a newer version of {product} on this machine.", {
-                  product: ":3 Code",
-                })}
+                ? gt`Version ${{ version: release.targetVersion }} is available.`
+                : gt`No newer version is available yet.`
+              : gt`This app needs a newer version of ${{ product: ":3 Code" }} on this machine.`}
         </Text>
         {error || state.status === "failed" ? (
           <Text selectable accessibilityRole="alert" className="text-sm text-danger-foreground">
@@ -110,7 +103,7 @@ export function OutdatedServerUpdateSection({
       </View>
       <SettingsActionRow
         icon="arrow.clockwise"
-        label={gt("check for updates")}
+        label={gt`check for updates`}
         disabled={busy}
         loading={checking}
         onPress={check}
@@ -120,8 +113,8 @@ export function OutdatedServerUpdateSection({
           icon="arrow.up.circle"
           label={
             state.status === "failed"
-              ? gt("retry update")
-              : gt("update to {version}", { version: release.targetVersion })
+              ? gt`retry update`
+              : gt`update to ${{ version: release.targetVersion }}`
           }
           disabled={busy}
           loading={state.status === "running"}

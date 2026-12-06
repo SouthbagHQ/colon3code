@@ -173,16 +173,16 @@ export function SourceControlAppSignInSettings({
             signed in as
             <RedactedSensitiveText
               value={account}
-              ariaLabel={gt("signed-in GitHub account")}
-              revealTooltip={gt("show account")}
-              hideTooltip={gt("hide account")}
+              ariaLabel={gt`signed-in GitHub account`}
+              revealTooltip={gt`show account`}
+              hideTooltip={gt`hide account`}
             />
           </T>
         </span>
       ) : tokenOverrides ? (
-        gt("signed in, but the token saved below is used while it can be read.")
+        gt`signed in, but the token saved below is used while it can be read.`
       ) : (
-        gt("signed in")
+        gt`signed in`
       );
     action = (
       <Button size="xs" variant="outline" disabled={!canSignIn} onClick={() => void signOut()}>
@@ -190,7 +190,7 @@ export function SourceControlAppSignInSettings({
       </Button>
     );
   } else if (waiting !== null) {
-    subtitle = gt("approve the app on GitHub to finish signing in.");
+    subtitle = gt`approve the app on GitHub to finish signing in.`;
     action = (
       <Button
         size="xs"
@@ -204,7 +204,7 @@ export function SourceControlAppSignInSettings({
       </Button>
     );
   } else {
-    subtitle = gt("A far higher GitHub API rate limit than a personal token or gh login.");
+    subtitle = gt`A far higher GitHub API rate limit than a personal token or gh login.`;
     action = (
       <Button
         size="xs"
@@ -212,7 +212,7 @@ export function SourceControlAppSignInSettings({
         onClick={() => void signIn()}
       >
         {state.status === "starting" ? <Spinner /> : null}
-        {state.status === "failed" ? gt("try again") : gt("sign in with GitHub")}
+        {state.status === "failed" ? gt`try again` : gt`sign in with GitHub`}
       </Button>
     );
   }
@@ -240,7 +240,7 @@ export function SourceControlAppSignInSettings({
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label={gt("copy code")}
+              aria-label={gt`copy code`}
               onClick={() => copyToClipboard(waiting.userCode, undefined)}
             >
               {isCopied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}

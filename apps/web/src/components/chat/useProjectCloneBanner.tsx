@@ -53,11 +53,11 @@ export function useProjectCloneBanner(activeProjectRef: ScopedProjectRef | null)
   const activeProjectFileCopy = useProjectFileCopy(activeProjectRef);
   const projectCloneSendBlockReason =
     activeProjectClone?.phase === "running"
-      ? gt("cloning repository")
+      ? gt`cloning repository`
       : activeProjectClone !== null && activeProjectClone.phase !== "done"
-        ? gt("repository not cloned")
+        ? gt`repository not cloned`
         : activeProjectFileCopy?.phase === "copying"
-          ? gt("copying files")
+          ? gt`copying files`
           : null;
   const projectCloneBannerItem = (() => {
     if (activeProjectFileCopy?.phase === "failed" && activeProjectRef) {
@@ -80,7 +80,7 @@ export function useProjectCloneBanner(activeProjectRef: ScopedProjectRef | null)
         id: `project-clone:${projectId}`,
         variant: "info",
         icon: <DownloadIcon />,
-        title: gt("cloning {name}", { name }),
+        title: gt`cloning ${{ name }}`,
         description: projectCloneProgressSummary(activeProjectClone, messages),
         actions: (
           <Button
@@ -103,9 +103,9 @@ export function useProjectCloneBanner(activeProjectRef: ScopedProjectRef | null)
       variant: cancelled ? "warning" : "error",
       icon: <DownloadIcon />,
       title: cancelled
-        ? gt("cancelled cloning {name}", { name })
-        : gt("mrrp, couldn't clone {name} 3:", { name }),
-      description: cancelled ? gt("Retry to bring in the repository.") : activeProjectClone.error,
+        ? gt`cancelled cloning ${{ name }}`
+        : gt`mrrp, couldn't clone ${{ name }} 3:`,
+      description: cancelled ? gt`Retry to bring in the repository.` : activeProjectClone.error,
       actions: (
         <>
           <Button

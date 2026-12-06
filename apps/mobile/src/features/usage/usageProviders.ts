@@ -21,8 +21,9 @@ export function usageProviderKind(driver: string): UsageProviderKind | null {
 export const PROVIDER_LABEL: Record<UsageProviderKind, string> = {
   claude: "clod ^w^",
   codex: "jippity :3",
-  grok: "gork build >:3",
-  cursor: "cursor ;3",
+  // Upstream moved Grok Build onto the cursor driver; the grok driver is its legacy ACP build.
+  grok: "gork build (legacy acp) >:3",
+  cursor: "gork build >:3",
   opencode: "opencode owo",
   antigravity: "antigravity >w<",
   pi: "pi",

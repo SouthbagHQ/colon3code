@@ -37,27 +37,27 @@ export function VoiceInputErrorPill(props: {
   const gt = useGT();
   const m = useMessages();
   const navigate = useNavigate();
-  const message = props.error ?? gt("voice input failed");
+  const message = props.error ?? gt`voice input failed`;
   const openSettings = props.errorAction === "settings";
   const compact = props.size === "compact";
   const errorLabel = props.errorCode ? VOICE_ERROR_LABELS[props.errorCode] : undefined;
   const action = openSettings
-    ? { label: gt("open voice settings"), text: gt("settings") }
+    ? { label: gt`open voice settings`, text: gt`settings` }
     : props.errorCode === "transcription-failed"
       ? {
-          label: gt("retry transcription"),
-          text: gt("retry", { $context: "verb, retries transcription" }),
+          label: gt`retry transcription`,
+          text: gt({ context: "verb, retries transcription" })`retry`,
         }
-      : { label: gt("record again"), text: gt("record again") };
+      : { label: gt`record again`, text: gt`record again` };
   return (
     <VoiceInputPill tone="error" size={props.size}>
       <SharedTooltipTrigger
         render={
           <Button
             type="button"
-            size={compact ? "icon-xs" : "icon-sm-pill"}
+            size={compact ? "icon-xs-pill" : "icon-sm-pill"}
             variant="ghost"
-            aria-label={gt("dismiss voice input error")}
+            aria-label={gt`dismiss voice input error`}
             onPointerDown={(event) => event.preventDefault()}
             onClick={props.onDismiss}
             className="shrink-0"
@@ -67,8 +67,8 @@ export function VoiceInputErrorPill(props: {
         }
         label={
           props.cancelShortcutLabel
-            ? gt("dismiss ({shortcut})", { shortcut: props.cancelShortcutLabel })
-            : gt("dismiss")
+            ? gt`dismiss (${{ shortcut: props.cancelShortcutLabel }})`
+            : gt`dismiss`
         }
       />
       <SharedTooltipTrigger
@@ -83,12 +83,12 @@ export function VoiceInputErrorPill(props: {
         label={message}
       >
         <CircleAlertIcon aria-hidden className="size-3.5 shrink-0" />
-        <span className="truncate">{errorLabel ? m(errorLabel) : gt("voice input failed")}</span>
+        <span className="truncate">{errorLabel ? m(errorLabel) : gt`voice input failed`}</span>
       </SharedTooltipTrigger>
       {props.errorAction ? (
         <Button
           type="button"
-          size={compact ? "xs" : "sm-pill"}
+          size={compact ? "xs-pill" : "sm-pill"}
           variant="outline"
           aria-label={action.label}
           disabled={props.disabled}

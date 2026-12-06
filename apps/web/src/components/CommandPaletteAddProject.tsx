@@ -10,9 +10,9 @@ import { T, useGT } from "gt-react";
 
 import { sourceControlIcon } from "~/sourceControlPresentation";
 import { ITEM_ICON_CLASS } from "./CommandPalette.logic";
-import { CommandPaletteTitleIcon } from "./CommandPaletteResults";
 import { Button } from "./ui/button";
 import { Kbd, KbdGroup } from "./ui/kbd";
+import { PickerRowContent } from "./ui/picker-row-content";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "./ui/select";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
@@ -102,7 +102,7 @@ export function NewProjectPublishHostPicker(props: {
           if (kind !== null) props.onValueChange(kind);
         }}
       >
-        <SelectTrigger size="xs" variant="ghost" aria-label={gt("host for the new repository")}>
+        <SelectTrigger size="xs" variant="ghost" aria-label={gt`host for the new repository`}>
           <SelectValue>
             {(kind: SourceControlProviderKind) => sourceControlClients.get(kind).label}
           </SelectValue>
@@ -132,27 +132,25 @@ export function NewProjectSummary(props: {
   const environment = props.environmentLabel;
   return (
     <div className="p-2 pb-0">
-      <div className="flex min-h-8 items-center gap-2 rounded-sm px-2 py-1.5">
-        <CommandPaletteTitleIcon>
-          <FolderGit2Icon className={ITEM_ICON_CLASS} />
-        </CommandPaletteTitleIcon>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-foreground text-sm">
-            {props.name.length > 0 ? props.name : gt("new project")}
-          </span>
-          <span className="truncate text-muted-foreground/85 text-xs">
-            {props.name.length > 0
-              ? environment === null
-                ? gt("creates {path}", { path: props.pathPreview })
-                : gt("creates {path} on {environment}", { path: props.pathPreview, environment })
-              : environment === null
-                ? gt("goes in {root}", { root: String(props.projectsRoot) })
-                : gt("goes in {root} on {environment}", {
-                    root: String(props.projectsRoot),
-                    environment,
-                  })}
-          </span>
-        </span>
+      <div className="flex min-h-8 items-center rounded-sm px-2 py-1.5">
+        <PickerRowContent
+          variant="palette"
+          icon={<FolderGit2Icon className={ITEM_ICON_CLASS} />}
+          title={
+            <span className="truncate">{props.name.length > 0 ? props.name : gt`new project`}</span>
+          }
+          description={
+            <span className="truncate text-muted-foreground/85 text-xs">
+              {props.name.length > 0
+                ? environment === null
+                  ? gt`creates ${{ path: props.pathPreview }}`
+                  : gt`creates ${{ path: props.pathPreview }} on ${{ environment }}`
+                : environment === null
+                  ? gt`goes in ${{ root: String(props.projectsRoot) }}`
+                  : gt`goes in ${{ root: String(props.projectsRoot) }} on ${{ environment }}`}
+            </span>
+          }
+        />
       </div>
     </div>
   );
@@ -168,14 +166,15 @@ export function RemoteRepositorySummary(props: {
       <div className="px-2 py-1.5 font-medium text-muted-foreground text-xs">
         <T>Repository</T>
       </div>
-      <div className="flex min-h-8 items-center gap-2 rounded-sm px-2 py-1.5">
-        <CommandPaletteTitleIcon>
-          {remoteProjectSourceIcon(props.source, ITEM_ICON_CLASS)}
-        </CommandPaletteTitleIcon>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-foreground text-sm">{props.title}</span>
-          <span className="truncate text-muted-foreground/85 text-xs">{props.description}</span>
-        </span>
+      <div className="flex min-h-8 items-center rounded-sm px-2 py-1.5">
+        <PickerRowContent
+          variant="palette"
+          icon={remoteProjectSourceIcon(props.source, ITEM_ICON_CLASS)}
+          title={<span className="truncate">{props.title}</span>}
+          description={
+            <span className="truncate text-muted-foreground/85 text-xs">{props.description}</span>
+          }
+        />
       </div>
     </div>
   );

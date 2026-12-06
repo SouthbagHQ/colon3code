@@ -114,7 +114,7 @@ function ActiveSshPasswordPrompt({
   const remainingLabel =
     remainingSeconds === null ? null : formatRemainingSeconds(remainingSeconds);
   const visibleResponseError = isExpired
-    ? gt("aw, this SSH verification prompt expired, try connecting again 3:")
+    ? gt`aw, this SSH verification prompt expired, try connecting again 3:`
     : responseError;
 
   const respond = async (nextPassword: string | null) => {
@@ -124,7 +124,7 @@ function ActiveSshPasswordPrompt({
 
     const requestId = request.requestId;
     if (nextPassword !== null && isExpired) {
-      setResponseError(gt("aw, this SSH verification prompt expired, try connecting again 3:"));
+      setResponseError(gt`aw, this SSH verification prompt expired, try connecting again 3:`);
       return;
     }
 
@@ -202,7 +202,7 @@ function ActiveSshPasswordPrompt({
                         : "shrink-0 text-xs text-muted-foreground"
                     }
                   >
-                    {isExpired ? gt("expired") : remainingLabel}
+                    {isExpired ? gt`expired` : remainingLabel}
                   </span>
                 ) : null}
               </div>
@@ -230,7 +230,7 @@ function ActiveSshPasswordPrompt({
         </DialogPanel>
         <DialogFooter>
           <Button disabled={isResponding} type="button" variant="outline" onClick={cancelPrompt}>
-            {isExpired ? gt("dismiss") : gt("cancel")}
+            {isExpired ? gt`dismiss` : gt`cancel`}
           </Button>
           <Button disabled={isResponding || isExpired} form={formId} type="submit">
             <T>continue</T>

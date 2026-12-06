@@ -33,7 +33,7 @@ function Spinner({
   const gt = useGT();
   return (
     <Colon3Wordmark
-      aria-label={gt("loading")}
+      aria-label={gt`loading`}
       ref={observeVisibleAnimation}
       className={cn(spinnerVariants({ size, tone }), className)}
       role="status"

@@ -102,7 +102,7 @@ export function ThreadWorkflowOpening(props: {
       <Pressable
         key={member.id}
         accessibilityRole={threadId === null ? undefined : "link"}
-        accessibilityHint={threadId === null ? undefined : gt("opens this agent's thread")}
+        accessibilityHint={threadId === null ? undefined : gt`opens this agent's thread`}
         disabled={threadId === null}
         onPress={() => {
           if (threadId !== null)
@@ -201,8 +201,8 @@ function WorkflowScript(props: { readonly script: string }) {
         >
           <Text className="font-t3-medium text-xs text-foreground-muted">
             {expanded
-              ? gt("show less", { $context: "collapses the workflow script" })
-              : gt("show full script")}
+              ? gt({ context: "collapses the workflow script" })`show less`
+              : gt`show full script`}
           </Text>
         </Pressable>
       ) : null}

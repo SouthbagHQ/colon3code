@@ -1,4 +1,4 @@
-import { T, useGT, useLocale, useMessages } from "gt-react";
+import { T, useGT, useLocale, useMessages, plural, part } from "gt-react";
 import { useLegendListRef } from "~/hooks/useLegendListRef";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
@@ -240,8 +240,8 @@ function ModelPickerProviderNotices({
                 }}
               >
                 {setupEntries.length > 1
-                  ? gt("set up {provider}", { provider: entry.displayName })
-                  : gt("open provider setup")}
+                  ? gt`set up ${{ provider: entry.displayName }}`
+                  : gt`open provider setup`}
               </InlineButton>
             </div>
           ))}
@@ -927,7 +927,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
       setSearchQuery("");
       handleSelectInstance(next);
       announce(
-        next === "favorites" ? gt("Favorites") : (entryByInstanceId.get(next)?.displayName ?? next),
+        next === "favorites" ? gt`Favorites` : (entryByInstanceId.get(next)?.displayName ?? next),
         "model-picker",
       );
       return;
@@ -952,7 +952,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
     const name = flatModels.find(
       (item) => item.slug === selectedSlug && item.instanceId === model.instanceId,
     )?.name;
-    announce(gt("model: {name}", { name: name ?? selectedSlug }), "model-picker");
+    announce(gt`model: ${{ name: name ?? selectedSlug }}`, "model-picker");
   };
 
   return (
@@ -989,10 +989,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
               ? {
                   disabledInstanceIds: lockedDisabledInstanceIds,
                   getDisabledInstanceTooltip: (entry: ProviderInstanceEntry) =>
-                    gt(
-                      "{provider} isn't available in this thread, start a new thread to switch providers 3:",
-                      { provider: entry.displayName },
-                    ),
+                    gt`${{ provider: entry.displayName }} isn't available in this thread, start a new thread to switch providers 3:`,
                 }
               : {})}
           />
@@ -1052,7 +1049,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
           >
             <ComboboxSearchInput
               ref={searchInputRef}
-              placeholder={gt("search models...")}
+              placeholder={gt`search models...`}
               value={searchQuery}
               onChange={(e) => {
                 if (!isSearching) setSearchHeight(pickerContentRef.current?.offsetHeight ?? 0);
@@ -1158,8 +1155,8 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
                     >
                       <span className="text-sm leading-snug text-muted-foreground group-hover:text-foreground group-data-highlighted:text-foreground">
                         {legacySection.isExpanded
-                          ? gt("show less", { $context: "collapses the list of older models" })
-                          : gt("show more", { $context: "expands the list of older models" })}
+                          ? gt({ context: "collapses the list of older models" })`show less`
+                          : gt({ context: "expands the list of older models" })`show more`}
                       </span>
                     </ComboboxItem>
                   );
@@ -1183,15 +1180,19 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
                           </div>
                           {unavailable ? (
                             <Badge variant="outline" size="sm">
-                              {gt("Unavailable", { $context: "backend cannot be used right now" })}
+                              {gt({ context: "backend cannot be used right now" })`Unavailable`}
                             </Badge>
                           ) : null}
                         </div>
                         <div className="mt-1 text-xs font-normal leading-snug text-muted-foreground">
                           {subProviderSection.unavailableReason ??
-                            gt("{count, plural, one {{count} model} other {{count} models}}", {
-                              count: subProviderSection.models.length,
-                            })}
+                            gt`${plural(
+                              { count: subProviderSection.models.length },
+                              {
+                                one: part`${{ count: subProviderSection.models.length }} model`,
+                                other: part`${{ count: subProviderSection.models.length }} models`,
+                              },
+                            )}`}
                         </div>
                       </div>
                       {unavailable ? null : (
@@ -1246,10 +1247,10 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
               updateRequiredNotices={updateRequiredNotices}
               emptyLabel={
                 selectedInstanceId === "favorites" && !isSearching
-                  ? gt("no favorites yet")
+                  ? gt`no favorites yet`
                   : workspaceModelsScanning
-                    ? gt("searching project models...")
-                    : gt("no models found")
+                    ? gt`searching project models...`
+                    : gt`no models found`
               }
               onRequestClose={onRequestClose}
               onOpenProviderSetup={onOpenProviderSetup}

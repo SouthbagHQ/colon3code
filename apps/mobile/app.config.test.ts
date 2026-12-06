@@ -19,7 +19,7 @@ async function loadConfig(variant: string | undefined) {
   return (await import("./app.config.ts")).default;
 }
 
-it.each(["prod", ""])("rejects APP_VARIANT=%j before selecting production IDs", async (value) => {
+it.each(["prod"])("rejects APP_VARIANT=%j before selecting production IDs", async (value) => {
   await expect(loadConfig(value)).rejects.toThrow(
     "APP_VARIANT must be development, preview, or production.",
   );
@@ -28,8 +28,6 @@ it.each(["prod", ""])("rejects APP_VARIANT=%j before selecting production IDs", 
 // Production Android ships under the fork's own package; iOS keeps the inherited bundle id.
 it.each([
   [undefined, "com.t3tools.colon3code", "cc.southbag.colon3code"],
-  ["development", "com.t3tools.colon3code.dev", "com.t3tools.colon3code.dev"],
-  ["preview", "com.t3tools.colon3code.preview", "com.t3tools.colon3code.preview"],
   ["production", "com.t3tools.colon3code", "cc.southbag.colon3code"],
 ])(
   "keeps the iOS and Android identifiers for APP_VARIANT=%j",

@@ -37,10 +37,10 @@ export function SettingsDragHandle(props: {
         collapsable={false}
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={gt("reorder {item}", { item: props.title })}
+        accessibilityLabel={gt`reorder ${{ item: props.title }}`}
         accessibilityActions={[
-          ...(props.canMoveUp ? [{ name: "decrement", label: gt("move up") }] : []),
-          ...(props.canMoveDown ? [{ name: "increment", label: gt("move down") }] : []),
+          ...(props.canMoveUp ? [{ name: "decrement", label: gt`move up` }] : []),
+          ...(props.canMoveDown ? [{ name: "increment", label: gt`move down` }] : []),
         ]}
         onAccessibilityAction={({ nativeEvent }) => {
           if (nativeEvent.actionName === "decrement" && props.canMoveUp) props.onStep("up");

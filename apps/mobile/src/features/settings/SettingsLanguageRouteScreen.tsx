@@ -22,9 +22,9 @@ export function LanguageSettingsSection() {
     <SettingsSection>
       <SettingsRow
         icon="globe"
-        label={gt("Language")}
+        label={gt`Language`}
         value={
-          SUPPORTED_LOCALES.includes(language) ? nativeLanguageName(language) : gt("System default")
+          SUPPORTED_LOCALES.includes(language) ? nativeLanguageName(language) : gt`System default`
         }
         target="SettingsLanguage"
       />
@@ -40,12 +40,12 @@ export function SettingsLanguageRouteScreen() {
   const preferencesReady = AsyncResult.isSuccess(preferencesResult) && !preferencesResult.waiting;
   const language = useLanguagePreference();
   const options = [
-    { language: SYSTEM_LANGUAGE, label: gt("system default") },
+    { language: SYSTEM_LANGUAGE, label: gt`system default` },
     ...SUPPORTED_LOCALES.map((locale) => ({ language: locale, label: nativeLanguageName(locale) })),
   ];
 
   return (
-    <SettingsScreen title={gt("language")}>
+    <SettingsScreen title={gt`language`}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}

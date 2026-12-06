@@ -1,12 +1,14 @@
+import { parseNewThreadLink } from "@t3tools/client-runtime/prompt-links";
 import {
   type LinkedPrompt,
   promptLinkAppPath,
   promptLinkDeepLink,
+  promptLinkRepositoryName,
 } from "@t3tools/shared/promptLinks";
-import { parseNewThreadLink, parseThreadLinkPrompt } from "@t3tools/shared/promptLinksCopy";
+import { parseThreadLinkPrompt } from "@t3tools/shared/promptLinksCopy";
 import { useLocation } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -65,14 +67,16 @@ function summarize(
   const link = parseNewThreadLink(url.search, resolve);
   if (!link.ok) return link;
   if (link.value.kind === "pull-request") {
-    const { owner, name, number } = link.value.pullRequest;
+    const { repository, number } = link.value.pullRequest;
     return {
       ok: true,
       value: {
         ...PROMPT_HEADER,
         prompt: link.value.prompt,
         details: [
-          resolve(msg("pull request {pullRequest}", { pullRequest: `${owner}/${name}#${number}` })),
+          resolve(
+            msg`pull request ${{ pullRequest: `${promptLinkRepositoryName(repository)}#${number}` }}`,
+          ),
         ],
       },
     };
@@ -85,14 +89,10 @@ function summarize(
       prompt: link.value.prompt,
       details: [
         repository
-          ? resolve(
-              msg("repository {repository}", {
-                repository: `${repository.owner}/${repository.name}`,
-              }),
-            )
+          ? resolve(msg`repository ${{ repository: promptLinkRepositoryName(repository) }}`)
           : resolve(msg("no project")),
         ...(provider
-          ? [resolve(msg("model {model}", { model: model ? `${provider} ${model}` : provider }))]
+          ? [resolve(msg`model ${{ model: model ? `${provider} ${model}` : provider }}`)]
           : []),
       ],
     },
@@ -156,7 +156,7 @@ function HostedPromptLinkLanding({
   if (!summary.ok) {
     return (
       <StandalonePage>
-        <StandalonePageHeader title={gt("couldn't open the link 3:")} description={summary.error} />
+        <StandalonePageHeader title={gt`couldn't open the link 3:`} description={summary.error} />
       </StandalonePage>
     );
   }
@@ -171,10 +171,13 @@ function HostedPromptLinkLanding({
             <T>this prompt had hidden characters, it may be malicious</T>
           </AlertTitle>
           <AlertDescription>
-            {gt(
-              "{count, plural, one {:3 Code removed {count} hidden character. Read the prompt before you send it.} other {:3 Code removed {count} hidden characters. Read the prompt before you send it.}}",
+            {gt`${plural(
               { count: prompt.hiddenCharacters },
-            )}
+              {
+                one: part`:3 Code removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
+                other: part`:3 Code removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
+              },
+            )}`}
           </AlertDescription>
         </Alert>
       ) : null}
@@ -188,7 +191,7 @@ function HostedPromptLinkLanding({
       ) : null}
       <div className="mt-6 flex flex-wrap gap-2">
         <Button render={<a href={deepLink} />} onClick={() => onChoose("app", remember)}>
-          {onPhone ? gt("open in app") : gt("open in desktop app")}
+          {onPhone ? gt`open in app` : gt`open in desktop app`}
         </Button>
         {canContinue ? (
           <Button variant="outline" onClick={() => onChoose("browser", remember)}>

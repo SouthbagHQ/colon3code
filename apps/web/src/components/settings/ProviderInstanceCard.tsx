@@ -132,12 +132,12 @@ function makeEnvironmentDraftRow(
   };
 }
 
-// A freshly added row is skipped until it is touched; any other row with a bad name holds back every edit.
+// A blank row is skipped; any other row with a bad name, or a saved secret with no name, holds back every edit.
 function environmentRowBlocksPublish(row: EnvironmentDraftRow): boolean {
   const name = row.name.trim();
   if (ENVIRONMENT_VARIABLE_NAME_PATTERN.test(name)) return false;
   return (
-    name.length > 0 || row.value !== "" || row.sensitive !== true || row.valueRedacted !== undefined
+    name.length > 0 || row.value !== "" || row.sensitive !== true || row.valueRedacted === true
   );
 }
 
@@ -189,7 +189,7 @@ function nextConfigBlobWithValue(
   return base;
 }
 
-export function deriveProviderModelsForDisplay(input: {
+function deriveProviderModelsForDisplay(input: {
   readonly liveModels: ReadonlyArray<ServerProviderModel> | undefined;
   readonly customModels: ReadonlyArray<CustomModelDefinition>;
 }): ReadonlyArray<ServerProviderModel> {
@@ -224,9 +224,9 @@ function ProviderAuthEmail(props: { readonly email: string | undefined }) {
   return (
     <RedactedSensitiveText
       value={email}
-      ariaLabel={gt("toggle account email visibility")}
-      revealTooltip={gt("click to reveal email")}
-      hideTooltip={gt("click to hide email")}
+      ariaLabel={gt`toggle account email visibility`}
+      revealTooltip={gt`click to reveal email`}
+      hideTooltip={gt`click to hide email`}
       className="max-w-full truncate"
     />
   );
@@ -261,14 +261,12 @@ function ProviderVersionUpdateAction(props: {
       >
         {isUpdating ? <Spinner /> : <DownloadIcon />}
         {isUpdating
-          ? gt("updating")
+          ? gt`updating`
           : advisory.targetVersion
-            ? gt("install {version}", {
-                version: getProviderVersionLabel(advisory.targetVersion),
-              })
+            ? gt`install ${{ version: getProviderVersionLabel(advisory.targetVersion) }}`
             : isReinstall
-              ? gt("reinstall")
-              : gt("update now")}
+              ? gt`reinstall`
+              : gt`update now`}
       </Button>
       {progress || problem ? (
         <p
@@ -403,7 +401,7 @@ function ProviderEnvironmentFieldRow(props: {
               size="icon-sm"
               variant="ghost-destructive"
               onClick={() => props.onRemove(props.field)}
-              aria-label={gt("clear {field}", { field: props.field.label })}
+              aria-label={gt`clear ${{ field: props.field.label }}`}
             >
               <XIcon className="size-3.5" />
             </Button>
@@ -506,8 +504,8 @@ export function ProviderEnvironmentSection(props: {
 
   return (
     <SettingsRow
-      title={gt("variables")}
-      description={gt("API keys, base URLs, and other little per-instance CLI settings :3")}
+      title={gt`variables`}
+      description={gt`API keys, base URLs, and other little per-instance CLI settings :3`}
       control={
         <Button type="button" size="sm" variant="outline" onClick={addVariable}>
           <PlusIcon className="size-3" />
@@ -538,7 +536,7 @@ export function ProviderEnvironmentSection(props: {
                 disabled={variable.valueRedacted === true}
                 placeholder={ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER}
                 spellCheck={false}
-                aria-label={gt("environment variable name {number}", { number: index + 1 })}
+                aria-label={gt`environment variable name ${{ number: index + 1 }}`}
                 aria-invalid={
                   (variable.valueRedacted !== true && environmentRowBlocksPublish(variable)) ||
                   undefined
@@ -551,9 +549,7 @@ export function ProviderEnvironmentSection(props: {
                 size="icon-micro"
                 variant="ghost-destructive"
                 onClick={() => removeVariable(variable.id)}
-                aria-label={gt("remove environment variable {name}", {
-                  name: variable.name || index + 1,
-                })}
+                aria-label={gt`remove environment variable ${{ name: variable.name || index + 1 }}`}
               >
                 <XIcon className="size-3" />
               </Button>
@@ -577,9 +573,7 @@ export function ProviderEnvironmentSection(props: {
                         });
                       }}
                       aria-pressed={variable.sensitive}
-                      aria-label={gt("mark environment variable {name} as sensitive", {
-                        name: variable.name || index + 1,
-                      })}
+                      aria-label={gt`mark environment variable ${{ name: variable.name || index + 1 }} as sensitive`}
                     >
                       {variable.sensitive ? (
                         <LockIcon className="size-3" />
@@ -588,7 +582,7 @@ export function ProviderEnvironmentSection(props: {
                       )}
                     </Button>
                   }
-                  label={variable.sensitive ? gt("sensitive, stored separately") : gt("plain text")}
+                  label={variable.sensitive ? gt`sensitive, stored separately` : gt`plain text`}
                 />
               ) : null;
             const layout = (source: ReactNode, value: ReactNode) => (
@@ -613,12 +607,12 @@ export function ProviderEnvironmentSection(props: {
                     className="min-w-0 flex-1"
                     value={variable.valueRedacted ? "" : variable.value}
                     onCommit={(value) => updateVariable(variable.id, { value })}
-                    placeholder={gt("value", {
-                      $context: "placeholder for an environment variable value",
-                    })}
+                    placeholder={gt({
+                      context: "placeholder for an environment variable value",
+                    })`value`}
                     configured={variable.valueRedacted === true}
                     spellCheck={false}
-                    aria-label={gt("environment variable value {number}", { number: index + 1 })}
+                    aria-label={gt`environment variable value ${{ number: index + 1 }}`}
                     sources={props.secretSources ?? []}
                     environmentId={props.environmentId}
                     onSecretChange={(secret) => setVariableSecret(variable.id, secret)}
@@ -639,11 +633,11 @@ export function ProviderEnvironmentSection(props: {
                       }
                       onCommit={(value) => updateVariable(variable.id, { value })}
                       autoComplete="off"
-                      placeholder={gt("value", {
-                        $context: "placeholder for an environment variable value",
-                      })}
+                      placeholder={gt({
+                        context: "placeholder for an environment variable value",
+                      })`value`}
                       spellCheck={false}
-                      aria-label={gt("environment variable value {number}", { number: index + 1 })}
+                      aria-label={gt`environment variable value ${{ number: index + 1 }}`}
                     />,
                   )
                 )}
@@ -652,10 +646,8 @@ export function ProviderEnvironmentSection(props: {
           })}
           <p className="text-xs text-muted-foreground">
             {rows.some((row) => row.valueRedacted === true)
-              ? gt(
-                  "Sensitive values are stored separately and never returned to the app. Enter a new value to rename a saved one or make it plain text.",
-                )
-              : gt("Sensitive values are stored separately and never returned to the app.")}
+              ? gt`Sensitive values are stored separately and never returned to the app. Enter a new value to rename a saved one or make it plain text.`
+              : gt`Sensitive values are stored separately and never returned to the app.`}
           </p>
         </div>
       ) : null}
@@ -674,13 +666,13 @@ function ProjectOverrideInheritance({
   const layers = [
     {
       key: "project",
-      label: gt("project", { $context: "settings layer" }),
+      label: gt({ context: "settings layer" })`project`,
       enabled: projectEnabled,
       effective: true,
     },
     {
       key: "device",
-      label: gt("device", { $context: "settings layer" }),
+      label: gt({ context: "settings layer" })`device`,
       enabled: deviceEnabled,
       effective: false,
     },
@@ -694,7 +686,7 @@ function ProjectOverrideInheritance({
               <Button
                 size="icon-micro"
                 variant="ghost-muted"
-                aria-label={gt("overridden for this project: show where this value comes from")}
+                aria-label={gt`overridden for this project: show where this value comes from`}
               />
             }
           />
@@ -732,8 +724,8 @@ function ProjectOverrideInheritance({
                 )}
               >
                 {layer.enabled
-                  ? gt("on", { $context: "setting state" })
-                  : gt("off", { $context: "setting state" })}
+                  ? gt({ context: "setting state" })`on`
+                  : gt({ context: "setting state" })`off`}
                 {layer.effective ? (
                   <CheckIcon aria-hidden className="size-3.5 shrink-0 text-primary" />
                 ) : (
@@ -869,7 +861,7 @@ export function ProviderInstanceCard({
   const statusStyle = PROVIDER_STATUS_STYLES[statusKey];
   const summary = enabled
     ? getProviderSummary(effectiveProvider, m)
-    : { headline: gt("disabled", { $context: "provider status" }), detail: null };
+    : { headline: gt({ context: "provider status" })`disabled`, detail: null };
   const authEmail = liveProvider?.auth.email?.trim();
   const isAuthenticated = enabled && liveProvider?.auth.status === "authenticated";
   const authLabel =
@@ -890,10 +882,8 @@ export function ProviderInstanceCard({
     updateAdvisory ??
     (isReinstall
       ? {
-          title: gt("Reinstall needed"),
-          detail: gt(
-            "This installation is missing files it needs to start. Reinstall it to fix it.",
-          ),
+          title: gt`Reinstall needed`,
+          detail: gt`This installation is missing files it needs to start. Reinstall it to fix it.`,
           updateCommand: reinstallCommand,
           emphasis: "strong" as const,
           targetVersion: null,
@@ -904,7 +894,7 @@ export function ProviderInstanceCard({
   const updateProgress = isUpdating
     ? ((updateState?.status === "queued" || updateState?.status === "running"
         ? updateState.message
-        : null) ?? gt("starting update…"))
+        : null) ?? gt`starting update…`)
     : null;
   const updateProblem =
     !isUpdating && (updateState?.status === "failed" || updateState?.status === "unchanged")
@@ -939,17 +929,15 @@ export function ProviderInstanceCard({
     onCopy: ({ providerName }) => {
       toastManager.add({
         type: "success",
-        title: gt("copied the {provider} update command for you :3", { provider: providerName }),
-        description: gt("run it in a terminal whenever you're ready to update :3"),
+        title: gt`copied the ${{ provider: providerName }} update command for you :3`,
+        description: gt`run it in a terminal whenever you're ready to update :3`,
       });
     },
     onError: (error, { providerName }) => {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("oops, couldn't copy the {provider} update command 3:", {
-            provider: providerName,
-          }),
+          title: gt`oops, couldn't copy the ${{ provider: providerName }} update command 3:`,
           description: error.message,
         }),
       );
@@ -1128,10 +1116,10 @@ export function ProviderInstanceCard({
   const statusDiagnostic = hasCompatibilityWarning && needsAttention ? summary.detail : null;
   const inlineStatusDetail = hasCompatibilityWarning
     ? compatibility?.status === "broken"
-      ? gt("Incompatible")
+      ? gt`Incompatible`
       : compatibility?.status === "unsupported"
-        ? gt("Unsupported")
-        : gt("Limited support")
+        ? gt`Unsupported`
+        : gt`Limited support`
     : summary.detail;
   const editorStatusNode =
     isAuthenticated && authEmail ? (
@@ -1171,9 +1159,7 @@ export function ProviderInstanceCard({
                 size={mode === "list" ? "icon-micro" : "icon-xs"}
                 variant="ghost-muted"
                 className={mode === "list" ? "pointer-events-auto relative shrink-0" : undefined}
-                aria-label={gt("{status}, view details", {
-                  status: updateProgress ? gt("updating") : versionAdvisory.title,
-                })}
+                aria-label={gt`${{ status: updateProgress ? gt`updating` : versionAdvisory.title }}, view details`}
               >
                 {updateProgress ? (
                   <Spinner tone="muted" {...(mode === "list" ? { size: "sm" as const } : {})} />
@@ -1189,7 +1175,7 @@ export function ProviderInstanceCard({
             }
           />
         }
-        label={updateProgress ? gt("updating") : versionAdvisory.title}
+        label={updateProgress ? gt`updating` : versionAdvisory.title}
       />
       <PopoverPopup side="bottom" align="end" width="md" aria-label={versionAdvisory.title}>
         <div className="grid min-w-0 gap-3">
@@ -1237,7 +1223,7 @@ export function ProviderInstanceCard({
                     variant="ghost-muted"
                     className="shrink-0"
                     onClick={() => copyToClipboard(updateCommand, { providerName: displayName })}
-                    aria-label={gt("copy update command")}
+                    aria-label={gt`copy update command`}
                   >
                     <CopyIcon className="size-3" />
                   </Button>
@@ -1274,7 +1260,7 @@ export function ProviderInstanceCard({
             type="button"
             className="pointer-events-auto absolute inset-0 cursor-pointer rounded-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             onClick={onSelect}
-            aria-label={gt("select {provider}", { provider: displayName })}
+            aria-label={gt`select ${{ provider: displayName }}`}
             aria-pressed={selected}
           />
           {titleIconNode}
@@ -1299,7 +1285,7 @@ export function ProviderInstanceCard({
                   className="pointer-events-auto line-clamp-2 [overflow-wrap:anywhere]"
                 >
                   {updateProgress ? (
-                    gt("updating · {progress}", { progress: updateProgress })
+                    gt`updating · ${{ progress: updateProgress }}`
                   ) : (
                     <>
                       {summary.headline}
@@ -1319,8 +1305,8 @@ export function ProviderInstanceCard({
                 deviceEnabled={resolveProviderInstanceEnabled(instance)}
               />
               <SettingResetButton
-                ariaLabel={gt("reset {provider} enablement to default", { provider: displayName })}
-                tooltip={gt("reset to the device setting")}
+                ariaLabel={gt`reset ${{ provider: displayName }} enablement to default`}
+                tooltip={gt`reset to the device setting`}
                 disabled={readOnly || !canWriteSettings}
                 onClick={projectOverride.onReset}
               />
@@ -1330,9 +1316,13 @@ export function ProviderInstanceCard({
           <ManagedControl reason={enabled ? undefined : managedDriverReason}>
             <Switch
               checked={enabled}
-              disabled={readOnly || (projectOverride !== undefined && !canWriteSettings)}
+              disabled={
+                instance.driver === "grok" ||
+                readOnly ||
+                (projectOverride !== undefined && !canWriteSettings)
+              }
               onCheckedChange={(checked) => updateEnabled(Boolean(checked))}
-              aria-label={gt("enable {provider}", { provider: displayName })}
+              aria-label={gt`enable ${{ provider: displayName }}`}
             />
           </ManagedControl>
         </span>
@@ -1363,7 +1353,7 @@ export function ProviderInstanceCard({
             variant="ghost-destructive"
             disabled={readOnly}
             onClick={onDelete}
-            aria-label={gt("delete instance {instanceId}", { instanceId })}
+            aria-label={gt`delete instance ${{ instanceId }}`}
           >
             <TrashIcon />
           </Button>
@@ -1439,17 +1429,19 @@ export function ProviderInstanceCard({
     />
   ) : (
     <SettingsRow
-      title={gt("driver")}
+      title={gt`driver`}
       description={
-        <span>
-          <T>
-            This instance uses{" "}
-            <code className="text-foreground">
-              <Var>{String(instance.driver)}</Var>
-            </code>
-            , which is not available in this build. Its configuration is preserved.
-          </T>
-        </span>
+        (instance.driver === "grok" ? liveProvider?.unavailableReason : undefined) ?? (
+          <span>
+            <T>
+              This instance uses{" "}
+              <code className="text-foreground">
+                <Var>{String(instance.driver)}</Var>
+              </code>
+              , which is not available in this build. Its configuration is preserved.
+            </T>
+          </span>
+        )
       }
     />
   );
@@ -1457,9 +1449,9 @@ export function ProviderInstanceCard({
   return (
     <>
       <SettingsSection title={displayName} icon={titleIconNode} headerAction={editorHeaderAction}>
-        <SettingsRow title={gt("status")} status={statusContent} />
+        <SettingsRow title={gt`status`} status={statusContent} />
         <SettingsRow
-          title={gt("display name")}
+          title={gt`display name`}
           control={
             <div
               inert={readOnly}
@@ -1481,7 +1473,7 @@ export function ProviderInstanceCard({
                 className="min-w-0 flex-1 @min-[32rem]/settings-row:w-56"
                 value={instance.displayName ?? ""}
                 onCommit={updateDisplayName}
-                placeholder={driverOption?.label ?? gt("instance label")}
+                placeholder={driverOption?.label ?? gt`instance label`}
                 spellCheck={false}
               />
             </div>
@@ -1489,14 +1481,14 @@ export function ProviderInstanceCard({
         />
         {readsUsage ? (
           <SettingsRow
-            title={gt("Usage access")}
+            title={gt`Usage access`}
             description={<UsageAccessReads driver={instance.driver} />}
             control={
               <Switch
                 checked={instance.usageAccess === "allowed"}
                 disabled={readOnly}
                 onCheckedChange={(checked) => updateUsageAccess(Boolean(checked))}
-                aria-label={gt("Usage access for {provider}", { provider: displayName })}
+                aria-label={gt`Usage access for ${{ provider: displayName }}`}
               />
             }
           />
@@ -1504,7 +1496,7 @@ export function ProviderInstanceCard({
       </SettingsSection>
 
       {setup || environmentFields.length > 0 ? (
-        <SettingsSection title={gt("setup")}>
+        <SettingsSection title={gt`setup`}>
           {setup}
           {environmentFields.length > 0 ? (
             <div
@@ -1545,7 +1537,7 @@ export function ProviderInstanceCard({
           <FoldedSettingsSection
             key={instanceId}
             id={`provider-instance-${instanceId}-runtime`}
-            title={gt("runtime")}
+            title={gt`runtime`}
             headerPlacement="outside"
           >
             {runtime ?? runtimeFields}
@@ -1553,7 +1545,7 @@ export function ProviderInstanceCard({
         </div>
       ) : !driverOption || deriveProviderSettingsFields(driverOption, undefined, m).length > 0 ? (
         <SettingsSection
-          title={gt("runtime")}
+          title={gt`runtime`}
           inert={readOnly}
           aria-disabled={readOnly || undefined}
           className={readOnly ? "opacity-50 select-none" : undefined}
@@ -1563,7 +1555,7 @@ export function ProviderInstanceCard({
       ) : null}
 
       <SettingsSection
-        title={gt("environment")}
+        title={gt`environment`}
         inert={readOnly || instanceLocks?.wholeEnvironment}
         aria-disabled={readOnly || instanceLocks?.wholeEnvironment || undefined}
         className={readOnly ? "opacity-50 select-none" : undefined}
@@ -1597,7 +1589,7 @@ export function ProviderInstanceCard({
       ) : null}
 
       {driverOption !== undefined ? (
-        <SettingsSection title={gt("models")}>
+        <SettingsSection title={gt`models`}>
           <div className="px-3 py-3 sm:px-4">
             <p className="mb-3 text-xs text-muted-foreground">
               <T>

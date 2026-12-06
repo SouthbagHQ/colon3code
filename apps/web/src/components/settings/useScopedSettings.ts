@@ -124,14 +124,12 @@ function useRunScopedPlan() {
             : m(msg("aw, that setting didn't save 3:")),
         description: [
           ...failedEnvironments.map(({ label, message }) =>
-            m(msg("could not save on {label}: {message}", { label, message })),
+            m(msg`could not save on ${{ label }}: ${{ message }}`),
           ),
           ...(savedEnvironmentCount > 0
             ? [
                 m(
-                  msg("Saved on {environments}.", {
-                    environments: savedEnvironments.map(({ label }) => label).join(", "),
-                  }),
+                  msg`Saved on ${{ environments: savedEnvironments.map(({ label }) => label).join(", ") }}.`,
                 ),
               ]
             : []),

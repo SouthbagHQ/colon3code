@@ -51,11 +51,9 @@ export function useNewProject() {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: m(msg("could not create the {label} repository", { label })),
+            title: m(msg`could not create the ${{ label }} repository`),
             description: m(
-              msg("{error} Use Publish Repository in the Git menu to try again.", {
-                error: errorMessage(squashAtomCommandFailure(result)),
-              }),
+              msg`${{ error: errorMessage(squashAtomCommandFailure(result)) }} Use Publish Repository in the Git menu to try again.`,
             ),
           }),
         );
@@ -65,7 +63,7 @@ export function useNewProject() {
     toastManager.add(
       stackedThreadToast({
         type: "success",
-        title: m(msg("published to {label}", { label })),
+        title: m(msg`published to ${{ label }}`),
         description: result.value.repository.nameWithOwner,
       }),
     );
@@ -103,17 +101,14 @@ export function useNewProject() {
         commitError === undefined
           ? {
               type: "success",
-              title: m(msg("created {name}", { name: input.name })),
+              title: m(msg`created ${{ name: input.name }}`),
               description: workspaceRoot,
             }
           : {
               type: "warning",
-              title: m(msg("created {name} without a first commit", { name: input.name })),
+              title: m(msg`created ${{ name: input.name }} without a first commit`),
               description: m(
-                msg("{error} The project is in {path}.", {
-                  error: commitError,
-                  path: workspaceRoot,
-                }),
+                msg`${{ error: commitError }} The project is in ${{ path: workspaceRoot }}.`,
               ),
             },
       ),
@@ -134,9 +129,7 @@ export function useNewProject() {
           type: "error",
           title: m(msg("failed to open project")),
           description: m(
-            msg("{error} It will appear in the sidebar once this client catches up.", {
-              error: errorMessage(error),
-            }),
+            msg`${{ error: errorMessage(error) }} It will appear in the sidebar once this client catches up.`,
           ),
         }),
       );

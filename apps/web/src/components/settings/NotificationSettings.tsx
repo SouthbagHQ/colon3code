@@ -27,9 +27,7 @@ export function NotificationSettings() {
       {...searchableSetting("thread-notifications")}
       description={
         permissionMessage ??
-        gt(
-          "a little system alert when a thread finishes, fails, or needs input or approval. applies to this device while :3 Code is open.",
-        )
+        gt`a little system alert when a thread finishes, fails, or needs input or approval. applies to this device while :3 Code is open.`
       }
       control={
         <Select
@@ -48,9 +46,7 @@ export function NotificationSettings() {
             if (hasDesktopNotifications(value)) {
               if (typeof Notification === "undefined" || !window.isSecureContext) {
                 setPermissionMessage(
-                  gt(
-                    "notifications need a supported browser over HTTPS, or the desktop app. sound only still works, though :3",
-                  ),
+                  gt`notifications need a supported browser over HTTPS, or the desktop app. sound only still works, though :3`,
                 );
                 return;
               }
@@ -59,17 +55,13 @@ export function NotificationSettings() {
               setRequesting(false);
               if (permission._tag === "Failure") {
                 setPermissionMessage(
-                  gt(
-                    "aw, notifications aren't available in this browser. sound only still works, though 3:",
-                  ),
+                  gt`aw, notifications aren't available in this browser. sound only still works, though 3:`,
                 );
                 return;
               }
               if (permission.value !== "granted") {
                 setPermissionMessage(
-                  gt(
-                    "allow notifications in your browser or system settings, then pick this option again. sound only still works, though ^w^",
-                  ),
+                  gt`allow notifications in your browser or system settings, then pick this option again. sound only still works, though ^w^`,
                 );
                 return;
               }
@@ -77,11 +69,7 @@ export function NotificationSettings() {
             updateSettings({ notificationMode: value });
           }}
         >
-          <SelectTrigger
-            size="sm"
-            className="w-full sm:w-56"
-            aria-label={gt("thread notifications")}
-          >
+          <SelectTrigger size="sm" className="w-full sm:w-56" aria-label={gt`thread notifications`}>
             <SelectValue>{m(NOTIFICATION_MODE_LABELS[mode])}</SelectValue>
           </SelectTrigger>
           <SelectPopup align="end" alignItemWithTrigger={false}>
