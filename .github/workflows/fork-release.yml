@@ -89,6 +89,16 @@ jobs:
       - name: Build JS bundle
         run: vp run build:desktop
 
+      # upload-artifact skips hidden files, so client/.vite/manifest.json travels
+      # under a visible name; release-desktop.yml moves it back after download.
+      - name: Stage web asset manifest
+        shell: bash
+        run: |
+          manifest=apps/server/dist/client/.vite/manifest.json
+          if [[ -f "$manifest" ]]; then
+            cp "$manifest" apps/server/dist/client/vite-manifest.release.json
+          fi
+
       - name: Upload JS bundle
         uses: actions/upload-artifact@v7
         with:
@@ -114,7 +124,7 @@ jobs:
       clerk_cli_oauth_client_id: ""
       relay_url: ""
       label: macOS arm64
-      runner: macos-15
+      runner: macos-26
       platform: mac
       target: dmg
       arch: arm64
@@ -138,7 +148,9 @@ jobs:
       clerk_cli_oauth_client_id: ""
       relay_url: ""
       label: macOS x64
-      runner: macos-15-intel
+      # Apple Speech needs Xcode 26, which no Intel image has; release-desktop.yml
+      # builds x64 on arm64 under Rosetta, as upstream does.
+      runner: macos-26
       platform: mac
       target: dmg
       arch: x64
