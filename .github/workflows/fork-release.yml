@@ -148,9 +148,9 @@ jobs:
       clerk_cli_oauth_client_id: ""
       relay_url: ""
       label: macOS x64
-      # Apple Speech needs Xcode 26, which no Intel image has; release-desktop.yml
-      # builds x64 on arm64 under Rosetta, as upstream does.
-      runner: macos-26
+      # Apple Speech needs Xcode 26. Native Intel, because the server compile
+      # cache under Rosetta outruns its timeout on a 3-core arm64 runner.
+      runner: macos-26-intel
       platform: mac
       target: dmg
       arch: x64
@@ -223,7 +223,9 @@ jobs:
       clerk_cli_oauth_client_id: ""
       relay_url: ""
       label: Windows arm64
-      runner: windows-11-arm
+      # Cross-built on Linux like upstream. A native build also writes the server
+      # compile cache, which pushes the payload past its file limit.
+      runner: ubuntu-24.04
       platform: win
       target: nsis
       arch: arm64
