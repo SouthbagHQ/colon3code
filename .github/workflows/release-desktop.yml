@@ -388,7 +388,11 @@ jobs:
           # tsdown's Windows cache lives in %LOCALAPPDATA%\tsdown\Caches. On a
           # cache miss it downloads Node and extracts it with the PATH's tar,
           # which in Git Bash is GNU tar and can't read a C:\ path.
-          dest="$(cygpath -u "$LOCALAPPDATA")/tsdown/Caches/node/v$VERSION/win-${{ inputs.arch }}"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            dest="$(cygpath -u "$LOCALAPPDATA")/tsdown/Caches/node/v$VERSION/win-${{ inputs.arch }}"
+          else
+            dest="${XDG_CACHE_HOME:-$HOME/.cache}/tsdown/node/v$VERSION/win-${{ inputs.arch }}"
+          fi
           mkdir -p "$dest"
           (cd "$dir" && grep " $name.zip\$" SHASUMS256.txt | sha256sum -c -)
           unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
