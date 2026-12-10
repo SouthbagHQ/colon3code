@@ -224,8 +224,10 @@ jobs:
       relay_url: ""
       label: Windows arm64
       # Cross-built on Linux like upstream. A native build also writes the server
-      # compile cache, which pushes the payload past its file limit.
+      # compile cache, which pushes the payload past its file limit. Linux can't
+      # run the Windows build, so the Verify job smoke-tests it on Windows.
       runner: ubuntu-24.04
+      verify_runner: windows-11-arm
       platform: win
       target: nsis
       arch: arm64
