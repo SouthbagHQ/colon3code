@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - resolves the mock agent script path relative to this test file.
+// oxlint-disable effecttsgo/node-builtin-import -- resolves the mock agent script path relative to this test file.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";

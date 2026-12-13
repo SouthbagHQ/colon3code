@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import {
@@ -85,7 +86,7 @@ const testLayer = Layer.mergeAll(
     HttpClient.HttpClient,
     HttpClient.make(() => Effect.die("Disabled Southbag Code must not make an HTTP request")),
   ),
-).pipe(Layer.provideMerge(NodeServices.layer));
+).pipe(Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
 
 it.layer(testLayer)("SouthbagCodeDriver", (it) => {
   it.effect("builds a disabled instance without spawning and names the npm package", () =>

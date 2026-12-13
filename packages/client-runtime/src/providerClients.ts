@@ -85,6 +85,7 @@ const definitions: ReadonlyArray<ProviderClientDefinition> = [
     modelFamilies: ["Gemini "],
     acpRegistryAgentIds: ["antigravity-acp"],
     settingsSchema: AntigravitySettings,
+    nativeCommandsShadowSkills: true,
   },
   kiroClient,
   museClient,

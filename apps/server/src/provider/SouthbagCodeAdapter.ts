@@ -16,11 +16,8 @@ import { makePiAdapterV2, type PiAdapterV2DriverEnv } from "@t3tools/provider-pi
 import type { PiSettings } from "@t3tools/provider-pi/settings";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 export const SOUTHBAG_CODE_BINARY = "southbag-code";
-
-const DEFAULT_SOUTHBAG_CODE_SETTINGS = Schema.decodeSync(SouthbagCodeSettings)({});
 
 /** Southbag Code settings as the Pi-family adapter reads them. */
 export function southbagCodePiSettings(settings: SouthbagCodeSettings): PiSettings {
@@ -43,9 +40,6 @@ export const SouthbagCodeAdapterV2Driver: ProviderAdapterDriver<
   SouthbagCodeSettings,
   SouthbagCodeAdapterV2DriverEnv
 > = {
-  driverKind: SOUTHBAG_CODE_DRIVER_KIND,
-  configSchema: SouthbagCodeSettings,
-  defaultConfig: (): SouthbagCodeSettings => DEFAULT_SOUTHBAG_CODE_SETTINGS,
   create: Effect.fn("SouthbagCodeAdapterV2Driver.create")(
     function* (input: ProviderAdapterDriverCreateInput<SouthbagCodeSettings>) {
       const hostEnvironment = yield* HostProcess.Environment;

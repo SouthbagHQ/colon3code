@@ -160,11 +160,12 @@ export function providerDisplayName(driverKind: ProviderDriverKind): string {
   return PROVIDER_DISPLAY_NAME_BY_DRIVER_KIND[driverKind] ?? driverKind;
 }
 
-export const DEFAULT_MODEL = "gpt-6-astra";
+export const DEFAULT_MODEL = "gpt-6.3-astra";
 
 /** First model present in model/list wins; otherwise use Codex's isDefault. */
 export const PREFERRED_DEFAULT_CODEX_MODELS: ReadonlyArray<string> = [
   DEFAULT_MODEL,
+  "gpt-6-astra",
   "gpt-5.6-sol",
   "gpt-5.6-terra",
 ];

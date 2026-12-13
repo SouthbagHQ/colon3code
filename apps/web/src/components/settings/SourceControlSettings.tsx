@@ -3,6 +3,7 @@ import { ChevronDownIcon } from "~/icons";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import { useState, type ReactNode } from "react";
+import { textDirection } from "../../textDirection";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderAuth,
@@ -380,7 +381,7 @@ function SourceControlSectionSkeleton({
   title,
   headerAction,
 }: {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly headerAction?: ReactNode;
 }) {
   return (
@@ -464,7 +465,13 @@ export function SourceControlSettingsPanel() {
   const environmentId =
     environment?.connection.phase === "connected" ? environment.environmentId : null;
   const aggregate = scope.environmentIds.length !== 1 && connectedEnvironments.length > 1;
-  const environmentSuffix = aggregate && environment ? ` · ${environment.label}` : "";
+  const environmentSuffix =
+    aggregate && environment ? (
+      <>
+        {" · "}
+        <span dir={textDirection(environment.label)}>{environment.label}</span>
+      </>
+    ) : null;
   const discovery = useEnvironmentQuery(
     environmentId === null
       ? null
@@ -593,7 +600,12 @@ export function SourceControlSettingsPanel() {
       ) : isInitialScanPending ? (
         <>
           <SourceControlSectionSkeleton
-            title={`${gt`Version Control`}${environmentSuffix}`}
+            title={
+              <>
+                {gt`Version Control`}
+                {environmentSuffix}
+              </>
+            }
             headerAction={scanButton}
           />
           <SourceControlSectionSkeleton title={gt`source control providers`} />
@@ -603,7 +615,12 @@ export function SourceControlSettingsPanel() {
           {hasVersionControlSystems ? (
             <SettingsSection
               id={searchableSetting("source-control").id}
-              title={`${gt`Version Control`}${environmentSuffix}`}
+              title={
+                <>
+                  {gt`Version Control`}
+                  {environmentSuffix}
+                </>
+              }
               headerAction={scanButton}
             >
               {result.versionControlSystems.map((item) => (
@@ -616,9 +633,14 @@ export function SourceControlSettingsPanel() {
             <SettingsSection
               id={hasVersionControlSystems ? undefined : searchableSetting("source-control").id}
               title={
-                hasVersionControlSystems
-                  ? gt`source control providers`
-                  : `${gt`Source control providers`}${environmentSuffix}`
+                hasVersionControlSystems ? (
+                  gt`source control providers`
+                ) : (
+                  <>
+                    {gt`source control providers`}
+                    {environmentSuffix}
+                  </>
+                )
               }
               headerAction={hasVersionControlSystems ? null : scanButton}
             >

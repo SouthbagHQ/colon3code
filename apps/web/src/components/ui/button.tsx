@@ -42,6 +42,8 @@ const buttonVariants = cva(
           "min-h-9 gap-1.5 px-[calc(--spacing(3.5)-1px)] py-[calc(--spacing(2)-1px)] whitespace-normal sm:min-h-8",
         xl: "h-12 px-[calc(--spacing(5)-1px)] text-lg sm:h-11 sm:text-base [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4.5",
         xs: "h-8 gap-1.5 px-[calc(--spacing(3)-1px)] text-sm sm:h-7 sm:text-xs [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5",
+        "xs-multiline":
+          "min-h-8 gap-1.5 px-[calc(--spacing(3)-1px)] py-[calc(--spacing(1.5)-1px)] text-sm whitespace-normal sm:min-h-7 sm:text-xs [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5",
         "xs-pill":
           "h-6 gap-1 rounded-full px-[calc(--spacing(2)-1px)] text-sm before:rounded-full sm:h-5 sm:text-xs [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5",
       },

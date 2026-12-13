@@ -56,6 +56,8 @@ Download from [GitHub Releases](https://github.com/SouthbagHQ/colon3code/release
 | Arch Linux              | `yay -S colon3code-bin` (or `yay -S colon3code-nightly-bin`)             |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#colon3code`         |
 
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
 - **Linux AppImage**: `chmod +x ./Colon3-Code-*.AppImage && ./Colon3-Code-*.AppImage` (x86_64 and ARM64). `.deb` self-updates with a password prompt; update AUR packages via your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.colon3code` to `environment.systemPackages` or `home.packages` (`colon3code-desktop` launches the app; `t3` is included). Update via Nix rather than the in-app updater.
 

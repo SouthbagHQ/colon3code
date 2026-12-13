@@ -42,6 +42,7 @@ const statusLabels = {
 } as const satisfies Record<WorktreeSetupStage["status"], string | Msg>;
 
 const stageLabels = {
+  "check-project": msg("check project and base branch"),
   fetch: msg("fetch base branch"),
   checkout: msg("check out files"),
   submodules: msg("init submodules"),

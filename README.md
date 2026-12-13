@@ -30,6 +30,8 @@ Install the latest version of the desktop app from [GitHub Releases](https://git
 
 The AUR packaging is maintained in this repository under [`packaging/aur`](./packaging/aur).
 
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
 ### command line
 
 This installs the `t3` command.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics nodeBuiltinImport:off preferSchemaOverJson:off globalTimers:off globalDate:off - plain-Node stand-in for the `southbag-code` binary used by adapter and provider tests.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers, effecttsgo/global-date -- plain-Node stand-in for the `southbag-code` binary used by adapter and provider tests.
 /**
  * Mock `southbag-code` for tests: canned JSONL RPC events plus `--version` and print mode,
  * driven by `T3_SOUTHBAG_*` env vars and the CLI flags it is launched with.
