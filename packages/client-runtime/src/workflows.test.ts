@@ -172,9 +172,9 @@ describe("the list of runs", () => {
       return `${workflowRunState(parent).word}: ${workflowRunNow(parent)}`;
     };
     for (const detail of ["agent review", "sleep night", "queue builders"]) {
-      expect(told({ status: "waiting", detail })).toBe("Needs you: child: Asks: Ship?");
+      expect(told({ status: "waiting", detail })).toBe("needs you: child: asks: Ship?");
     }
-    expect(told({ status: "running" })).toBe("Needs you: child: Asks: Ship?");
+    expect(told({ status: "running" })).toBe("needs you: child: asks: Ship?");
   });
 
   it("sorts runs into what waits on a person, what is under way, and everything", () => {

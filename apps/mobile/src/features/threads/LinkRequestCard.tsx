@@ -575,7 +575,7 @@ function LinkPairingWait(props: {
       {notice.reconnect ? (
         <Button
           label={
-            disabledTarget ? gt({ context: "switch an environment on" })`Turn on` : gt`Reconnect`
+            disabledTarget ? gt({ context: "switch an environment on" })`turn on` : gt`reconnect`
           }
           tone="secondary"
           disabled={props.disabled}
@@ -584,7 +584,7 @@ function LinkPairingWait(props: {
         />
       ) : null}
       <Button
-        label={gt`Use a pairing code instead`}
+        label={gt`use a pairing code instead`}
         tone="text"
         disabled={props.disabled}
         onPress={props.onUseCode}

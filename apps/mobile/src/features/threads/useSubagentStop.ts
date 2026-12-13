@@ -74,11 +74,11 @@ export function useSubagentStop(props: {
   return {
     accessibilityLabel: workflow
       ? stopping
-        ? gt`Stopping workflow ${{ label }}`
-        : gt`Stop workflow ${{ label }}`
+        ? gt`stopping workflow ${{ label }}`
+        : gt`stop workflow ${{ label }}`
       : stopping
-        ? gt`Stopping agent ${{ label }}`
-        : gt`Stop agent ${{ label }}`,
+        ? gt`stopping agent ${{ label }}`
+        : gt`stop agent ${{ label }}`,
     disabled: busy,
     onPress: () => {
       if (busy) return;

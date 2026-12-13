@@ -373,8 +373,8 @@ describe("sidebar render isolation", () => {
 
     const rowRenders = () => vi.mocked(SortableThreadRow).mock.calls.length;
     const beforeOpen = rowRenders();
-    await userEvent.click(screen.getByRole("combobox", { name: "Projects", exact: true }));
-    const searchInput = page.getByPlaceholder("Search projects...");
+    await userEvent.click(screen.getByRole("combobox", { name: "projects", exact: true }));
+    const searchInput = page.getByPlaceholder("search projects… :3");
     await expect.element(searchInput).toBeVisible();
 
     await vi.waitFor(() => {
@@ -445,8 +445,8 @@ describe("sidebar render isolation", () => {
     ]);
 
     vi.mocked(projectFaviconUrlAtom).mockClear();
-    await userEvent.click(screen.getByRole("combobox", { name: "Projects: project-095" }));
-    const reopenedSearch = page.getByPlaceholder("Search projects...");
+    await userEvent.click(screen.getByRole("combobox", { name: "projects: project-095" }));
+    const reopenedSearch = page.getByPlaceholder("search projects… :3");
     await expect.element(page.getByText("project-095")).toBeVisible();
     await vi.waitFor(() => expect(requestedMenuProjectCwds().size).toBeGreaterThan(0));
     expect(requestedMenuProjectCwds().has("/projects/project-002")).toBe(false);
@@ -623,7 +623,7 @@ describe("sidebar settle sweep", () => {
     const rowAt = (index: number) =>
       screen.container.querySelector<HTMLElement>(`[data-sidebar-row="${keys[index]}"]`)!;
     await expect.element(page.elementLocator(rowAt(3))).toBeInTheDocument();
-    const button = rowAt(0).querySelector<HTMLElement>('button[aria-label="Settle thread"]')!;
+    const button = rowAt(0).querySelector<HTMLElement>('button[aria-label="settle thread"]')!;
     const start = button.getBoundingClientRect();
     const outsideX = rowAt(0).getBoundingClientRect().right + 400;
     const pointer = (type: string, x: number, y: number, buttons: number) =>

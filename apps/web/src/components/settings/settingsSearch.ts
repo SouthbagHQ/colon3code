@@ -297,12 +297,12 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/worktrees",
     scope: "project-defaults",
     searchTerms: [
-      msg("Automatic worktree cleanup"),
+      msg("automatic worktree cleanup"),
       msg("Delete worktrees with deleted threads"),
-      msg("Delete merged worktrees"),
-      msg("Delete inactive worktrees"),
-      msg("Delete settled worktrees"),
-      msg("Delete unchanged worktrees"),
+      msg("delete merged worktrees"),
+      msg("delete inactive worktrees"),
+      msg("delete settled worktrees"),
+      msg("delete unchanged worktrees"),
       msg(
         "disk storage automatic delete deleted archived threads old inactive merged settled unchanged worktrees retention days project inherit off custom",
       ),
@@ -314,7 +314,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/worktrees",
     scope: "environment-defaults",
     searchTerms: [
-      msg({ context: "settings section about creating worktrees" })`Creation`,
+      msg({ context: "settings section about creating worktrees" })`creation`,
       msg("worktree location folder directory path drive external disk"),
     ],
   },
@@ -561,7 +561,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "thread-groups",
-    title: msg("Thread groups"),
+    title: msg("thread groups"),
     to: "/settings/labs",
     scope: "environment-defaults",
     searchTerms: [msg("beta group related threads sidebar machines")],
@@ -576,7 +576,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "thread-popout-windows",
-    title: msg("Thread pop-out windows"),
+    title: msg("thread pop-out windows"),
     to: "/settings/labs",
     searchTerms: [msg("beta popout pop out detach floating standalone thread window")],
     desktopOnly: true,
@@ -858,7 +858,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "usage-limits-show-used",
-    title: msg("Show usage consumed"),
+    title: msg("show usage consumed"),
     to: "/settings/general",
     searchTerms: [msg("usage limits bars direction used remaining quota percent")],
   },
@@ -923,7 +923,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "resize-image-attachments",
-    title: msg("Resize image attachments"),
+    title: msg("resize image attachments"),
     to: "/settings/chat",
     searchTerms: [
       msg("downscale scale 2000px original full resolution photo screenshot upload composer"),
@@ -934,7 +934,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("follow-up behavior"),
     to: "/settings/chat",
     searchTerms: [
-      msg("Follow-ups"),
+      msg("follow-ups"),
       msg("queue steer running turn send default behavior composer"),
     ],
   },
@@ -1001,7 +1001,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/worktrees",
     scope: "project-defaults",
     searchTerms: [
-      msg({ context: "settings section about creating worktrees" })`Creation`,
+      msg({ context: "settings section about creating worktrees" })`creation`,
       msg("git submodule init recursive top-level none worktree t3.json"),
     ],
   },
@@ -1011,7 +1011,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/worktrees",
     scope: "project-defaults",
     searchTerms: [
-      msg({ context: "settings section about creating worktrees" })`Creation`,
+      msg({ context: "settings section about creating worktrees" })`creation`,
       msg("new worktrees start remote origin latest fetched branch local"),
     ],
   },
@@ -1020,7 +1020,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("add project starts in"),
     to: "/settings/threads",
     scope: "environment-defaults",
-    searchTerms: [msg("New projects"), msg("base directory folder browser path home")],
+    searchTerms: [msg("new projects"), msg("base directory folder browser path home")],
   },
   {
     id: "ghq-clone-layout",
@@ -1028,7 +1028,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: [
-      msg("New projects"),
+      msg("new projects"),
       msg("ghq clone destination host owner repository root layout"),
     ],
   },
@@ -1036,32 +1036,32 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "unpin-confirmation",
     title: msg("unpin confirmation"),
     to: "/settings/general",
-    searchTerms: [msg("Confirmations"), msg("ask before thread pinned section")],
+    searchTerms: [msg("confirmations"), msg("ask before thread pinned section")],
   },
   {
     id: "archive-confirmation",
     title: msg("archive confirmation"),
     to: "/settings/general",
-    searchTerms: [msg("Confirmations"), msg("ask before thread second click inline action")],
+    searchTerms: [msg("confirmations"), msg("ask before thread second click inline action")],
   },
   {
     id: "delete-confirmation",
     title: msg("delete confirmation"),
     to: "/settings/general",
-    searchTerms: [msg("Confirmations"), msg("ask before thread chat history")],
+    searchTerms: [msg("confirmations"), msg("ask before thread chat history")],
   },
   {
     id: "terminal-close-confirmation",
     title: msg("Terminal close confirmation"),
     to: "/settings/general",
-    searchTerms: [msg("Confirmations"), "ask before delete stop process shell console history"],
+    searchTerms: [msg("confirmations"), "ask before delete stop process shell console history"],
   },
   {
     id: "quit-confirmation",
     title: msg("quit shortcut"),
     to: "/settings/general",
     searchTerms: [
-      msg("Confirmations"),
+      msg("confirmations"),
       msg("confirmation desktop app exit direct hold double click press twice"),
     ],
     desktopOnly: true,
@@ -1075,7 +1075,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "prompt-suggestions",
-    title: msg("Suggest next prompt"),
+    title: msg("suggest next prompt"),
     to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: [
@@ -1128,7 +1128,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "privacy-policy",
     title: msg("privacy policy"),
     to: "/settings/about",
-    searchTerms: [msg("Legal"), msg("telemetry analytics usage data tracking legal opt out")],
+    searchTerms: [msg("legal"), msg("telemetry analytics usage data tracking legal opt out")],
   },
   {
     id: "telemetry-export",
@@ -1149,11 +1149,11 @@ const SETTINGS_SEARCH_ITEMS = [
       msg("Most Common Failures"),
       msg("Slowest Spans"),
       msg("Top Span Names"),
-      msg("Resource monitor"),
-      msg("Host & collection"),
-      msg("Resource timeline"),
-      msg("Live process tree"),
-      msg("Instrumented application I/O"),
+      msg("resource monitor"),
+      msg("host & collection"),
+      msg("resource timeline"),
+      msg("live process tree"),
+      msg("instrumented application I/O"),
     ],
   },
   {
@@ -1170,7 +1170,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "open-source-licenses",
     title: msg("open source licenses"),
     to: "/settings/about",
-    searchTerms: [msg("Legal"), msg("Third-party notices")],
+    searchTerms: [msg("legal"), msg("Third-party notices")],
   },
   {
     id: "keybindings",
@@ -1321,7 +1321,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("browser profiles"),
     to: "/settings/browser",
     targetId: "browser",
-    searchTerms: [msg("Browsing")],
+    searchTerms: [msg("browsing")],
   },
   {
     id: "browser-default-profile",
@@ -1447,7 +1447,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("worktree branch naming"),
     to: "/settings/worktrees",
     searchTerms: [
-      msg("Branches"),
+      msg("branches"),
       msg("static semantic prefix custom prompt instructions feat fix refactor chore"),
     ],
     environmentOnly: true,
@@ -1459,7 +1459,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("commit and pull request writing"),
     to: "/settings/source-control",
     searchTerms: [
-      msg("Commits & pull requests"),
+      msg("commits & pull requests"),
       msg(
         "repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own",
       ),
@@ -1472,7 +1472,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("follow pull request templates"),
     to: "/settings/source-control",
     searchTerms: [
-      msg("Commits & pull requests"),
+      msg("commits & pull requests"),
       msg("repository pr pull request merge request change request description structure"),
     ],
     environmentOnly: true,
@@ -1483,7 +1483,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("source control writer model"),
     to: "/settings/source-control",
     searchTerms: [
-      msg("Commits & pull requests"),
+      msg("commits & pull requests"),
       msg("override generated commit change request pr titles descriptions branch bookmark"),
     ],
     environmentOnly: true,
@@ -1494,7 +1494,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("review guides (beta)"),
     to: "/settings/source-control",
     searchTerms: [
-      msg("Commits & pull requests"),
+      msg("commits & pull requests"),
       msg("pull request pr guided review guide tour beta experimental"),
     ],
     environmentOnly: true,

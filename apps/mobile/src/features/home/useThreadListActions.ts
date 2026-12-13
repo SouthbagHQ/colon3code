@@ -772,7 +772,7 @@ export function useThreadListActions(): {
       }
       if (result.value?.status === "failed") {
         Dialog.alert(
-          m(msg("Could not regenerate title")),
+          m(msg("could not regenerate title 3:")),
           result.value.message ?? m(msg("The thread title could not be regenerated.")),
         );
         return false;
@@ -1045,8 +1045,8 @@ export function useThreadListActions(): {
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not settle ${{ count }} thread`,
-                  other: part`Could not settle ${{ count }} threads`,
+                  one: part`could not settle ${{ count }} thread`,
+                  other: part`could not settle ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1104,8 +1104,8 @@ export function useThreadListActions(): {
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not un-settle ${{ count }} thread`,
-                  other: part`Could not un-settle ${{ count }} threads`,
+                  one: part`could not un-settle ${{ count }} thread`,
+                  other: part`could not un-settle ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1191,13 +1191,13 @@ export function useThreadListActions(): {
       const count = failures.length;
       Dialog.alert(
         count === 1
-          ? m(msg("Could not snooze thread"))
+          ? m(msg("could not snooze thread"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not snooze ${{ count }} thread`,
-                  other: part`Could not snooze ${{ count }} threads`,
+                  one: part`could not snooze ${{ count }} thread`,
+                  other: part`could not snooze ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1257,13 +1257,13 @@ export function useThreadListActions(): {
       const count = failures.length;
       Dialog.alert(
         count === 1
-          ? m(msg("Could not wake thread"))
+          ? m(msg("could not wake thread"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not wake ${{ count }} thread`,
-                  other: part`Could not wake ${{ count }} threads`,
+                  one: part`could not wake ${{ count }} thread`,
+                  other: part`could not wake ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1334,13 +1334,13 @@ export function useThreadListActions(): {
       const count = failures.length;
       Dialog.alert(
         count === 1
-          ? m(msg("Could not pin thread"))
+          ? m(msg("could not pin thread"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not pin ${{ count }} thread`,
-                  other: part`Could not pin ${{ count }} threads`,
+                  one: part`could not pin ${{ count }} thread`,
+                  other: part`could not pin ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1402,13 +1402,13 @@ export function useThreadListActions(): {
       const count = failures.length;
       Dialog.alert(
         count === 1
-          ? m(msg("Could not unpin thread"))
+          ? m(msg("could not unpin thread"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not unpin ${{ count }} thread`,
-                  other: part`Could not unpin ${{ count }} threads`,
+                  one: part`could not unpin ${{ count }} thread`,
+                  other: part`could not unpin ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1480,13 +1480,13 @@ export function useThreadListActions(): {
       const count = failures.length;
       Dialog.alert(
         count === 1
-          ? m(msg("Could not regenerate title"))
+          ? m(msg("could not regenerate title"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not regenerate ${{ count }} title`,
-                  other: part`Could not regenerate ${{ count }} titles`,
+                  one: part`could not regenerate ${{ count }} title`,
+                  other: part`could not regenerate ${{ count }} titles`,
                 },
               )}`,
             ),
@@ -1534,13 +1534,13 @@ export function useThreadListActions(): {
       const count = failures.length;
       Dialog.alert(
         count === 1
-          ? m(msg("Could not mark thread unread"))
+          ? m(msg("could not mark thread unread"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not mark ${{ count }} thread unread`,
-                  other: part`Could not mark ${{ count }} threads unread`,
+                  one: part`could not mark ${{ count }} thread unread`,
+                  other: part`could not mark ${{ count }} threads unread`,
                 },
               )}`,
             ),
@@ -1597,8 +1597,8 @@ export function useThreadListActions(): {
               msg`${plural(
                 { count },
                 {
-                  one: part`Could not archive ${{ count }} thread`,
-                  other: part`Could not archive ${{ count }} threads`,
+                  one: part`could not archive ${{ count }} thread`,
+                  other: part`could not archive ${{ count }} threads`,
                 },
               )}`,
             ),
@@ -1634,13 +1634,13 @@ export function useThreadListActions(): {
     Dialog.confirm({
       title:
         only !== null
-          ? m(msg("Delete thread?"))
+          ? m(msg("delete thread?"))
           : m(
               msg`${plural(
                 { count },
                 {
-                  one: part`Delete ${{ count }} thread?`,
-                  other: part`Delete ${{ count }} threads?`,
+                  one: part`delete ${{ count }} thread?`,
+                  other: part`delete ${{ count }} threads?`,
                 },
               )}`,
             ),
@@ -1658,7 +1658,7 @@ export function useThreadListActions(): {
                 },
               )}`,
             ),
-      confirmText: m(msg({ context: "verb, confirms deleting a thread" })`Delete`),
+      confirmText: m(msg({ context: "verb, confirms deleting a thread" })`delete`),
       destructive: true,
       onCancel: () => {
         bulkDeleteInFlight.current = false;
@@ -1713,8 +1713,8 @@ export function useThreadListActions(): {
                     msg`${plural(
                       { count: failureCount },
                       {
-                        one: part`Could not delete ${{ count: failureCount }} thread`,
-                        other: part`Could not delete ${{ count: failureCount }} threads`,
+                        one: part`could not delete ${{ count: failureCount }} thread`,
+                        other: part`could not delete ${{ count: failureCount }} threads`,
                       },
                     )}`,
                   ),

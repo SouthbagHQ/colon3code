@@ -26,7 +26,7 @@ it("lays out right-to-left chapter titles right to left in the chapter list", as
       loadPage={() => {}}
     />,
   );
-  await userEvent.click(page.getByRole("combobox", { name: "Chapter" }));
+  await userEvent.click(page.getByRole("combobox", { name: "chapter" }));
   const option = page.getByRole("option", { name: "פרק שני" });
   await expect.element(option.getByText("פרק שני")).toHaveAttribute("dir", "rtl");
 });

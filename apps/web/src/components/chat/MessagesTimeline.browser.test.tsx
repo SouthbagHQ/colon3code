@@ -715,16 +715,16 @@ describe("MessagesTimeline work rows", () => {
     );
     await using screen = await renderElement(timeline(parent));
     const work = screen.getByRole("button", { name: /Working/ });
-    await vi.waitFor(() => expect(screen.buttons("Open Subagent")).toHaveLength(3));
-    await screen.getByRole("button", { name: "Show 1 more" }).click();
-    await vi.waitFor(() => expect(screen.buttons("Open Subagent")).toHaveLength(4));
-    await screen.getByRole("button", { name: "Show less" }).click();
-    await vi.waitFor(() => expect(screen.buttons("Open Subagent")).toHaveLength(3));
+    await vi.waitFor(() => expect(screen.buttons("open Subagent")).toHaveLength(3));
+    await screen.getByRole("button", { name: "show 1 more" }).click();
+    await vi.waitFor(() => expect(screen.buttons("open Subagent")).toHaveLength(4));
+    await screen.getByRole("button", { name: "show less" }).click();
+    await vi.waitFor(() => expect(screen.buttons("open Subagent")).toHaveLength(3));
     await work.click();
     await expect.element(work).toHaveAttribute("aria-expanded", "false");
     await vi.waitFor(() => {
       expect(screen.text()).toContain("4 active agents");
-      expect(screen.buttons("Open Subagent")).toHaveLength(0);
+      expect(screen.buttons("open Subagent")).toHaveLength(0);
     });
 
     await screen.rerender(timeline(fork));
@@ -932,7 +932,7 @@ describe("MessagesTimeline work rows", () => {
         optimisticMessages: [],
       }),
     );
-    const toggle = screen.getByRole("button", { name: /Feedback for the T3 team/ });
+    const toggle = screen.getByRole("button", { name: /feedback for the T3 team/ });
     toggle.element().focus();
     await userEvent.keyboard("{Enter}");
     await expect.element(toggle).toHaveAttribute("aria-expanded", "true");
@@ -1500,7 +1500,7 @@ describe("MessagesTimeline citations", () => {
     expect(distanceFromEnd()).toBeGreaterThan(viewport.clientHeight);
     expect(String(getSelection()).length).toBeGreaterThan(0);
 
-    await expect.element(screen.getByRole("button", { name: "Scroll to end" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "scroll to end" })).toBeVisible();
   });
 });
 
@@ -1892,7 +1892,7 @@ describe("MessagesTimeline attachments", () => {
       ],
       { onFileOpen },
     );
-    await click(screen.button(/^File attachment, photo\.jfif,/));
+    await click(screen.button(/^file attachment, photo\.jfif,/));
     expect(onFileOpen).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: "photo" }));
   });
 
@@ -1925,7 +1925,7 @@ describe("MessagesTimeline attachments", () => {
       ],
       { onImageExpand },
     );
-    await click(screen.button("Preview Photo.jfif"));
+    await click(screen.button("preview Photo.jfif"));
     expect(onImageExpand).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
         index: 1,
@@ -1958,7 +1958,7 @@ describe("MessagesTimeline attachments", () => {
         context: { version: 1, records: [comment] },
       }),
     ]);
-    await click(screen.button(/^Review comment,/));
+    await click(screen.button(/^review comment,/));
     const dialog = page.getByRole("dialog");
     await expect.element(dialog.getByText("Is this still needed?")).toBeVisible();
     await vi.waitFor(() =>
@@ -2614,7 +2614,7 @@ it("renders lone in-progress tools on settled failed turns in WorkGroupSection",
   await expect.element(screen.getByText("The provider stopped this turn.")).toBeVisible();
   expect(screen.container.querySelector('[data-work-entry-id="cmd-before-error"]')).toBeNull();
 
-  await click(screen.button(/^Worked/));
+  await click(screen.button(/^all done/));
   await vi.waitFor(() => {
     const row = screen.container.querySelector('[data-work-entry-id="cmd-before-error"]');
     expect(row).not.toBeNull();

@@ -42,7 +42,7 @@ export function SettingsAppearanceRouteScreen() {
         <ToolCallsAppearanceSection />
         <SettingsSection>
           <SettingsSwitchRow
-            label={gt`Show usage consumed`}
+            label={gt`show usage consumed`}
             subtitle={gt`Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.`}
             disabled={showUsed === null}
             value={showUsed === true}

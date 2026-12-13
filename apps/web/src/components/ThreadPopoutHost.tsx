@@ -186,15 +186,15 @@ export function PoppedOutThreadState({ threadRef }: { readonly threadRef: Scoped
     <Empty className="flex-1">
       <EmptyHeader>
         <EmptyTitle>
-          <T>This thread is in its own window</T>
+          <T>this thread is in its own window</T>
         </EmptyTitle>
       </EmptyHeader>
       <EmptyContent className="flex-row justify-center">
         <Button size="sm" onClick={() => closeThreadPopout(threadRef)}>
-          <T>Bring back here</T>
+          <T>bring back here</T>
         </Button>
         <Button size="sm" variant="outline" onClick={() => revealThreadPopout(threadRef)}>
-          <T>Show window</T>
+          <T>show window</T>
         </Button>
       </EmptyContent>
     </Empty>

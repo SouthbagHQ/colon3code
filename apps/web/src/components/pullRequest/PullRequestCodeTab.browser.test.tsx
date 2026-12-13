@@ -333,7 +333,7 @@ it("restores saved Viewed folds, follows cleared marks, and allows explicit expa
   await screen.rerender(<div />);
   await screen.rerender(tab(1));
   await expect
-    .element(screen.getByRole("button", { name: "Collapse diff", exact: true }))
+    .element(screen.getByRole("button", { name: "collapse diff", exact: true }))
     .toHaveAttribute("aria-expanded", "true");
 });
 
@@ -564,7 +564,7 @@ it("keeps an expanded file expanded when remounted, as after a thread switch", a
   await using screen = await render(tab(0), { container });
   await expect.element(screen.getByText("1 file", { exact: true })).toBeVisible();
   await expect
-    .element(screen.getByRole("button", { name: "Collapse diff", exact: true }))
+    .element(screen.getByRole("button", { name: "collapse diff", exact: true }))
     .toHaveAttribute("aria-expanded", "true");
 });
 

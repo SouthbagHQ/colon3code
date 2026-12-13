@@ -221,9 +221,9 @@ it("rejects a picked POSIX folder whose name ends in a space instead of adding i
   await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
   using toast = vi.spyOn(toastManager, "add");
   await act(() => openCommandPalette({ open: "add-project" }));
-  await page.getByText("Local folder", { exact: true }).click();
+  await page.getByText("local folder", { exact: true }).click();
   await act(() =>
-    (page.getByRole("button", { name: /Open in/ }).element() as HTMLButtonElement).click(),
+    (page.getByRole("button", { name: /open in/ }).element() as HTMLButtonElement).click(),
   );
 
   await vi.waitFor(() =>

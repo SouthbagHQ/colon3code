@@ -151,8 +151,8 @@ export function SidebarProjectScopeMenu({
         });
 
   const labelForKey = (key: string) => {
-    if (key === ADD_PROJECT_SCOPE_ITEM_VALUE) return gt`Add project`;
-    if (key === ALL_PROJECTS_SCOPE_VALUE) return gt`All projects`;
+    if (key === ADD_PROJECT_SCOPE_ITEM_VALUE) return gt`add project`;
+    if (key === ALL_PROJECTS_SCOPE_VALUE) return gt`all projects`;
     return projectGroupByScopeKey.get(key)?.displayName ?? key;
   };
 
@@ -243,10 +243,10 @@ export function SidebarProjectScopeMenu({
           <SidebarHeaderIconButton
             label={
               scopedProjectGroups.length > 0
-                ? gt`Projects: ${{
+                ? gt`projects: ${{
                     projects: scopedProjectGroups.map((project) => project.displayName).join(", "),
                   }}`
-                : gt`Projects`
+                : gt`projects`
             }
           />
         }
@@ -292,8 +292,8 @@ export function SidebarProjectScopeMenu({
         render={<TooltipScrollDismissArea holdPositionOnExit />}
       >
         <ComboboxSearchInput
-          aria-label={gt`Search projects`}
-          placeholder={gt`Search projects...`}
+          aria-label={gt`search projects`}
+          placeholder={gt`search projects… :3`}
           value={menuState.query}
           onKeyDown={(event) => {
             if (event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229) {
@@ -332,7 +332,7 @@ export function SidebarProjectScopeMenu({
           }}
         />
         <ComboboxEmpty>
-          <T>No matching projects.</T>
+          <T>hmm, no projects match that 3:</T>
         </ComboboxEmpty>
         <VirtualizedComboboxList
           items={filteredKeys}
@@ -422,7 +422,7 @@ export function SidebarProjectScopeMenu({
                         variant="ghost-muted"
                         tabIndex={-1}
                         aria-hidden="true"
-                        title={gt`Project settings for ${{ project: project.displayName }}`}
+                        title={gt`project settings for ${{ project: project.displayName }}`}
                         onPointerDown={(event) => event.stopPropagation()}
                         onClick={(event) => {
                           handleProjectSettings(event, project);

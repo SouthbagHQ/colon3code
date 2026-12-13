@@ -88,7 +88,7 @@ function LabsWarning({ targetHash }: { readonly targetHash: string }) {
       >
         <FlaskConicalIcon className="size-6 text-muted-foreground" aria-hidden />
         <h2 id="labs-warning-title" className="mt-4 text-lg leading-tight font-semibold">
-          <T>Labs features are not stable</T>
+          <T>labs features are not stable</T>
         </h2>
         <div id="labs-warning-description" className="mt-2 space-y-2 text-sm text-muted-foreground">
           <p>
@@ -103,7 +103,7 @@ function LabsWarning({ targetHash }: { readonly targetHash: string }) {
         </div>
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={() => void navigate({ to: "/settings/general" })}>
-            <T>Go back</T>
+            <T>go back</T>
           </Button>
           <Button autoFocus onClick={() => void accept()}>
             <T>I understand</T>
@@ -179,7 +179,7 @@ function ThreadGroupsRow() {
           settingKeys={["threadGroupsEnabled"]}
           checked={settings.threadGroupsEnabled}
           onCheckedChange={(checked) => updateSettings({ threadGroupsEnabled: Boolean(checked) })}
-          aria-label={gt`Thread groups`}
+          aria-label={gt`thread groups`}
         />
       }
     />
@@ -226,7 +226,7 @@ function ThreadPopoutWindowsRow() {
           onCheckedChange={(checked) =>
             updateSettings({ threadPopoutWindowsEnabled: Boolean(checked) })
           }
-          aria-label={gt`Thread pop-out windows`}
+          aria-label={gt`thread pop-out windows`}
         />
       }
     />

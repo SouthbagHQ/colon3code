@@ -1531,7 +1531,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       items.push({ id: "open-in-main-view", label: gt`open in main view` });
     }
     if (isPreviewFileSurface(surface) && props.onKeepFile) {
-      items.push({ id: "keep-open", label: gt`Keep open` });
+      items.push({ id: "keep-open", label: gt`keep open` });
     }
     if (surface.kind === "device" && props.onRenameDevice)
       items.push({ id: "rename", label: gt`rename` });

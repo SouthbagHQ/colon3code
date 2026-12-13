@@ -283,11 +283,11 @@ it("loads a workspace PDF when retried after reconnecting through a new address"
     return { uri: localPdf, share: async () => {}, dispose: () => {} };
   });
   await using preview = await openGallery(pdf, [], false);
-  expect(preview.container.textContent).toContain("Could not load PDF");
+  expect(preview.container.textContent).toContain("could not load PDF");
 
   reachableUrl = currentUrl;
   const retry = [...preview.container.querySelectorAll("button")].find(
-    (button) => button.textContent === "Try again",
+    (button) => button.textContent === "try again",
   )!;
   await act(async () => retry.click());
   expect(preview.container.textContent).toBe("Project manual");

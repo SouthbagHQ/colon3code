@@ -151,7 +151,7 @@ function ComposerSpeechButton(props: SpeechControlsProps) {
             {label}
             {showsShortcut ? ` (${props.shortcutLabel})` : ""}
           </div>
-          {recording ? <div>{gt`Esc discards the recording`}</div> : null}
+          {recording ? <div>{gt`esc discards the recording`}</div> : null}
         </>
       }
     >

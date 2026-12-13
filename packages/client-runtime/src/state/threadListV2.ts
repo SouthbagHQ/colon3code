@@ -229,7 +229,7 @@ export function layoutThreadListV2RowMenuActions<A extends ThreadListMenuAction>
       {
         id: "organize-menu",
         title: resolve(
-          msg({ context: "submenu of thread actions that move or arrange a thread" })`Organize`,
+          msg({ context: "submenu of thread actions that move or arrange a thread" })`organize`,
         ),
         image: "folder",
       },
@@ -239,7 +239,7 @@ export function layoutThreadListV2RowMenuActions<A extends ThreadListMenuAction>
       {
         id: "hand-off-menu",
         title: resolve(
-          msg({ context: "submenu for moving a thread to another machine or person" })`Hand off`,
+          msg({ context: "submenu for moving a thread to another machine or person" })`hand off`,
         ),
         image: "arrow.up.right",
       },
@@ -252,7 +252,7 @@ export function layoutThreadListV2RowMenuActions<A extends ThreadListMenuAction>
     ...submenuOrSingle(
       {
         id: "more",
-        title: resolve(msg({ context: "menu that holds more thread actions" })`More`),
+        title: resolve(msg({ context: "menu that holds more thread actions" })`more`),
         image: "ellipsis.circle",
       },
       moreSubactions,

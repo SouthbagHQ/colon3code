@@ -942,7 +942,7 @@ function updateTargetsSentence(
     const machines = targets.providerMachines ?? 0;
     if (update && machines > 1) {
       return resolve(
-        msg`Update ${plural(
+        msg`update ${plural(
           { providers },
           {
             one: part`${{ providers }} provider`,

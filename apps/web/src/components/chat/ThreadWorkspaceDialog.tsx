@@ -136,7 +136,7 @@ function ThreadWorkspaceDialog({ request }: { readonly request: ThreadWorkspaceD
       : selectedProject
         ? ({ type: "project", projectId: selectedProject.id } as const)
         : null;
-  const searchLabel = gt`Search projects`;
+  const searchLabel = gt`search projects`;
   const close = () => closeThreadWorkspaceDialog(request);
   const submit = async () => {
     if (!target || pending) return;

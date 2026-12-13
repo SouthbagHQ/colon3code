@@ -73,10 +73,10 @@ it("keeps the query after opening a result on a wide layout and clears it when n
     </SidebarProvider>,
     { router: "/settings/general" },
   );
-  const search = page.getByRole("combobox", { name: "Search settings" });
+  const search = page.getByRole("combobox", { name: "search settings" });
   await search.fill("theme");
 
-  await page.getByRole("option", { name: /^Theme\s*Appearance/ }).click();
+  await page.getByRole("option", { name: /^Theme\s*appearance/ }).click();
   await vi.waitFor(() => expect(screen.router?.state.location.hash).toBe("theme"));
   expect(screen.router?.state.location.pathname).toBe("/settings/appearance");
   await expect.element(search).toHaveValue("theme");
@@ -101,7 +101,7 @@ it("keeps the query after opening a result on a wide layout and clears it when n
   };
   await search.fill("theme");
   await userEvent.keyboard("{Tab}");
-  await expect.element(page.getByRole("button", { name: "Clear settings search" })).toHaveFocus();
+  await expect.element(page.getByRole("button", { name: "clear settings search" })).toHaveFocus();
   await userEvent.keyboard("{Escape}");
   await expect.element(search).toHaveValue("");
   await expect.element(search).toHaveFocus();
@@ -112,8 +112,8 @@ it("keeps the query after opening a result on a wide layout and clears it when n
   await page.viewport(640, 800);
   await expect.element(search).toHaveValue("");
   await expect.element(page.getByRole("option", { name: /Theme accent/ })).not.toBeInTheDocument();
-  await expect.element(page.getByRole("button", { name: "Appearance" })).toBeInTheDocument();
-  await page.getByRole("button", { name: "Search settings" }).click();
+  await expect.element(page.getByRole("button", { name: "appearance" })).toBeInTheDocument();
+  await page.getByRole("button", { name: "search settings" }).click();
   await search.fill("theme");
   await expect.element(page.getByRole("option", { name: /Theme accent/ })).toBeVisible();
 });
@@ -131,18 +131,18 @@ it("navigates from a section label in the compact search overlay and closes on b
     </SidebarProvider>,
     { router: "/settings/general" },
   );
-  await page.getByRole("button", { name: "Search settings" }).click();
-  await expect.element(page.getByRole("combobox", { name: "Search settings" })).toHaveFocus();
+  await page.getByRole("button", { name: "search settings" }).click();
+  await expect.element(page.getByRole("combobox", { name: "search settings" })).toHaveFocus();
 
-  await page.getByText("Appearance").click();
+  await page.getByText("appearance").click();
   await vi.waitFor(() =>
     expect(screen.router?.state.location.pathname).toBe("/settings/appearance"),
   );
-  await expect.element(page.getByRole("button", { name: "Search settings" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "search settings" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Search settings" }).click();
-  await page.getByRole("heading", { name: "Agents" }).click();
-  await expect.element(page.getByRole("button", { name: "Search settings" })).toBeVisible();
+  await page.getByRole("button", { name: "search settings" }).click();
+  await page.getByRole("heading", { name: "agents" }).click();
+  await expect.element(page.getByRole("button", { name: "search settings" })).toBeVisible();
 
   let documentEscapes = 0;
   const countEscape = (event: KeyboardEvent) => {
@@ -152,8 +152,8 @@ it("navigates from a section label in the compact search overlay and closes on b
   using _listener = {
     [Symbol.dispose]: () => document.removeEventListener("keydown", countEscape),
   };
-  const searchButton = page.getByRole("button", { name: "Search settings" });
-  const search = page.getByRole("combobox", { name: "Search settings" });
+  const searchButton = page.getByRole("button", { name: "search settings" });
+  const search = page.getByRole("combobox", { name: "search settings" });
   await searchButton.click();
   await search.fill("theme");
   await userEvent.keyboard("{Escape}");

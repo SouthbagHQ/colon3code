@@ -96,8 +96,8 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "browser-url",
       value: "https://example.com/docs",
-      paletteTitle: "Copy browser URL",
-      successTitle: "Browser URL copied",
+      paletteTitle: "copy browser URL",
+      successTitle: "browser URL copied",
     });
   });
 
@@ -111,8 +111,8 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "thread",
       value: "https://app.t3.codes/threads/env-1/thread-1",
-      paletteTitle: "Copy thread",
-      successTitle: "Thread copied",
+      paletteTitle: "copy thread",
+      successTitle: "thread copied :3",
     });
   });
 
@@ -133,7 +133,7 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "pull-request",
       value: "https://gitlab.com/group/repo/-/merge_requests/42",
-      paletteTitle: "Copy MR link",
+      paletteTitle: "copy MR link",
       successTitle: "MR link copied",
     });
 
@@ -169,8 +169,8 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "issue",
       value: "https://github.com/owner/repo/issues/7",
-      paletteTitle: "Copy issue link",
-      successTitle: "Issue link copied",
+      paletteTitle: "copy issue link",
+      successTitle: "issue link copied",
     });
 
     expect(
@@ -205,8 +205,8 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "file",
       value: "src/app.ts",
-      paletteTitle: "Copy file path",
-      successTitle: "File path copied",
+      paletteTitle: "copy file path",
+      successTitle: "file path copied",
     });
 
     expect(
@@ -218,8 +218,8 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "folder",
       value: "/repo",
-      paletteTitle: "Copy folder path",
-      successTitle: "Folder path copied",
+      paletteTitle: "copy folder path",
+      successTitle: "folder path copied",
     });
   });
 
@@ -239,7 +239,7 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "file",
       value: "src/index.ts",
-      successTitle: "File path copied",
+      successTitle: "file path copied",
     });
 
     expect(
@@ -251,8 +251,8 @@ describe("resolveActiveReferenceCopyTarget", () => {
     ).toMatchObject({
       kind: "commit",
       value: "abc1234",
-      paletteTitle: "Copy commit SHA",
-      successTitle: "Commit SHA copied",
+      paletteTitle: "copy commit SHA",
+      successTitle: "commit SHA copied",
     });
 
     expect(
@@ -283,7 +283,7 @@ describe("resolveActiveReferenceCopyTarget", () => {
       kind: "thread",
       value: "https://app.t3.codes/threads/env-1/side-1",
       description: "Side investigation",
-      successTitle: "Thread copied",
+      successTitle: "thread copied :3",
     });
 
     expect(
@@ -303,7 +303,7 @@ describe("resolveActiveReferenceCopyTarget", () => {
       kind: "thread",
       value: "https://app.t3.codes/threads/env-2/remote-1",
       description: "Remote thread",
-      successTitle: "Thread copied",
+      successTitle: "thread copied :3",
     });
   });
 
@@ -358,7 +358,7 @@ describe("copyActiveReference", () => {
     expect(addSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "success",
-        title: "Browser URL copied",
+        title: "browser URL copied",
         description: "https://example.com/",
       }),
     );

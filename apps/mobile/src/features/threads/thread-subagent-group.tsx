@@ -142,8 +142,8 @@ export function ThreadSubagentGroup(props: {
         >
           <Text className="text-sm text-foreground-muted">
             {toggle.expanded
-              ? gt`Show less`
-              : gt`${plural({ count: toggle.count }, { one: part`Show ${{ count: toggle.count }} more`, other: part`Show ${{ count: toggle.count }} more` })}`}
+              ? gt`show less`
+              : gt`${plural({ count: toggle.count }, { one: part`show ${{ count: toggle.count }} more`, other: part`show ${{ count: toggle.count }} more` })}`}
           </Text>
         </Pressable>
       ) : null}

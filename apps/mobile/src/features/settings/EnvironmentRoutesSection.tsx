@@ -142,7 +142,7 @@ export function EnvironmentRoutesSection({
     setPairingRouteId(null);
     if (result._tag !== "Failure" || isAtomCommandInterrupted(result)) return;
     Dialog.alert(
-      gt`Could not pair directly`,
+      gt`could not pair directly`,
       errorDisplayMessage(squashAtomCommandFailure(result), messages) ?? undefined,
     );
   };
@@ -391,7 +391,7 @@ function RouteRow(props: {
       {!props.editing && props.onPairDirectly ? (
         <View className="pr-4">
           <Button
-            label={pairing ? gt`Pairing…` : gt`Pair directly`}
+            label={pairing ? gt`pairing…` : gt`pair directly`}
             tone="text"
             disabled={props.pairingRouteId !== null}
             loading={pairing}

@@ -383,7 +383,7 @@ export function linkPairingNotice(
     machine.saved === null ? null : connectionErrorText(machine.saved.connection, resolve);
   if (pairing.kind === "checking") {
     return {
-      title: resolve(msg`Checking access on ${{ target }}…`),
+      title: resolve(msg`checking access on ${{ target }}…`),
       detail: null,
       reconnect: false,
     };
@@ -396,7 +396,7 @@ export function linkPairingNotice(
         reconnect: true,
       };
     case "connecting":
-      return { title: resolve(msg`Connecting to ${{ target }}…`), detail: null, reconnect: false };
+      return { title: resolve(msg`connecting to ${{ target }}…`), detail: null, reconnect: false };
     case "approval":
       return {
         title: resolve(msg`${{ target }} has not approved this device yet.`),

@@ -235,18 +235,18 @@ describe("citation comment discard confirmation", () => {
 
     await pressEscape(textarea()!);
     expect(textarea()?.value).toBe("Check the second source");
-    expect(document.activeElement?.textContent).toBe("Keep editing");
+    expect(document.activeElement?.textContent).toBe("keep editing");
 
     await pressEscape(document.activeElement!);
     expect(document.activeElement).toBe(textarea());
     expect([textarea()!.selectionStart, textarea()!.selectionEnd]).toEqual([2, 8]);
 
-    await clickButton("Cancel");
-    await clickButton("Keep editing");
+    await clickButton("cancel");
+    await clickButton("keep editing");
     expect(document.activeElement).toBe(textarea());
 
-    await clickButton("Cancel");
-    await clickButton("Discard");
+    await clickButton("cancel");
+    await clickButton("discard");
     expect(textarea()).toBeNull();
     expect(onSave).not.toHaveBeenCalled();
   });
@@ -278,18 +278,18 @@ describe("citation comment voice persistence across thread switches", () => {
 
   async function startDictation() {
     const start = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Start voice input"]',
+      'button[aria-label="start voice input"]',
     );
     expect(start).not.toBeNull();
     await act(async () => start!.click());
     await vi.waitFor(() =>
-      expect(document.querySelector('button[aria-label="Stop voice input"]')).not.toBeNull(),
+      expect(document.querySelector('button[aria-label="stop voice input"]')).not.toBeNull(),
     );
   }
 
   async function stopDictation() {
     const finish = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Stop voice input"]',
+      'button[aria-label="stop voice input"]',
     );
     expect(finish).not.toBeNull();
     await act(async () => finish!.click());
@@ -464,7 +464,7 @@ describe("citation comment voice persistence across thread switches", () => {
     expect(textarea()?.value).toBe("Prefix saved in background");
     await startDictation();
     await stopDictation();
-    await clickButton("Cancel");
+    await clickButton("cancel");
     expect(textarea()).toBeNull();
     await finishCancelled("must not be written");
     expect(storedPrompts["thread-keepalive"]).toBe(expectedSaved);

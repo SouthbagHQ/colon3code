@@ -137,9 +137,9 @@ describe("PairingClientsList", () => {
     using write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
     await using screen = await renderList({ endpointUrl: null, shareOpen: false });
 
-    await screen.getByRole("button", { name: "Copy code" }).click();
+    await screen.getByRole("button", { name: "copy code" }).click();
 
-    await expect.element(screen.getByRole("button", { name: "Copied" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "copied" })).toBeVisible();
     expect(write).toHaveBeenCalledWith("PAIRCODE");
   });
 
@@ -150,9 +150,9 @@ describe("PairingClientsList", () => {
       shareOpen: true,
     });
 
-    await screen.getByRole("button", { name: "Copy link" }).click();
+    await screen.getByRole("button", { name: "copy link" }).click();
 
-    await expect.element(screen.getByRole("button", { name: "Copied" })).toBeVisible();
-    await expect.element(screen.getByRole("button", { name: "Copy code only" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "copied" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "copy code only" })).toBeVisible();
   });
 });

@@ -1191,7 +1191,7 @@ export function GeneralSettingsPanel() {
           resetAction={
             settings.usageLimitsShowUsed !== DEFAULT_UNIFIED_SETTINGS.usageLimitsShowUsed ? (
               <SettingResetButton
-                ariaLabel={gt`Reset usage limit bar direction to default`}
+                ariaLabel={gt`reset usage limit bar direction to default`}
                 onClick={() =>
                   updateSettings({
                     usageLimitsShowUsed: DEFAULT_UNIFIED_SETTINGS.usageLimitsShowUsed,
@@ -1206,7 +1206,7 @@ export function GeneralSettingsPanel() {
               onCheckedChange={(checked) =>
                 updateSettings({ usageLimitsShowUsed: Boolean(checked) })
               }
-              aria-label={gt`Show usage consumed`}
+              aria-label={gt`show usage consumed`}
             />
           }
         />
@@ -1398,7 +1398,7 @@ export function ChatSettingsPanel() {
           resetAction={
             resizeImageAttachments !== DEFAULT_RESIZE_IMAGE_ATTACHMENTS ? (
               <SettingResetButton
-                ariaLabel={gt`Reset image attachment resizing to default`}
+                ariaLabel={gt`reset image attachment resizing to default`}
                 onClick={() => setResizeImageAttachments(DEFAULT_RESIZE_IMAGE_ATTACHMENTS)}
               />
             ) : null
@@ -1407,7 +1407,7 @@ export function ChatSettingsPanel() {
             <Switch
               checked={resizeImageAttachments}
               onCheckedChange={(checked) => setResizeImageAttachments(Boolean(checked))}
-              aria-label={gt`Resize image attachments`}
+              aria-label={gt`resize image attachments`}
             />
           }
         />
@@ -1927,7 +1927,7 @@ function PromptSuggestionsRow() {
         mixed ||
         settings.promptSuggestionsEnabled !== DEFAULT_UNIFIED_SETTINGS.promptSuggestionsEnabled ? (
           <SettingResetButton
-            ariaLabel={gt`Reset suggest next prompt to default`}
+            ariaLabel={gt`reset suggest next prompt to default`}
             onClick={() =>
               updateSettings({
                 promptSuggestionsEnabled: DEFAULT_UNIFIED_SETTINGS.promptSuggestionsEnabled,
@@ -1943,7 +1943,7 @@ function PromptSuggestionsRow() {
           onCheckedChange={(checked) =>
             updateSettings({ promptSuggestionsEnabled: Boolean(checked) })
           }
-          aria-label={gt`Suggest next prompt`}
+          aria-label={gt`suggest next prompt`}
         />
       }
     />

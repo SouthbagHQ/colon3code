@@ -2075,7 +2075,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         render={
                           <button
                             type="button"
-                            aria-label={gt`Settle thread`}
+                            aria-label={gt`settle thread`}
                             onClick={handleSettleClick}
                             onPointerDown={handleActionPointerDown}
                             className="inline-flex cursor-pointer items-center gap-1 rounded-md bg-transparent px-2 text-xs text-muted-foreground hover:text-foreground"
@@ -2083,7 +2083,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         }
                         label={
                           <>
-                            <T>Settle thread</T>
+                            <T>settle thread</T>
                           </>
                         }
                       >

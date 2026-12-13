@@ -117,7 +117,7 @@ describe("FileBrowserPanel", () => {
         workspaceMutationId={null}
       />,
     );
-    const search = page.getByRole("searchbox", { name: "Search repo files" });
+    const search = page.getByRole("searchbox", { name: "search repo files" });
     await userEvent.type(search, "My notes");
 
     await expect.element(search).toHaveValue("My notes");

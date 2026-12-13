@@ -247,7 +247,7 @@ export function FileSelectionToolbar({
     <div
       ref={setToolbarRef}
       role="toolbar"
-      aria-label={gt`Selection actions`}
+      aria-label={gt`selection actions`}
       data-file-selection-toolbar=""
       className="fixed z-50 flex flex-wrap gap-0.5 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
       onPointerDown={(event) => {
@@ -266,22 +266,22 @@ export function FileSelectionToolbar({
         type="button"
         size="sm"
         variant="ghost"
-        aria-label={gt`Quote selection in composer`}
+        aria-label={gt`quote selection in composer`}
         onClick={handleQuote}
       >
         <QuoteIcon aria-hidden="true" />
-        {gt({ context: "verb, quotes selected code into the prompt" })`Quote`}
+        {gt({ context: "verb, quotes selected code into the prompt" })`quote`}
       </Button>
       {onComment ? (
         <Button
           type="button"
           size="sm"
           variant="ghost"
-          aria-label={gt`Comment on selection`}
+          aria-label={gt`comment on selection`}
           onClick={handleComment}
         >
           <MessageCircleIcon aria-hidden="true" />
-          {gt({ context: "verb, adds a comment on selected code" })`Comment`}
+          {gt({ context: "verb, adds a comment on selected code" })`comment`}
         </Button>
       ) : null}
     </div>,

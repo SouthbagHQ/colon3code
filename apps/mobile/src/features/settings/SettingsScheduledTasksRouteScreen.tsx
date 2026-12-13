@@ -1453,7 +1453,7 @@ function TaskForm({
           {offersGateScripts && draft.schedule.mode !== "webhook" ? (
             <>
               <FormField
-                label={gt`Gate script (optional)`}
+                label={gt`gate script (optional)`}
                 value={draft.gateScript}
                 // oxlint-disable-next-line colon3code/no-untranslated-copy -- example shell command
                 placeholder='test -n "$(git status --porcelain)"'

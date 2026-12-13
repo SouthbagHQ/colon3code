@@ -104,7 +104,7 @@ function pullRequestCopyTarget(url: string, resolve: MessageResolver): ActiveRef
       )} link to the clipboard.`,
     },
     paletteTitle: resolve(
-      msg`Copy ${select(
+      msg`copy ${select(
         { term },
         {
           mr: "MR",
@@ -119,13 +119,13 @@ function pullRequestCopyTarget(url: string, resolve: MessageResolver): ActiveRef
         { term },
         {
           mr: "MR",
-          cr: "Change request",
+          cr: "change request",
           other: "PR",
         },
       )} link copied`,
     ),
     failureTitle: resolve(
-      msg`Failed to copy ${select(
+      msg`failed to copy ${select(
         { term },
         {
           mr: "MR",
@@ -151,7 +151,7 @@ function threadCopyTarget(
       unavailableMessage: msg("Clipboard API is unavailable while copying thread."),
       failureMessage: msg("Failed to copy thread to the clipboard."),
     },
-    paletteTitle: resolve(msg("Copy thread")),
+    paletteTitle: resolve(msg("copy thread")),
     paletteSearchTerms: ["copy", "thread", "thread id", "link", "reference"],
     successTitle: target.successTitle,
     failureTitle: target.failureTitle,
@@ -176,10 +176,10 @@ function filePathCopyTarget(
       unavailableMessage: msg("Clipboard API is unavailable while copying file path."),
       failureMessage: msg("Failed to copy file path to the clipboard."),
     },
-    paletteTitle: resolve(msg("Copy file path")),
+    paletteTitle: resolve(msg("copy file path")),
     paletteSearchTerms: ["copy", "file", "path", "link", "reference"],
-    successTitle: resolve(msg("File path copied")),
-    failureTitle: resolve(msg("Failed to copy file path")),
+    successTitle: resolve(msg("file path copied")),
+    failureTitle: resolve(msg("failed to copy file path")),
   };
 }
 
@@ -207,10 +207,10 @@ export function resolveActiveReferenceCopyTarget(
               unavailableMessage: msg("Clipboard API is unavailable while copying browser URL."),
               failureMessage: msg("Failed to copy browser URL to the clipboard."),
             },
-            paletteTitle: resolve(msg("Copy browser URL")),
+            paletteTitle: resolve(msg("copy browser URL")),
             paletteSearchTerms: ["copy", "browser", "preview", "url", "link", "reference"],
-            successTitle: resolve(msg("Browser URL copied")),
-            failureTitle: resolve(msg("Failed to copy browser URL")),
+            successTitle: resolve(msg("browser URL copied")),
+            failureTitle: resolve(msg("failed to copy browser URL")),
           };
         }
         break;
@@ -233,10 +233,10 @@ export function resolveActiveReferenceCopyTarget(
             unavailableMessage: msg("Clipboard API is unavailable while copying issue link."),
             failureMessage: msg("Failed to copy issue link to the clipboard."),
           },
-          paletteTitle: resolve(msg("Copy issue link")),
+          paletteTitle: resolve(msg("copy issue link")),
           paletteSearchTerms: ["copy", "issue", "link", "url", "reference"],
-          successTitle: resolve(msg("Issue link copied")),
-          failureTitle: resolve(msg("Failed to copy issue link")),
+          successTitle: resolve(msg("issue link copied")),
+          failureTitle: resolve(msg("failed to copy issue link")),
         };
       }
       case "file": {
@@ -261,10 +261,10 @@ export function resolveActiveReferenceCopyTarget(
               unavailableMessage: msg("Clipboard API is unavailable while copying folder path."),
               failureMessage: msg("Failed to copy folder path to the clipboard."),
             },
-            paletteTitle: resolve(msg("Copy folder path")),
+            paletteTitle: resolve(msg("copy folder path")),
             paletteSearchTerms: ["copy", "folder", "directory", "path", "files", "reference"],
-            successTitle: resolve(msg("Folder path copied")),
-            failureTitle: resolve(msg("Failed to copy folder path")),
+            successTitle: resolve(msg("folder path copied")),
+            failureTitle: resolve(msg("failed to copy folder path")),
           };
         }
         break;
@@ -288,10 +288,10 @@ export function resolveActiveReferenceCopyTarget(
               unavailableMessage: msg("Clipboard API is unavailable while copying commit SHA."),
               failureMessage: msg("Failed to copy commit SHA to the clipboard."),
             },
-            paletteTitle: resolve(msg("Copy commit SHA")),
+            paletteTitle: resolve(msg("copy commit SHA")),
             paletteSearchTerms: ["copy", "commit", "sha", "hash", "diff", "reference"],
-            successTitle: resolve(msg("Commit SHA copied")),
-            failureTitle: resolve(msg("Failed to copy commit SHA")),
+            successTitle: resolve(msg("commit SHA copied")),
+            failureTitle: resolve(msg("failed to copy commit SHA")),
           };
         }
         break;

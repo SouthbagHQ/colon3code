@@ -238,12 +238,12 @@ function UserFileCards({
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded
-            ? gt`Show less`
+            ? gt`show less`
             : gt`${plural(
                 { count: hiddenCount },
                 {
-                  one: part`Show ${{ count: hiddenCount }} more`,
-                  other: part`Show ${{ count: hiddenCount }} more`,
+                  one: part`show ${{ count: hiddenCount }} more`,
+                  other: part`show ${{ count: hiddenCount }} more`,
                 },
               )}`}
         </Button>
@@ -1074,7 +1074,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
         >
           {mediaAboveText ? null : (
             <MessageAuthorHeading>
-              {gt({ context: "author of the user's own message" })`You`}
+              {gt({ context: "author of the user's own message" })`you`}
             </MessageAuthorHeading>
           )}
           <UserFileCards
@@ -1104,7 +1104,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
             {folded
               ? senderLabel
               : userMessage.guestName === undefined
-                ? gt({ context: "author of the user's own message" })`You`
+                ? gt({ context: "author of the user's own message" })`you`
                 : gt`${{ name: userMessage.guestName }} (guest)`}
           </MessageAuthorHeading>
         )}

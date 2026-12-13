@@ -61,7 +61,7 @@ it("keeps another client's resize when an untouched field loses focus", async ()
     </>
   );
   await using screen = await render(toolbar(1280, 720));
-  const input = screen.getByRole("spinbutton", { name: "Viewport width" });
+  const input = screen.getByRole("spinbutton", { name: "viewport width" });
   (input.element() as HTMLInputElement).focus();
   await screen.rerender(toolbar(1024, 768));
   await expect.element(input).toHaveValue(1024);

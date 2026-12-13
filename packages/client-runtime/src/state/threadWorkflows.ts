@@ -251,10 +251,10 @@ export function queuedRunMoves(
 ) {
   if (queued.length < 2 || !queued[index]) return [];
   return [
-    { id: "moveUp", title: resolve(msg("Move up")), beforeRunId: queued[index - 1]?.run.id },
+    { id: "moveUp", title: resolve(msg("move up")), beforeRunId: queued[index - 1]?.run.id },
     {
       id: "moveDown",
-      title: resolve(msg("Move down")),
+      title: resolve(msg("move down")),
       beforeRunId: queued[index + 1] ? (queued[index + 2]?.run.id ?? null) : undefined,
     },
   ] as const;

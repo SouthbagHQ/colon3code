@@ -411,7 +411,7 @@ it("names the Changes row's line counts in words for screen readers", async () =
 
   await using _screen = await render(<Panel fixture={fixture} isGitRepo />);
 
-  const changes = page.getByRole("button", { name: /^Changes/ });
+  const changes = page.getByRole("button", { name: /^changes/ });
   await expect.element(changes).toHaveAccessibleName(/84 additions, 2 deletions/);
 });
 
@@ -438,6 +438,6 @@ it("lists a linked issue when the project root is not a repository", async () =>
   await using _screen = await render(<Panel fixture={fixture} />);
 
   await expect
-    .element(page.getByRole("link", { name: "Issue PROJ-7: Linked from a plain folder" }))
+    .element(page.getByRole("link", { name: "issue PROJ-7: Linked from a plain folder" }))
     .toBeInTheDocument();
 });

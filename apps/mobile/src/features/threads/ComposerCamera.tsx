@@ -68,11 +68,11 @@ export function useComposerCamera() {
       request.resolve(null);
       if (!permission.canAskAgain) {
         Dialog.alert(
-          gt`Camera access needed`,
-          gt`Camera access was denied for this app. Open Settings to enable it.`,
+          gt`camera access needed`,
+          gt`camera access was denied for this app. open Settings to enable it.`,
           [
             { text: gt`Cancel`, style: "cancel" },
-            { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
+            { text: gt`open Settings`, onPress: () => void Linking.openSettings() },
           ],
         );
       }
@@ -186,7 +186,7 @@ function ComposerCamera({ request }: { request: Capture }) {
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={gt`Take Photo`}
+        accessibilityLabel={gt`take photo`}
         disabled={phase !== "ready"}
         onPress={() => void shoot()}
         className="size-[80px] items-center justify-center rounded-full border-4 border-white bg-black/25 active:opacity-70 disabled:opacity-50"

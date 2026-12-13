@@ -201,13 +201,13 @@ it("finishes an OpenRouter sign-in with a pasted code", async () => {
       });
     },
     async (screen) => {
-      const destination = screen.getByRole("combobox", { name: "Transcribe with" });
+      const destination = screen.getByRole("combobox", { name: "transcribe with" });
       await destination.click();
       await page.getByRole("option", { name: "OpenRouter via Laptop" }).click();
       const dialog = page.getByRole("dialog");
-      await dialog.getByRole("button", { name: "Sign in with OpenRouter" }).click();
-      await dialog.getByLabelText("Code from OpenRouter").fill("test-code");
-      await dialog.getByRole("button", { name: "Finish" }).click();
+      await dialog.getByRole("button", { name: "sign in with OpenRouter" }).click();
+      await dialog.getByLabelText("code from OpenRouter").fill("test-code");
+      await dialog.getByRole("button", { name: "finish" }).click();
       await expect.element(dialog).not.toBeInTheDocument();
       expect(codes).toEqual([{ state: "test-state", code: "test-code" }]);
       await expect.element(destination).toHaveTextContent("OpenRouter via Laptop");
@@ -337,15 +337,15 @@ it("updates the read-aloud missing-key warning after saving and removing a key",
         const dialog = page.getByRole("dialog");
         await expect.element(missingKey).toBeVisible();
 
-        await screen.getByRole("button", { name: "Manage read-aloud key" }).click();
+        await screen.getByRole("button", { name: "manage read-aloud key" }).click();
         await dialog.getByLabelText("xAI API key", { exact: true }).fill("xai-speech-key");
-        await dialog.getByRole("button", { name: "Save key" }).click();
+        await dialog.getByRole("button", { name: "save key" }).click();
         await expect.element(dialog).not.toBeInTheDocument();
         await expect.element(missingKey).not.toBeInTheDocument();
 
-        await screen.getByRole("button", { name: "Manage read-aloud key" }).click();
-        await dialog.getByRole("button", { name: "Remove key…" }).click();
-        await dialog.getByRole("button", { name: "Remove key" }).click();
+        await screen.getByRole("button", { name: "manage read-aloud key" }).click();
+        await dialog.getByRole("button", { name: "remove key…" }).click();
+        await dialog.getByRole("button", { name: "remove key" }).click();
         await expect.element(dialog).not.toBeInTheDocument();
         await expect.element(missingKey).toBeVisible();
       },

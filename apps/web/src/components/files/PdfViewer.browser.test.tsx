@@ -218,7 +218,7 @@ it("zooms on a trackpad pinch, which Chromium sends as a ctrl wheel", async () =
     await expect.element(screen.getByText("1 / 2 pages"), { timeout: 10_000 }).toBeVisible();
     const region = screen.container.querySelector<HTMLElement>('[role="region"]')!;
     const page = await vi.waitFor(() => {
-      const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="Page 1"]')!;
+      const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="page 1"]')!;
       expect(canvas.getBoundingClientRect().width).toBe(region.clientWidth - 32);
       return canvas;
     });
@@ -238,11 +238,11 @@ it("zooms on a trackpad pinch, which Chromium sends as a ctrl wheel", async () =
     // Without preventDefault the browser zooms the whole app instead of the PDF.
     expect(pinch.defaultPrevented).toBe(true);
     await expect
-      .element(screen.getByRole("button", { name: "Fit width" }))
-      .not.toHaveTextContent("Fit width");
+      .element(screen.getByRole("button", { name: "fit width" }))
+      .not.toHaveTextContent("fit width");
     await vi.waitFor(() =>
       expect(
-        region.querySelector('canvas[aria-label="Page 1"]')!.getBoundingClientRect().width,
+        region.querySelector('canvas[aria-label="page 1"]')!.getBoundingClientRect().width,
       ).toBeGreaterThan(fitted),
     );
   } finally {
@@ -259,7 +259,7 @@ it("zooms on a Safari trackpad pinch, which arrives as gesture events", async ()
     await expect.element(screen.getByText("1 / 2 pages"), { timeout: 10_000 }).toBeVisible();
     const region = screen.container.querySelector<HTMLElement>('[role="region"]')!;
     const page = await vi.waitFor(() => {
-      const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="Page 1"]')!;
+      const canvas = region.querySelector<HTMLCanvasElement>('canvas[aria-label="page 1"]')!;
       expect(canvas.getBoundingClientRect().width).toBe(region.clientWidth - 32);
       return canvas;
     });
@@ -275,11 +275,11 @@ it("zooms on a Safari trackpad pinch, which arrives as gesture events", async ()
     expect(gesture("gesturestart", 1).defaultPrevented).toBe(true);
     expect(gesture("gesturechange", 1.2).defaultPrevented).toBe(true);
     await expect
-      .element(screen.getByRole("button", { name: "Fit width" }))
-      .not.toHaveTextContent("Fit width");
+      .element(screen.getByRole("button", { name: "fit width" }))
+      .not.toHaveTextContent("fit width");
     await vi.waitFor(() =>
       expect(
-        region.querySelector('canvas[aria-label="Page 1"]')!.getBoundingClientRect().width,
+        region.querySelector('canvas[aria-label="page 1"]')!.getBoundingClientRect().width,
       ).toBeGreaterThan(fitted),
     );
   } finally {
@@ -305,7 +305,7 @@ it("keeps the point under a pinch in place when the parent stores each view chan
     await using screen = await render(<Host />, { container });
     await expect.element(screen.getByText("1 / 2 pages"), { timeout: 10_000 }).toBeVisible();
     const region = screen.container.querySelector<HTMLElement>('[role="region"]')!;
-    const canvas = () => region.querySelector<HTMLCanvasElement>('canvas[aria-label="Page 1"]')!;
+    const canvas = () => region.querySelector<HTMLCanvasElement>('canvas[aria-label="page 1"]')!;
     await vi.waitFor(() =>
       expect(canvas().getBoundingClientRect().width).toBe(region.clientWidth - 32),
     );

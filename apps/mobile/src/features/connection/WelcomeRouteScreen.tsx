@@ -17,8 +17,8 @@ export function WelcomeRouteScreen() {
   const gt = useGT();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const signIn = gt`Sign in to ${{ product: "T3 Connect" }}`;
-  const pair = gt`Connect locally instead`;
+  const signIn = gt`sign in to ${{ product: "T3 Connect" }}`;
+  const pair = gt`connect locally instead`;
   const focused = useIsFocused();
   const { isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
   const paired = useAtomValue(
@@ -69,7 +69,7 @@ export function WelcomeRouteScreen() {
             className="text-center font-t3-bold text-white"
             style={{ fontSize: 32, lineHeight: 39, letterSpacing: -1.25 }}
           >
-            {gt`Welcome to ${{ product: ":3 Code" }}`}
+            {gt`welcome to ${{ product: ":3 Code" }}`}
           </Text>
           <Text
             className="mt-3 max-w-[246px] text-center"
@@ -91,7 +91,7 @@ export function WelcomeRouteScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={pair}
-            accessibilityHint={gt`Pair with a QR code or address`}
+            accessibilityHint={gt`pair with a QR code or address`}
             onPress={() => navigation.navigate("ConnectionsNew", { mode: "direct" })}
             className="mt-1.5 min-h-[54px] w-full items-center justify-center px-4 py-3 active:opacity-70"
           >

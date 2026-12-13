@@ -455,7 +455,7 @@ function FloatingStatusLabel(props: {
       <StatusLabelRow
         key="goal"
         accessibilityLabel={props.status.accessibilityLabel}
-        accessibilityHint={gt`Shows the goal objective and usage`}
+        accessibilityHint={gt`shows the goal objective and usage`}
         accessibilityRole="button"
         className="gap-2"
         onLayout={props.onLayout}

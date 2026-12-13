@@ -1248,7 +1248,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
           className="absolute inset-x-6 z-50"
           style={{ bottom: insets.bottom + 12 }}
         >
-          <Toast message={gt`Quoted in draft`} singleLine />
+          <Toast message={gt`quoted in draft`} singleLine />
         </View>
       ) : Platform.OS === "ios" && mediaActions.saved ? (
         <View

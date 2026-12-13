@@ -105,12 +105,12 @@ describe("ProviderEnvironmentSection external settings writes", () => {
       <ProviderEnvironmentSection environment={environment} onChange={onChange} />,
     );
 
-    await userEvent.type(screen.getByLabelText("Environment variable value 2"), "X");
+    await userEvent.type(screen.getByLabelText("environment variable value 2"), "X");
     await screen.rerender(
       <ProviderEnvironmentSection environment={environment.slice(1)} onChange={onChange} />,
     );
 
-    const beta = screen.getByLabelText("Environment variable value 1");
+    const beta = screen.getByLabelText("environment variable value 1");
     await expect.element(beta).toHaveValue("2X");
     await expect.element(beta).toHaveFocus();
     await userEvent.keyboard("{Enter}");
@@ -133,11 +133,11 @@ describe("ProviderEnvironmentSection external settings writes", () => {
     );
 
     await userEvent.fill(
-      screen.getByRole("textbox", { name: "Environment variable name 1" }),
+      screen.getByRole("textbox", { name: "environment variable name 1" }),
       "GAMMA",
     );
     await userEvent.tab();
-    await userEvent.type(screen.getByLabelText("Environment variable value 1"), "X");
+    await userEvent.type(screen.getByLabelText("environment variable value 1"), "X");
     await screen.rerender(
       <ProviderEnvironmentSection
         environment={[
@@ -148,8 +148,8 @@ describe("ProviderEnvironmentSection external settings writes", () => {
       />,
     );
 
-    await expect.element(screen.getByLabelText("Environment variable value 1")).toHaveValue("1X");
-    await expect.element(screen.getByLabelText("Environment variable value 2")).toHaveValue("2");
+    await expect.element(screen.getByLabelText("environment variable value 1")).toHaveValue("1X");
+    await expect.element(screen.getByLabelText("environment variable value 2")).toHaveValue("2");
   });
 
   it("keeps a half-typed value on its own duplicate when another tab edits the first", async () => {
@@ -164,7 +164,7 @@ describe("ProviderEnvironmentSection external settings writes", () => {
       />,
     );
 
-    await userEvent.type(screen.getByLabelText("Environment variable value 2"), "X");
+    await userEvent.type(screen.getByLabelText("environment variable value 2"), "X");
     await screen.rerender(
       <ProviderEnvironmentSection
         environment={[

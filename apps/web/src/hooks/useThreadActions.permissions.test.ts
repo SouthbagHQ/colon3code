@@ -573,7 +573,7 @@ describe("thread action permissions", () => {
     expect(state.confirm).toHaveBeenCalledTimes(2);
     expect(state.confirm).toHaveBeenNthCalledWith(
       2,
-      expect.stringContaining("Delete the worktree too?"),
+      expect.stringContaining("should we delete the worktree too? 3:"),
       { variant: "destructive" },
     );
     expect(state.requests.map((request) => request.action)).toEqual([

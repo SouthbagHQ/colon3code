@@ -378,13 +378,13 @@ export function EnvironmentVoiceStatus(props: {
   if (!voice.connection || !status || !status.supported)
     return (
       <VoiceStatusRow
-        label={gt`Local model`}
+        label={gt`local model`}
         description={
           !voice.connection
-            ? gt`Not available on this environment`
+            ? gt`not available on this environment`
             : status?.supported === false
               ? status.reason
-              : gt`Checking…`
+              : gt`checking…`
         }
       />
     );
@@ -401,15 +401,15 @@ export function EnvironmentVoiceStatus(props: {
     return (
       <ListRow
         label={active}
-        description={gt`Ready on ${{ environment: props.label }}`}
+        description={gt`ready on ${{ environment: props.label }}`}
         onPress={openModels}
       />
     );
   if (!voice.canManage)
     return (
       <VoiceStatusRow
-        label={gt`Local model`}
-        description={gt`No model installed · Add one using ${{ product: ":3 Code" }} on ${{ environment: props.label }}`}
+        label={gt`local model`}
+        description={gt`no model installed · add one using ${{ product: ":3 Code" }} on ${{ environment: props.label }}`}
       />
     );
   return (
@@ -450,8 +450,8 @@ function RecommendedModelRow(props: {
   if (!choice)
     return (
       <ListRow
-        label={gt`Local model`}
-        description={gt`No model installed · Choose one to download`}
+        label={gt`local model`}
+        description={gt`no model installed · choose one to download`}
         onPress={props.onChoose}
       />
     );
@@ -459,10 +459,10 @@ function RecommendedModelRow(props: {
   return (
     <ListActionRow
       icon="tray.and.arrow.down"
-      label={gt`Download ${{ model: choice.model.name }}`}
+      label={gt`download ${{ model: choice.model.name }}`}
       description={
         choice.language
-          ? gt`Recommended for ${{ language: languageLabel(choice.language, locale) }} · ${{ size }}`
+          ? gt`recommended for ${{ language: languageLabel(choice.language, locale) }} · ${{ size }}`
           : size
       }
       disabled={props.voice.busy || props.voice.downloading}

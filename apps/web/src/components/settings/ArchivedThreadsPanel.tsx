@@ -338,13 +338,13 @@ export function ArchivedThreadsPanel() {
             <PageEmptyTiles>
               <PageEmptyTile
                 icon={<ArchiveIcon />}
-                title={gt`Archive a thread`}
+                title={gt`archive a thread`}
                 description={gt`From its menu in the sidebar.`}
               />
               <PageEmptyTile
                 icon={<CheckCheckIcon />}
-                title={gt`Settled threads`}
-                description={gt`Cleared from Settled.`}
+                title={gt`settled threads`}
+                description={gt`Cleared from settled.`}
               />
             </PageEmptyTiles>
           </PageEmptyState>

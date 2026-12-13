@@ -275,7 +275,7 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
               ) : null}
               {question.multiSelect ? (
                 <Text textRole="footnote" className="text-foreground-secondary">
-                  <T>Select all that apply</T>
+                  <T>select all that apply</T>
                 </Text>
               ) : null}
               <ListSection>

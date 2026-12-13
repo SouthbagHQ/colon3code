@@ -259,7 +259,7 @@ export function workspaceConnectionStatusPresentation(
     state.networkStatus !== "offline" &&
     (!shown || (state.hasReadyEnvironment && state.hasLoadedShellSnapshot))
   ) {
-    return { label: resolve(msg("Syncing threads...")), showsProgress: false, syncing: true };
+    return { label: resolve(msg("syncing threads…")), showsProgress: false, syncing: true };
   }
   if (!shown) return null;
   return {

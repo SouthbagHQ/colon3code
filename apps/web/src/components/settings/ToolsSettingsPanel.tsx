@@ -161,7 +161,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
   return (
     <SettingsPageContainer>
       {canManage && settings && failures.length > 0 ? (
-        <SettingsSection id="mcp-failures" title={gt`Needs attention`}>
+        <SettingsSection id="mcp-failures" title={gt`needs attention`}>
           {failures.map(
             ({ name, instanceId, provider, signIn, canDisable, definedBy, projectId }) => {
               const checkout = projectId ? checkouts.get(projectId) : undefined;
@@ -217,10 +217,10 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
                               ),
                             });
                           }}
-                        >{gt`Open thread`}</InlineButton>
+                        >{gt`open thread`}</InlineButton>
                       </span>
                     ) : (
-                      gt`Failed to start in ${{ provider }}`
+                      gt`failed to start in ${{ provider }}`
                     )
                   }
                   control={
@@ -550,7 +550,7 @@ function RemoveMcpServer({
             title: gt`couldn't remove ${{ server: name }}`,
             description: formatEnvironmentQueryError(result.cause, m),
           }
-        : { type: "success", title: gt`Removed ${{ server: name }}` },
+        : { type: "success", title: gt`removed ${{ server: name }}` },
     );
   };
 
@@ -560,11 +560,11 @@ function RemoveMcpServer({
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "sm"}
         disabled={disabled}
-        aria-label={gt`Remove ${{ server: name }} from :3 Code`}
+        aria-label={gt`remove ${{ server: name }} from :3 Code`}
         onClick={() => setRemoving("confirm")}
       >
         <Trash2Icon aria-hidden />
-        {compact ? null : <T>Remove</T>}
+        {compact ? null : <T>remove</T>}
       </Button>
       <AlertDialog
         open={removing !== null}
@@ -574,7 +574,7 @@ function RemoveMcpServer({
       >
         <AlertDialogPopup>
           <AlertDialogHeader>
-            <AlertDialogTitle>{gt`Remove ${{ server: name }}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{gt`remove ${{ server: name }}?`}</AlertDialogTitle>
             <AlertDialogDescription>
               {source !== "agent" && source.projectLabel ? (
                 <span className="block break-all">{source.projectLabel}</span>
@@ -596,7 +596,7 @@ function RemoveMcpServer({
               disabled={removing === "busy"}
               render={<Button variant="outline" disabled={removing === "busy"} />}
             >
-              <T>Cancel</T>
+              <T>cancel</T>
             </AlertDialogClose>
             <Button
               variant="destructive"
@@ -604,7 +604,7 @@ function RemoveMcpServer({
               onClick={() => void remove()}
             >
               {removing === "busy" && <Spinner size="sm" />}
-              <T>Remove</T>
+              <T>remove</T>
             </Button>
           </AlertDialogFooter>
         </AlertDialogPopup>
@@ -1006,7 +1006,7 @@ function AgentMcpServerRows({
       <Button
         size="sm"
         variant="outline"
-        aria-label={gt`Turn ${{ server: name }} back on for agents in :3 Code`}
+        aria-label={gt`turn ${{ server: name }} back on for agents in :3 Code`}
         disabled={!canSwitch}
         onClick={() => {
           if (perServerUpdates) {
@@ -1025,7 +1025,7 @@ function AgentMcpServerRows({
           );
         }}
       >
-        <T context="lets agents load an MCP server again">Turn on</T>
+        <T context="lets agents load an MCP server again">turn on</T>
       </Button>
     </EditControl>
   );

@@ -193,7 +193,7 @@ describe("HtmlRenderDocument", () => {
     await expect
       .element(page.getByRole("dialog").getByRole("img", { name: "Riviera" }))
       .toBeVisible();
-    await page.getByRole("button", { name: "Close image preview" }).click();
+    await page.getByRole("button", { name: "close image preview" }).click();
     await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
 
     await frame.getByAltText("Top").click();

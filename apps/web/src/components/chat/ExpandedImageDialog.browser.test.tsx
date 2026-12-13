@@ -22,8 +22,8 @@ describe("ExpandedImageDialog", () => {
       { router: false },
     );
 
-    await expect.element(screen.getByText(/could not be loaded|Image unavailable/)).toBeVisible();
-    await expect.element(screen.getByRole("button", { name: "Draw on image" })).toBeDisabled();
+    await expect.element(screen.getByText(/couldn't be loaded|image unavailable/)).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "draw on image" })).toBeDisabled();
   });
 
   it("Enter saves after using the canvas following a toolbar click", async () => {

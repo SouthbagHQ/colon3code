@@ -579,7 +579,7 @@ it("steps find matches with Mod+G and Mod+Shift+G from the find input", async ()
     />,
     options,
   );
-  await userEvent.click(screen.getByRole("searchbox", { name: "Find in thread" }));
+  await userEvent.click(screen.getByRole("searchbox", { name: "find in thread" }));
 
   await userEvent.keyboard("{Control>}g{/Control}");
   await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
@@ -634,12 +634,12 @@ it("lets the find input take Mod+Shift+G before the branch picker binding", asyn
     <ChatWithFindBar branchOpens={branchOpens} steps={steps} />,
     options,
   );
-  await userEvent.click(screen.getByRole("searchbox", { name: "Find in thread" }));
+  await userEvent.click(screen.getByRole("searchbox", { name: "find in thread" }));
   await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
   expect(steps).toEqual([-1]);
   expect(branchOpens).toEqual([]);
 
-  await userEvent.click(screen.getByRole("button", { name: "Previous match" }));
+  await userEvent.click(screen.getByRole("button", { name: "previous match" }));
   steps.length = 0;
   await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
   expect(branchOpens).toEqual(["open"]);

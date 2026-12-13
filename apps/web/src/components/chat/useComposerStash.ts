@@ -258,7 +258,7 @@ export function useComposerStash(input: {
     ) {
       toastManager.add({
         type: "error",
-        title: m(msg("Stashed thread mentions belong to another environment")),
+        title: m(msg("hmm, those stashed thread mentions belong to another environment 3:")),
         description: m(msg("Restore this prompt in an environment that can read those threads.")),
       });
       return;

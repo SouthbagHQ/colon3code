@@ -41,7 +41,7 @@ function canChange(threads: ReadonlyArray<Thread>): boolean {
     )
   )
     return true;
-  Dialog.alert(m(msg("Could not update group")), m(msg("This connection cannot change threads.")));
+  Dialog.alert(m(msg("could not update group")), m(msg("This connection cannot change threads.")));
   return false;
 }
 
@@ -69,7 +69,7 @@ async function setThreadGroups(changes: ReadonlyArray<GroupChange>) {
   const error = Cause.squash(failures[0]!.cause);
   Dialog.alert(
     count === results.length
-      ? m(msg("Could not update group"))
+      ? m(msg("could not update group"))
       : m(
           msg`${plural(
             { count },
@@ -102,11 +102,11 @@ export function addThreadToNewGroup(input: Thread) {
   const thread = liveThread(input);
   if (!canChange([thread])) return;
   Dialog.prompt({
-    title: m(msg("New group")),
+    title: m(msg("new group")),
     message: m(msg("Threads in a group list together, also across projects and machines.")),
-    placeholder: m(msg("Group name")),
+    placeholder: m(msg("group name")),
     initialValue: "",
-    confirmText: m(msg({ context: "verb, creates a thread group" })`Create`),
+    confirmText: m(msg({ context: "verb, creates a thread group" })`create`),
     onConfirm: (value) => {
       const name = threadGroupName(value);
       if (name === null) return;
@@ -124,9 +124,9 @@ export function addThreadToNewGroup(input: Thread) {
 export function renameThreadGroup(group: ThreadGroup) {
   if (!canChange(threadGroupEditTargets(liveThreads(), group.id))) return;
   Dialog.prompt({
-    title: m(msg("Rename group")),
+    title: m(msg("rename group")),
     initialValue: group.name,
-    confirmText: m(msg({ context: "verb, confirms renaming a thread" })`Rename`),
+    confirmText: m(msg({ context: "verb, confirms renaming a thread" })`rename`),
     onConfirm: (value) => {
       const name = threadGroupName(value);
       if (name === null) return;
@@ -142,9 +142,9 @@ export function renameThreadGroup(group: ThreadGroup) {
 export function ungroupThreadGroup(group: ThreadGroup) {
   if (!canChange(threadGroupEditTargets(liveThreads(), group.id))) return;
   Dialog.confirm({
-    title: m(msg`Ungroup ${{ name: group.name }}?`),
+    title: m(msg`ungroup ${{ name: group.name }}?`),
     message: m(msg("Threads stay in their current lists.")),
-    confirmText: m(msg("Ungroup threads")),
+    confirmText: m(msg("ungroup threads")),
     onConfirm: () => {
       const targets = threadGroupEditTargets(liveThreads(), group.id);
       void setThreadGroups(targets.map((thread) => ({ thread, group: null })));

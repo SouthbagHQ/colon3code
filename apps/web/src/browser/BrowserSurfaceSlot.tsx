@@ -45,12 +45,12 @@ function BrowserInMainWindow({ className }: { readonly className?: string | unde
     <Empty className={className}>
       <EmptyHeader>
         <EmptyTitle>
-          <T>This browser tab is in the main window</T>
+          <T>this browser tab is in the main window</T>
         </EmptyTitle>
       </EmptyHeader>
       <EmptyContent>
         <Button size="sm" variant="outline" onClick={() => returnToMainWindow?.()}>
-          <T>Return to main window to view browser</T>
+          <T>return to main window to view browser</T>
         </Button>
       </EmptyContent>
     </Empty>

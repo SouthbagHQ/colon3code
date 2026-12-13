@@ -752,13 +752,13 @@ export const ThreadListV2GroupHeader = memo(function ThreadListV2GroupHeader(pro
   const menuActions: MenuAction[] = [
     {
       id: GROUP_MENU_ACTION_IDS.rename,
-      title: gt`Rename group`,
+      title: gt`rename group`,
       image: "pencil",
       attributes: { disabled: !props.canEdit },
     },
     {
       id: GROUP_MENU_ACTION_IDS.ungroup,
-      title: gt`Ungroup threads`,
+      title: gt`ungroup threads`,
       image: "list.bullet.indent",
       attributes: { disabled: !props.canEdit, destructive: true },
     },
@@ -871,7 +871,7 @@ export const ThreadListV2GroupHeader = memo(function ThreadListV2GroupHeader(pro
       </Menu>
       <Menu
         accessible
-        accessibilityLabel={gt`Group actions for ${{ name: heading.group.name }}`}
+        accessibilityLabel={gt`group actions for ${{ name: heading.group.name }}`}
         accessibilityRole="button"
         actions={menuActions}
         onPressAction={onMenuAction}
@@ -1759,19 +1759,19 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       return [
         {
           id: "group-menu",
-          title: gt({ context: "submenu, a thread's group actions" })`Group`,
+          title: gt({ context: "submenu, a thread's group actions" })`group`,
           image: "list.bullet.indent",
           subactions: [
             ...joinable.map((group) => ({ id: `group:join:${group.id}`, title: group.name })),
-            { id: "group:new", title: gt`New group…`, image: "plus" },
-            { id: "group:remove", title: gt`Remove from group`, image: "minus" },
+            { id: "group:new", title: gt`new group…`, image: "plus" },
+            { id: "group:remove", title: gt`remove from group`, image: "minus" },
           ],
         },
       ];
     }
     const title = grouped
-      ? gt({ context: "submenu, moves a thread into another thread group" })`Move to group`
-      : gt({ context: "submenu, adds a thread to a thread group" })`Add to group`;
+      ? gt({ context: "submenu, moves a thread into another thread group" })`move to group`
+      : gt({ context: "submenu, adds a thread to a thread group" })`add to group`;
     return [
       joinable.length === 0
         ? { id: "group:new", title: `${title}…`, image: "list.bullet.indent" }
@@ -1781,10 +1781,10 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             image: "list.bullet.indent",
             subactions: [
               ...joinable.map((group) => ({ id: `group:join:${group.id}`, title: group.name })),
-              { id: "group:new", title: gt`New group…`, image: "plus" },
+              { id: "group:new", title: gt`new group…`, image: "plus" },
             ],
           },
-      ...(grouped ? [{ id: "group:remove", title: gt`Remove from group`, image: "minus" }] : []),
+      ...(grouped ? [{ id: "group:remove", title: gt`remove from group`, image: "minus" }] : []),
     ];
   }, [gt, props.canGroupThreads, props.threadGroups, thread.group]);
   const secondaryMetaItems = useMemo<MenuAction[]>(
@@ -1819,7 +1819,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         ? [
             {
               id: "select",
-              title: gt({ context: "verb, enters multi-select mode for threads" })`Select`,
+              title: gt({ context: "verb, enters multi-select mode for threads" })`select`,
               image: "checkmark.circle",
             },
           ]

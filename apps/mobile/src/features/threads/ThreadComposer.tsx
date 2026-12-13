@@ -494,7 +494,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     draftMessage.length === 0 ? (props.promptSuggestion ?? null) : null;
   const firstLineHeight = Math.ceil(bodyText.lineHeight);
   const editorPlaceholder = offeredPromptSuggestion ?? props.placeholder;
-  const editorPlaceholderHint = offeredPromptSuggestion === null ? undefined : gt`Space to use`;
+  const editorPlaceholderHint = offeredPromptSuggestion === null ? undefined : gt`space to use`;
   const { usesLargeControls, paddingVertical: surfacePaddingVertical } = useComposerChrome();
   const showsCommandMenu =
     !isSubmissionLocked &&

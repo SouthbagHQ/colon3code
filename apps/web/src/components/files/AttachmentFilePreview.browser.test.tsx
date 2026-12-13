@@ -290,7 +290,7 @@ describe("bounded binary previews", () => {
       await screen.getByRole("button", { name: "Contents" }).click();
       await screen.getByRole("button", { name: "Info.plist" }).click();
       await vi.waitFor(() => expect(heldNetworkId).toBeDefined());
-      await screen.getByRole("button", { name: "Back to archive" }).click();
+      await screen.getByRole("button", { name: "back to archive" }).click();
       await vi.waitFor(() =>
         expect(failed).toHaveBeenCalledWith(
           expect.objectContaining({ requestId: heldNetworkId, canceled: true }),
@@ -880,9 +880,9 @@ it("finds text in a rendered Markdown attachment while focus is on the panel hea
   );
   await expect.element(screen.getByText("A second quartermaster waits.")).toBeVisible();
   // Where focus is after "Show rendered markdown": on the header, outside the rendered text.
-  (screen.getByRole("button", { name: "Show markdown source" }).element() as HTMLElement).focus();
+  (screen.getByRole("button", { name: "show markdown source" }).element() as HTMLElement).focus();
   await userEvent.keyboard("{ControlOrMeta>}f{/ControlOrMeta}");
-  const find = screen.getByRole("searchbox", { name: "Find in file" });
+  const find = screen.getByRole("searchbox", { name: "find in file" });
   await expect.element(find).toHaveFocus();
   // The first match starts in bold text and ends outside it.
   await userEvent.keyboard("quartermaster");
@@ -893,13 +893,13 @@ it("finds text in a rendered Markdown attachment while focus is on the panel hea
   const marked = () => document.querySelector("[data-file-find-highlights]");
   expect(marked()?.textContent).toContain("A second quartermaster waits.");
   // Finding again from a step button must not make that soon-unmounted button the return target.
-  await userEvent.click(screen.getByRole("button", { name: "Next match" }));
+  await userEvent.click(screen.getByRole("button", { name: "next match" }));
   await userEvent.keyboard("{ControlOrMeta>}f{/ControlOrMeta}");
   await expect.element(find).toHaveFocus();
   await userEvent.keyboard("{Escape}");
   await expect.element(find).not.toBeInTheDocument();
   expect(marked()).toBeNull();
-  await expect.element(screen.getByRole("button", { name: "Show markdown source" })).toHaveFocus();
+  await expect.element(screen.getByRole("button", { name: "show markdown source" })).toHaveFocus();
 });
 
 it("keeps a workspace PDF open across URL renewals and reloads it when the file changes", async () => {

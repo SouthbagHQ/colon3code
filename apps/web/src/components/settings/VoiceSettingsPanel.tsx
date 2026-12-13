@@ -1019,14 +1019,14 @@ function SpeechModelSummaryRow({
   const needsSelection = model.state === "installed" && listed !== undefined && !listed.active;
   const stateLabel =
     model.state === "verifying"
-      ? gt`Verifying download…`
+      ? gt`verifying download…`
       : model.state === "downloading"
         ? gt`${{ percent: speechModelDownloadPercent(model.downloaded, model.size) }}% downloaded`
         : model.state === "downloadable"
-          ? gt`Not downloaded`
+          ? gt`not downloaded`
           : needsSelection
             ? null
-            : gt`Ready`;
+            : gt`ready`;
   return (
     <SettingsRow
       title={title}
@@ -1049,14 +1049,14 @@ function SpeechModelSummaryRow({
             disabled={controlsDisabled}
             onClick={() =>
               void run(
-                gt`Could not download the model`,
+                gt`aw, couldn't download the model 3:`,
                 () => runEnvironmentSpeech(installEnvironmentSpeechModel(prepared, model.id)),
                 model.id,
               )
             }
           >
             <DownloadIcon />
-            <T>Download</T>
+            <T>download</T>
           </Button>
         ) : needsSelection ? (
           <Button
@@ -1064,12 +1064,12 @@ function SpeechModelSummaryRow({
             variant="outline"
             disabled={controlsDisabled}
             onClick={() =>
-              void run(gt`Could not select the model`, () =>
+              void run(gt`aw, couldn't select the model 3:`, () =>
                 runEnvironmentSpeech(selectEnvironmentSpeechModel(prepared, model.id)),
               )
             }
           >
-            <T>Use model</T>
+            <T>use model</T>
           </Button>
         ) : null
       }

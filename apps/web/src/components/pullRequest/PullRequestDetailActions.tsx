@@ -547,14 +547,14 @@ export function PullRequestApproveAction({
             <Button size="xs" variant={variant} onClick={onFinishReview}>
               <MessageSquareIcon aria-hidden className="size-3.5" />
               <span className="@max-[30rem]/pr-header:sr-only">
-                <T>Finish review</T>
+                <T>finish review</T>
               </span>
             </Button>
           </span>
         }
         label={
           <>
-            <T>Finish review</T>
+            <T>finish review</T>
           </>
         }
       />
@@ -562,7 +562,7 @@ export function PullRequestApproveAction({
   }
 
   if (viewerReview === "approved" || approvedHead !== null) {
-    const approvedLabel = gt`You approved`;
+    const approvedLabel = gt`you approved`;
     return (
       <SharedTooltipTrigger
         key="approved"
@@ -600,7 +600,7 @@ export function PullRequestApproveAction({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: m(msg("The review could not be submitted")),
+        title: m(msg("the review could not be submitted")),
         description: readableFailure(
           squashAtomCommandFailure(result),
           m(msg("Something went wrong. Try again.")),
@@ -610,14 +610,14 @@ export function PullRequestApproveAction({
       setApprovedHead({ sha: headSha, readAt: null });
       toastManager.add({
         type: "success",
-        title: m(msg("Review submitted")),
+        title: m(msg("review submitted")),
       });
     }
     onApproved();
   };
 
   const armed = inlineConfirm.isArmed("approve-review");
-  const approveLabel = gt({ context: "review verdict" })`Approve`;
+  const approveLabel = gt({ context: "review verdict" })`approve`;
   const label = pending ? gt`approving…` : armed ? gt`confirm approve?` : approveLabel;
   return (
     <SharedTooltipTrigger

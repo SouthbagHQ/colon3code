@@ -416,8 +416,8 @@ function RemoteSubagentRow(props: {
             <span className="block font-medium">{title}</span>
             <span className="block text-muted-foreground">
               {opener?.mode === "linked"
-                ? gt`Read the thread on ${{ label: remoteChild.label }}`
-                : gt`Open on ${{ label: remoteChild.label }}`}
+                ? gt`read the thread on ${{ label: remoteChild.label }}`
+                : gt`open on ${{ label: remoteChild.label }}`}
             </span>
           </TooltipPopup>
         }
@@ -483,9 +483,9 @@ function SubagentRowItem(props: {
   const attentionKind = childShell === null ? null : subagentRequest(childShell);
   const attention =
     attentionKind === "approval"
-      ? gt`Needs approval`
+      ? gt`needs approval`
       : attentionKind === "user_input"
-        ? gt`Needs input`
+        ? gt`needs input`
         : null;
   const preview = formatCompactPreview(
     (subagent ? subagentDetailPreview(subagent) : null) ??
@@ -710,7 +710,7 @@ function SubagentRowItem(props: {
               size="icon-micro"
               aria-expanded={workflowExpanded}
               aria-label={
-                workflowExpanded ? gt`Collapse ${{ label: title }}` : gt`Expand ${{ label: title }}`
+                workflowExpanded ? gt`collapse ${{ label: title }}` : gt`expand ${{ label: title }}`
               }
               onClick={(event) => {
                 event.stopPropagation();
@@ -731,14 +731,14 @@ function SubagentRowItem(props: {
                 <RowActionButton
                   label={
                     stopTarget.kind === "workflow"
-                      ? gt`Stop entire workflow`
-                      : gt`Stop subagent ${{ threadTitle: title }}`
+                      ? gt`stop entire workflow`
+                      : gt`stop subagent ${{ threadTitle: title }}`
                   }
                   tooltip={
                     stopTarget.kind === "workflow" ? (
-                      <T>Stop entire workflow</T>
+                      <T>stop entire workflow</T>
                     ) : (
-                      <T>Stop subagent</T>
+                      <T>stop subagent</T>
                     )
                   }
                   disabled={ctx.stoppingId !== null}
@@ -753,7 +753,7 @@ function SubagentRowItem(props: {
               ) : null}
               {childThreadId !== null ? (
                 <RowActionButton
-                  label={gt`Open in main view`}
+                  label={gt`open in main view`}
                   onClick={() => ctx.openInMain(childThreadId)}
                 >
                   <ArrowUpRightIcon aria-hidden className="size-3.5" />
@@ -869,7 +869,7 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
       toastManager.add({
         type: "error",
         title:
-          target.kind === "workflow" ? gt`Could not stop workflow` : gt`Could not stop subagent`,
+          target.kind === "workflow" ? gt`could not stop workflow` : gt`could not stop subagent`,
       });
     }
   };
@@ -887,7 +887,7 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
           <>
             <Spinner size="sm" />
             <p className="text-xs text-muted-foreground">
-              <T>Loading…</T>
+              <T>loading…</T>
             </p>
           </>
         ) : (
@@ -895,9 +895,9 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
             <BotIcon aria-hidden className="size-6 text-muted-foreground/60" />
             <p className="text-sm font-medium">
               {familyReadState === "failed" ? (
-                <T>Could not load subagents</T>
+                <T>could not load subagents</T>
               ) : (
-                <T>No subagents yet</T>
+                <T>no subagents yet</T>
               )}
             </p>
             {familyReadState === "failed" ? (
@@ -906,7 +906,7 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
                 variant="outline"
                 onClick={() => threadFamilies.refresh(appAtomRegistry, environmentId, threadId)}
               >
-                <T>Retry</T>
+                <T>retry</T>
               </Button>
             ) : null}
           </>
@@ -950,7 +950,7 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
         <div data-testid="thread-subagents-panel" className="flex h-full min-h-0 flex-col">
           <ScrollArea scrollFade className="min-h-0 flex-1">
             <div className="flex flex-col p-1.5">
-              <ul aria-label={gt`Subagents`} className="m-0 flex list-none flex-col p-0">
+              <ul aria-label={gt`subagents`} className="m-0 flex list-none flex-col p-0">
                 {overview.rows.map((row) => (
                   <SubagentRowItem key={row.key} row={row} />
                 ))}
@@ -958,14 +958,14 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
               {familyReadState === "failed" ? (
                 <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/60 px-2 pt-2 text-xs text-muted-foreground">
                   <span className="min-w-0 truncate">
-                    <T>Could not load subagents</T>
+                    <T>could not load subagents</T>
                   </span>
                   <Button
                     size="xs"
                     variant="outline"
                     onClick={() => threadFamilies.refresh(appAtomRegistry, environmentId, threadId)}
                   >
-                    <T>Retry</T>
+                    <T>retry</T>
                   </Button>
                 </div>
               ) : null}

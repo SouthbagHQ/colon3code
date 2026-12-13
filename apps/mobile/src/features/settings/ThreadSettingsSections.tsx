@@ -47,10 +47,10 @@ export function SettingsLabsRouteScreen() {
 
   // Preference load errors resolve to empty preferences, so this only waits out the first read.
   if (!AsyncResult.isSuccess(preferences))
-    return <SettingsScreen title={gt`Labs`}>{null}</SettingsScreen>;
+    return <SettingsScreen title={gt`labs`}>{null}</SettingsScreen>;
   if (preferences.value.labsWarningAccepted !== true) {
     return (
-      <SettingsScreen title={gt`Labs`}>
+      <SettingsScreen title={gt`labs`}>
         <ScrollView
           contentInsetAdjustmentBehavior="automatic"
           className="flex-1"
@@ -59,23 +59,23 @@ export function SettingsLabsRouteScreen() {
           <View className="items-center gap-5">
             <SymbolView name="flask" size={44} tintColorClassName="accent-warning-foreground" />
             <Text className="text-center text-2xl font-t3-bold text-foreground">
-              {gt`Labs features are not stable`}
+              {gt`labs features are not stable`}
             </Text>
           </View>
           <View className="gap-6">
             <LabsWarningPoint
               icon="hammer"
-              title={gt`Still being built`}
+              title={gt`still being built`}
               body={gt`Features here can change or go away in any update.`}
             />
             <LabsWarningPoint
               icon="exclamationmark.triangle"
-              title={gt`Things can break`}
+              title={gt`things can break`}
               body={gt`Some act on your threads and machines, so expect rough edges.`}
             />
             <LabsWarningPoint
               icon="slider.horizontal.3"
-              title={gt`You stay in control`}
+              title={gt`you stay in control`}
               body={gt`Turn on only what you want to try. You can turn any of them off here later.`}
             />
           </View>
@@ -84,7 +84,7 @@ export function SettingsLabsRouteScreen() {
           <Button
             tone="primary"
             fullWidth
-            label={gt`I understand`}
+            label={gt`i understand`}
             onPress={() => {
               void savePreferences({ labsWarningAccepted: true });
             }}
@@ -133,7 +133,7 @@ export function SettingsLabsRouteScreen() {
           description={gt`On a Mac, clone new worktrees from a checkout cached in the :3 Code home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.`}
         />
         <MachineBetaSection
-          title={gt`Background compaction`}
+          title={gt`background compaction`}
           icon="arrow.down.right.and.arrow.up.left"
           setting="backgroundCompactionEnabled"
           description={m(backgroundCompactionDescription)}

@@ -1626,19 +1626,19 @@ function OpenCommandPaletteDialog(props: {
       kind: "submenu",
       value: "action:custom-frontend",
       searchTerms: ["custom frontend", "development server", "build folder", "fork", "bundled"],
-      title: gt`Custom frontend`,
+      title: gt`custom frontend`,
       icon: <AppWindowIcon className={ITEM_ICON_CLASS} />,
       addonIcon: <AppWindowIcon className={ADDON_ICON_CLASS} />,
       groups: [
         {
           value: "custom-frontend",
-          label: gt`Custom frontend`,
+          label: gt`custom frontend`,
           items: [
             {
               kind: "action",
               value: "action:use-custom-frontend",
               searchTerms: ["configure", "use", "choose", "development server", "build folder"],
-              title: gt`Configure…`,
+              title: gt`configure…`,
               icon: <AppWindowIcon className={ITEM_ICON_CLASS} />,
               run: () => chooseCustomFrontend(),
             },
@@ -1646,7 +1646,7 @@ function OpenCommandPaletteDialog(props: {
               kind: "action",
               value: "action:restore-bundled-frontend",
               searchTerms: ["restore", "bundled", "default", "reset"],
-              title: gt`Restore bundled frontend`,
+              title: gt`restore bundled frontend`,
               disabled: !isRunningCustomFrontend(),
               icon: <RotateCcwIcon className={ITEM_ICON_CLASS} />,
               run: () => restoreBundledFrontend(),
@@ -1794,7 +1794,7 @@ function OpenCommandPaletteDialog(props: {
       kind: "action",
       value: "action:open-thread-subagents",
       searchTerms: ["subagents", "agents", "lineage", "delegated", "children", "panel"],
-      title: gt`Show subagents`,
+      title: gt`show subagents`,
       disabled: !hasSubagents,
       icon: <BotIcon className={ITEM_ICON_CLASS} />,
       run: async () => {
@@ -2263,7 +2263,7 @@ function OpenCommandPaletteDialog(props: {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt`Failed to add project`,
+          title: gt`aw, couldn't add that project 3:`,
           description: gt`This folder's name ends in whitespace, which project paths cannot keep. Rename the folder, then choose it again.`,
         }),
       );

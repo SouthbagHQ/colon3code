@@ -70,7 +70,7 @@ export function linkedPullRequestMenuSubtitle(
   resolve: MessageResolver = m,
 ): string {
   if (link.snapshot === null) {
-    return resolve(msg("Waiting for host state"));
+    return resolve(msg("waiting for host state"));
   }
   return truncateEnd(
     `${pullRequestStatus(link.snapshot, resolve).label} · ${link.snapshot.title}`,

@@ -132,9 +132,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --workspace-controls-top: 0px;
   --workspace-titlebar-control-size: 2rem;
   --workspace-titlebar-control-gap: 0.75rem;
-  /* Center the 1rem trigger glyph on the sidebar's 1.5rem icon column (Search and footer). */
+  /* Center the 1rem trigger glyph on the sidebar's icon column (Search and footer): the
+     middle of the size-9 icon buttons, 1.125rem in from the content inset. */
   --workspace-controls-left-inset: calc(
-    var(--sidebar-content-inset) + 0.5rem - (var(--workspace-titlebar-control-size) - 1rem) / 2
+    var(--sidebar-content-inset) + 0.625rem - (var(--workspace-titlebar-control-size) - 1rem) / 2
   );
   --workspace-controls-left: calc(env(safe-area-inset-left) + var(--workspace-controls-left-inset));
   --workspace-controls-right: calc(env(safe-area-inset-right) + 0.75rem);

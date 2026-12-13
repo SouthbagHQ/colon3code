@@ -163,7 +163,7 @@ function SignInPage({
       if (isCurrent() && !isCancelled(error)) {
         toastManager.add({
           type: "error",
-          title: gt`Could not sign in`,
+          title: gt`could not sign in`,
           description: gt`Try again, or skip for now.`,
         });
       }
@@ -250,15 +250,15 @@ function SignInPage({
   };
 
   const buttons = {
-    github: { label: gt`Sign in with GitHub`, icon: GitHubIcon },
-    google: { label: gt`Sign in with Google`, icon: GoogleIcon },
-    email: { label: gt`Sign in with email`, icon: MailIcon },
-    passkey: { label: gt`Sign in with a passkey`, icon: FingerprintPatternIcon },
+    github: { label: gt`sign in with GitHub`, icon: GitHubIcon },
+    google: { label: gt`sign in with Google`, icon: GoogleIcon },
+    email: { label: gt`sign in with email`, icon: MailIcon },
+    passkey: { label: gt`sign in with a passkey`, icon: FingerprintPatternIcon },
   } satisfies Record<SignInMethod, unknown>;
 
   return (
     <SidebarInset
-      {...workspaceAreaProps("home", 1, gt`Welcome`)}
+      {...workspaceAreaProps("home", 1, gt`welcome`)}
       role="main"
       className="h-dvh min-h-0 overflow-hidden overscroll-y-none"
     >
@@ -269,10 +269,10 @@ function SignInPage({
         <div className="flex min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both px-5 pt-3 pb-10 [@media(max-height:30rem)]:pt-1 [@media(max-height:30rem)]:pb-3">
           <div className="m-auto w-full max-w-98">
             <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              <T>Welcome to :3 Code</T>
+              <T>welcome to :3 Code</T>
             </h1>
             <p className="mt-2.5 text-sm text-muted-foreground [@media(max-height:30rem)]:mt-1.5">
-              <T>Sign in below for the best experience</T>
+              <T>sign in below for the best experience</T>
             </p>
             <div
               className="mt-6 grid gap-2 [@media(max-height:30rem)]:mt-3 [@media(max-height:30rem)]:gap-1.5"
@@ -304,7 +304,7 @@ function SignInPage({
               >
                 {/* Always underlined; the span also gives Skip its 44px target. */}
                 <span className="flex min-h-11 items-center px-3 underline decoration-current/50 underline-offset-2 [@media(max-height:30rem)]:min-h-9">
-                  {gt`Skip for now`}
+                  {gt`skip for now`}
                 </span>
               </InlineButton>
             </div>

@@ -349,12 +349,12 @@ it("tests the selected model after download and preserves its transcript across 
           );
           const testModel = screen.getByRole("button", { name: "test model", exact: true });
           // The default view's model line downloads; the browser and its test sit under Advanced.
-          const download = screen.getByRole("button", { name: "Download", exact: true });
+          const download = screen.getByRole("button", { name: "download", exact: true });
           await expect.element(download).toBeVisible();
-          await expect.element(screen.getByText("Not downloaded", { exact: true })).toBeVisible();
+          await expect.element(screen.getByText("not downloaded", { exact: true })).toBeVisible();
           expect(screen.getByRole("button", { name: "set up voice input" }).query()).toBeNull();
           await userEvent.click(download);
-          await expect.element(screen.getByText("Ready", { exact: true })).toBeVisible();
+          await expect.element(screen.getByText("ready", { exact: true })).toBeVisible();
           await userEvent.click(screen.getByRole("button", { name: "Advanced", exact: true }));
           await expect.element(testModel).toBeVisible();
           expect(screen.getByRole("button", { name: "set up voice input" }).query()).toBeNull();

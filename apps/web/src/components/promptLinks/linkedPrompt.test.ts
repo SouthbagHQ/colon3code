@@ -51,7 +51,7 @@ describe("placeLinkedPrompt", () => {
 
     expect(useComposerDraftStore.getState().getComposerDraft(threadRef)?.prompt ?? "").toBe("");
     const ask = vi.mocked(toastManager.add).mock.calls.at(-1)?.[0];
-    expect(ask?.actionProps?.children).toBe("Replace draft");
+    expect(ask?.actionProps?.children).toBe("replace draft");
 
     ask?.actionProps?.onClick?.({} as never);
     expect(countPreparingComposerImages(draftId)).toBe(0);

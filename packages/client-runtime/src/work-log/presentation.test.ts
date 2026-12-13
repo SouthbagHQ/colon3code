@@ -258,8 +258,8 @@ describe("summarizeToolGroup follow-on clauses", () => {
       toolLifecycleStatus: "completed",
     }) satisfies WorkLogPresentationEntry;
   const german: Record<string, string> = {
-    "Ran 1 command": "1 Befehl ausgeführt",
-    "Searched code 1 time": "Code 1-mal durchsucht",
+    "pounced on a command": "1 Befehl ausgeführt",
+    "prowled the code": "Code 1-mal durchsucht",
   };
   const resolve: M = (message, options) => {
     const english = mFallback(message, options);

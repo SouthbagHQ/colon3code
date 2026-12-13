@@ -1403,7 +1403,7 @@ function TerminalSessionViewport({
       />
       {find.open ? (
         <FindBar
-          label={gt`Find in terminal`}
+          label={gt`find in terminal`}
           query={find.query}
           countLabel={find.query ? formatThreadFindCount(find.active, findTotal) : ""}
           noResults={find.query.length > 0 && findTotal === 0}

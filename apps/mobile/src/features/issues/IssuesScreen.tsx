@@ -305,7 +305,7 @@ export function IssuesScreen(
   const projectMenuActions = (prefix?: string) => [
     {
       id: prefix ? `${prefix}:all` : "all",
-      title: gt`All projects`,
+      title: gt`all projects`,
       state: project === null ? ("on" as const) : ("off" as const),
     },
     ...orderedProjects.map((candidate) => {
@@ -347,7 +347,7 @@ export function IssuesScreen(
             },
             {
               id: "project",
-              title: selectedProject?.title ?? gt({ context: "filter menu" })`Project`,
+              title: selectedProject?.title ?? gt({ context: "filter menu" })`project`,
               subactions: projectMenuActions("project"),
             },
             {
@@ -512,9 +512,9 @@ export function IssuesScreen(
                 }}
               />
               <ListFilterMenu
-                label={selectedProject?.title ?? gt({ context: "filter menu" })`Project`}
+                label={selectedProject?.title ?? gt({ context: "filter menu" })`project`}
                 active={project !== null}
-                accessibilityLabel={gt`Filter by project`}
+                accessibilityLabel={gt`filter by project`}
                 actions={projectMenuActions()}
                 onSelect={(id) => {
                   selectProjectChoice(id);

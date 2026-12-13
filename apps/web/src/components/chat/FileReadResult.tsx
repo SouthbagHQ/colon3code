@@ -92,7 +92,7 @@ export function FileReadResult({
           <span className="shrink-0 text-muted-foreground tabular-nums">
             <span aria-hidden>{isSingleLine ? `L${lineStart}` : `L${lineStart}-${lineEnd}`}</span>
             <span className="sr-only">
-              {isSingleLine ? gt`Line ${{ lineStart }}` : gt`Lines ${{ lineStart }}–${{ lineEnd }}`}
+              {isSingleLine ? gt`line ${{ lineStart }}` : gt`lines ${{ lineStart }}–${{ lineEnd }}`}
             </span>
           </span>
         ) : null}

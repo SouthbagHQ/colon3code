@@ -78,7 +78,7 @@ export function GlobalVoiceInputIndicator({ hidden = false }: { hidden?: boolean
         )}
         {heardNothing ? (
           <span role="status" className="px-3 text-sm text-muted-foreground">
-            {gt`No speech heard`}
+            {gt`no speech heard`}
           </span>
         ) : state.phase === "error" ? (
           <VoiceInputErrorPill
@@ -95,12 +95,12 @@ export function GlobalVoiceInputIndicator({ hidden = false }: { hidden?: boolean
                 type="button"
                 size="icon-sm-pill"
                 variant="ghost"
-                aria-label={gt`Stop voice input`}
+                aria-label={gt`stop voice input`}
                 onClick={() => void session.stop()}
                 className="shrink-0"
               />
             }
-            label={gt`Stop voice input`}
+            label={gt`stop voice input`}
           >
             <StopGlyph />
           </SharedTooltipTrigger>
@@ -121,7 +121,7 @@ export function GlobalVoiceInputIndicator({ hidden = false }: { hidden?: boolean
             onClick={() => session.skipPostProcessing()}
             className="shrink-0"
           >
-            {gt({ context: "verb, skips cleaning up the transcript" })`Skip`}
+            {gt({ context: "verb, skips cleaning up the transcript" })`skip`}
           </Button>
         ) : null}
       </div>

@@ -183,10 +183,10 @@ describe("git menu linked pull requests", () => {
 
     expect(linkedPullRequestMenuTitle(open)).toBe("PR #42");
     expect(linkedPullRequestMenuIcon(open)).toBe(PullRequestGlyph.pullRequest);
-    expect(linkedPullRequestMenuSubtitle(open)).toBe("Open · Change 42");
+    expect(linkedPullRequestMenuSubtitle(open)).toBe("open · Change 42");
 
     expect(linkedPullRequestMenuIcon(merged)).toBe(PullRequestGlyph.merged);
-    expect(linkedPullRequestMenuSubtitle(merged)).toBe("Merged · Shipped fix");
+    expect(linkedPullRequestMenuSubtitle(merged)).toBe("merged · Shipped fix");
 
     expect(
       linkedPullRequestMenuIcon(linkedPr(46, { snapshot: { ...open.snapshot!, isDraft: true } })),
@@ -198,7 +198,7 @@ describe("git menu linked pull requests", () => {
     ).toBe("xmark.circle");
 
     expect(linkedPullRequestMenuIcon(pending)).toBe(PullRequestGlyph.pullRequest);
-    expect(linkedPullRequestMenuSubtitle(pending)).toBe("Waiting for host state");
+    expect(linkedPullRequestMenuSubtitle(pending)).toBe("waiting for host state");
 
     const longTitle = linkedPr(45, {
       snapshot: {

@@ -234,13 +234,13 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
               {inputTokens !== null ? (
                 <span className="text-muted-foreground">
                   {cachedInputTokens !== null && cachedInputTokens > 0
-                    ? gt`Input: ${{ tokens: inputTokens.toLocaleString(locale) }}, ${{ cached: cachedInputTokens.toLocaleString(locale) }} cached`
-                    : gt`Input: ${{ tokens: inputTokens.toLocaleString(locale) }}`}
+                    ? gt`input: ${{ tokens: inputTokens.toLocaleString(locale) }}, ${{ cached: cachedInputTokens.toLocaleString(locale) }} cached`
+                    : gt`input: ${{ tokens: inputTokens.toLocaleString(locale) }}`}
                 </span>
               ) : null}
               {outputTokens !== null ? (
                 <span className="text-muted-foreground">
-                  {gt`Output: ${{ tokens: outputTokens.toLocaleString(locale) }}`}
+                  {gt`output: ${{ tokens: outputTokens.toLocaleString(locale) }}`}
                 </span>
               ) : null}
               {threshold !== null && threshold > 0 ? (

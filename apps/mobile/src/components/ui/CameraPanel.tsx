@@ -39,7 +39,7 @@ export function CameraPanel({
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={gt`Cancel`}
+        accessibilityLabel={gt`cancel`}
         className="flex-1"
         onPress={onClose}
       />

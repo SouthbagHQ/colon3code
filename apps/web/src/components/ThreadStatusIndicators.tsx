@@ -767,8 +767,8 @@ export function ThreadLinkedIssueBadgeControl({
   const issueLabel =
     issueCount === 1 && firstIssue
       ? issueStatus
-        ? gt`Issue ${{ key: firstIssue.displayKey }}: ${{ title: firstIssue.title }}, ${{ state: issueStatus.label }}`
-        : gt`Issue ${{ key: firstIssue.displayKey }}: ${{ title: firstIssue.title }}`
+        ? gt`issue ${{ key: firstIssue.displayKey }}: ${{ title: firstIssue.title }}, ${{ state: issueStatus.label }}`
+        : gt`issue ${{ key: firstIssue.displayKey }}: ${{ title: firstIssue.title }}`
       : gt`${plural(
           { count: issueCount },
           {

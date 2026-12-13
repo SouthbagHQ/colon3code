@@ -345,10 +345,10 @@ describe("EnvironmentProviderSettings routing", () => {
     ]);
     await using _screen = await render(panel());
     await expect
-      .element(page.getByRole("switch", { name: "Enable Antigravity" }).first())
+      .element(page.getByRole("switch", { name: "enable Antigravity" }).first())
       .toBeVisible();
 
-    expect(page.getByRole("switch", { name: "Enable Antigravity" }).elements()).toHaveLength(1);
+    expect(page.getByRole("switch", { name: "enable Antigravity" }).elements()).toHaveLength(1);
   });
 
   it("lets a signed-out managed Codex account switch to the existing CLI", async () => {
@@ -417,7 +417,7 @@ describe("EnvironmentProviderSettings instance removal", () => {
     await using _screen = await render(panel({ targetInstanceId: instanceId }));
 
     await expect
-      .element(page.getByRole("button", { name: `Delete instance ${instanceId}` }))
+      .element(page.getByRole("button", { name: `delete instance ${instanceId}` }))
       .toBeVisible();
   });
 

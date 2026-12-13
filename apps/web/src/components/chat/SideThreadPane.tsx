@@ -83,13 +83,13 @@ export function SubagentPaneHeader(props: {
             <Button
               variant="ghost-muted"
               size="icon-xs"
-              aria-label={gt`Back to subagents`}
+              aria-label={gt`back to subagents`}
               onClick={props.onBackToSubagents}
             >
               <ArrowLeftIcon />
             </Button>
           }
-          label={gt`Back to subagents`}
+          label={gt`back to subagents`}
           side="bottom"
         />
       ) : null}
@@ -107,18 +107,18 @@ export function SubagentPaneHeader(props: {
             <Button
               variant="ghost-muted"
               size="icon-xs"
-              aria-label={gt`Open in main view`}
+              aria-label={gt`open in main view`}
               onClick={props.onOpenInMainView}
             >
               <ArrowUpRightIcon />
             </Button>
           }
-          label={gt`Open in main view`}
+          label={gt`open in main view`}
           side="bottom"
         />
       ) : null}
       {props.onClose ? (
-        <Button variant="ghost-muted" size="icon-xs" aria-label={gt`Close`} onClick={props.onClose}>
+        <Button variant="ghost-muted" size="icon-xs" aria-label={gt`close`} onClick={props.onClose}>
           <XIcon />
         </Button>
       ) : null}
@@ -307,8 +307,8 @@ export default function SideThreadPane(props: {
         type: "error",
         title:
           stopTarget.kind === "workflow"
-            ? gt`Could not stop workflow`
-            : gt`Could not stop subagent`,
+            ? gt`could not stop workflow`
+            : gt`could not stop subagent`,
       });
     }
   };
@@ -431,8 +431,8 @@ export default function SideThreadPane(props: {
                       size="icon-xs"
                       aria-label={
                         stopTarget.kind === "workflow"
-                          ? gt`Stop entire workflow`
-                          : gt`Stop subagent`
+                          ? gt`stop entire workflow`
+                          : gt`stop subagent`
                       }
                       disabled={stopping}
                       onClick={() => void stopSubagent()}
@@ -446,9 +446,9 @@ export default function SideThreadPane(props: {
                   }
                   label={
                     stopTarget.kind === "workflow" ? (
-                      <T>Stop entire workflow</T>
+                      <T>stop entire workflow</T>
                     ) : (
-                      <T>Stop subagent</T>
+                      <T>stop subagent</T>
                     )
                   }
                   side="bottom"

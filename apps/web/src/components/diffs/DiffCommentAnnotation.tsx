@@ -184,7 +184,7 @@ export function DiffCommentAnnotation({
         </span>
         {speech ? <TextFieldSpeechControls speech={speech} disabled={pending} /> : null}
         <Button variant="ghost-muted" size="xs" onClick={onCancel}>
-          <T>Cancel</T>
+          <T>cancel</T>
         </Button>
         {secondaryAction ? (
           <Button

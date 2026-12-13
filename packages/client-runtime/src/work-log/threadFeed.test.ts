@@ -393,7 +393,7 @@ it("folds settled subagent wakes into the response that launched them", () => {
     deriveThreadFeedPresentation(feed, latestRun("completed"), new Set()).find(
       (entry) => entry.id === "run-fold:run-1",
     ),
-  ).toMatchObject({ label: "Worked for 20s" });
+  ).toMatchObject({ label: "all done in 20s ^w^" });
   // Expanded, the fold shows every row it hid.
   const expanded = rowIds("completed", new Set([runId]));
   for (const shown of ["launched", "ack-a", "wake-a", "wake-b", "final"]) {
@@ -682,9 +682,9 @@ describe("buildThreadFeed", () => {
       activities: [{ workEntry: { questionAnswer: question.questionAnswer } }],
     });
     expect(getQuestionAnswerHistory(answer, question.questions).preview).toBe(
-      "Submit empty value · None selected",
+      "Submit empty value · none selected",
     );
-    const copied = "Which color?\nSubmit empty value\n\nWhich sizes?\nNone selected";
+    const copied = "Which color?\nSubmit empty value\n\nWhich sizes?\nnone selected";
     expect(formatItemCopyText(projected(question, 0), question)).toBe(copied);
     expect(feed[0]?.type === "activity-group" && feed[0].activities[0]?.getCopyText()).toBe(copied);
     expect(buildThreadFeed([projected(reply, 0)])[0]?.type).toBe("message");

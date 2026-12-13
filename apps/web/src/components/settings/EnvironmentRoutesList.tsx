@@ -99,7 +99,7 @@ export function EnvironmentRoutesList({
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: gt`Could not pair directly`,
+        title: gt`could not pair directly`,
         description: errorDisplayMessage(failure, messages) ?? undefined,
       }),
     );
@@ -273,7 +273,7 @@ function SortableRouteRow({
             </T>
           }
         >
-          {pairingRouteId === id ? <T>Pairing…</T> : <T>Pair directly</T>}
+          {pairingRouteId === id ? <T>pairing…</T> : <T>pair directly</T>}
         </SharedTooltipTrigger>
       ) : null}
       <button

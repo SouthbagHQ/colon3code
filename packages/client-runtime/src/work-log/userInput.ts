@@ -56,7 +56,7 @@ export function getQuestionAnswerHistory(
       question: answer.questionTextById?.[id] || question?.question,
       text:
         question?.multiSelect && !question.required && Array.isArray(value) && value.length === 0
-          ? resolve(msg("None selected"))
+          ? resolve(msg("none selected"))
           : getQuestionAnswerText(value, question),
       attachments: answer.attachmentsByQuestionId[id] ?? [],
     };

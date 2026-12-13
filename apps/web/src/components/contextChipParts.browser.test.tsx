@@ -53,7 +53,7 @@ describe("ImageChipButton", () => {
     );
     await expect
       .element(
-        screen.getByRole("button", { name: "Image attachment, photo.png, 1 KB, upload failed" }),
+        screen.getByRole("button", { name: "image attachment, photo.png, 1 KB, upload failed" }),
       )
       .toBeInTheDocument();
   });

@@ -294,7 +294,7 @@ function RootRouteErrorView({ error }: ErrorComponentProps) {
         </Button>
         {restoreBundledFrontend ? (
           <Button size="sm" variant="outline" onClick={() => void restoreBundledFrontend()}>
-            <T>Use bundled frontend</T>
+            <T>use bundled frontend</T>
           </Button>
         ) : null}
         <CopyErrorButton report={report} />

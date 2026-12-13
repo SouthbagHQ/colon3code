@@ -251,7 +251,7 @@ export function ReviewSelectionActionBar(props: {
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt`Clear line selection`}
+          accessibilityLabel={gt`clear line selection`}
           className="h-12 w-12 items-center justify-center rounded-full bg-primary"
           onPress={props.onClear}
         >
@@ -290,7 +290,7 @@ export function ReviewSelectionActionBar(props: {
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt`Clear line selection`}
+            accessibilityLabel={gt`clear line selection`}
             hitSlop={8}
             className="h-7 w-7 items-center justify-center rounded-full bg-subtle-strong"
             onPress={props.onClear}
@@ -308,7 +308,7 @@ export function ReviewSelectionActionBar(props: {
           {action.onQuote ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt`Quote selection in composer`}
+              accessibilityLabel={gt`quote selection in composer`}
               className="h-11 flex-1 flex-row items-center justify-center gap-2 rounded-full bg-primary px-4"
               onPress={action.onQuote}
             >
@@ -319,14 +319,14 @@ export function ReviewSelectionActionBar(props: {
                 type="monochrome"
               />
               <Text className="text-sm font-t3-bold text-primary-foreground">
-                {gt({ context: "verb, quotes selected code into the prompt" })`Quote`}
+                {gt({ context: "verb, quotes selected code into the prompt" })`quote`}
               </Text>
             </Pressable>
           ) : null}
           {action.onOpenComment ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt`Comment on selection`}
+              accessibilityLabel={gt`comment on selection`}
               className="h-11 flex-1 flex-row items-center justify-center gap-2 rounded-full border border-border bg-sheet px-4"
               onPress={action.onOpenComment}
             >
@@ -337,7 +337,7 @@ export function ReviewSelectionActionBar(props: {
                 type="monochrome"
               />
               <Text className="text-sm font-t3-bold text-foreground">
-                {gt({ context: "verb, adds a comment on selected code" })`Comment`}
+                {gt({ context: "verb, adds a comment on selected code" })`comment`}
               </Text>
             </Pressable>
           ) : null}
@@ -988,7 +988,7 @@ export function ReviewSheet(props: ReviewSheetProps) {
               className="absolute inset-x-6 z-50"
               style={{ bottom: insets.bottom + 12 }}
             >
-              <Toast message={gt`Quoted in draft`} singleLine />
+              <Toast message={gt`quoted in draft`} singleLine />
             </View>
           ) : null}
         </View>

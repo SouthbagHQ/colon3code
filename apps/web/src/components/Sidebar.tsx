@@ -2690,7 +2690,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               expectedGroup: activeThread.group ?? null,
             },
           }),
-          gt`Failed to update the thread group`,
+          gt`aw, couldn't update the thread group 3:`,
         );
       }
     })();

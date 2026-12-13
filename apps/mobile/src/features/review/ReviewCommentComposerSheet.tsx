@@ -200,7 +200,7 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
               <ComposerAttachmentButton disabled={pickingImages} onPickMedia={handlePickImages}>
                 <ControlPill
                   disabled={pickingImages}
-                  accessibilityLabel={gt`Add image`}
+                  accessibilityLabel={gt`add image`}
                   icon="plus"
                 />
               </ComposerAttachmentButton>

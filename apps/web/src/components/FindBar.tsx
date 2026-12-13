@@ -89,7 +89,7 @@ export function FindBar({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt`Previous match`}
+            aria-label={gt`previous match`}
             disabled={navigationDisabled}
             onClick={() => onStep(false)}
           >
@@ -98,13 +98,13 @@ export function FindBar({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt`Next match`}
+            aria-label={gt`next match`}
             disabled={navigationDisabled}
             onClick={() => onStep(true)}
           >
             <ChevronDownIcon />
           </Button>
-          <Button size="icon-xs" variant="ghost" aria-label={gt`Close find`} onClick={onClose}>
+          <Button size="icon-xs" variant="ghost" aria-label={gt`close find`} onClick={onClose}>
             <XIcon />
           </Button>
         </InputGroupAddon>

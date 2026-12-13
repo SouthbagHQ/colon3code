@@ -370,7 +370,7 @@ export function AnnotatableCodeView({
                       secondaryAction: {
                         label: gt({
                           context: "verb, quotes selected code into the prompt",
-                        })`Quote`,
+                        })`quote`,
                         icon: <QuoteIcon className="size-3" aria-hidden="true" />,
                         allowEmpty: true,
                         onAction: (text: string) => submitEntry(entry.id, text),

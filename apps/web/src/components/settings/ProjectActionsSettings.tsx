@@ -230,7 +230,7 @@ export function ProjectActionsSettings() {
             onClick={() => setRequest({ scriptId: null, initial: EMPTY_PROJECT_SCRIPT_INPUT })}
           >
             <PlusIcon className="size-3.5" />
-            {gt({ context: "verb, adds a project action" })`Add`}
+            {gt({ context: "verb, adds a project action" })`add`}
           </Button>
         }
       />

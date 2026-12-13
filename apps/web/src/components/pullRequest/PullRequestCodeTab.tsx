@@ -1538,7 +1538,7 @@ function PullRequestCodeTab({
             <DropdownMenuTrigger
               render={<Button size="xs" variant="secondary" />}
               className="min-w-0 max-w-64 shrink-[999]"
-              aria-label={gt`Diff scope: ${{ scope: scopeLabel }}`}
+              aria-label={gt`diff scope: ${{ scope: scopeLabel }}`}
             >
               <span
                 className={cn("truncate", selectedCommit && "hidden @xl:inline")}

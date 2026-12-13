@@ -367,7 +367,7 @@ export function SidebarThreadGroup(props: {
                 data-sidebar-action-for={id}
                 size="icon-xs"
                 variant="ghost-muted"
-                aria-label={gt`Group actions for ${{ name: group.name }}`}
+                aria-label={gt`group actions for ${{ name: group.name }}`}
               />
             }
           >
@@ -390,7 +390,7 @@ export function SidebarThreadGroup(props: {
             <MenuSub>
               <MenuSubTrigger>
                 <SquarePenIcon />
-                <T>New thread in group</T>
+                <T>new thread in group</T>
               </MenuSubTrigger>
               <MenuSubPopup>
                 {destinations.map(({ projectRef, projectLabel, environmentLabel }) => (
@@ -413,24 +413,24 @@ export function SidebarThreadGroup(props: {
               }}
             >
               <SquarePenIcon />
-              <T>New thread in group</T>
+              <T>new thread in group</T>
             </MenuItem>
           )}
           <MenuSeparator />
           {pinnable ? (
             <MenuItem disabled={!props.canPin} onClick={() => props.onPin(id)}>
               {section === "pinned" ? <PinOffIcon /> : <PinIcon />}
-              {section === "pinned" ? <T>Unpin group</T> : <T>Pin group</T>}
+              {section === "pinned" ? <T>unpin group</T> : <T>pin group</T>}
             </MenuItem>
           ) : null}
           <MenuItem disabled={!props.canSettle} onClick={props.onSettle}>
             {settled ? <Undo2Icon /> : <CircleCheckIcon />}
-            {settled ? <T>Reopen group</T> : <T>Settle group</T>}
+            {settled ? <T>reopen group</T> : <T>settle group</T>}
           </MenuItem>
           {snoozed ? (
             <MenuItem disabled={!props.canSettle} onClick={props.onWake}>
               <AlarmClockOffIcon />
-              <T>Wake group</T>
+              <T>wake group</T>
             </MenuItem>
           ) : (
             <MenuSub>
@@ -440,7 +440,7 @@ export function SidebarThreadGroup(props: {
                 }
               >
                 <ClockIcon />
-                <T>Snooze group</T>
+                <T>snooze group</T>
               </MenuSubTrigger>
               <MenuSubPopup>
                 {presets.map((preset) => (
@@ -468,7 +468,7 @@ export function SidebarThreadGroup(props: {
                     if (choice) props.onSnooze(choice);
                   }}
                 >
-                  <T>Custom…</T>
+                  <T>custom…</T>
                 </MenuItem>
               </MenuSubPopup>
             </MenuSub>
@@ -476,11 +476,11 @@ export function SidebarThreadGroup(props: {
           <MenuSeparator />
           <MenuItem disabled={!props.canEdit} onClick={() => props.onEdit("rename")}>
             <PencilIcon />
-            <T>Rename group</T>
+            <T>rename group</T>
           </MenuItem>
           <MenuItem disabled={!props.canEdit} onClick={() => props.onEdit("dissolve")}>
             <UngroupIcon />
-            <T>Ungroup threads</T>
+            <T>ungroup threads</T>
           </MenuItem>
         </MenuPopup>
       </Menu>

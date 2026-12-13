@@ -1222,7 +1222,7 @@ export function ServerBrowserSurface(props: {
             {unavailable}
           </p>
           <Button variant="outline" size="sm" onClick={() => setUnavailable(null)}>
-            <T>Try again</T>
+            <T>try again</T>
           </Button>
         </div>
       ) : null}

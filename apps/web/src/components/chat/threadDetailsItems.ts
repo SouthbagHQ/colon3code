@@ -9,7 +9,7 @@ export const THREAD_DETAILS_ITEMS = [
   { id: "scripts", label: msg("project scripts"), defaultVisible: true },
   { id: "branch", label: msg("branch and pull request"), defaultVisible: true },
   { id: "gitActions", label: msg("Git actions"), defaultVisible: true },
-  { id: "repositories", label: msg("Repositories"), defaultVisible: true },
+  { id: "repositories", label: msg("repositories"), defaultVisible: true },
   {
     id: "changes",
     label: msg({ context: "thread details item: version control changes" })`changes`,

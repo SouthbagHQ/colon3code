@@ -381,11 +381,11 @@ describe("thread execution presentation", () => {
     expect(
       deriveThreadActivityRun(projection, [{ instanceId, driver, displayName: "OMP" }])
         ?.providerStartingLabel,
-    ).toBe("Starting OMP");
+    ).toBe("starting OMP");
     expect(
       deriveThreadActivityRun(projection, [{ instanceId, driver, displayName: undefined }])
         ?.providerStartingLabel,
-    ).toBe("Starting ACP Registry");
+    ).toBe("starting ACP Registry");
   });
 });
 

@@ -225,7 +225,7 @@ describe("preview file tab context menu", () => {
       expect(onKeepFile).toHaveBeenCalledWith("src/preview.ts");
     });
     const previewItems = showContextMenu.mock.calls[0]?.[0] as Array<{ id: string; label: string }>;
-    expect(previewItems).toContainEqual({ id: "keep-open", label: "Keep open" });
+    expect(previewItems).toContainEqual({ id: "keep-open", label: "keep open" });
 
     showContextMenu.mockResolvedValueOnce(null);
     await act(async () => {

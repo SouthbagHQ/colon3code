@@ -1090,8 +1090,8 @@ function ProjectsSection({
                 ? gt`${plural(
                     { count: selected.length },
                     {
-                      one: part`Import ${{ count: selected.length }} project and its threads`,
-                      other: part`Import ${{ count: selected.length }} projects and their threads`,
+                      one: part`import ${{ count: selected.length }} project and its threads`,
+                      other: part`import ${{ count: selected.length }} projects and their threads`,
                     },
                   )}`
                 : gt`import projects and their threads`}

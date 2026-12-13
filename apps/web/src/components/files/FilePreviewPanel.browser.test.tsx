@@ -947,7 +947,7 @@ describe("source file highlight quoting", () => {
       const toolbar = document.querySelector("[data-file-selection-toolbar]");
       expect(toolbar).not.toBeNull();
       const button = toolbar!.querySelector<HTMLButtonElement>(
-        'button[aria-label="Quote selection in composer"]',
+        'button[aria-label="quote selection in composer"]',
       );
       expect(button).not.toBeNull();
       return button!;
@@ -981,7 +981,7 @@ describe("source file highlight quoting", () => {
     await userEvent.keyboard("{Shift>}{ArrowDown}{ArrowRight}{/Shift}");
     const commentButton = await vi.waitFor(() => {
       const button = document.querySelector<HTMLButtonElement>(
-        '[data-file-selection-toolbar] button[aria-label="Comment on selection"]',
+        '[data-file-selection-toolbar] button[aria-label="comment on selection"]',
       );
       expect(button).not.toBeNull();
       return button!;
@@ -991,7 +991,7 @@ describe("source file highlight quoting", () => {
       const annotation = screen.container.querySelector("[data-diff-comment-annotation]");
       expect(annotation).not.toBeNull();
       const button = Array.from(annotation!.querySelectorAll("button")).find(
-        (candidate) => candidate.textContent?.trim() === "Quote",
+        (candidate) => candidate.textContent?.trim() === "quote",
       );
       expect(button).toBeDefined();
       return button!;

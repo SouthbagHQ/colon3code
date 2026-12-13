@@ -176,7 +176,7 @@ export function WorkflowsPage() {
             toastManager.add(
               stackedThreadToast({
                 type: "error",
-                title: gt`Failed to copy path`,
+                title: gt`aw, couldn't copy the path 3:`,
                 description: thrownErrorMessage(error, m) ?? gt`An error occurred.`,
               }),
             );

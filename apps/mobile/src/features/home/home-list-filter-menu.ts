@@ -61,7 +61,7 @@ export function buildHomeListFilterMenuItems(
       ? [
           {
             id: "select-threads",
-            title: resolve(msg("Select threads")),
+            title: resolve(msg("select threads")),
             icon: "checkmark.circle",
             onPress: props.onSelectThreads,
           },

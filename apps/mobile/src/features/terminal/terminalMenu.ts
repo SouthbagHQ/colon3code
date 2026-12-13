@@ -204,9 +204,9 @@ export function buildThreadTerminalMenu(
     })),
     {
       id: "terminal-new",
-      title: resolve(msg("Open new terminal")),
+      title: resolve(msg("open new terminal")),
       icon: "plus",
-      subtitle: resolve(msg("Start another shell for this thread")),
+      subtitle: resolve(msg("start another shell for this thread")),
       disabled: !props.canOperateTerminal,
       onPress: props.onOpenNewTerminal,
     },
@@ -224,15 +224,15 @@ export function buildThreadTerminalMenu(
       : [
           {
             id: "script-none",
-            title: resolve(msg("No project scripts")),
+            title: resolve(msg("no project scripts")),
             icon: "play",
-            subtitle: resolve(msg("This project has no saved scripts yet")),
+            subtitle: resolve(msg("this project has no saved scripts yet")),
             disabled: true,
             onPress: () => {},
           },
         ];
   return {
-    title: resolve(msg("Terminal")),
+    title: resolve(msg("terminal")),
     icon: "terminal",
     separateBackground: false,
     items: [

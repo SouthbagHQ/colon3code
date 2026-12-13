@@ -245,9 +245,9 @@ export function reviewCommentRangeText(rangeLabel: string, resolve: MessageResol
 }
 
 const REVIEW_SECTION_TITLES: ReadonlyMap<string, string> = new Map([
-  ["File comment", msg("File comment")],
-  ["File excerpt", msg("File excerpt")],
-  ["Review guide", msg("Review guide")],
+  ["File comment", msg("file comment")],
+  ["File excerpt", msg("file excerpt")],
+  ["Review guide", msg("review guide")],
 ]);
 
 /** A stored review comment `sectionTitle` in the UI language; the record itself stays English. */

@@ -28,13 +28,13 @@ export function ThreadGoalSheet(props: {
           gap: 20,
         }}
       >
-        <ListSection title={gt`Goal objective`}>
+        <ListSection title={gt`goal objective`}>
           <Text selectable textRole="body" className="px-4 py-3 text-foreground">
             {presentation.objective}
           </Text>
         </ListSection>
         {presentation.usage !== null ? (
-          <ListSection title={gt`Usage`}>
+          <ListSection title={gt`usage`}>
             <View className="flex-row items-center gap-2.5 px-4 py-3">
               <SymbolView
                 name="chart.bar.xaxis"
@@ -55,13 +55,13 @@ export function ThreadGoalSheet(props: {
         <ListSection>
           <ListActionRow
             icon="doc.on.doc"
-            label={gt`Copy goal`}
+            label={gt`copy goal`}
             onPress={() => copyTextWithHaptic(presentation.objective)}
           />
           {props.onResume ? (
             <ListActionRow
               icon="play"
-              label={gt`Resume goal`}
+              label={gt`resume goal`}
               disabled={props.actionsDisabled}
               onPress={() => {
                 props.onClose();
@@ -72,7 +72,7 @@ export function ThreadGoalSheet(props: {
           {props.onClear ? (
             <ListActionRow
               icon="trash"
-              label={gt`Clear goal`}
+              label={gt`clear goal`}
               tone="danger"
               disabled={props.actionsDisabled}
               onPress={() => {

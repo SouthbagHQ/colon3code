@@ -191,8 +191,8 @@ export function McpSignInSheet(props: {
         ) : null}
         {canDismiss && settings != null && ownServer ? (
           <Button
-            label={gt`Turn off`}
-            accessibilityLabel={gt`Turn off ${{ server }} for agents in :3 Code`}
+            label={gt`turn off`}
+            accessibilityLabel={gt`turn off ${{ server }} for agents in :3 Code`}
             tone="secondary"
             disabled={busy}
             onPress={async () => {
@@ -217,7 +217,7 @@ export function McpSignInSheet(props: {
           />
         ) : canDismiss && dismissedServers !== undefined && !dismissedServers.includes(server) ? (
           <Button
-            label={gt`Don't ask again`}
+            label={gt`don't ask again`}
             tone="secondary"
             disabled={busy}
             onPress={async () => {

@@ -847,7 +847,7 @@ export function compactBackgroundWorkLabels<Label>(
       ? numbers
       : [...watches.keys()].map((taskId) => taskId.slice(taskId.indexOf(":") + 1));
   const list = joinWithAnd(references, resolve);
-  const label = resolve(msg`Watching pull requests ${{ references: list }}`);
+  const label = resolve(msg`watching pull requests ${{ references: list }}`);
   const first = watches.keys().next().value;
   return items.flatMap<{ readonly taskId: string; readonly label: Label | string }>((item) => {
     if (item.taskId === first) return [{ taskId: item.taskId, label }];

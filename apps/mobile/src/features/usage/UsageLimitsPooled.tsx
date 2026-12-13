@@ -292,7 +292,7 @@ function PoolWindowRow({
         ]
           .filter(Boolean)
           .join(", ")}
-        accessibilityHint={gt`Show account details`}
+        accessibilityHint={gt`show account details`}
         onPress={() => openAccount(single.account)}
         className="min-h-[44px] justify-center active:opacity-60"
       >

@@ -109,8 +109,8 @@ export function ThreadListFilters(props: {
       ) : null}
       {props.onToggleSelectionMode ? (
         <Chip
-          label={gt({ context: "verb, enters multi-select mode for threads" })`Select`}
-          accessibilityLabel={props.selectionActive ? gt`Cancel selection` : gt`Select threads`}
+          label={gt({ context: "verb, enters multi-select mode for threads" })`select`}
+          accessibilityLabel={props.selectionActive ? gt`cancel selection` : gt`select threads`}
           icon="checkmark.circle"
           selected={props.selectionActive}
           glass

@@ -32,7 +32,7 @@ it.each(["textbox", "button"] as const)(
     await act(() => (draft.element() as HTMLElement).focus());
     if (target === "button") {
       await userEvent.tab();
-      await expect.element(page.getByRole("button", { name: "Cancel" })).toHaveFocus();
+      await expect.element(page.getByRole("button", { name: "cancel" })).toHaveFocus();
     }
 
     await userEvent.keyboard("{Escape}");
@@ -59,7 +59,7 @@ it("lays a right-to-left diff comment draft with inline code out right to left",
     />,
   );
   await expect
-    .element(page.getByRole("textbox", { name: "Comment on lines 3" }))
+    .element(page.getByRole("textbox", { name: "comment on lines 3" }))
     .toHaveAttribute("dir", "rtl");
 });
 

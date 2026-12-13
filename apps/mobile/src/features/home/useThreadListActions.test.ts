@@ -820,12 +820,12 @@ describe("bulk thread actions", () => {
     expect(state.requests).toEqual([
       expect.objectContaining({ action: "markUnread", input: { threadId: allowed.id } }),
     ]);
-    expect(state.alerts.at(-1)?.title).toBe("Could not mark thread unread");
+    expect(state.alerts.at(-1)?.title).toBe("could not mark thread unread");
 
     state.alerts = [];
     state.failedAction = "markUnread";
     expect(await actions.markThreadsUnread([allowed])).toBe(0);
-    expect(state.alerts.at(-1)?.title).toBe("Could not mark thread unread");
+    expect(state.alerts.at(-1)?.title).toBe("could not mark thread unread");
   });
 
   it("ignores concurrent bulk delete while confirmation or deletion is in flight", async () => {

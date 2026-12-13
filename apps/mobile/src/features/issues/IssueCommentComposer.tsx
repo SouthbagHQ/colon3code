@@ -328,7 +328,7 @@ export function IssueCommentComposer(props: {
                     {/* TalkBack orders siblings by position; outside this row the editor reads after Send. */}
                     <Animated.View
                       accessible={dictationCoversDraft || undefined}
-                      accessibilityLabel={dictationCoversDraft ? gt`Leave a comment` : undefined}
+                      accessibilityLabel={dictationCoversDraft ? gt`leave a comment` : undefined}
                       style={compactEditor.editorStyle}
                     >
                       {coverableEditor}

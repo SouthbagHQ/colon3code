@@ -99,7 +99,7 @@ export function useSetThreadGroups() {
     if (failed) {
       toastManager.add({
         type: "error",
-        title: gt`Some threads could not be updated`,
+        title: gt`some threads could not be updated`,
         description:
           thrownErrorMessage(squashAtomCommandFailure(failed), m) ??
           gt`Check the connection and try again.`,
@@ -138,10 +138,10 @@ function ThreadGroupDialog({ request, close }: { request: Request; close: () => 
 
   const title =
     request.kind === "rename"
-      ? gt`Rename group`
+      ? gt`rename group`
       : removing
-        ? gt`Ungroup threads`
-        : gt`Add to group`;
+        ? gt`ungroup threads`
+        : gt`add to group`;
   const submit = () => {
     if (busy) return;
     if (removing) return void apply(null);
@@ -183,10 +183,10 @@ function ThreadGroupDialog({ request, close }: { request: Request; close: () => 
           <DialogPanel>
             {removing ? null : (
               <Input
-                aria-label={gt`Group name`}
+                aria-label={gt`group name`}
                 dir="auto"
                 autoFocus
-                placeholder={gt`Group name`}
+                placeholder={gt`group name`}
                 value={name}
                 maxLength={80}
                 onChange={(event) => setName(event.target.value)}
@@ -219,16 +219,16 @@ function ThreadGroupDialog({ request, close }: { request: Request; close: () => 
           </DialogPanel>
           <DialogFooter>
             <Button type="button" variant="outline" disabled={busy} onClick={close}>
-              <T>Cancel</T>
+              <T>cancel</T>
             </Button>
             <Button type="submit" disabled={busy || (!removing && !name.trim())}>
               {removing
                 ? title
                 : request.kind === "rename"
-                  ? gt`Save`
+                  ? gt`save`
                   : namedGroup
-                    ? gt`Add to group`
-                    : gt`Create group`}
+                    ? gt`add to group`
+                    : gt`create group`}
             </Button>
           </DialogFooter>
         </form>

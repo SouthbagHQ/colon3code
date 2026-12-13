@@ -117,12 +117,12 @@ describe("project action editor delete", () => {
       initial: { ...EMPTY_PROJECT_SCRIPT_INPUT, name: "Test", command: "bun test" },
     });
     await expect.element(page.getByRole("dialog")).toBeVisible();
-    const nameField = page.getByLabelText("Name");
+    const nameField = page.getByLabelText("name");
     await expect.element(nameField).toHaveValue("Test");
     await nameField.fill("Lint");
-    (page.getByRole("button", { name: "Delete", exact: true }).element() as HTMLElement).click();
+    (page.getByRole("button", { name: "delete", exact: true }).element() as HTMLElement).click();
 
-    await expect.element(page.getByText('Delete action "Test"?')).toBeVisible();
+    await expect.element(page.getByText('delete action "Test"?')).toBeVisible();
   });
 });
 
@@ -159,7 +159,7 @@ describe("project action editor removed elsewhere", () => {
     // Another window deletes the action, then adds a new one with the same name.
     await show([]);
     await show([build("bun run build:prod")]);
-    (page.getByRole("button", { name: "Save changes" }).element() as HTMLElement).click();
+    (page.getByRole("button", { name: "save changes" }).element() as HTMLElement).click();
 
     await expect.element(page.getByText("Script not found.")).toBeVisible();
     expect(onSubmit).not.toHaveBeenCalled();

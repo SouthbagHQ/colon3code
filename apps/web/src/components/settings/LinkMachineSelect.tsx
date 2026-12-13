@@ -81,7 +81,7 @@ export function LinkPairingWait({
               disabled={disabled}
               onClick={() => void reconnect()}
             >
-              {disabledTarget ? <T>Turn on</T> : <T>Reconnect</T>}
+              {disabledTarget ? <T>turn on</T> : <T>reconnect</T>}
             </Button>
           </AlertAction>
         ) : null}
@@ -94,7 +94,7 @@ export function LinkPairingWait({
           disabled={disabled}
           onClick={onUseCode}
         >
-          <T>Use a pairing code instead</T>
+          <T>use a pairing code instead</T>
         </Button>
       )}
     </div>

@@ -63,7 +63,7 @@ export function McpSignInAction({
         </span>
       ) : turnedOff ? (
         <span className="shrink-0 text-sm text-muted-foreground">
-          <T context="an MCP server agents no longer load">Turned off</T>
+          <T context="an MCP server agents no longer load">turned off</T>
         </span>
       ) : (
         <>
@@ -74,7 +74,7 @@ export function McpSignInAction({
           />
           {canDismiss && settings != null && ownServer ? (
             <InlineButton
-              aria-label={gt`Turn off ${{ server }} for agents in :3 Code`}
+              aria-label={gt`turn off ${{ server }} for agents in :3 Code`}
               onClick={(event) => {
                 event.stopPropagation();
                 void writeAgentMcpServerOff(
@@ -90,11 +90,11 @@ export function McpSignInAction({
               }}
               onKeyDown={stopRowToggle}
             >
-              <T context="stops agents loading an MCP server">Turn off</T>
+              <T context="stops agents loading an MCP server">turn off</T>
             </InlineButton>
           ) : canDismiss && dismissedServers !== undefined && !dismissedServers.includes(server) ? (
             <InlineButton
-              aria-label={gt`Don't ask to sign in to ${{ server }} again`}
+              aria-label={gt`don't ask to sign in to ${{ server }} again`}
               onClick={(event) => {
                 event.stopPropagation();
                 void updateSettings({
@@ -104,7 +104,7 @@ export function McpSignInAction({
               }}
               onKeyDown={stopRowToggle}
             >
-              <T>Don't ask again</T>
+              <T>don't ask again</T>
             </InlineButton>
           ) : null}
         </>

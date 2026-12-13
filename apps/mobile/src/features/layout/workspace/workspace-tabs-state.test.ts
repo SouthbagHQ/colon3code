@@ -319,7 +319,7 @@ it("aligns split-view floating compose FAB with listPaneWidth and avoids doublin
   expect(fabContainer?.style.right).toBeUndefined();
   expect(mocks.renderedPressables).toContainEqual(
     expect.objectContaining({
-      accessibilityLabel: "New thread",
+      accessibilityLabel: "new thread",
       style: expect.objectContaining({ right: 0, width: expectedMetrics.height }),
     }),
   );

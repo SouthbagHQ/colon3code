@@ -233,22 +233,22 @@ const EMPTY_DRAFT: DraftState = {
 const TASK_TEMPLATES = [
   {
     icon: PackageIcon,
-    badge: msg("Daily at 02:00"),
-    title: msg("Nightly dependency check"),
+    badge: msg("daily at 02:00"),
+    title: msg("nightly dependency check"),
     description: msg("Update outdated dependencies and open a PR if tests pass."),
     draft: { timeOfDay: "02:00", weekdays: new Set([0, 1, 2, 3, 4, 5, 6]) },
   },
   {
     icon: InboxIcon,
-    badge: msg("Weekdays at 09:30"),
-    title: msg("Triage new issues"),
+    badge: msg("weekdays at 09:30"),
+    title: msg("triage new issues"),
     description: msg("Label and summarize issues opened since yesterday."),
     draft: { timeOfDay: "09:30" },
   },
   {
     icon: FlaskConicalIcon,
-    badge: msg("Every 6 hours"),
-    title: msg("Watch flaky tests"),
+    badge: msg("every 6 hours"),
+    title: msg("watch flaky tests"),
     description: msg("Rerun the flaky suite and report tests that failed twice."),
     draft: { scheduleMode: "interval", intervalMinutes: "360" },
   },
@@ -802,7 +802,7 @@ function ScheduledTaskEnvironmentSection({
               <PageEmptyState
                 className="py-8"
                 icon={<CalendarClockIcon />}
-                title={gt`No scheduled tasks yet`}
+                title={gt`no scheduled tasks :3`}
                 description={gt`A task runs a prompt on a schedule, in a project checkout or a new worktree, and shows up in the sidebar as a thread when it runs.`}
               />
             ) : (
@@ -837,7 +837,7 @@ function ScheduledTaskTemplates({
   const gt = useGT();
   const messages = useMessages();
   return (
-    <PageEmptyTiles title={gt`Start from an example`} wide>
+    <PageEmptyTiles title={gt`start from an example`} wide>
       {TASK_TEMPLATES.map((template) => (
         <PageEmptyTile
           key={template.title}
@@ -857,7 +857,7 @@ function ScheduledTaskTemplates({
               })
             }
           >
-            <T>Use template</T>
+            <T>use template</T>
             <ArrowRightIcon />
           </Button>
         </PageEmptyTile>
@@ -869,20 +869,20 @@ function ScheduledTaskTemplates({
 function ScheduledTaskRunTiles() {
   const gt = useGT();
   return (
-    <PageEmptyTiles title={gt`How a run works`} wide>
+    <PageEmptyTiles title={gt`how a run works`} wide>
       <PageEmptyTile
         icon={<AlarmClockIcon />}
-        title={gt`On schedule`}
+        title={gt`on schedule`}
         description={gt`The task starts at its time as long as the environment is running.`}
       />
       <PageEmptyTile
         icon={<GitBranchIcon />}
-        title={gt`In its workspace`}
+        title={gt`in its workspace`}
         description={gt`A project checkout or a fresh worktree, with the model you chose.`}
       />
       <PageEmptyTile
         icon={<MessageSquareIcon />}
-        title={gt`As a thread`}
+        title={gt`as a thread`}
         description={gt`It lands in the sidebar as a thread, like any other run.`}
       />
     </PageEmptyTiles>
@@ -2480,7 +2480,7 @@ function ScheduledTaskEditorForm({
 
           {offersGateScripts && draft.scheduleMode !== "webhook" ? (
             <div className="space-y-2">
-              <Field label={gt`Gate script`} hint={gt`optional`} htmlFor="scheduled-task-gate">
+              <Field label={gt`gate script`} hint={gt`optional`} htmlFor="scheduled-task-gate">
                 <Input
                   id="scheduled-task-gate"
                   // oxlint-disable-next-line colon3code/no-untranslated-copy -- example shell command

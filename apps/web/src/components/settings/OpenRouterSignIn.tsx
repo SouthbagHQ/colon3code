@@ -123,7 +123,7 @@ export function OpenRouterSignIn({
             onChange={(event) => setCode(event.target.value)}
           />
           <Button type="submit" variant="outline" disabled={disabled || !code.trim()}>
-            {gt`Finish`}
+            {gt`finish`}
           </Button>
         </div>
         {error && (
@@ -145,7 +145,7 @@ export function OpenRouterSignIn({
           onClick={() => void start()}
         >
           <OpenRouterIcon aria-hidden />
-          {phase.kind === "waiting" ? gt`Sign in again` : gt`sign in with OpenRouter`}
+          {phase.kind === "waiting" ? gt`sign in again` : gt`sign in with OpenRouter`}
         </Button>
         {phase.kind === "waiting" && (
           <p className="text-sm text-muted-foreground" role="status">

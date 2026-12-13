@@ -709,7 +709,7 @@ it("skips diff, patch, status, checkpoint, and ref queries while hidden and load
   expect(remoteRefReads).toBe(0);
   expect(commitReads).toBe(0);
 
-  await userEvent.click(screen.getByRole("button", { name: /^Diff scope:/ }));
+  await userEvent.click(screen.getByRole("button", { name: /^diff scope:/ }));
   await vi.waitFor(() => expect(commitReads).toBeGreaterThan(0));
 });
 

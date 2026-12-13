@@ -68,10 +68,8 @@ it("the empty thread the server made on Codex uses the agent that is set up", as
     setup: { canAuthenticate: true, canInstall: true },
   });
 
-  await expect.element(page.getByRole("button", { name: /Opus 4\.6/ })).toBeVisible();
-  await expect
-    .element(page.getByRole("button", { name: "GPT-5.4", exact: true }))
-    .not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: /opus 4\.6/ })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^gpt-5\.4\b/ })).not.toBeInTheDocument();
   await expect.element(page.getByText(/Codex is not set up/)).not.toBeInTheDocument();
 
   // The first message goes to the agent the composer shows.
@@ -100,5 +98,5 @@ it("keeps Codex while it is still being checked", async () => {
     auth: { status: "unknown" },
   });
 
-  await expect.element(page.getByRole("button", { name: "GPT-5.4", exact: true })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^gpt-5\.4\b/ })).toBeVisible();
 });
