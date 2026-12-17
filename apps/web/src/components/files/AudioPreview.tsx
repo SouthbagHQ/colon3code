@@ -212,8 +212,8 @@ function AudioChip(props: AudioPreviewProps) {
             props.failed
               ? gt`Audio unavailable. Open the file or retry playback.`
               : playing
-                ? gt`Pause recording`
-                : gt`Play recording`
+                ? gt`pause recording`
+                : gt`play recording`
           }
         >
           <Control
@@ -239,7 +239,7 @@ function AudioChip(props: AudioPreviewProps) {
           ))}
           <input
             type="range"
-            aria-label={gt`Recording playback position`}
+            aria-label={gt`recording playback position`}
             max={total}
             step={0.01}
             value={position}
@@ -262,12 +262,12 @@ function AudioChip(props: AudioPreviewProps) {
           aria-label={gt`Audio preview`}
           className="shrink-0 cursor-pointer rounded-sm text-xs tabular-nums"
         >
-          {props.failed ? gt`Unavailable` : audioTime(Math.max(1, Math.round(total - position)))}
+          {props.failed ? gt`unavailable` : audioTime(Math.max(1, Math.round(total - position)))}
         </button>
         {remove && (
           <button
             type="button"
-            aria-label={gt`Discard recording`}
+            aria-label={gt`discard recording`}
             className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-info/15"
             onClick={remove}
           >

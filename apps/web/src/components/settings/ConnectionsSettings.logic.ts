@@ -134,8 +134,8 @@ export function resolveLocalVersionStatusLabel(
   }
   if (state.status === "error") {
     return state.errorContext === "check"
-      ? resolve(msg("Could not check for updates"))
-      : resolve(msg("Update failed"));
+      ? resolve(msg("could not check for updates"))
+      : resolve(msg("update failed"));
   }
   return resolve(msg("Up to date"));
 }

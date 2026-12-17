@@ -619,7 +619,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         title: m(msg("This model accepts audio. You can turn on raw audio in Voice settings.")),
         timeout: 8000,
         actionProps: {
-          children: m(msg("Voice settings")),
+          children: m(msg("voice settings")),
           onClick: () => void navigate({ to: "/settings/voice", hash: "voice-raw-audio" }),
         },
       });

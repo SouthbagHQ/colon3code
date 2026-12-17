@@ -579,7 +579,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "thread-group-tint",
-    title: msg("Group color background"),
+    title: msg("group color background"),
     to: "/settings/labs",
     searchTerms: [msg("beta thread group tint colour background highlight sidebar")],
   },
@@ -601,7 +601,7 @@ const SETTINGS_SEARCH_ITEMS = [
 
   {
     id: "open-threads-at-last-user-message",
-    title: msg("Open threads at your last message"),
+    title: msg("open threads at your last message"),
     to: "/settings/chat",
     searchTerms: [msg("scroll position anchor jump bottom end last message reply start reading")],
   },
@@ -782,7 +782,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "voice-raw-audio",
-    title: msg("Raw audio"),
+    title: msg("raw audio"),
     to: "/settings/voice",
     searchTerms: [
       msg("Attach a recording instead of transcribing it when the model supports audio."),
@@ -1285,7 +1285,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "provider-auto-update",
-    title: msg("Automatically update provider CLIs"),
+    title: msg("automatically update provider CLIs"),
     to: "/settings/providers",
     providerSettingsOnly: true,
   },

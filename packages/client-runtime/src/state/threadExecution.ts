@@ -977,7 +977,7 @@ export function splitPendingBackgroundWork(
         : {
             ...forUser,
             title: resolve(
-              msg`Waiting on you · ${{
+              msg`waiting on you · ${{
                 tasks: joinWithAnd(
                   forUser.items.map((item) => item.label),
                   resolve,

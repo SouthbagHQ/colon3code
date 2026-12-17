@@ -549,12 +549,12 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     };
     void savePreferences({ rawAudioEnabled: false });
     Dialog.alert(
-      gt`Raw audio`,
+      gt`raw audio`,
       gt`This model accepts audio. You can turn on raw audio in Voice settings.`,
       [
         { text: gt`Cancel`, style: "cancel", onPress: dismiss },
         {
-          text: gt`Voice settings`,
+          text: gt`voice settings`,
           onPress: () => {
             dismiss();
             const openVoice = () => navigation.navigate("SettingsVoice");
@@ -563,7 +563,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
           },
         },
         {
-          text: gt`Start dictation`,
+          text: gt`start dictation`,
           onPress: () => {
             dismiss();
             voiceInput.start();

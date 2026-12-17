@@ -3733,8 +3733,8 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
   const toastExpired = useDeadlinePassed(toast?.until ?? null);
   const showToast = (message: string) => setToast({ message, until: Date.now() + 2_000 });
   const copyThought = async (text: string) => {
-    if (await tryCopyTextWithHaptic(text)) showToast(gt`Copied`);
-    else Dialog.alert(gt`Could not copy`, gt`Try again.`);
+    if (await tryCopyTextWithHaptic(text)) showToast(gt`copied`);
+    else Dialog.alert(gt`couldn't copy that 3:`, gt`Try again.`);
   };
   const fileShareSourceIdentifier = useId();
   const shareFileChip = useFileChipShare(

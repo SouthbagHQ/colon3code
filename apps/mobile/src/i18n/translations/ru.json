@@ -2864,7 +2864,6 @@
   "5c596848e31e0797": "Применить настройки авторазбора по умолчанию",
   "c3634a39f8c033a6": "Отозвать",
   "fffe0c4762768026": "Сбросить все",
-  "87fb3f6be3f8e816": ["Отозвать разрешение для ", ["tool"]],
   "e2c145d54ad3df58": "Удалять авторство агентов при слиянии",
   "a3fb8ed4e97fd182": "Удалять распознанное авторство агентов из сообщений merge и squash на хостингах, которые это поддерживают, сохраняя соавторов-людей. Включая автослияние. Не касается очередей слияния, слияний стеков и существующих коммитов.",
   "35aeafc51ae40ad1": "Ветка по умолчанию",
@@ -4933,6 +4932,7 @@
   "ea21c65daf87e2cb": "Введите название представления.",
   "e904762129dd1de6": ["Не более ", ["max"], " символов."],
   "171d2bd28d10fcc1": "Представление с таким названием уже существует.",
+  "b19c9a8fba3238db": "queue",
   "e72bf3694ce42fdd": "равно",
   "128f0ff976464016": "не равно",
   "5b87f053a6eade85": "одно из",
@@ -4946,9 +4946,9 @@
     " нужен путь в body, headers или query и хотя бы одно значение."
   ],
   "448bc0ed8f61f0f1": ["Фильтру ", ["number"], " нужен путь в body, headers или query и значение."],
+  "bfff3d13489cccb5": "agent access for 24h",
+  "84973a118d889f0b": "hidden from agent",
   "56bee13ecd65205d": "Хранится надёжно, агенту никогда не показывается",
-  "ae5217891f33d8de": "Доступ агента 24 ч",
-  "e2e8254c030c566c": "Скрыто от агента",
   "8e204ff0a93b163a": "Не попадает в чат: хранится в закрытом файле, который команды этого агента могут читать 24 часа",
   "383ec0d25615ca90": ["Используйте ссылку 1Password, например ", ["example"], "."],
   "ba513bd51a61d626": "Аутентифицирован",
@@ -5753,7 +5753,7 @@
       }
     ]
   ],
-  "cb0cedce492117a7": "Из кэша",
+  "d477e2c5dd48af18": "cached",
   "8d8b53f61fcb4f53": [
     [
       "count",
@@ -5821,17 +5821,8 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " и ", ["last"]],
-  "d6e16bc660376879": ["Выполняется · ", ["label"]],
   "5caab9cd43475707": ["Ждёт вас · ", ["kind"]],
-  "ece450a743ee54dc": [
-    "Ждёт вас · ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "3e1325a7c4923f84": "Ждёт вас",
-  "94d9357656f20c22": ["Ждёт вас · ", ["tasks"]],
   "d0a56145cb89b208": "Ожидание субагента",
   "d76439d85a38e5fe": "Работа над целью",
   "1a1e09aebc2abf9c": "Цель приостановлена",
@@ -5872,7 +5863,7 @@
     ]
   ],
   "a413c99814db28ad": "Подтверждение push-хуков",
-  "c28f422543af48ca": "Всегда разрешать в этом проекте",
+  "5e4d754497f8fca8": "always allow in this project",
   "a27e1df3756e7612": "Запустить push-хуки этого репозитория?",
   "cd0fd292769f4198": "Файл хука",
   "86fd5e56fce46f08": "Настроенный хук",
@@ -6061,17 +6052,9 @@
   "35bce3e0c031e2f9": "Не удалось сжать контекст",
   "e6f8df86f9a695b1": "Сжатие контекста остановлено",
   "16c02d4e869171fd": "Контекст сжат",
-  "5ef0f0c490befdec": ["Отклонено · ", ["label"]],
-  "dd7a0e610bf902ea": ["Остановлено · ", ["label"]],
-  "9853fc48123a72bc": ["Ошибка · ", ["label"]],
-  "07376fb60aafbb40": ["Отклонено · ", ["path"]],
-  "fab434b13ad60559": ["Остановлено · ", ["path"]],
-  "ab679a5ba95bf9b2": ["Не удалось создать ", ["label"]],
-  "ff98175d9ea0ed3b": ["Не удалось изменить ", ["label"]],
-  "2c35be7a859941f0": ["Создание ", ["label"]],
-  "be81ceabbb653b72": ["Редактирование ", ["label"]],
-  "0f8f5455c3cd666f": ["Создан файл ", ["label"]],
-  "e33b2780c2056117": ["Изменён файл ", ["label"]],
+  "2b9e638794a0a27c": ["declined · ", ["label"]],
+  "7430d26ca67b1b29": ["stopped · ", ["label"]],
+  "2afc38e179565f0b": ["failed · ", ["label"]],
   "edfda0363ba491fd": [
     [
       "count",
@@ -7827,7 +7810,6 @@
   "cf063d4a1ffd5c6e": "Из-за этого комментария сообщение станет слишком длинным. Сократите его, чтобы сохранить и закрыть.",
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Предварительная версия",
-  "b7fc3c8b11777d62": ["Открыть ", ["name"]],
   "ca2186d929e928bc": ["Удалить ", ["name"]],
   "1fd8b2ad12d0b7a6": "Подготовка вставленного изображения",
   "6201064c845571c1": "Переподключитесь к окружению и повторите попытку.",
@@ -7909,7 +7891,6 @@
     ]
   ],
   "f060dfc4581205ca": "Изображения",
-  "9fe5d463353fda2c": "Скопировать размышление",
   "d10c9348f818220f": "Не удалось загрузить отрисовщик диаграмм.",
   "64e950d19d0040cd": "Не удалось отрисовать диаграмму.",
   "bd0e479a7d43b093": ["Диаграмма ", ["name"]],
@@ -9104,6 +9085,8 @@
   "1b3952af39e1aec8": "Расположение",
   "68e78f511158f38e": "Нажмите и удерживайте элемент, чтобы перетащить его на другую строку или в «Скрытые», чтобы скрыть. Нажмите на заголовок, ветку или окружение, чтобы изменить их вид. Статус треда, например «Работает» или «Готово», показывается вместо времени. Если время скрыто, статус остаётся в конце верхней строки.",
   "6229a06c98d4204f": "Одинаковая высота",
+  "3ef1d79e180d3e0c": "swipe actions",
+  "48816c0b20f47e64": "reset swipe actions",
   "7d87cf28496f22d7": "Одна строка",
   "c47dc3908b63dd1e": "Переносить на две строки",
   "e829707b333ba513": ["Показывать ", ["item"], " как"],
@@ -9497,7 +9480,6 @@
   "7f26d39b2e4645a9": "Загрузка",
   "b655b62eded46c1a": "Не удалось загрузить старые треды. Повторить",
   "9a471246c0b75e69": "Субагенты",
-  "9aea90dd2673afd1": "Изменить высоту вывода команды",
   "a97a2bca7216d622": "Открыть подтверждение",
   "820ab9da43259b4a": "Открыть вопрос",
   "efecdbff3e0124d7": "Сначала сжимает",
@@ -9565,6 +9547,8 @@
   "bb39394924cd6ba0": "Не удалось загрузить работу. Нажмите, чтобы повторить.",
   "30bc625b0f991ee2": [["label"], " (недоступно)"],
   "980ec2f26bf88a09": "Попробуйте скопировать этот контекст ещё раз.",
+  "d137961c341ce0b3": "copied",
+  "19b14e972e0d496e": "couldn't copy that 3:",
   "5097fdc4275cdf52": "Автоматизация",
   "3e1fb0fa426dd629": "Вместо этого скопируйте её.",
   "c0a91279ab9b7a3e": "Отправьте её одному человеку. Ссылкой можно воспользоваться один раз, срок её действия истекает через 24 часа.",
@@ -9575,9 +9559,6 @@
   "7fa8a4d836b4d075": "У этой машины нет привязанных машин. Привяжите машину в Настройках на компьютере или в веб-версии.",
   "195408eb265c7db4": "Закрыть файлы",
   "b25c8e5689b78802": "Аудио",
-  "86fd51626c947328": "Приостановить аудио",
-  "8f9d7e25b9257659": "Повторить аудио",
-  "7304ce075cc49112": "Воспроизвести аудио",
   "470e06009bb38fb8": "Недоступно · нажмите «Воспроизвести», чтобы повторить",
   "ed052a9db03205a9": [["appName"], ", Треды"],
   "5d10a3131a8d5949": "Автоматизация",
@@ -9608,10 +9589,13 @@
     ]
   ],
   "645c4ef157beeaf7": "Не удалось обновить модели",
+  "d4d4e33f9062364f": "show less",
+  "2ddc472d85be92aa": "show more",
   "8f650c2c0ab967fd": "Рассуждение задаётся промптом",
   "0492d000917ad57f": "В тексте промпта есть «ultrathink». Удалите его, чтобы изменить этот параметр.",
   "cd31d4062208981f": "Все провайдеры",
   "7e1628e78b2e4870": "Параметры",
+  "65a02d67a273cc1a": "close",
   "7f2677966de2725a": ["Воркфлоу ", ["label"], ", ", ["status"]],
   "c61cc5c2f6e0f609": [
     "Этап «",
@@ -9655,7 +9639,6 @@
   "d34728de093178e2": "Сервер не сообщил, находится ли этот проект в корне репозитория, поэтому это рабочее дерево нельзя безопасно переиспользовать. Обновите сервер или выберите другую ветку.",
   "19884bc2089327b0": "Этот проект — подпапка репозитория. Выберите другую ветку или добавьте корень репозитория как проект, чтобы переиспользовать это рабочее дерево.",
   "3d99040e64e890ed": "Показывает полный статус Pi",
-  "fb9c21fffbf9a7a4": ["Открыть агентов, ", ["agents"]],
   "da53e8b2e6b0f117": "Открывает субагентов этого хода",
   "f7868e6f4f77c279": [
     [
@@ -10189,7 +10172,7 @@
       }
     ]
   ],
-  "5ca008b1629ffacb": ["Пул-реквесты: ", ["count"]],
+  "a763095eb73e6633": ["pull requests: ", ["count"]],
   "3e9a8eef15d24479": "Показывает треды группы.",
   "5de57696f3ecc2e5": "Скрывает треды группы.",
   "1055bdbfa8f7525f": "Треды группы показываются вместе, в том числе из разных проектов и с разных машин.",
@@ -10626,9 +10609,8 @@
     ]
   ],
   "bbf04c5214fca9bb": "Доставка",
-  "cb6e80b32c4159b4": "В очередь",
   "a49146194dd37d55": "Ждёт окончания текущего хода, затем начинает новый ход.",
-  "db00c929f2ff47c0": "Скорректировать или начать",
+  "a7b3747afe9ff2b5": "steer or start",
   "8f978068b714399f": "Корректирует текущий ход, если он может принять новые данные. Иначе работает как «В очередь», то есть начинает новый ход, когда тред простаивает.",
   "ed38905fcb789a13": ["Ваш сеанс на ", ["targetName"], " не может создавать коды сопряжения."],
   "1ea17acfdb86b419": "Использовать код сопряжения вместо этого",
@@ -10686,30 +10668,6 @@
   "025dcc42eb22e58a": "Открывать треды с последнего сообщения",
   "3b2d9ef9d4799c03": "Открытие тредов",
   "a4b4399b75cd2179": "Показывает ваше последнее сообщение вверху, а ответ под ним, вместо перехода в конец.",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Составлен ", ["count"], " отзыв о T3"],
-        "few": ["Составлено ", ["count"], " отзыва о T3"],
-        "many": ["Составлено ", ["count"], " отзывов о T3"],
-        "other": ["Составлено ", ["count"], " отзыва о T3"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Попытка составить ", ["count"], " отзыв о T3"],
-        "few": ["Попытка составить ", ["count"], " отзыва о T3"],
-        "many": ["Попытка составить ", ["count"], " отзывов о T3"],
-        "other": ["Попытка составить ", ["count"], " отзыва о T3"]
-      }
-    ]
-  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -10721,30 +10679,6 @@
         "inProgress": "Составление отзыва о T3",
         "other": "Составление отзыва о T3",
         "stopped": "Остановлено: составление отзыва о T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Поиск инструментов T3: ", ["count"], " раз"],
-        "few": ["Поиск инструментов T3: ", ["count"], " раза"],
-        "many": ["Поиск инструментов T3: ", ["count"], " раз"],
-        "other": ["Поиск инструментов T3: ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Попытка поиска инструментов T3: ", ["count"], " раз"],
-        "few": ["Попытка поиска инструментов T3: ", ["count"], " раза"],
-        "many": ["Попытка поиска инструментов T3: ", ["count"], " раз"],
-        "other": ["Попытка поиска инструментов T3: ", ["count"], " раза"]
       }
     ]
   ],
@@ -10772,78 +10706,6 @@
   "872dfeaefa15511e": "Удалить виджет?",
   "d0851f9b44862d3e": "Не удалось удалить виджет",
   "e4d992a3791defa9": "виджет",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Виджеты экрана «Домой» заданы ", ["count"], " раза"],
-        "many": ["Виджеты экрана «Домой» заданы ", ["count"], " раз"],
-        "one": ["Виджет экрана «Домой» задан ", ["count"], " раз"],
-        "other": ["Виджеты экрана «Домой» заданы ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Попытка задать виджеты экрана «Домой»: ", ["count"], " раза"],
-        "many": ["Попытка задать виджеты экрана «Домой»: ", ["count"], " раз"],
-        "one": ["Попытка задать виджет экрана «Домой»: ", ["count"], " раз"],
-        "other": ["Попытка задать виджеты экрана «Домой»: ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Список виджетов экрана «Домой» получен ", ["count"], " раза"],
-        "many": ["Список виджетов экрана «Домой» получен ", ["count"], " раз"],
-        "one": ["Список виджетов экрана «Домой» получен ", ["count"], " раз"],
-        "other": ["Список виджетов экрана «Домой» получен ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Попытка получить список виджетов экрана «Домой»: ", ["count"], " раза"],
-        "many": ["Попытка получить список виджетов экрана «Домой»: ", ["count"], " раз"],
-        "one": ["Попытка получить список виджетов экрана «Домой»: ", ["count"], " раз"],
-        "other": ["Попытка получить список виджетов экрана «Домой»: ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Виджеты экрана «Домой» удалены ", ["count"], " раза"],
-        "many": ["Виджеты экрана «Домой» удалены ", ["count"], " раз"],
-        "one": ["Виджет экрана «Домой» удалён ", ["count"], " раз"],
-        "other": ["Виджеты экрана «Домой» удалены ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Попытка удалить виджеты экрана «Домой»: ", ["count"], " раза"],
-        "many": ["Попытка удалить виджеты экрана «Домой»: ", ["count"], " раз"],
-        "one": ["Попытка удалить виджет экрана «Домой»: ", ["count"], " раз"],
-        "other": ["Попытка удалить виджеты экрана «Домой»: ", ["count"], " раза"]
-      }
-    ]
-  ],
   "c2b9464a71145c2c": "Выберите виджет",
   "25bccb6a4e3571f5": "Не удалось загрузить этот тред. Проверьте, что его окружение подключено.",
   "159da61a487ae4d0": ["Отправлено в «", ["title"], "»."],
@@ -11894,6 +11756,46 @@
       }
     ]
   ],
+  "88a7772f22bc3f17": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["wrote ", ["count"], " T3 feedback report"],
+        "other": ["wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "936e491b004b7461": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to write ", ["count"], " T3 feedback report"],
+        "other": ["tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "4c38bf4c8b79afa7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["searched T3 tools ", ["count"], " time"],
+        "other": ["searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d96ffc0e0c8eebad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to search T3 tools ", ["count"], " time"],
+        "other": ["tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "55c012231732d317": [
     [
       "count",
@@ -12231,6 +12133,66 @@
       {
         "one": ["tried to check themes ", ["count"], " time"],
         "other": ["tried to check themes ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2ae9126a78923b58": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["set a Home Screen widget ", ["count"], " time"],
+        "other": ["set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ba1430ab3012d106": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "63cadf5340835486": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["listed Home Screen widgets ", ["count"], " time"],
+        "other": ["listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "28a54fab47218d40": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "979e1090d88c9283": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d174ad07607a722d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to delete Home Screen widgets ", ["count"], " times"]
       }
     ]
   ],
@@ -13298,6 +13260,7 @@
   "c30a30941a401ef7": ["running · ", ["label"]],
   "d41b99219b1be02d": ["waiting on ", ["groups"]],
   "572e7895ae5163c7": ["running ", ["groups"]],
+  "e39cc5c71fa50cfd": ["waiting on you · ", ["tasks"]],
   "30168632f6874e90": "running a subagent",
   "ef53164e11d19920": "waiting on a command",
   "1660902cc50de207": "running a command",
@@ -13390,6 +13353,14 @@
   "e67cfeff05b98894": "declined command",
   "b12b11b941c0b537": "stopped command",
   "156514a79db013e1": "ran command",
+  "dcde57df7a1281b1": ["declined · ", ["path"]],
+  "c57d3178630c3e4c": ["stopped · ", ["path"]],
+  "82964b6ccb2d9b9e": ["failed to create ", ["label"]],
+  "08551fe5d713e696": ["failed to edit ", ["label"]],
+  "d0594d1d94d0f5fc": ["creating ", ["label"]],
+  "f13621a2e12bb262": ["editing ", ["label"]],
+  "da49f342f4a9f081": ["created ", ["label"]],
+  "09f4a7f39c8c7a62": ["edited ", ["label"]],
   "7389af776bd01741": [
     [
       "count",
@@ -13826,6 +13797,7 @@
   "7fe354704b553cfb": "remove from draft",
   "949f46f78e1bd4cb": "Мобильный пульт для ваших рабочих окружений",
   "6a57a08c404e1069": ":3 Code, Threads",
+  "590cd9a9a9d11eeb": "audio",
   "117c980e8dfef4c0": ["retry uploading ", ["name"]],
   "3da29727b2a625f0": ["uploading ", ["name"], ", ", ["percent"], "%"],
   "ff1324882ed08da6": "retry",
@@ -13969,6 +13941,7 @@
   "332e284da70eaca2": "open link",
   "af9ee48dfb766441": "copy link",
   "9ddca25d157ddc27": "share link",
+  "b9e380ccece64cf6": "copy thought",
   "8e69aa2b9abd7247": "cite",
   "5d65a191d09948bd": "read from here",
   "29ba79b716e8b0d2": "copy",
@@ -14689,6 +14662,8 @@
   "e715b1198b7a1aa4": "add project",
   "f0664482da463105": "manage environments",
   "de9f81f55364d353": "usage",
+  "fb2fd05ca31e0d1a": "turn off boring sidebar",
+  "f1eb7db76c07032c": "turn on boring sidebar",
   "874df39ffee25233": "triage an issue",
   "1e18736c5a0b0c8f": ["on ", ["environment"]],
   "1a265f26cd1ba53f": "on this machine",
@@ -14792,6 +14767,7 @@
   "3da9d212d30a9db2": "collapse description",
   "8979ad8ca2588c6e": "expand description",
   "6218b7dd5b6482eb": "show less",
+  "1d35dd2d5d9c4e93": "show more",
   "6714627f67a4dd7f": "Описание",
   "fccf355212784cd0": "Описание отсутствует.",
   "ad0fbb96ad87acff": "Вложения",
@@ -15460,6 +15436,8 @@
   "287980e19bf7c5d4": "queue",
   "9644329c12584139": "steer",
   "d36e83a2327452ed": "while the agent is running",
+  "964d92dbd5ab1a07": "opening threads",
+  "de7ef62c8ef1dcce": "open threads at your last message",
   "89938af45f5a3c4e": "attachments",
   "a8211bbbbfd3660d": "resize image attachments",
   "738c6b0511434cbf": "feedback",
@@ -15588,6 +15566,7 @@
   "78ff3b78a4b8984c": "no models available",
   "b232159f1e432386": "runs go to",
   "1bafefe7248cdf6c": "thread",
+  "0763798fa1376a44": "delivery",
   "c32b56da0ff8bdc9": "workspace",
   "27c17b4da9cdb7f5": "run in",
   "9255acf3a6b73db0": "new worktree",
@@ -15653,6 +15632,9 @@
   "53f5516f3bf525ce": "response streaming",
   "fe81af37868e5e1e": "preview browser",
   "7e3e89f94884cf50": "agent browser access",
+  "dee8636f81594bf7": ["revoke approval for ", ["tool"]],
+  "1e718ddaaa09bd7c": "revoke",
+  "bcac03077d708bce": "reset all",
   "a39fcee07fadad55": "pull requests",
   "7d3b297649bbbced": "remove agent credits when merging",
   "2b28d7e660954b52": "default branch",
@@ -15701,6 +15683,7 @@
   "5509960b6c9bacd3": "no longer paired",
   "fee3aac2bafbde2c": "microphone access",
   "bd5390062645c02e": "allow microphone access",
+  "44ba31606d0fa70b": "raw audio",
   "6c5f8f6e5a1577b4": "models, cloud providers, microphones, and read aloud",
   "96f751be4a08d623": "microphones",
   "9e95ad0b9a396a72": "forget",
@@ -15804,7 +15787,12 @@
   "9e6c973330803e3d": "Показать сообщение полностью",
   "f505ac9cf481f487": "take photo",
   "901c75b6ce837693": "photo library",
+  "4a36c243fe209303": "take photo or video",
   "da82664ae213d26b": "add attachment",
+  "802fcf901017aca3": "recording video",
+  "63ec134bb32f3bf7": "tap for a photo or hold to record video with sound",
+  "efe507af43ec321b": "record video",
+  "fec47ea48b49b649": "stop recording video",
   "50c41552fb265782": "commands",
   "3fed9fe66345553d": "skills",
   "8f402ebc41a46bea": "files",
@@ -15993,7 +15981,17 @@
   "ccfce224f246aa2d": "could not load older threads. retry",
   "051dc57bec860f5e": "Перетаскивайте, чтобы изменить порядок, закрепить или разобрать. Изменения сохраняются при отпускании.",
   "14380c4720a83e3e": "background work",
+  "75bfc5447dc6280d": "subagents",
+  "0538e7265f5563d9": "open approval",
+  "c991dad9217e7809": "open question",
   "04ba184ac48ca62a": "В фоне ничего не выполняется.",
+  "d788385246f4eab0": [
+    "waiting on you · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "448276a9aa5be234": "queue",
   "79318ffe34a90354": "steer now",
   "502186e857260c81": "restart turn",
@@ -16003,6 +16001,7 @@
   "0a23b04713893a8e": "choose how to send this message",
   "e5397329c07aa679": "usage limits unavailable 3:",
   "72f3ed54de5a3ea2": "this provider does not currently report limits.",
+  "4f1ca365d6c5ad34": "voice settings",
   "1f33d146143d9c55": "space to use",
   "b4678107057062ee": "attaching pasted text",
   "e665ff7a1e46e4d5": ["next send keeps all ", ["tokens"], " tokens of history"],
@@ -16149,12 +16148,15 @@
   "badd0b1d279e96ce": "archive",
   "a88d029fc72d3c12": ["snooze (", ["count"], ")"],
   "9a0e3a13871a435f": "snooze",
+  "7e5a7530a6356067": "full swipe",
+  "7c9f8534ed856e2b": "second button",
   "d094db7607ada4f6": ["wake (", ["count"], ")"],
   "00b8b68feb92f10f": "wake",
   "f4057147b9399376": ["pin (", ["count"], ")"],
   "59bb3833fd56e78a": "pin",
   "f225d0d780bc8023": ["unpin (", ["count"], ")"],
   "8e0e8096473b10f4": "unpin",
+  "f67e1fbb2e601464": "couldn't snooze that thread 3:",
   "135f5be6975185fc": ["regenerate titles (", ["count"], ")"],
   "d2e4704be8c12555": "regenerate titles",
   "70773a9d3e8e1f68": ["mark unread (", ["count"], ")"],
@@ -16184,6 +16186,7 @@
   "508b04da98c24cfa": "Очередь приостановлена",
   "c4267530539cc22c": "В этой очереди нет ожидающих сообщений.",
   "e5203e41a0b1e883": "Отправить сейчас",
+  "f69a885dc2e49d27": "side chats",
   "f30386ae65d06c6d": "opening thread… :3",
   "c99adac521f4e78f": "environment not added",
   "b1d066d630479f4c": ["can't reach ", ["environment"]],
@@ -16251,6 +16254,7 @@
   "2af2e4bc88a6a31c": "sending…",
   "4c239dd4ca9ff001": "provider discovery failed.",
   "44655e094c6451a0": "no output.",
+  "7dcd5733c21b2f49": "resize command output",
   "44f291a4137235f3": "Более ранний вывод не показан",
   "c4cc8dcdbe3b0cde": "thread moved from",
   "881b14a1413352c4": "thread moved",
@@ -16258,6 +16262,7 @@
   "8f6b328613c2b36a": "show provider account",
   "71d6bb6e08424669": "approval",
   "237dd6939010f8ca": "input",
+  "a348974d97cd7e48": "needs you",
   "ce9c056161b5514c": "request",
   "b756d04ded7212b0": "failed",
   "6aac2715a5ae62f8": "limited",
@@ -16293,6 +16298,8 @@
   "dbadf51fb2ea979c": ["un-settle ", ["title"]],
   "1e8be95b5cc42fc4": ["settle ", ["title"]],
   "0b546c91ee05f908": ["choose when to snooze ", ["title"]],
+  "d92757e2b11181c5": "copy",
+  "f4067ad00b258dd6": "unread",
   "9fe2357a5948d19d": "opens the thread",
   "86fa7b973942bcb1": "dismiss Woke notification",
   "509bebba20471869": "Черновик",
@@ -16528,7 +16535,9 @@
   "43a98fd76bc32d7c": "loading usage…",
   "58548f5f0c14f1cb": "updating usage…",
   "ee10665f53dc4546": "usage up to date",
+  "39311c29bdfadddc": "all providers",
   "97c652ea0efaa582": "filter usage environments",
+  "6b34e717636de17c": "filters",
   "661bac9a8db4e350": "usage",
   "0cf17418eb790427": "connect an environment to see usage.",
   "35ae2232f41cc7c7": "select an environment to see usage.",
@@ -16547,6 +16556,7 @@
   "e5648add03accf58": "input",
   "1c399f2520df865b": "cache read",
   "88a1ca9570cd7ce1": "cache write",
+  "21be50852f93100e": "other output",
   "607c6bf728afb23e": "other",
   "37c6e4f99a1dc737": "standard",
   "0caf145ccc1b0f8a": "fast",

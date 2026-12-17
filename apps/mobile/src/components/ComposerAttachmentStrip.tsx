@@ -73,7 +73,7 @@ export function ComposerAttachmentThumbnail(props: ComposerAttachmentThumbnailPr
   const upload = useComposerAttachmentUploadState(props.environmentId, props.attachment.id);
   const { attachment } = props;
   const duration = attachment.type === "file" ? voiceMessageDuration(attachment) : null;
-  const name = duration === null ? attachment.name : gt`Audio`;
+  const name = duration === null ? attachment.name : gt`audio`;
   return (
     <View style={duration === null ? { width: props.size, height: props.size } : undefined}>
       {duration !== null && attachment.type === "file" ? (
@@ -319,7 +319,7 @@ function ComposerVideoAttachment(props: {
 
 export function ComposerAttachmentStrip(props: ComposerAttachmentStripProps) {
   const gt = useGT();
-  const audio = gt`Audio`;
+  const audio = gt`audio`;
   const gallery = composerImageGallery(props.attachments);
   const size = props.imageSize ?? 72;
   const radius = props.imageBorderRadius ?? 16;

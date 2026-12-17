@@ -253,16 +253,16 @@ function UsageScreen(props: {
   const showEnvironmentFilter = environments.length > 0 || selectedEnvironmentIds !== null;
   const providerGroup = {
     id: "providers",
-    title: gt`Providers`,
+    title: gt`providers`,
     items: [null, ...PROVIDER_ORDER].map((provider) => ({
       id: `provider:${provider ?? "all"}`,
-      title: provider === null ? gt`All providers` : PROVIDER_LABEL[provider],
+      title: provider === null ? gt`all providers` : PROVIDER_LABEL[provider],
       selected: provider === null ? hiddenProviders.size === 0 : !hiddenProviders.has(provider),
       onPress: () => setHiddenProviders((hidden) => toggleUsageProvider(hidden, provider)),
     })),
   };
   const filterMenu = {
-    title: showingLimits ? gt`filter usage environments` : gt`Filters`,
+    title: showingLimits ? gt`filter usage environments` : gt`filters`,
     icon:
       selectedEnvironmentIds === null && (showingLimits || hiddenProviders.size === 0)
         ? ("line.3.horizontal.decrease" as const)
@@ -838,12 +838,12 @@ function BreakdownSection(props: {
       color: colors.cacheWrite,
     },
     {
-      label: gt`Thinking`,
+      label: gt`thinking`,
       value: tokens ? thinking : 0,
       color: colors.other,
     },
     {
-      label: tokens && thinking > 0 ? gt`Other output` : gt({ context: "output tokens" })`output`,
+      label: tokens && thinking > 0 ? gt`other output` : gt({ context: "output tokens" })`output`,
       value: tokens ? otherOutput : categoryCost.output,
       color: colors.output,
     },

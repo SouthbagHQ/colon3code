@@ -315,7 +315,7 @@ function backgroundWorkNowItem(
       <CircleDashedIcon />
     ),
     title: forUser ? (
-      <T>Waiting on you</T>
+      <T>waiting on you</T>
     ) : only && typeof only.label !== "string" && only.task.label !== only.task.kind ? (
       <>
         {presentation.waiting ? (

@@ -261,7 +261,7 @@ export default function FileBrowserPanel({
       void settlePromise(async () => {
         const clicked = await api.contextMenu.show(
           [
-            ...(isFile ? [{ id: "open-in-new-tab", label: gt`Open in new tab` }] : []),
+            ...(isFile ? [{ id: "open-in-new-tab", label: gt`open in new tab` }] : []),
             ...(canOpenPreview ? [{ id: "open-preview", label: gt`Open preview` }] : []),
             ...fileMenuItems,
             ...(downloadFile && item.kind !== "directory"

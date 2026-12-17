@@ -473,21 +473,21 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                               </View>
                               <Pressable
                                 accessibilityRole="button"
-                                accessibilityLabel={`${gt`Revoke approval for ${{ tool: approval.tool }}`} · ${detail}`}
+                                accessibilityLabel={`${gt`revoke approval for ${{ tool: approval.tool }}`} · ${detail}`}
                                 className="min-h-[48px] justify-center px-3 active:opacity-60 disabled:opacity-45"
                                 disabled={disabled}
                                 onPress={() =>
                                   void writeSettings(targets, revokeToolApprovalWrites([entry]))
                                 }
                               >
-                                <Text className="text-sm font-t3-medium text-primary-text">{gt`Revoke`}</Text>
+                                <Text className="text-sm font-t3-medium text-primary-text">{gt`revoke`}</Text>
                               </Pressable>
                             </View>
                           );
                         })}
                         <Pressable
                           accessibilityRole="button"
-                          accessibilityLabel={gt`Reset all`}
+                          accessibilityLabel={gt`reset all`}
                           className="min-h-[48px] items-center justify-center border-t border-border-subtle px-4 active:opacity-60 disabled:opacity-45"
                           disabled={
                             !rememberedApprovals.every(({ environmentId }) =>
@@ -504,7 +504,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                           <Text
                             textRole="body"
                             className="text-danger-foreground"
-                          >{gt`Reset all`}</Text>
+                          >{gt`reset all`}</Text>
                         </Pressable>
                       </>
                     ) : null}

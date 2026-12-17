@@ -93,7 +93,7 @@ function WatchedPullRequest({
   const review = pr.reviewDecision ? reviewDecisionPresentation(pr.reviewDecision) : null;
   const status =
     pr.state !== "open" ? null : pr.mergeability === "conflicting" && pr.baseBranch ? (
-      <span className="text-destructive-foreground">{gt`Conflicts with ${{ baseBranch: pr.baseBranch }}`}</span>
+      <span className="text-destructive-foreground">{gt`conflicts with ${{ baseBranch: pr.baseBranch }}`}</span>
     ) : review ? (
       <span className={review.toneClassName}>{m(review.label)}</span>
     ) : null;
@@ -230,7 +230,7 @@ export function WatchedPullRequests({
               aria-expanded={expanded}
               onClick={() => setExpanded(!expanded)}
             >
-              {expanded ? gt`Show less` : gt`Show ${{ count: remaining }} more`}
+              {expanded ? gt`show less` : gt`show ${{ count: remaining }} more`}
             </InlineButton>
           </span>
         ) : null}

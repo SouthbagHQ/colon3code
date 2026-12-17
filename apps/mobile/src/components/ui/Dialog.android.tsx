@@ -126,7 +126,7 @@ export function Host() {
   if (presented?.kind === "alert") {
     const buttons = presented.request.buttons;
     const actions: AlertButton[] = presented.request.choiceList
-      ? [...(buttons ?? []), { text: m(msg("Cancel")), style: "cancel" }]
+      ? [...(buttons ?? []), { text: m(msg("cancel")), style: "cancel" }]
       : buttons?.length
         ? buttons.slice(0, 3)
         : [{}];

@@ -175,7 +175,7 @@ function workflowUsage(source: {
 /** Shown in place of a duration: a member whose answer a resumed run reused never ran in it. */
 export function workflowMemberCachedLabel(resolve: M = mSource): string {
   return resolve(
-    msg({ context: "workflow agent whose answer was reused from an earlier run" })`Cached`,
+    msg({ context: "workflow agent whose answer was reused from an earlier run" })`cached`,
   );
 }
 

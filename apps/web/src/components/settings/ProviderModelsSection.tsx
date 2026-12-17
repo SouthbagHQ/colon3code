@@ -484,7 +484,7 @@ export function ProviderModelsSection({
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <Input
             id={`provider-instance-${instanceId}-custom-model`}
-            aria-label={gt`Model ID`}
+            aria-label={gt`model ID`}
             aria-invalid={error !== null}
             aria-describedby={error ? errorId : undefined}
             size="sm"

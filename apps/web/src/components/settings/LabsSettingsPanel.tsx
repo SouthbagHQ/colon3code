@@ -203,7 +203,7 @@ function ThreadGroupTintRow() {
           onCheckedChange={(checked) =>
             updateSettings({ sidebarThreadGroupTint: Boolean(checked) })
           }
-          aria-label={gt`Group color background`}
+          aria-label={gt`group color background`}
         />
       }
     />

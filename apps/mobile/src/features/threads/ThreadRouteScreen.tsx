@@ -1554,7 +1554,7 @@ function ThreadRouteContent(
   if (hasSubagents && !props.inspectorPresentation) {
     activityItems.push({
       id: "thread-agents",
-      title: gt`Agents`,
+      title: gt`agents`,
       icon: "person.2",
       onPress: handleOpenAgentsInspector,
     });
@@ -1562,7 +1562,7 @@ function ThreadRouteContent(
   if (canShowSideChats) {
     activityItems.push({
       id: "thread-side-chats",
-      title: m(msg("Side chats")),
+      title: m(msg("side chats")),
       icon: "bubble.left.and.bubble.right",
       selected: activity?.kind === "side-chats",
       onPress: () => toggleActivity("side-chats"),
@@ -1571,14 +1571,14 @@ function ThreadRouteContent(
   if (canShowBackground) {
     activityItems.push({
       id: "thread-background-work",
-      title: gt`Background work`,
+      title: gt`background work`,
       icon: "terminal",
       selected: activity?.kind === "background",
       onPress: () => toggleActivity("background"),
     });
   }
   const activityMenu: AppBarMenu | null = activityItems.length
-    ? { title: gt`More actions`, icon: "ellipsis", items: activityItems }
+    ? { title: gt`more actions`, icon: "ellipsis", items: activityItems }
     : null;
   const inspectorHeader = props.inspectorPresentation ? (
     <ThreadInspectorHeader

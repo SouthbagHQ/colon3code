@@ -249,8 +249,8 @@ export function ThreadDetailsUsage({
                   </span>
                   <span className="sr-only group-aria-expanded/limits:hidden">
                     {showUsed
-                      ? gt({ context: "consumed usage" })`Used`
-                      : gt({ context: "remaining usage" })`Left`}
+                      ? gt({ context: "consumed usage" })`used`
+                      : gt({ context: "remaining usage" })`left`}
                   </span>
                   <ChevronDownIcon
                     aria-hidden
@@ -469,7 +469,7 @@ function LimitRow({
   const from = member ? poolSources({ members: [member] }) : pool && poolSources(pool);
   const name = member?.account.displayName ?? member?.account.email;
   const chip = name?.includes("@") ? name : null;
-  const identity = chip ? gt`Account ${{ initials: accountInitials(chip) }}` : name;
+  const identity = chip ? gt`account ${{ initials: accountInitials(chip) }}` : name;
   const sourceLabels = from
     ? [...from.hubs, ...(from.signedIn ? [gt`signed-in accounts`] : [])]
     : [];

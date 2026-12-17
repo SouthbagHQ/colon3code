@@ -2708,7 +2708,6 @@
   "5c596848e31e0797": "자동 정리 기본값 적용",
   "c3634a39f8c033a6": "취소",
   "fffe0c4762768026": "모두 재설정",
-  "87fb3f6be3f8e816": [["tool"], " 승인 취소"],
   "e2c145d54ad3df58": "병합 시 에이전트 크레딧 제거",
   "a3fb8ed4e97fd182": "지원하는 호스트에서 병합 및 스쿼시 메시지에 포함된 에이전트 크레딧을 제거하고 사람 공동 작성자는 유지합니다. 자동 병합에도 적용됩니다. 병합 큐, 스택 병합, 기존 커밋은 제외됩니다.",
   "35aeafc51ae40ad1": "기본 브랜치",
@@ -4638,6 +4637,7 @@
   "ea21c65daf87e2cb": "이 보기의 이름을 입력하세요.",
   "e904762129dd1de6": [["max"], "자 이하로 입력하세요."],
   "171d2bd28d10fcc1": "같은 이름의 보기가 이미 있습니다.",
+  "b19c9a8fba3238db": "queue",
   "e72bf3694ce42fdd": "같음",
   "128f0ff976464016": "같지 않음",
   "5b87f053a6eade85": "다음 중 하나",
@@ -4659,9 +4659,9 @@
     ["number"],
     "에는 body, headers 또는 query 아래의 경로와 값이 필요합니다."
   ],
+  "bfff3d13489cccb5": "agent access for 24h",
+  "84973a118d889f0b": "hidden from agent",
   "56bee13ecd65205d": "안전하게 저장되며 에이전트에게 표시되지 않습니다",
-  "ae5217891f33d8de": "에이전트 접근 24시간",
-  "e2e8254c030c566c": "에이전트에게 숨김",
   "8e204ff0a93b163a": "채팅에 표시하지 않고, 이 에이전트의 명령이 24시간 동안 읽을 수 있는 비공개 파일에 보관됩니다",
   "383ec0d25615ca90": [["example"], "과(와) 같은 1Password 참조를 사용하세요."],
   "ba513bd51a61d626": "인증됨",
@@ -5410,7 +5410,7 @@
       }
     ]
   ],
-  "cb0cedce492117a7": "캐시됨",
+  "d477e2c5dd48af18": "cached",
   "8d8b53f61fcb4f53": [
     [
       "count",
@@ -5466,17 +5466,8 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " 및 ", ["last"]],
-  "d6e16bc660376879": ["실행 중 · ", ["label"]],
   "5caab9cd43475707": ["사용자 작업 대기 중 · ", ["kind"]],
-  "ece450a743ee54dc": [
-    "사용자 작업 대기 중 · ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "3e1325a7c4923f84": "조치 필요",
-  "94d9357656f20c22": ["사용자 작업 대기 중 · ", ["tasks"]],
   "d0a56145cb89b208": "서브에이전트 대기 중",
   "d76439d85a38e5fe": "목표 진행 중",
   "1a1e09aebc2abf9c": "목표 일시 중지됨",
@@ -5511,7 +5502,7 @@
     ]
   ],
   "a413c99814db28ad": "푸시 훅 승인",
-  "c28f422543af48ca": "이 프로젝트에서 항상 허용",
+  "5e4d754497f8fca8": "always allow in this project",
   "a27e1df3756e7612": "이 저장소의 푸시 훅을 실행할까요?",
   "cd0fd292769f4198": "훅 파일",
   "86fd5e56fce46f08": "설정된 훅",
@@ -5670,17 +5661,9 @@
   "35bce3e0c031e2f9": "컨텍스트 압축 실패",
   "e6f8df86f9a695b1": "컨텍스트 압축 중지됨",
   "16c02d4e869171fd": "컨텍스트 압축됨",
-  "5ef0f0c490befdec": ["거부됨 · ", ["label"]],
-  "dd7a0e610bf902ea": ["중지됨 · ", ["label"]],
-  "9853fc48123a72bc": ["실패 · ", ["label"]],
-  "07376fb60aafbb40": ["거부됨 · ", ["path"]],
-  "fab434b13ad60559": ["중지됨 · ", ["path"]],
-  "ab679a5ba95bf9b2": [["label"], " 생성 실패"],
-  "ff98175d9ea0ed3b": [["label"], " 편집 실패"],
-  "2c35be7a859941f0": [["label"], " 생성 중"],
-  "be81ceabbb653b72": [["label"], " 편집 중"],
-  "0f8f5455c3cd666f": [["label"], " 생성 완료"],
-  "e33b2780c2056117": [["label"], " 편집 완료"],
+  "2b9e638794a0a27c": ["declined · ", ["label"]],
+  "7430d26ca67b1b29": ["stopped · ", ["label"]],
+  "2afc38e179565f0b": ["failed · ", ["label"]],
   "edfda0363ba491fd": [
     [
       "count",
@@ -7397,7 +7380,6 @@
   "cf063d4a1ffd5c6e": "댓글 때문에 메시지가 너무 길어져 보낼 수 없습니다. 댓글을 줄여야 저장하고 닫을 수 있습니다.",
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Preview",
-  "b7fc3c8b11777d62": [["name"], " 열기"],
   "ca2186d929e928bc": [["name"], " 제거"],
   "1fd8b2ad12d0b7a6": "붙여넣은 이미지 준비 중",
   "6201064c845571c1": "환경에 다시 연결한 후 다시 시도하세요.",
@@ -7473,7 +7455,6 @@
     ]
   ],
   "f060dfc4581205ca": "이미지",
-  "9fe5d463353fda2c": "생각 복사",
   "d10c9348f818220f": "다이어그램 렌더러를 불러오지 못했습니다.",
   "64e950d19d0040cd": "다이어그램을 렌더링할 수 없습니다.",
   "bd0e479a7d43b093": [["name"], " 다이어그램"],
@@ -8493,6 +8474,8 @@
   "1b3952af39e1aec8": "레이아웃",
   "68e78f511158f38e": "항목을 길게 눌러 다른 줄로 끌거나 숨김으로 끌어 숨기세요. 제목, 브랜치 또는 환경을 탭하면 표시 방식을 바꿀 수 있습니다. 작업 중, 완료 같은 스레드 상태는 시간 자리에 표시됩니다. 시간을 숨기면 상태는 맨 위 줄 끝에 남습니다.",
   "6229a06c98d4204f": "같은 높이",
+  "3ef1d79e180d3e0c": "swipe actions",
+  "48816c0b20f47e64": "reset swipe actions",
   "7d87cf28496f22d7": "한 줄",
   "c47dc3908b63dd1e": "두 줄로 줄바꿈",
   "e829707b333ba513": [["item"], " 표시 방식"],
@@ -8862,7 +8845,6 @@
   "7f26d39b2e4645a9": "불러오는 중",
   "b655b62eded46c1a": "이전 스레드를 불러올 수 없습니다. 다시 시도",
   "9a471246c0b75e69": "하위 에이전트",
-  "9aea90dd2673afd1": "명령 출력 높이 조절",
   "a97a2bca7216d622": "승인 열기",
   "820ab9da43259b4a": "질문 열기",
   "efecdbff3e0124d7": "먼저 압축",
@@ -8910,6 +8892,8 @@
   "bb39394924cd6ba0": "작업을 불러올 수 없습니다. 탭하여 다시 시도하세요.",
   "30bc625b0f991ee2": [["label"], "(사용할 수 없음)"],
   "980ec2f26bf88a09": "이 컨텍스트를 다시 복사해 보세요.",
+  "d137961c341ce0b3": "copied",
+  "19b14e972e0d496e": "couldn't copy that 3:",
   "5097fdc4275cdf52": "자동화",
   "3e1fb0fa426dd629": "대신 복사하세요.",
   "c0a91279ab9b7a3e": "한 사람에게 보내세요. 링크는 한 번만 사용할 수 있으며 24시간 후 만료됩니다.",
@@ -8920,9 +8904,6 @@
   "7fa8a4d836b4d075": "이 머신에는 연결된 머신이 없습니다. 데스크톱 또는 웹의 설정에서 연결하세요.",
   "195408eb265c7db4": "파일 닫기",
   "b25c8e5689b78802": "오디오",
-  "86fd51626c947328": "오디오 일시 중지",
-  "8f9d7e25b9257659": "오디오 다시 시도",
-  "7304ce075cc49112": "오디오 재생",
   "470e06009bb38fb8": "사용할 수 없음 · 재생을 탭하여 다시 시도",
   "ed052a9db03205a9": [["appName"], ", 스레드"],
   "5d10a3131a8d5949": "자동화",
@@ -8950,10 +8931,13 @@
     ]
   ],
   "645c4ef157beeaf7": "모델을 새로 고칠 수 없습니다",
+  "d4d4e33f9062364f": "show less",
+  "2ddc472d85be92aa": "show more",
   "8f650c2c0ab967fd": "프롬프트로 제어되는 추론",
   "0492d000917ad57f": "프롬프트 텍스트에 \"ultrathink\"가 포함되어 있습니다. 이 옵션을 변경하려면 제거하세요.",
   "cd31d4062208981f": "모든 제공자",
   "7e1628e78b2e4870": "옵션",
+  "65a02d67a273cc1a": "close",
   "7f2677966de2725a": [["label"], " 워크플로, ", ["status"]],
   "c61cc5c2f6e0f609": [
     ["title"],
@@ -8996,7 +8980,6 @@
   "d34728de093178e2": "서버가 이 프로젝트가 저장소 루트에 있는지 보고하지 않아 이 워크트리를 안전하게 재사용할 수 없습니다. 서버를 업데이트하거나 다른 브랜치를 선택하세요.",
   "19884bc2089327b0": "이 프로젝트는 저장소의 하위 디렉터리입니다. 이 워크트리를 재사용하려면 다른 브랜치를 선택하거나 저장소 루트를 프로젝트로 추가하세요.",
   "3d99040e64e890ed": "Pi 전체 상태를 표시합니다",
-  "fb9c21fffbf9a7a4": ["에이전트 열기, ", ["agents"]],
   "da53e8b2e6b0f117": "이 턴의 서브에이전트를 엽니다",
   "f7868e6f4f77c279": [
     [
@@ -9490,7 +9473,7 @@
       }
     ]
   ],
-  "5ca008b1629ffacb": ["풀 리퀘스트: ", ["count"]],
+  "a763095eb73e6633": ["pull requests: ", ["count"]],
   "3e9a8eef15d24479": "그룹의 스레드를 표시합니다.",
   "5de57696f3ecc2e5": "그룹의 스레드를 숨깁니다.",
   "1055bdbfa8f7525f": "그룹의 스레드는 프로젝트와 머신을 넘어 함께 표시됩니다.",
@@ -9869,9 +9852,8 @@
     ]
   ],
   "bbf04c5214fca9bb": "전달 방식",
-  "cb6e80b32c4159b4": "대기열",
   "a49146194dd37d55": "현재 턴이 끝날 때까지 기다린 뒤 새 턴을 시작합니다.",
-  "db00c929f2ff47c0": "방향 조정 또는 시작",
+  "a7b3747afe9ff2b5": "steer or start",
   "8f978068b714399f": "현재 턴이 새 입력을 받을 수 있으면 방향을 조정합니다. 그렇지 않으면 ‘대기열’처럼 동작하며, 스레드가 유휴 상태이면 새 턴을 시작합니다.",
   "ed38905fcb789a13": [["targetName"], "의 세션으로는 페어링 코드를 만들 수 없습니다."],
   "1ea17acfdb86b419": "대신 페어링 코드 사용",
@@ -9933,24 +9915,6 @@
   "025dcc42eb22e58a": "마지막 메시지에서 스레드 열기",
   "3b2d9ef9d4799c03": "스레드 열기",
   "a4b4399b75cd2179": "끝으로 이동하는 대신 마지막으로 보낸 메시지를 맨 위에, 답변을 그 아래에 표시합니다.",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 피드백 ", ["count"], "건을 작성함"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 피드백 ", ["count"], "건 작성 시도"]
-      }
-    ]
-  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -9962,24 +9926,6 @@
         "inProgress": "T3 피드백 작성 중",
         "other": "T3 피드백 작성 중",
         "stopped": "T3 피드백 작성 중지됨"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 도구 ", ["count"], "회 검색함"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 도구 검색 ", ["count"], "회 시도"]
       }
     ]
   ],
@@ -10007,60 +9953,6 @@
   "872dfeaefa15511e": "위젯을 삭제할까요?",
   "d0851f9b44862d3e": "위젯을 삭제하지 못했습니다",
   "e4d992a3791defa9": "위젯",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 ", ["count"], "회 설정함"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 설정 ", ["count"], "회 시도함"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 목록 ", ["count"], "회 조회함"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 목록 조회 ", ["count"], "회 시도함"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 ", ["count"], "회 삭제함"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 삭제 ", ["count"], "회 시도함"]
-      }
-    ]
-  ],
   "c2b9464a71145c2c": "위젯 선택",
   "25bccb6a4e3571f5": "해당 스레드를 불러오지 못했습니다. 환경이 연결되어 있는지 확인하세요.",
   "159da61a487ae4d0": [["title"], "에 보냈습니다."],
@@ -11107,6 +10999,46 @@
       }
     ]
   ],
+  "88a7772f22bc3f17": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["wrote ", ["count"], " T3 feedback report"],
+        "other": ["wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "936e491b004b7461": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to write ", ["count"], " T3 feedback report"],
+        "other": ["tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "4c38bf4c8b79afa7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["searched T3 tools ", ["count"], " time"],
+        "other": ["searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d96ffc0e0c8eebad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to search T3 tools ", ["count"], " time"],
+        "other": ["tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "55c012231732d317": [
     [
       "count",
@@ -11444,6 +11376,66 @@
       {
         "one": ["tried to check themes ", ["count"], " time"],
         "other": ["tried to check themes ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2ae9126a78923b58": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["set a Home Screen widget ", ["count"], " time"],
+        "other": ["set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ba1430ab3012d106": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "63cadf5340835486": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["listed Home Screen widgets ", ["count"], " time"],
+        "other": ["listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "28a54fab47218d40": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "979e1090d88c9283": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d174ad07607a722d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to delete Home Screen widgets ", ["count"], " times"]
       }
     ]
   ],
@@ -12511,6 +12503,7 @@
   "c30a30941a401ef7": ["running · ", ["label"]],
   "d41b99219b1be02d": ["waiting on ", ["groups"]],
   "572e7895ae5163c7": ["running ", ["groups"]],
+  "e39cc5c71fa50cfd": ["waiting on you · ", ["tasks"]],
   "30168632f6874e90": "running a subagent",
   "ef53164e11d19920": "waiting on a command",
   "1660902cc50de207": "running a command",
@@ -12603,6 +12596,14 @@
   "e67cfeff05b98894": "declined command",
   "b12b11b941c0b537": "stopped command",
   "156514a79db013e1": "ran command",
+  "dcde57df7a1281b1": ["declined · ", ["path"]],
+  "c57d3178630c3e4c": ["stopped · ", ["path"]],
+  "82964b6ccb2d9b9e": ["failed to create ", ["label"]],
+  "08551fe5d713e696": ["failed to edit ", ["label"]],
+  "d0594d1d94d0f5fc": ["creating ", ["label"]],
+  "f13621a2e12bb262": ["editing ", ["label"]],
+  "da49f342f4a9f081": ["created ", ["label"]],
+  "09f4a7f39c8c7a62": ["edited ", ["label"]],
   "7389af776bd01741": [
     [
       "count",
@@ -13039,6 +13040,7 @@
   "7fe354704b553cfb": "remove from draft",
   "949f46f78e1bd4cb": "실행 중인 코딩 환경을 위한 모바일 제어 화면",
   "6a57a08c404e1069": ":3 Code, Threads",
+  "590cd9a9a9d11eeb": "audio",
   "117c980e8dfef4c0": ["retry uploading ", ["name"]],
   "3da29727b2a625f0": ["uploading ", ["name"], ", ", ["percent"], "%"],
   "ff1324882ed08da6": "retry",
@@ -13182,6 +13184,7 @@
   "332e284da70eaca2": "open link",
   "af9ee48dfb766441": "copy link",
   "9ddca25d157ddc27": "share link",
+  "b9e380ccece64cf6": "copy thought",
   "8e69aa2b9abd7247": "cite",
   "5d65a191d09948bd": "read from here",
   "29ba79b716e8b0d2": "copy",
@@ -13902,6 +13905,8 @@
   "e715b1198b7a1aa4": "add project",
   "f0664482da463105": "manage environments",
   "de9f81f55364d353": "usage",
+  "fb2fd05ca31e0d1a": "turn off boring sidebar",
+  "f1eb7db76c07032c": "turn on boring sidebar",
   "874df39ffee25233": "triage an issue",
   "1e18736c5a0b0c8f": ["on ", ["environment"]],
   "1a265f26cd1ba53f": "on this machine",
@@ -14005,6 +14010,7 @@
   "3da9d212d30a9db2": "collapse description",
   "8979ad8ca2588c6e": "expand description",
   "6218b7dd5b6482eb": "show less",
+  "1d35dd2d5d9c4e93": "show more",
   "6714627f67a4dd7f": "설명",
   "fccf355212784cd0": "설명이 없습니다.",
   "ad0fbb96ad87acff": "첨부 파일",
@@ -14673,6 +14679,8 @@
   "287980e19bf7c5d4": "queue",
   "9644329c12584139": "steer",
   "d36e83a2327452ed": "while the agent is running",
+  "964d92dbd5ab1a07": "opening threads",
+  "de7ef62c8ef1dcce": "open threads at your last message",
   "89938af45f5a3c4e": "attachments",
   "a8211bbbbfd3660d": "resize image attachments",
   "738c6b0511434cbf": "feedback",
@@ -14801,6 +14809,7 @@
   "78ff3b78a4b8984c": "no models available",
   "b232159f1e432386": "runs go to",
   "1bafefe7248cdf6c": "thread",
+  "0763798fa1376a44": "delivery",
   "c32b56da0ff8bdc9": "workspace",
   "27c17b4da9cdb7f5": "run in",
   "9255acf3a6b73db0": "new worktree",
@@ -14866,6 +14875,9 @@
   "53f5516f3bf525ce": "response streaming",
   "fe81af37868e5e1e": "preview browser",
   "7e3e89f94884cf50": "agent browser access",
+  "dee8636f81594bf7": ["revoke approval for ", ["tool"]],
+  "1e718ddaaa09bd7c": "revoke",
+  "bcac03077d708bce": "reset all",
   "a39fcee07fadad55": "pull requests",
   "7d3b297649bbbced": "remove agent credits when merging",
   "2b28d7e660954b52": "default branch",
@@ -14914,6 +14926,7 @@
   "5509960b6c9bacd3": "no longer paired",
   "fee3aac2bafbde2c": "microphone access",
   "bd5390062645c02e": "allow microphone access",
+  "44ba31606d0fa70b": "raw audio",
   "6c5f8f6e5a1577b4": "models, cloud providers, microphones, and read aloud",
   "96f751be4a08d623": "microphones",
   "9e95ad0b9a396a72": "forget",
@@ -15017,7 +15030,12 @@
   "9e6c973330803e3d": "전체 메시지 표시",
   "f505ac9cf481f487": "take photo",
   "901c75b6ce837693": "photo library",
+  "4a36c243fe209303": "take photo or video",
   "da82664ae213d26b": "add attachment",
+  "802fcf901017aca3": "recording video",
+  "63ec134bb32f3bf7": "tap for a photo or hold to record video with sound",
+  "efe507af43ec321b": "record video",
+  "fec47ea48b49b649": "stop recording video",
   "50c41552fb265782": "commands",
   "3fed9fe66345553d": "skills",
   "8f402ebc41a46bea": "files",
@@ -15206,7 +15224,17 @@
   "ccfce224f246aa2d": "could not load older threads. retry",
   "051dc57bec860f5e": "끌어서 순서 변경, 고정, 정리를 할 수 있습니다. 놓으면 변경 사항이 저장됩니다.",
   "14380c4720a83e3e": "background work",
+  "75bfc5447dc6280d": "subagents",
+  "0538e7265f5563d9": "open approval",
+  "c991dad9217e7809": "open question",
   "04ba184ac48ca62a": "백그라운드에서 실행 중인 항목이 없습니다.",
+  "d788385246f4eab0": [
+    "waiting on you · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "448276a9aa5be234": "queue",
   "79318ffe34a90354": "steer now",
   "502186e857260c81": "restart turn",
@@ -15216,6 +15244,7 @@
   "0a23b04713893a8e": "choose how to send this message",
   "e5397329c07aa679": "usage limits unavailable 3:",
   "72f3ed54de5a3ea2": "this provider does not currently report limits.",
+  "4f1ca365d6c5ad34": "voice settings",
   "1f33d146143d9c55": "space to use",
   "b4678107057062ee": "attaching pasted text",
   "e665ff7a1e46e4d5": ["next send keeps all ", ["tokens"], " tokens of history"],
@@ -15362,12 +15391,15 @@
   "badd0b1d279e96ce": "archive",
   "a88d029fc72d3c12": ["snooze (", ["count"], ")"],
   "9a0e3a13871a435f": "snooze",
+  "7e5a7530a6356067": "full swipe",
+  "7c9f8534ed856e2b": "second button",
   "d094db7607ada4f6": ["wake (", ["count"], ")"],
   "00b8b68feb92f10f": "wake",
   "f4057147b9399376": ["pin (", ["count"], ")"],
   "59bb3833fd56e78a": "pin",
   "f225d0d780bc8023": ["unpin (", ["count"], ")"],
   "8e0e8096473b10f4": "unpin",
+  "f67e1fbb2e601464": "couldn't snooze that thread 3:",
   "135f5be6975185fc": ["regenerate titles (", ["count"], ")"],
   "d2e4704be8c12555": "regenerate titles",
   "70773a9d3e8e1f68": ["mark unread (", ["count"], ")"],
@@ -15397,6 +15429,7 @@
   "508b04da98c24cfa": "대기열 일시 중지됨",
   "c4267530539cc22c": "이 대기열에 대기 중인 메시지가 없습니다.",
   "e5203e41a0b1e883": "지금 보내기",
+  "f69a885dc2e49d27": "side chats",
   "f30386ae65d06c6d": "opening thread… :3",
   "c99adac521f4e78f": "environment not added",
   "b1d066d630479f4c": ["can't reach ", ["environment"]],
@@ -15464,6 +15497,7 @@
   "2af2e4bc88a6a31c": "sending…",
   "4c239dd4ca9ff001": "provider discovery failed.",
   "44655e094c6451a0": "no output.",
+  "7dcd5733c21b2f49": "resize command output",
   "44f291a4137235f3": "이전 출력은 표시되지 않음",
   "c4cc8dcdbe3b0cde": "thread moved from",
   "881b14a1413352c4": "thread moved",
@@ -15471,6 +15505,7 @@
   "8f6b328613c2b36a": "show provider account",
   "71d6bb6e08424669": "approval",
   "237dd6939010f8ca": "input",
+  "a348974d97cd7e48": "needs you",
   "ce9c056161b5514c": "request",
   "b756d04ded7212b0": "failed",
   "6aac2715a5ae62f8": "limited",
@@ -15506,6 +15541,8 @@
   "dbadf51fb2ea979c": ["un-settle ", ["title"]],
   "1e8be95b5cc42fc4": ["settle ", ["title"]],
   "0b546c91ee05f908": ["choose when to snooze ", ["title"]],
+  "d92757e2b11181c5": "copy",
+  "f4067ad00b258dd6": "unread",
   "9fe2357a5948d19d": "opens the thread",
   "86fa7b973942bcb1": "dismiss Woke notification",
   "509bebba20471869": "초안",
@@ -15741,7 +15778,9 @@
   "43a98fd76bc32d7c": "loading usage…",
   "58548f5f0c14f1cb": "updating usage…",
   "ee10665f53dc4546": "usage up to date",
+  "39311c29bdfadddc": "all providers",
   "97c652ea0efaa582": "filter usage environments",
+  "6b34e717636de17c": "filters",
   "661bac9a8db4e350": "usage",
   "0cf17418eb790427": "connect an environment to see usage.",
   "35ae2232f41cc7c7": "select an environment to see usage.",
@@ -15760,6 +15799,7 @@
   "e5648add03accf58": "input",
   "1c399f2520df865b": "cache read",
   "88a1ca9570cd7ce1": "cache write",
+  "21be50852f93100e": "other output",
   "607c6bf728afb23e": "other",
   "37c6e4f99a1dc737": "standard",
   "0caf145ccc1b0f8a": "fast",

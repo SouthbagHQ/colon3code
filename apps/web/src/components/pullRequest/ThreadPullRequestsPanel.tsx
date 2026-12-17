@@ -107,7 +107,7 @@ const LINKED_SORT_OPTIONS = [
   updatedSort,
   {
     value: "number",
-    label: msg({ context: "sort order, by pull request number" })`Number`,
+    label: msg({ context: "sort order, by pull request number" })`number`,
     Icon: HashIcon,
   },
 ] as const satisfies ReadonlyArray<Unresolved<PullRequestFilterOption<LinkedPullRequestSort>>>;
@@ -677,9 +677,9 @@ function EnabledThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
   const sortMenu =
     chains.length > 1 ? (
       <PullRequestCompactFilterMenu
-        label={gt`Sort pull requests`}
+        label={gt`sort pull requests`}
         triggerIcon={<ArrowDownUpIcon aria-hidden className="size-3.5" />}
-        triggerLabel={gt({ context: "verb, sort a list" })`Sort`}
+        triggerLabel={gt({ context: "verb, sort a list" })`sort`}
         outlined
         small
         value={sort}

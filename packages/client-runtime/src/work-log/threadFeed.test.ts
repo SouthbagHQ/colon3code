@@ -216,7 +216,7 @@ it("formats compaction token counts in the feed locale", () => {
   const [entry] = buildThreadFeed([compaction], { locale: "de" });
 
   expect(entry?.type === "activity-group" ? entry.activities[0]?.summary : null).toBe(
-    "Context compacted 45,6K → 12,5K tokens",
+    "context compacted 45,6K → 12,5K tokens",
   );
 });
 

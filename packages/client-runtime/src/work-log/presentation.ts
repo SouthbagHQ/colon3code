@@ -278,10 +278,10 @@ export function workEntryCommandDescription(entry: WorkLogPresentationEntry, res
   const label = item.description?.trim();
   if (!label) return undefined;
   const status = entry.toolLifecycleStatus;
-  if (status === "declined") return resolve(msg`Declined · ${{ label }}`);
-  if (status === "stopped") return resolve(msg`Stopped · ${{ label }}`);
-  if (status === "inProgress") return resolve(msg`Running · ${{ label }}`);
-  if (workEntryDisplayIndicatesToolFailure(entry)) return resolve(msg`Failed · ${{ label }}`);
+  if (status === "declined") return resolve(msg`declined · ${{ label }}`);
+  if (status === "stopped") return resolve(msg`stopped · ${{ label }}`);
+  if (status === "inProgress") return resolve(msg`running · ${{ label }}`);
+  if (workEntryDisplayIndicatesToolFailure(entry)) return resolve(msg`failed · ${{ label }}`);
   return label;
 }
 
@@ -480,20 +480,20 @@ export function workEntryFileLabel(
   const action = workEntryFileAction(entry);
   if (!action || !label) return undefined;
   const status = entry.toolLifecycleStatus;
-  if (status === "declined") return resolve(msg`Declined · ${{ path: label }}`);
-  if (status === "stopped") return resolve(msg`Stopped · ${{ path: label }}`);
+  if (status === "declined") return resolve(msg`declined · ${{ path: label }}`);
+  if (status === "stopped") return resolve(msg`stopped · ${{ path: label }}`);
   if (status === "failed")
     return action === "create"
-      ? resolve(msg`Failed to create ${{ label }}`)
-      : resolve(msg`Failed to edit ${{ label }}`);
+      ? resolve(msg`failed to create ${{ label }}`)
+      : resolve(msg`failed to edit ${{ label }}`);
   if (status === "inProgress")
     return action === "create"
-      ? resolve(msg`Creating ${{ label }}`)
-      : resolve(msg`Editing ${{ label }}`);
+      ? resolve(msg`creating ${{ label }}`)
+      : resolve(msg`editing ${{ label }}`);
   if (status === "completed")
     return action === "create"
-      ? resolve(msg`Created ${{ label }}`)
-      : resolve(msg`Edited ${{ label }}`);
+      ? resolve(msg`created ${{ label }}`)
+      : resolve(msg`edited ${{ label }}`);
   return undefined;
 }
 

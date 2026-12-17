@@ -32,7 +32,7 @@ export function ThreadSideChatsRow(props: {
     >
       {props.onClose ? (
         <Pressable
-          accessibilityLabel={gt`Close`}
+          accessibilityLabel={gt`close`}
           accessibilityRole="button"
           className="size-10 items-center justify-center active:opacity-70"
           onPress={props.onClose}

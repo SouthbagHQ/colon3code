@@ -81,7 +81,7 @@ export function getProviderSummary(
   }
   if (welcomeAgentState(provider, null) === "checking") {
     return {
-      headline: resolve(msg("Checking provider status")),
+      headline: resolve(msg("checking provider status")),
       detail: provider.message ?? null,
     };
   }

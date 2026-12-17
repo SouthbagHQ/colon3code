@@ -364,7 +364,7 @@ export function WelcomePage({
               <div className="flex items-center gap-3">
                 {onCancel === undefined ? null : (
                   <InlineButton tone="muted" disabled={isImporting} onClick={onCancel}>
-                    <T context="verb, leaves without importing">Back</T>
+                    <T context="verb, leaves without importing">back</T>
                   </InlineButton>
                 )}
                 {agentReady ? null : (

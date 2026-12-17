@@ -33,7 +33,7 @@ describe("ProviderSettingsForm helpers", () => {
       secret: true,
       description: "Reaches every repository your Atlassian account can.",
     });
-    expect(link.label).toBe("Create an API token");
+    expect(link.label).toBe("create an API token");
     expect(`${url.origin}${url.pathname}`).toBe(
       "https://id.atlassian.com/manage-profile/security/api-tokens",
     );

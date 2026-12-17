@@ -509,7 +509,7 @@ function ProviderAccount({
           {showCallback ? (
             <>
               {callbackIsCode
-                ? field("callback", gt`Paste the code`, true)
+                ? field("callback", gt`paste the code`, true)
                 : field("callback", gt`final localhost URL`, false)}
               <SettingsActionRow
                 icon="arrow.right"

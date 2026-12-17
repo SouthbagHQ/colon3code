@@ -134,7 +134,7 @@ function ResizableOutput({ label, children }: { label: string; children: React.R
         <View
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel={[gt`Resize command output`, label].join(", ")}
+          accessibilityLabel={[gt`resize command output`, label].join(", ")}
           accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
           onAccessibilityAction={(event) => {
             const delta = event.nativeEvent.actionName === "increment" ? 32 : -32;

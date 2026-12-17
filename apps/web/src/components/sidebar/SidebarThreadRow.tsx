@@ -801,7 +801,7 @@ export function resolveThreadStatusPresentation(
                 label: gt({
                   context:
                     "thread status: the agent waits until the user does something outside the thread",
-                })`Needs you`,
+                })`needs you`,
                 icon: "action" as const,
                 className: "text-indigo-600 dark:text-indigo-300",
               }

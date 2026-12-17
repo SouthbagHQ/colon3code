@@ -208,11 +208,11 @@ function ComposerCamera({ request }: { request: Capture }) {
       if (current) dispatch("release");
       if (!result.granted && !result.canAskAgain && request.resolve(null)) {
         Dialog.alert(
-          gt`Microphone access`,
+          gt`microphone access`,
           gt`Allow microphone access in Settings to record video with sound.`,
           [
             { text: gt`Cancel`, style: "cancel" },
-            { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
+            { text: gt`open Settings`, onPress: () => void Linking.openSettings() },
           ],
         );
       }
@@ -335,16 +335,16 @@ function ComposerCamera({ request }: { request: Capture }) {
         accessibilityRole="button"
         accessibilityLabel={
           phase === "recording"
-            ? gt`Recording video`
+            ? gt`recording video`
             : canRecord
-              ? gt`Tap for a photo or hold to record video with sound`
+              ? gt`tap for a photo or hold to record video with sound`
               : gt`take photo`
         }
         accessibilityActions={
           canRecord && phase === "ready"
-            ? [{ name: "startVideo", label: gt`Record video` }]
+            ? [{ name: "startVideo", label: gt`record video` }]
             : phase === "recording"
-              ? [{ name: "stopVideo", label: gt`Stop recording video` }]
+              ? [{ name: "stopVideo", label: gt`stop recording video` }]
               : undefined
         }
         onAccessibilityAction={({ nativeEvent }) => {

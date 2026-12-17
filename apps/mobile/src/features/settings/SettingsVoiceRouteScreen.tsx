@@ -364,7 +364,7 @@ export function SettingsVoiceRouteScreen() {
         {hasEnvironmentVoiceCapture ? (
           <SettingsSection>
             <SettingsSwitchRow
-              label={gt`Raw audio`}
+              label={gt`raw audio`}
               subtitle={gt`Attach a recording instead of transcribing it when the model supports audio.`}
               value={
                 AsyncResult.isSuccess(preferences) && preferences.value.rawAudioEnabled === true

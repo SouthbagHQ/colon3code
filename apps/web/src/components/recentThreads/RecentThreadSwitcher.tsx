@@ -297,7 +297,7 @@ function RecentThreadList(props: {
       >
         <div className="flex min-h-0 flex-col p-2">
           <CommandListHeading id={headingId}>
-            <T>Recent threads</T>
+            <T>recent threads</T>
           </CommandListHeading>
           <div
             role="listbox"
@@ -325,13 +325,13 @@ function RecentThreadList(props: {
             <KbdGroup>
               <Kbd>{isMacPlatform(navigator.platform) ? "⌃" : "Ctrl"}</Kbd>
               <span>
-                <T>Release to open</T>
+                <T>release to open</T>
               </span>
             </KbdGroup>
             <KbdGroup>
               <Kbd>Esc</Kbd>
               <span>
-                <T>Cancel</T>
+                <T>cancel</T>
               </span>
             </KbdGroup>
           </div>

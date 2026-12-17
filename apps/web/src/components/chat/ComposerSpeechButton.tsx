@@ -182,7 +182,7 @@ export function ComposerSpeechControls(
     return (
       <VoiceInputPill size={props.size}>
         <span role="status" className="px-3 text-sm text-muted-foreground">
-          {gt`No speech heard`}
+          {gt`no speech heard`}
         </span>
       </VoiceInputPill>
     );

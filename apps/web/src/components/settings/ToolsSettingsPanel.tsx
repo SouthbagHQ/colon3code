@@ -294,7 +294,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
             editDisabledReason={writeDisabledReason}
             lockedReason={lockedReason}
             sectionId={`project-mcp-servers-${project.id}`}
-            title={gt`This project's servers`}
+            title={gt`this project's servers`}
             description={
               <>
                 <T>Only agents working in this project get these.</T>
@@ -364,7 +364,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
                     size="sm"
                     variant="outline"
                     disabled={!canWriteSettings}
-                    aria-label={`${gt`Revoke approval for ${{ tool: approval.tool }}`} · ${detail}`}
+                    aria-label={`${gt`revoke approval for ${{ tool: approval.tool }}`} · ${detail}`}
                     onClick={() =>
                       void updateSettings({
                         environmentId,
@@ -372,7 +372,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
                       })
                     }
                   >
-                    <T>Revoke</T>
+                    <T>revoke</T>
                   </Button>
                 }
               />
@@ -390,7 +390,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
                 })
               }
             >
-              <T>Reset all</T>
+              <T>reset all</T>
             </Button>
           </div>
         </FoldedSettingsSection>

@@ -1752,7 +1752,7 @@ function CheckoutGitActionsControl({
                 aria-describedby={progressLabelId}
                 onClick={vcsActionState.cancel}
               >
-                <T>Cancel</T>
+                <T>cancel</T>
               </Button>
             </div>
           ) : null}

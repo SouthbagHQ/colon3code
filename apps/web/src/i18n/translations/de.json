@@ -1,8 +1,8 @@
 {
   "a412efdadf33bfca": "Dieses Modell unterstützt Audio. Du kannst Originalaudio in den Spracheinstellungen aktivieren.",
-  "86e2b95d33827ca8": "Spracheinstellungen",
+  "4f1ca365d6c5ad34": "voice settings",
   "e5b62c3f63ffccc9": "Wenn das Modell Audio unterstützt, wird die Aufnahme angehängt statt transkribiert.",
-  "50b334d6f70f8d11": "Originalaudio",
+  "44ba31606d0fa70b": "raw audio",
   "58340a699c9ec941": "Nebenchat",
   "80b5e637e4e2b99b": "Kommentare müssen an einer Zeile innerhalb des Diffs verankert sein.",
   "ee478f4526b4ca8f": "Thread",
@@ -384,6 +384,7 @@
   "ea21c65daf87e2cb": "Gib einen Namen für diese Ansicht ein.",
   "e904762129dd1de6": ["Verwende höchstens ", ["max"], " Zeichen."],
   "171d2bd28d10fcc1": "Eine Ansicht mit diesem Namen existiert bereits.",
+  "b19c9a8fba3238db": "queue",
   "e72bf3694ce42fdd": "ist gleich",
   "128f0ff976464016": "ist ungleich",
   "5b87f053a6eade85": "ist einer von",
@@ -405,9 +406,9 @@
     ["number"],
     " braucht einen Pfad unter body, headers oder query und einen Wert."
   ],
+  "bfff3d13489cccb5": "agent access for 24h",
+  "84973a118d889f0b": "hidden from agent",
   "56bee13ecd65205d": "Sicher gespeichert, dem Agenten nie angezeigt",
-  "ae5217891f33d8de": "24 Std. Agentenzugriff",
-  "e2e8254c030c566c": "Vor Agent verborgen",
   "8e204ff0a93b163a": "Nicht im Chat, sondern in einer privaten Datei, die die Befehle dieses Agenten 24 Stunden lang lesen können",
   "383ec0d25615ca90": ["Verwende eine 1Password-Referenz wie ", ["example"], "."],
   "ba513bd51a61d626": "Authentifiziert",
@@ -1223,7 +1224,7 @@
       }
     ]
   ],
-  "cb0cedce492117a7": "Aus dem Cache",
+  "d477e2c5dd48af18": "cached",
   "9549028c19657d3b": "Workflow",
   "8d8b53f61fcb4f53": [
     [
@@ -1295,9 +1296,6 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " und ", ["last"]],
-  "d6e16bc660376879": ["Läuft · ", ["label"]],
-  "2b33fbdee40824e8": "Braucht dich",
-  "94d9357656f20c22": ["Wartet auf dich · ", ["tasks"]],
   "d0a56145cb89b208": "Wartet auf einen Subagenten",
   "d76439d85a38e5fe": "Verfolgt das Ziel",
   "1a1e09aebc2abf9c": "Ziel pausiert",
@@ -1341,7 +1339,7 @@
     ]
   ],
   "a413c99814db28ad": "Genehmigung für Push-Hooks",
-  "c28f422543af48ca": "In diesem Projekt immer erlauben",
+  "5e4d754497f8fca8": "always allow in this project",
   "a27e1df3756e7612": "Push-Hooks dieses Repositorys ausführen?",
   "cd0fd292769f4198": "Hook-Datei",
   "86fd5e56fce46f08": "Konfigurierter Hook",
@@ -1521,15 +1519,10 @@
   "e6f8df86f9a695b1": "Komprimieren des Kontexts gestoppt",
   "9993eae2878cea04": "Kontext wird komprimiert",
   "16c02d4e869171fd": "Kontext komprimiert",
-  "5ef0f0c490befdec": ["Abgelehnt · ", ["label"]],
-  "dd7a0e610bf902ea": ["Gestoppt · ", ["label"]],
-  "9853fc48123a72bc": ["Fehlgeschlagen · ", ["label"]],
+  "2b9e638794a0a27c": ["declined · ", ["label"]],
+  "7430d26ca67b1b29": ["stopped · ", ["label"]],
+  "2afc38e179565f0b": ["failed · ", ["label"]],
   "88a050751d858e0e": "Befehl ausgeführt",
-  "07376fb60aafbb40": ["Abgelehnt · ", ["path"]],
-  "fab434b13ad60559": ["Gestoppt · ", ["path"]],
-  "ab679a5ba95bf9b2": [["label"], " konnte nicht erstellt werden"],
-  "ff98175d9ea0ed3b": [["label"], " konnte nicht bearbeitet werden"],
-  "2c35be7a859941f0": [["label"], " wird erstellt"],
   "edfda0363ba491fd": [
     [
       "count",
@@ -3475,7 +3468,6 @@
   "db4deed9433e0482": "Die Seite fordert Dateien an.",
   "730765790c9965e2": "Die Seite fordert eine Datei an.",
   "d15d4ce9981708e9": "Abbrechen",
-  "5a8b7ed8982653e0": "Verwerfen",
   "ac3fff08b014545c": "Übernimm die Steuerung, um zu antworten.",
   "be1da3273ffdb5bd": "Erneut versuchen",
   "4a29bb29589a92c0": "Die Browserverbindung wurde abgelehnt.",
@@ -3690,7 +3682,6 @@
   "c4a57796810f295b": "Workflows öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
   "b67bb846c01caafa": "Vorherigen Arbeitsbereich fokussieren",
-  "534ca1f3a56c84db": "Einstellungen öffnen",
   "49bebc42afdc9546": "Der Ordnername endet mit einem Leerzeichen oder einem anderen Leerraumzeichen. Projektpfade können diese Zeichen am Ende nicht beibehalten. Benenne den Ordner um und wähle ihn erneut aus.",
   "26e917e1e9996511": "Windows-Pfade werden nur unter Windows unterstützt.",
   "d147f1131d17866e": "Projekt konnte nicht aus dem Archiv geholt werden",
@@ -4513,7 +4504,7 @@
     },
     " weitere unter Verknüpfte Elemente"
   ],
-  "4d6f7abb7c73b034": "Stack",
+  "4f26be1883087dd2": "stack",
   "0c48e9d021669ff5": [
     [
       "count",
@@ -4629,7 +4620,6 @@
     " fehlgeschlagen. Klicke, um es erneut zu versuchen."
   ],
   "4028a06ca7011326": "Update heruntergeladen. Klicke zum Neustarten und Installieren.",
-  "048f1619c9b7a71d": "Update fehlgeschlagen",
   "b80079f025b79057": [
     "Dieser ",
     ["build"],
@@ -5209,7 +5199,6 @@
   "1bbfd30a652f7e0f": "oder ohne Projekt starten",
   "49e543f73bb88d18": "Verbinde dich erneut mit dieser Umgebung und öffne das Medium noch einmal.",
   "d6b607cda6d4b09c": "Die Umgebung hat eine ungültige Medien-URL zurückgegeben.",
-  "87d0ae0723ba75d1": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden klickst, wird etwas gesendet.",
   "ddb7e6f8ce99e657": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
   "f63fb71a692af97e": "Dateiinhalt",
   "a74ff7b09cc64019": [
@@ -5466,7 +5455,6 @@
   "6235ffd3f9e6e53e": "Die Zwischenablage-API ist beim Kopieren des Plans nicht verfügbar.",
   "b2087513c8c98673": "Der Plan konnte nicht in die Zwischenablage kopiert werden.",
   "b1d47cb8da547ee1": "Threads bleiben in ihren aktuellen Listen.",
-  "acd51e3666266cfb": "Modell wählen",
   "0be86227fb4a7c00": [["model"], " (nicht verfügbar)"],
   "d6a4c0d3faa2a88f": "Modelle wählen",
   "b8ba96d6ea8437bd": [
@@ -5533,7 +5521,6 @@
   "7fd704ecd22e0262": "Ziel konnte nicht gelöscht werden.",
   "a9586d74868273b7": "Wird gestoppt",
   "aae1e87a3919b642": "Möglicherweise ist der Speicher knapp. „Stopp erzwingen“ beendet seine Prozesse.",
-  "b1ce6149856a7fd3": "Wartet auf dich",
   "3ec95125ff90f5aa": [
     "Wartet · ",
     {
@@ -5796,7 +5783,6 @@
   "b4f7b1026cc9d789": "Repositorys werden geladen...",
   "649cf2b56d20bc6c": "Repositorys erscheinen hier, sobald dieser Thread sie ändert.",
   "712008dc3d24f18f": "Dieser Thread hat noch keine Repository-Worktrees.",
-  "97979066245a093e": [["count"], " weitere anzeigen"],
   "04abeda4a56d909d": "Weitere Repositorys...",
   "320889a026aa8c2a": ["Worktree von ", ["name"], " wird hinzugefügt..."],
   "e6724ed783ed298b": [
@@ -5979,7 +5965,6 @@
     }
   ],
   "0832a03c4dc5eac4": "Thread erstellt",
-  "cfabc77556534791": "Keine Sprache erkannt",
   "670c758e070f7814": "Mikrofone konnten nicht aufgelistet werden. Der Systemstandard funktioniert weiterhin.",
   "2d305326dda2e5da": "Systemstandard",
   "f65628d38ac7f74e": [
@@ -6045,9 +6030,6 @@
   "c1a07f59c7c5db2e": "Wiederhole oder entferne fehlgeschlagene Uploads vor dem Speichern.",
   "f3e628efe079a3fc": [["organization"], " beschränkt Threads auf ", ["mode"], "."],
   "bc3eb65b3b8e1dd9": "Abstammung",
-  "be81ceabbb653b72": ["Bearbeitet ", ["label"]],
-  "0f8f5455c3cd666f": [["label"], " erstellt"],
-  "e33b2780c2056117": [["label"], " bearbeitet"],
   "d68b45e475008816": [["text"], " Mehr im Thread."],
   "47290c89be393cdb": [
     [
@@ -6524,7 +6506,6 @@
   "6bb2c8872392ed0c": "App-ID",
   "f2231c316818985c": "Werkzeuge",
   "30f0893e7ddf0666": "Geräteeinstellungen werden gelesen…",
-  "224e9839195b63b2": "Widerrufen",
   "3c36a7c887389a2b": "Screenshot fehlgeschlagen. Versuche es erneut.",
   "d42b8c628ac8a27d": "Unerwartete Antwort auf den Android-Faltbefehl.",
   "c586847a4804bd0e": ["Faltbefehl fehlgeschlagen (", ["status"], ")."],
@@ -6594,7 +6575,6 @@
   "6b15826a94660c9d": "Vorlesen pausieren",
   "e8390228d598643b": "Vorlesen",
   "db2ceba8607de735": "Die Vertonung konnte nicht abgespielt werden.",
-  "fa7de5b27d4622aa": "In neuem Tab öffnen",
   "c505637f45050dc1": "Vorschau öffnen",
   "95acc5776c80a51d": "Öffne einen Chat für dieses Projekt und versuche es erneut.",
   "2610f6db57c5e312": ["Dateien von ", ["projectName"]],
@@ -7162,7 +7142,7 @@
     ]
   ],
   "e91952ce5869d80c": "jetzt",
-  "3ea437f214bc0c1d": "Zurück",
+  "2e1889e28f5f8425": "back",
   "b33f35083757b42c": [
     "Siehe",
     " ",
@@ -7591,7 +7571,6 @@
       }
     ]
   ],
-  "d3e7281c3d7f33f1": "Auto-Merge",
   "659c9447469750cf": [
     [
       "count",
@@ -8069,8 +8048,6 @@
   "73b5306b70c02abc": "Pull Requests werden geladen…",
   "afacf4f25b6a2a2a": [["error"], " Die zuletzt geladenen Pull Requests werden angezeigt."],
   "3dc32bdc83646cfd": "Dieser Host konnte nicht gelesen werden.",
-  "adb95d3bb4905033": "Pull Requests sortieren",
-  "096c369a6b22480b": "Sortieren",
   "a3d03da7c8b9912e": [
     "verknüpft",
     " ",
@@ -8189,16 +8166,7 @@
       }
     ]
   ],
-  "3e8600bbd366d3b6": "Link kopieren",
   "830203ba252a48ba": "copy other",
-  "414c9ade40857df8": "Nummer",
-  "4fc09b0b8e318d50": ["Konflikte mit ", ["baseBranch"]],
-  "f123603fdca4349c": "Checks fehlgeschlagen",
-  "f73f0112ae73e143": "Dein Review",
-  "a96d64f451f486ff": "Checks laufen",
-  "c4da46c1c7f9360f": "Review erforderlich",
-  "8bab2d861adc005b": "Bereit zum Mergen",
-  "6b283ade3bc91978": "Checks erfolgreich",
   "b7699bf8ae4569c3": [
     [
       "count",
@@ -8286,8 +8254,6 @@
   "9ac86d9a92dfda2c": "aktuell",
   "bbfee7d6375fc94b": [["position"], " von ", ["count"]],
   "f52752fa2ecef485": "Aktuell",
-  "1def7da6605df6de": "Letzte Threads",
-  "8e36744e6d4d7f62": "Loslassen zum Öffnen",
   "b22081731a91c44d": [
     ["results"],
     "+ Ergebnisse",
@@ -8396,7 +8362,6 @@
   "f2c54a3cbb70d886": "Lokaler ACP",
   "bdd4f321d5e8a584": "Die Aktualisierung der Einstellungen ist fehlgeschlagen.",
   "2d287723ff1c491a": [["provider"], "-Instanz '", ["instanceId"], "' wurde hinzugefügt."],
-  "c269e209043238c5": "Mehr anzeigen",
   "c3f9fa259cdecbbd": ["Eine installierte ACP-Programmdatei auf ", ["environment"], " ausführen."],
   "75f79257fbe9b637": "Gib eine offizielle Registry-ID und ggf. eine lokale Programmdatei oder Auth-Überschreibung ein.",
   "f127c8501fcc93c3": "z. B. Arbeit",
@@ -8428,6 +8393,9 @@
   "d63c0bde4186681f": "Lege fest, wie schnell Panels sich öffnen und schließen.",
   "505798f02721ab9f": "Branch- und Worktree-Steuerelemente nach dem Start eines Threads unter dem Eingabefeld behalten.",
   "d0091af66f464127": "Verbundene Umgebungen werden geprüft.",
+  "0c8ff194fca8d6b5": "search archived threads",
+  "a15c622a1aa90595": "clear search",
+  "e49e40839f39d1d8": "no matching archived threads",
   "de02a440be900529": "Threads, die du archivierst, bleiben hier und können jederzeit wiederhergestellt werden.",
   "f0e943bdf993c7da": "Über sein Menü in der Seitenleiste.",
   "5792186af998d39a": [
@@ -8499,7 +8467,6 @@
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "c0885aae4883a1ae": "Energiestatus des Hosts abfragen, während Clients aktiv sind.",
   "3943d8479dc44551": "Energiestatus des Hosts abfragen, wenn kein Client im Vordergrund aktiv ist.",
-  "d13f97c11d2f322b": "Alle zurücksetzen",
   "79c878a421ba4f25": "Wähle, wie neue Worktree-Branches aus deiner ersten Nachricht benannt werden.",
   "72d96966cdca1181": "Das Modell wählt ein Präfix, das die Arbeit beschreibt, etwa feat/add-search, fix/login-timeout oder refactor/auth.",
   "19d337d9daa26d6c": "Zum Beispiel ergibt t3 oder t3/ den Namen t3/add-search. Leer lassen für kein Präfix.",
@@ -8711,8 +8678,8 @@
   ],
   "cc02b788b6488cf4": "Aktiviere den Netzwerkzugriff, um Tailscale zu erkennen.",
   "0c2a66276421595f": "Starte Tailscale, um HTTPS-Zugriff über MagicDNS einzurichten.",
-  "44493efcb69fb407": ["Update ", ["version"], " verfügbar"],
   "bc180ba81f137d59": "Update verfügbar",
+  "3ce7d56cd4d83618": "could not check for updates",
   "9cbd84a5ede57a8d": "SSH-Host oder Alias ist erforderlich.",
   "f3e39020b6a86231": "Der SSH-Port muss zwischen 1 und 65535 liegen.",
   "55db22de95835682": "Gib einen Backend-Host ein.",
@@ -9289,14 +9256,11 @@
   "7649181bd2173f19": "Automatisch",
   "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
-  "36cb362e5532a52c": "Schlichte Seitenleiste ausschalten",
-  "2538540e3b2f58ed": "Schlichte Seitenleiste einschalten",
-  "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
   "163de303cac06994": "Wähle in der Seitenleiste „Zur Gruppe hinzufügen…“ oder „In Gruppe verschieben…“ (ggf. unter „Organisieren“). Forks und vom Agenten gestartete Threads kommen automatisch dazu. Subagenten bleiben getrennt.",
   "5e44213d3518a6cd": "beta gruppe zusammengehörige threads seitenleiste rechner zur Gruppe hinzufügen in Gruppe verschieben organisieren nach Thema Projekte Forks Subagenten",
   "d15c3375b72fa1de": "Ordner-Threads in zwei Zeilen anzeigen: der Titel, darunter die Elemente, die du in „Darstellung“ auf der Thread-Karte der Seitenleiste platzierst.",
   "ce10c93218c1a0df": "Eine Thread-Gruppe und ihre Threads in der Farbe des Gruppensymbols einfärben.",
-  "76d55f86413808ad": "Gruppenfarbe als Hintergrund",
+  "6ce63d8fafd62016": "group color background",
   "0fe6e693462795bc": "beta thread gruppe tönung farbe hintergrund hervorhebung seitenleiste tint colour background",
   "53d1365efb943e75": "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Melde dich bei T3 Connect an, um Gastlinks zu nutzen.",
   "612cd1682e2c6ea7": "Führe mehrstufige Workflows aus Dateien im Ordner workflows des T3-Home dieses Servers aus. Öffne sie über die Befehlspalette. Solange es aus ist, läuft nichts aus diesem Ordner; Läufe warten, bis es wieder an ist.",
@@ -9451,10 +9415,6 @@
   "a5f87c8cf33a6fcb": "Kein Mikrofon gefunden.",
   "44e71e90eca5da2f": "Auf das Mikrofon konnte nicht zugegriffen werden.",
   "13b2645dcf3f466a": "Zehn Sekunden aufnehmen und abspielen. Der Ton bleibt auf diesem Gerät.",
-  "c78dc0538d1b2375": "Aufnahme verwerfen",
-  "4da9ab93c5161448": "Aufnahme pausieren",
-  "69ec1271f1d3fabd": "Aufnahme abspielen",
-  "ff2669e4562b9ec4": "Wiedergabeposition der Aufnahme",
   "efa31f38b611e912": "Diese Aufnahme konnte nicht abgespielt werden. Versuch erneut aufzunehmen.",
   "5e863511e8af63b1": "iPhone und iPad",
   "9c44d877725e13a7": "Verbinde dich von deinem Smartphone oder Tablet mit deinem Server.",
@@ -9661,7 +9621,7 @@
   "5de5b5e2925cbf52": "Auf ein Repository, Projekt oder einen Arbeitsbereich beschränkt. Erstelle es in den Bitbucket-Einstellungen dieses Elements.",
   "9e5b039959e38eb3": "Mit einem API-Token statt eines Zugriffstokens.",
   "6a1b4100eb1d93cb": "Erreicht jedes Repository, auf das dein Atlassian-Konto zugreifen kann.",
-  "f747f15315fb3022": "API-Token erstellen",
+  "30fb367744de4cc9": "create an API token",
   "733db4a56e82c7a4": "Ein git.cafe-Token, das vor CAFE_TOKEN und dem cafe-Login verwendet wird, damit GitCafe ohne angemeldete CLI funktioniert.",
   "cac6fd72a138de86": "z. B. --chrome",
   "517b443f80c8d58e": "z. B. 300000",
@@ -9893,6 +9853,7 @@
   "cab08d42617e77cc": "Gib den Pfad des Checkouts ein, in dem die Aufgabe laufen soll.",
   "38a217dd7e45602f": "Umgebung nicht verfügbar",
   "7fb7c49543b38696": "z. B. Nach Sentry-Issues suchen",
+  "0763798fa1376a44": "delivery",
   "01782108a7ae1111": [
     ["webhookDenial"],
     " Stelle diese Aufgabe auf eine Uhrzeit oder ein Intervall um oder schalte sie aus, um sie zu speichern."
@@ -10021,7 +9982,6 @@
   "cf75eca753221a56": "12-Stunden-Format",
   "c9c17730fd1e34cc": "24-Stunden-Format",
   "44f0287ad13c4ac1": "Nie",
-  "3ef224a6d1edb064": "Es konnte nicht nach Updates gesucht werden",
   "57c78e9c8d07f649": [
     ["policy"],
     " Nightly-Builds sind nicht verfügbar; wechsle zu Stable, um weiterhin Updates zu erhalten."
@@ -10038,8 +9998,8 @@
     ]
   ],
   "5b0e2687bc15a535": "Thread-Zeilen der Seitenleiste",
-  "43ce31475247915b": "Anbieter-CLIs automatisch aktualisieren",
   "f1dda22dd1fee9bf": "Neuere Anbieter-CLIs installieren, wenn kein Agent arbeitet. Erfordert Anbieter-Updateprüfungen; fixierte oder manuell installierte CLIs bleiben unverändert.",
+  "ddd4d8eaaa838225": "automatically update provider CLIs",
   "ce96b983f10b7034": "Bestätigung beim Schließen von Terminals",
   "76fe26bbd888a7eb": [["modifierLabel"], " + Enter für mehrzeilige Prompts"],
   "1c1ab7ec5097e10c": ["Immer ", ["modifierLabel"], " + Enter"],
@@ -10272,7 +10232,6 @@
   "0f7bd4a3bc5eb8e5": "Der Status eines Threads, etwa „Arbeitet“ oder „Fertig“, erscheint anstelle der Zeit. Ist die Zeit ausgeblendet, bleibt der Status am Ende der oberen Zeile.",
   "53943fffe1a49f5a": "Lege ein Element hier ab, um es auszublenden.",
   "a6fdb122dbfc803d": "Abstand",
-  "fa7abddc6635a0c7": "Vorschau",
   "f605747d4ffbc063": "Der Server jeder ausgewählten Umgebung leiht Geräte mit seinem eigenen Agent-Token von deinem Simlock-Gateway und gibt sie beim Schließen frei.",
   "7f192f48583b5dd5": "Der Server der Umgebung leiht Geräte von deinem Simlock-Gateway und gibt sie beim Schließen frei.",
   "52b2b7d96f633199": "Eine Leihe endet nach den Leihminuten, auch während der Nutzung.",
@@ -10885,10 +10844,8 @@
   "f3534942199be85d": "Es ist jetzt dein dunkles Design.",
   "4a1a459e284d0d3e": "Titel auf wenige Wörter beschränken. Mit dem Hauptthema beginnen.",
   "66029954dc3532cb": "MCP-Server",
-  "1ed037385c0ab77b": "Server dieses Projekts",
   "c05d6d0dace18dc4": "Nur Agenten, die in diesem Projekt arbeiten, erhalten diese.",
   "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
-  "87fb3f6be3f8e816": ["Genehmigung für ", ["tool"], " widerrufen"],
   "7f29049c25857579": ["Abgemeldet von ", ["server"]],
   "3945df5ce3096fc9": ["Abmelden von ", ["server"]],
   "ca1bdac0c5379462": [["server"], " erneut prüfen"],
@@ -11031,7 +10988,6 @@
   "6c454ad3dfb0f8f3": "Denkmodus",
   "5f56e603cfa1d39e": "Mehrere Hosts passen zu diesem SSH-Ziel. Wähle die Umgebung, um ihre Hosts zu bearbeiten.",
   "95718a00df63ac3d": "Expo-Simulatoren",
-  "8666717172688da8": "Anbieterstatus wird geprüft",
   "f07b905ec4f8c3cb": "CLI nicht im PATH gefunden.",
   "ba7fdeef79575be4": "Bekanntermaßen fehlerhafte Version",
   "2b9999cdd82a2860": ["Verwende ", ["version"], " für volle Unterstützung."],
@@ -11338,9 +11294,12 @@
   "9842880493c5d4b3": "Wartet",
   "4e36ecfa529e06a6": "Genehmigung",
   "853f8ef3cf7eddc8": "Eingabe",
+  "586a5188025f2c8b": "needs you",
   "6a2627f2d443b9d1": "Anfrage",
   "f2c2d92538d121a6": "Fehlgeschlagen",
   "3289313a9cc92802": "Fertig",
+  "bb9320d1cd617bea": "recent threads",
+  "fff32eec23006e50": "release to open",
   "aa39617918698ec0": [
     [
       "count",
@@ -11633,8 +11592,6 @@
   ],
   "6977df3fb154ad9c": [["remaining"], " % übrig · ", ["timeLeft"], " % des Zeitfensters übrig"],
   "b7d2b3e87fd73e81": [["remaining"], " % übrig"],
-  "41f3328940bf1211": ["Konto ", ["initials"]],
-  "b542cf2e60ab1a0a": "Übrig",
   "9915572f1f5d2fac": [["timeLeft"], " % sollten jetzt übrig sein"],
   "978ddc74c8ebe025": ["+", ["percent"], " % des Kontingents"],
   "06ec0d8964fa64d8": [["name"], ": ", ["remaining"], " % übrig"],
@@ -11749,13 +11706,11 @@
   "b11af3f3da3d494e": "Die Summen sind unvollständig, während ausgewählte Umgebungen scannen.",
   "2ffd304d8c1d42b1": "Gib eine Modell-ID ein.",
   "74860643820a198d": "Einige Umgebungspreise sind nicht verfügbar.",
-  "54d2358efdae8e57": "Modell-ID",
   "c36548f319d7bfff": "neues Modell",
   "734122215c56149a": [["field"], "-Preis für ", ["model"]],
   "8f20500901849848": "Leere Cache-Preise verwenden den Eingabepreis. Gib 0 für kostenlose Tokens ein. Die Nutzung eines zugeordneten Modells zählt als das Modell, dem es zugeordnet ist.",
   "e3b21669ee91d865": "Gemischte Zellen behalten den Preis jeder Umgebung, bis du sie bearbeitest.",
   "04dbd50dba035a4c": "USD / Million Tokens",
-  "0d0ebe731397aaf5": "Ausgabe",
   "bb2db27d3ed868e3": "Einem anderen Modell zuordnen.",
   "71d97f138542bbf4": [["field"], " ist auf ", ["target"], " erforderlich."],
   "ffcc98184d347eb2": ["Modellzuordnungen dürfen auf ", ["target"], " keinen Zyklus bilden."],
@@ -12471,7 +12426,6 @@
   "1ce8ed8a85af072d": [["used"], " % verbraucht · ", ["timeLeft"], " % des Zeitfensters übrig"],
   "aaece382549a115a": [["name"], ": ", ["used"], " % verbraucht"],
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % verbraucht über ", ["accounts"], " Konten"],
-  "1d28859f957f9a4b": "Verbraucht",
   "4817dcff4ca87b3a": [["elapsed"], " % sollten jetzt verbraucht sein"],
   "0385e3e3daecde0e": "Angehängte Bilder an der längsten Seite auf höchstens 2000px skalieren. Deaktivieren, um die Originalgröße bis 10 MB beizubehalten; manche Anbieter lehnen sehr große Bilder in langen Threads ab. Auf diesem Gerät gespeichert.",
   "299583213d216715": "skalieren verkleinern 2000px original volle auflösung foto screenshot upload eingabefeld",
@@ -12484,12 +12438,10 @@
   "105692901fd804b5": "Die Zwischenablage-API ist beim Kopieren des Commit-SHA nicht verfügbar.",
   "6073fdce618424d0": "Commit-SHA konnte nicht in die Zwischenablage kopiert werden.",
   "10f133661b6c6ca9": "Link kopieren: Rechtes Panel oder Thread",
-  "cb6e80b32c4159b4": "Einreihen",
   "a49146194dd37d55": "Wartet, bis die aktuelle Runde endet, und startet dann eine neue Runde.",
-  "db00c929f2ff47c0": "Umlenken oder starten",
+  "a7b3747afe9ff2b5": "steer or start",
   "8f978068b714399f": "Lenkt die aktuelle Runde um, wenn sie neue Eingaben annehmen kann. Andernfalls verhält es sich wie „Einreihen“, das eine neue Runde startet, wenn der Thread inaktiv ist.",
   "7434809c62781474": "In Warteschlange",
-  "bbf04c5214fca9bb": "Zustellung",
   "375a5129f8602c27": [["target"], " ist in dieser App ausgeschaltet."],
   "99cddd640ca89e9f": "Einschalten, um ohne Kopplungscode zu verknüpfen.",
   "a225a064cdcfc41a": [["target"], " hat dieses Gerät noch nicht genehmigt."],
@@ -12504,55 +12456,18 @@
   ],
   "fd57ce952a2aa416": "optional",
   "b751a2090c6d9411": "Läuft vor jedem geplanten Lauf. Der Agent startet nur, wenn es mit 0 endet.",
-  "5ca008b1629ffacb": ["Pull Requests: ", ["count"]],
   "d35a2f7b216acf35": "Alles in Labs ist noch in Arbeit. Die Funktionen hier können sich mit jedem Update ändern, kaputtgehen oder verschwinden, und manche wirken sich auf deine Threads und Rechner aus.",
   "66825eec862c9c1c": "Schalte nur ein, was du ausprobieren möchtest. Du kannst alles hier später wieder ausschalten.",
   "0cba1f5dd57f69fe": "Verstanden",
   "7fb7ec3e37bcad13": "Speichern fehlgeschlagen. Versuch es noch einmal.",
-  "a1cf50ddc345b7f3": "Archivierte Threads durchsuchen",
-  "7396d44bd1e6a2d7": "Suche leeren",
-  "17465962a6b31078": "Keine passenden archivierten Threads",
   "bf48d23c0e9359d6": "Versuch einen anderen Titel, ein anderes Projekt oder eine andere Umgebung.",
   "50423d47fe8e463f": "Diese Kopie kann keine Updates installieren. Starte das AppImage direkt oder installiere unter Ubuntu oder Debian das .deb-Paket.",
-  "c38ec1ad5100c82e": "Manuelles Update erforderlich",
-  "bfd4ecb7c3b3287e": "Downloads öffnen",
   "280f5129804c69ed": [["label"], " (optional)"],
-  "025dcc42eb22e58a": "Threads bei deiner letzten Nachricht öffnen",
   "a4b4399b75cd2179": "Zeigt deine letzte Nachricht oben und die Antwort darunter, statt ans Ende zu springen.",
   "d45c30887b5b3292": "reset open threads at your last message to default",
   "de7ef62c8ef1dcce": "open threads at your last message",
   "e49e4b1059a2797c": "scrollen position anker springen unten ende letzte nachricht antwort anfang lesen",
   "4ee6b4e9f9d6e111": "Ändere Name, Symbol und Farbe der Gruppe.",
-  "6e2bc642c17e5d14": "Symbol entfernen",
-  "59ca3b2b117d0f54": "Arbeit",
-  "afbbef0baf3004c3": "Code",
-  "24d6ed67b6dcbe09": "Dateien",
-  "a3a314ba1c5a1eb1": "Status",
-  "ef680014dbe0b225": "Objekte",
-  "09836b4f20f745f2": "Orte",
-  "fa2be7d39b4fcad2": "Arbeit und Technik",
-  "a20c235845dc6f7e": "Ideen und Status",
-  "f98a3eced4876b0c": "Freizeit und Leben",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " T3-Feedbackbericht verfasst"],
-        "other": [["count"], " T3-Feedbackberichte verfasst"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " T3-Feedbackbericht zu verfassen"],
-        "other": ["Versucht, ", ["count"], " T3-Feedbackberichte zu verfassen"]
-      }
-    ]
-  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -12567,26 +12482,6 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["T3-Tools ", ["count"], "-mal durchsucht"],
-        "other": ["T3-Tools ", ["count"], "-mal durchsucht"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, T3-Tools ", ["count"], "-mal zu durchsuchen"],
-        "other": ["Versucht, T3-Tools ", ["count"], "-mal zu durchsuchen"]
-      }
-    ]
-  ],
   "0bbbf11cb77ddc50": [
     [
       "status",
@@ -12598,66 +12493,6 @@
         "inProgress": "T3-Tools werden durchsucht",
         "other": "T3-Tools werden durchsucht",
         "stopped": "Durchsuchen von T3-Tools abgebrochen"
-      }
-    ]
-  ],
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal festgelegt"],
-        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal festgelegt"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal festzulegen"],
-        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal festzulegen"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"],
-        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
-        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal gelöscht"],
-        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal gelöscht"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal zu löschen"],
-        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal zu löschen"]
       }
     ]
   ],
@@ -13647,6 +13482,46 @@
       }
     ]
   ],
+  "88a7772f22bc3f17": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["wrote ", ["count"], " T3 feedback report"],
+        "other": ["wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "936e491b004b7461": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to write ", ["count"], " T3 feedback report"],
+        "other": ["tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "4c38bf4c8b79afa7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["searched T3 tools ", ["count"], " time"],
+        "other": ["searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d96ffc0e0c8eebad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to search T3 tools ", ["count"], " time"],
+        "other": ["tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "55c012231732d317": [
     [
       "count",
@@ -13984,6 +13859,66 @@
       {
         "one": ["tried to check themes ", ["count"], " time"],
         "other": ["tried to check themes ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2ae9126a78923b58": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["set a Home Screen widget ", ["count"], " time"],
+        "other": ["set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ba1430ab3012d106": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "63cadf5340835486": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["listed Home Screen widgets ", ["count"], " time"],
+        "other": ["listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "28a54fab47218d40": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "979e1090d88c9283": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d174ad07607a722d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to delete Home Screen widgets ", ["count"], " times"]
       }
     ]
   ],
@@ -15051,6 +14986,7 @@
   "c30a30941a401ef7": ["running · ", ["label"]],
   "d41b99219b1be02d": ["waiting on ", ["groups"]],
   "572e7895ae5163c7": ["running ", ["groups"]],
+  "e39cc5c71fa50cfd": ["waiting on you · ", ["tasks"]],
   "30168632f6874e90": "running a subagent",
   "ef53164e11d19920": "waiting on a command",
   "1660902cc50de207": "running a command",
@@ -15143,6 +15079,11 @@
   "e67cfeff05b98894": "declined command",
   "b12b11b941c0b537": "stopped command",
   "156514a79db013e1": "ran command",
+  "dcde57df7a1281b1": ["declined · ", ["path"]],
+  "c57d3178630c3e4c": ["stopped · ", ["path"]],
+  "82964b6ccb2d9b9e": ["failed to create ", ["label"]],
+  "08551fe5d713e696": ["failed to edit ", ["label"]],
+  "d0594d1d94d0f5fc": ["creating ", ["label"]],
   "7389af776bd01741": [
     [
       "count",
@@ -15569,6 +15510,13 @@
   "72e8bf63f2fb5d19": "fuchsia",
   "95940f3527bd5e26": "pink",
   "9f4f001bc3ecd625": "rose",
+  "c25ef91a3b4912a3": "work",
+  "082ea38e08d9b48d": "code",
+  "5a82bc918d9c789f": "files",
+  "48389e2017f81683": "status",
+  "af8dc2e679d49cd1": "objects",
+  "ff6f1a33e749d75a": "places",
+  "f9ab96592f92558f": "work and tech",
   "91d56535e2de7568": "computer",
   "b68b245f422176e5": "tools",
   "f2e533da892c3b68": "rocket",
@@ -15584,8 +15532,10 @@
   "01309fedb7b6bab4": "cloud",
   "dfbdfc37ceb7f37a": "package",
   "225370716daa6e87": "books",
+  "3275b65cf38e3cfb": "fun and life",
   "1f70b13b2ca5ffdb": "test tube",
   "9608dd6cc2f71aca": "lock",
+  "537574662214cdc2": "ideas and status",
   "28ba1a11c65f593d": "game",
   "52b56a89f9aa78c0": "music",
   "373c45e117ed5938": "movie",
@@ -15878,6 +15828,8 @@
   "4087abe188b5a224": "go to file",
   "e715b1198b7a1aa4": "add project",
   "ced938bce9e96ed7": "open WSL folder",
+  "fb2fd05ca31e0d1a": "turn off boring sidebar",
+  "f1eb7db76c07032c": "turn on boring sidebar",
   "e7a799d769463081": "open pull requests",
   "f6303475b696dc85": "open issues",
   "f1a2925972210867": "use :3 Code in another app (MCP)",
@@ -16829,6 +16781,7 @@
   "7d6e5e3b9e57406b": ["update ", ["version"], " downloaded. click to restart and install."],
   "6861ac4b8276188f": ["install failed for ", ["version"], ". click to retry."],
   "ba6e7d0074de0474": "update failed",
+  "1d1edd14889ea4fe": "manual update required",
   "90fc25a95009cfba": "up to date",
   "b1d3dc34f763fe68": "an update is ready to download, yay :3",
   "6b34d2e2f62494c7": "an update is ready to install, yay :3",
@@ -17668,6 +17621,7 @@
   "a6939c9de859259c": "next media",
   "586fbaee7cc62bfd": "feedback for the T3 team",
   "a737800fc8db2331": "Diesen Bericht an das T3-Team senden?",
+  "eb8660697e51308b": "This is everything that leaves your machine. Nothing is sent unless you press send.",
   "6dc23cf4bc0a6d3b": "Unterhaltung mitsenden",
   "93599e054b52a1f8": "Nicht senden",
   "c9e496bd5af6f171": "Senden",
@@ -17976,6 +17930,7 @@
   "f230f938f96a9ee3": "Agent reagiert nicht auf Stopp",
   "5c4bb987dae442df": "Stopp wird erzwungen...",
   "bd95f7edf41bd2ad": "Stopp erzwingen",
+  "5de0c4e0181fdf4e": "waiting on you",
   "f184441b92afbea4": "Wird gestoppt…",
   "8a51c7e51113d1b5": "Stoppen",
   "1a6466829f3c6e73": [
@@ -18419,6 +18374,8 @@
   "04802e53772b7bf9": "machine load",
   "31310a6c07482eab": "lineage and side chats",
   "f13621a2e12bb262": ["editing ", ["label"]],
+  "da49f342f4a9f081": ["created ", ["label"]],
+  "09f4a7f39c8c7a62": ["edited ", ["label"]],
   "7039ef536604d13b": ["searching the web for ", ["label"]],
   "941150f1bf57cf53": ["searching for ", ["label"]],
   "c5ccafba0395c650": "aw, couldn't apply that model pick 3:",
@@ -18958,6 +18915,7 @@
   "6c26ecc42c38be88": "refresh workspace files",
   "f98446606a0f042a": "refresh files",
   "0173adc16be824a4": "search files",
+  "b03ff7bad0f0c647": "open in new tab",
   "e112640309e4a362": "download",
   "7edc5a49712e0a8f": "copy mention",
   "1508237cc83eaf72": "aw, couldn't copy the mention 3:",
@@ -20134,6 +20092,12 @@
   "26c9f6480b4e990d": "hmm, nobody with access matches that :3",
   "6e5d3ae9d0b6bd08": "aw, couldn't read who has access 3:",
   "6f7158c7675cd76d": "already asked",
+  "57782e2b4a6513db": "checks failing",
+  "2ca880aac52fdd40": "your review",
+  "99f3728c7e81e700": "checks running",
+  "b44ebfc63c41eb91": "review required",
+  "bc3e815099433729": "ready to merge",
+  "f098021565943cb7": "checks passing",
   "72893953a49e9000": "close",
   "cab29904f38d452b": ["close #", ["number"]],
   "e73895992f780cb9": "close immediately",
@@ -20420,6 +20384,7 @@
   "514261a9b6a092d0": "linked by the agent",
   "665f2fb335269832": "found in the stack",
   "7ba225f7f446a932": "dismissed",
+  "900b3f53b2d7684b": "number",
   "ea7d559887bee188": "waiting for host state",
   "9f88f92f3dc304d1": "watching",
   "ea375e9fdabf8027": ["actions for #", ["number"]],
@@ -22699,6 +22664,7 @@
   "ab3abe302f67b6ef": "Anordnung · Elemente zum Verschieben ziehen",
   "297f19bb711542ad": "Abstand",
   "35b1a8d1ad474cef": "Vorschau",
+  "c2c2f15f7648d34a": "remove icon",
   "66215501427edebe": "Zufällig",
   "c7bfde9d71de8b07": "Zeilenhöhe",
   "514ecb036bc51c90": "add Simlock host",
@@ -23263,6 +23229,8 @@
   "a8ce0b361310a9f9": "reset thread title instructions to default",
   "0094e091e78b507a": "needs attention",
   "e39b7a10b72f3a52": ["failed to start in ", ["provider"]],
+  "592871c563fe57df": "this project's servers",
+  "dee8636f81594bf7": ["revoke approval for ", ["tool"]],
   "3cbe0e400702f493": ["couldn't remove ", ["server"]],
   "15281191ace2d995": ["removed ", ["server"]],
   "cb3813a450bb685f": ["remove ", ["server"], " from :3 Code"],
@@ -23483,6 +23451,7 @@
   "e291ce25f002e7a0": "checking provider status :3",
   "ff36f598f737b578": "hang tight, waiting for the server to report installation and authentication details :3",
   "0f83f56a9bdc2c25": "this provider is installed but disabled for new sessions in :3 Code",
+  "f6b4975b979794c3": "checking provider status",
   "d6bf35248c570f2c": "not found",
   "e5a374fdf272697a": ["not authenticated · ", ["method"]],
   "9f723744268c012b": "installed · sign-in not checked",
@@ -23646,6 +23615,7 @@
   "c06533a56b6660ea": "hmm, no projects match that 3:",
   "2aba66b86799b11d": "dismiss provider update notice",
   "68b859b29b8c852e": "Ausblenden, bis sich der Anbieterstatus ändert",
+  "a763095eb73e6633": ["pull requests: ", ["count"]],
   "e26ef18583f71f27": ["group actions for ", ["name"]],
   "9a93935e6e1cc4df": "new thread in group",
   "01c709188cac3810": "unpin group",

@@ -465,8 +465,8 @@ export function ArchivedThreadsPanel() {
                 enterKeyHint="search"
                 spellCheck={false}
                 autoComplete="off"
-                aria-label={gt`Search archived threads`}
-                placeholder={gt`Search archived threads`}
+                aria-label={gt`search archived threads`}
+                placeholder={gt`search archived threads`}
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.currentTarget.value)}
               />
@@ -476,7 +476,7 @@ export function ArchivedThreadsPanel() {
                     type="button"
                     size="icon-micro"
                     variant="ghost-muted"
-                    aria-label={gt`Clear search`}
+                    aria-label={gt`clear search`}
                     onClick={clearSearch}
                   >
                     <XIcon className="size-3" />
@@ -489,7 +489,7 @@ export function ArchivedThreadsPanel() {
             <div role="status">
               <PageEmptyState
                 icon={<SearchIcon />}
-                title={gt`No matching archived threads`}
+                title={gt`no matching archived threads`}
                 description={gt`Try another title, project, or environment.`}
                 className="py-12"
               />

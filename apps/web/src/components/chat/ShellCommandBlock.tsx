@@ -88,7 +88,7 @@ function CollapsibleCommand({ code }: { code: string }) {
           aria-controls={id}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? gt`Show less` : gt`Show more`}
+          {expanded ? gt`show less` : gt`show more`}
         </InlineButton>
       ) : null}
     </div>
@@ -123,7 +123,7 @@ export function ShellCommandBlock({
       ) : null}
       <div
         role="region"
-        aria-label={m(msg("Output"))}
+        aria-label={m(msg("output"))}
         className="border-t border-border px-3 py-1.5 font-mono whitespace-pre-wrap wrap-anywhere first:border-t-0 empty:hidden"
       >
         {children}

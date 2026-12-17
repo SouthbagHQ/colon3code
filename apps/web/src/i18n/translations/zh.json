@@ -1,8 +1,8 @@
 {
   "a412efdadf33bfca": "此模型支持音频。你可以在语音设置中开启原始音频。",
-  "86e2b95d33827ca8": "语音设置",
+  "4f1ca365d6c5ad34": "voice settings",
   "e5b62c3f63ffccc9": "当模型支持音频时，直接附加录音，无需转写。",
-  "50b334d6f70f8d11": "原始音频",
+  "44ba31606d0fa70b": "raw audio",
   "58340a699c9ec941": "侧聊",
   "80b5e637e4e2b99b": "评论必须锚定到差异中的某一行。",
   "ee478f4526b4ca8f": "会话",
@@ -310,6 +310,7 @@
   "ea21c65daf87e2cb": "请输入此视图的名称。",
   "e904762129dd1de6": ["最多使用 ", ["max"], " 个字符。"],
   "171d2bd28d10fcc1": "已存在同名视图。",
+  "b19c9a8fba3238db": "queue",
   "e72bf3694ce42fdd": "等于",
   "128f0ff976464016": "不等于",
   "5b87f053a6eade85": "属于以下值之一",
@@ -327,9 +328,9 @@
     ["number"],
     " 需要 body、headers 或 query 下的路径，以及一个值。"
   ],
+  "bfff3d13489cccb5": "agent access for 24h",
+  "84973a118d889f0b": "hidden from agent",
   "56bee13ecd65205d": "安全存储，绝不会展示给智能体",
-  "ae5217891f33d8de": "智能体可访问 24 小时",
-  "e2e8254c030c566c": "对智能体隐藏",
   "8e204ff0a93b163a": "不会出现在对话中，而是存放在一个私密文件里，此智能体的命令可在 24 小时内读取",
   "383ec0d25615ca90": ["请使用类似 ", ["example"], " 的 1Password 引用。"],
   "ba513bd51a61d626": "已认证",
@@ -1018,7 +1019,7 @@
       }
     ]
   ],
-  "cb0cedce492117a7": "已缓存",
+  "d477e2c5dd48af18": "cached",
   "9549028c19657d3b": "工作流",
   "8d8b53f61fcb4f53": [
     [
@@ -1085,9 +1086,6 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " 和 ", ["last"]],
-  "d6e16bc660376879": ["运行中 · ", ["label"]],
-  "2b33fbdee40824e8": "需要你",
-  "94d9357656f20c22": ["等待你操作 · ", ["tasks"]],
   "d0a56145cb89b208": "正在等待子智能体",
   "d76439d85a38e5fe": "正在执行目标",
   "1a1e09aebc2abf9c": "目标已暂停",
@@ -1129,7 +1127,7 @@
     ]
   ],
   "a413c99814db28ad": "推送钩子审批",
-  "c28f422543af48ca": "在此项目中始终允许",
+  "5e4d754497f8fca8": "always allow in this project",
   "a27e1df3756e7612": "运行此仓库的推送钩子？",
   "cd0fd292769f4198": "钩子文件",
   "86fd5e56fce46f08": "已配置的钩子",
@@ -1284,15 +1282,10 @@
   "e6f8df86f9a695b1": "上下文压缩已停止",
   "9993eae2878cea04": "正在压缩上下文",
   "16c02d4e869171fd": "上下文已压缩",
-  "5ef0f0c490befdec": ["已拒绝 · ", ["label"]],
-  "dd7a0e610bf902ea": ["已停止 · ", ["label"]],
-  "9853fc48123a72bc": ["失败 · ", ["label"]],
+  "2b9e638794a0a27c": ["declined · ", ["label"]],
+  "7430d26ca67b1b29": ["stopped · ", ["label"]],
+  "2afc38e179565f0b": ["failed · ", ["label"]],
   "88a050751d858e0e": "已运行命令",
-  "07376fb60aafbb40": ["已拒绝 · ", ["path"]],
-  "fab434b13ad60559": ["已停止 · ", ["path"]],
-  "ab679a5ba95bf9b2": ["未能创建 ", ["label"]],
-  "ff98175d9ea0ed3b": ["未能编辑 ", ["label"]],
-  "2c35be7a859941f0": ["正在创建 ", ["label"]],
   "edfda0363ba491fd": [
     [
       "count",
@@ -3164,7 +3157,6 @@
   "db4deed9433e0482": "页面请求选择文件。",
   "730765790c9965e2": "页面请求选择一个文件。",
   "d15d4ce9981708e9": "取消",
-  "5a8b7ed8982653e0": "忽略",
   "ac3fff08b014545c": "接管控制后才能回应。",
   "be1da3273ffdb5bd": "重试",
   "4a29bb29589a92c0": "浏览器连接被拒绝。",
@@ -3360,7 +3352,6 @@
   "c4a57796810f295b": "打开工作流",
   "43bf8f748f083289": "聚焦下一个工作区区域",
   "b67bb846c01caafa": "聚焦上一个工作区区域",
-  "534ca1f3a56c84db": "打开设置",
   "49bebc42afdc9546": "文件夹名称末尾有空白字符，项目路径无法保留这些字符。请重命名文件夹后重新选择。",
   "26e917e1e9996511": "仅 Windows 支持 Windows 风格路径。",
   "d147f1131d17866e": "无法取消归档项目",
@@ -4166,7 +4157,7 @@
     },
     " 项"
   ],
-  "4d6f7abb7c73b034": "堆叠",
+  "4f26be1883087dd2": "stack",
   "0c48e9d021669ff5": [
     [
       "count",
@@ -4262,7 +4253,6 @@
   "2a93fc6963cb16d8": "正在下载更新",
   "0290bf8141e1211f": ["安装 ", ["version"], " 失败。点击重试。"],
   "4028a06ca7011326": "更新已下载。点击重启并安装。",
-  "048f1619c9b7a71d": "更新失败",
   "b80079f025b79057": [
     "此 ",
     ["build"],
@@ -4782,7 +4772,6 @@
   "1bbfd30a652f7e0f": "或不使用项目开始",
   "49e543f73bb88d18": "请重新连接这个环境，然后再打开媒体。",
   "d6b607cda6d4b09c": "环境返回了无效的媒体 URL。",
-  "87d0ae0723ba75d1": "只有这些内容会从你的机器发送出去。点击“发送”前，不会发送任何内容。",
   "ddb7e6f8ce99e657": "只有能在这台机器上运行智能体的人，才能发送或拒绝这份报告。",
   "f63fb71a692af97e": "文件内容",
   "a74ff7b09cc64019": [
@@ -5032,7 +5021,6 @@
   "6235ffd3f9e6e53e": "复制计划时剪贴板 API 不可用。",
   "b2087513c8c98673": "无法将计划复制到剪贴板。",
   "b1d47cb8da547ee1": "会话会保留在当前列表中。",
-  "acd51e3666266cfb": "选择模型",
   "0be86227fb4a7c00": [["model"], "（不可用）"],
   "d6a4c0d3faa2a88f": "选择模型",
   "b8ba96d6ea8437bd": [
@@ -5096,7 +5084,6 @@
   "7fd704ecd22e0262": "无法清除目标。",
   "a9586d74868273b7": "正在停止",
   "aae1e87a3919b642": "它可能内存不足。强制停止会结束它的进程。",
-  "b1ce6149856a7fd3": "等待你操作",
   "3ec95125ff90f5aa": [
     "等待中 · ",
     {
@@ -5346,7 +5333,6 @@
   "b4f7b1026cc9d789": "正在加载仓库...",
   "649cf2b56d20bc6c": "此会话更改仓库后，仓库会显示在这里。",
   "712008dc3d24f18f": "此会话还没有仓库工作树。",
-  "97979066245a093e": ["再显示 ", ["count"], " 个"],
   "04abeda4a56d909d": "其他仓库...",
   "320889a026aa8c2a": ["正在添加 ", ["name"], " 的工作树..."],
   "e6724ed783ed298b": [
@@ -5528,7 +5514,6 @@
     }
   ],
   "0832a03c4dc5eac4": "已创建会话",
-  "cfabc77556534791": "未检测到语音",
   "670c758e070f7814": "无法列出麦克风，仍可使用系统默认麦克风。",
   "2d305326dda2e5da": "系统默认",
   "f65628d38ac7f74e": ["只需下载一次语音模型。你的音频将在 ", ["destination"], " 上转写。"],
@@ -5586,9 +5571,6 @@
   "c1a07f59c7c5db2e": "保存前请重试或移除上传失败的附件。",
   "f3e628efe079a3fc": [["organization"], " 将会话权限限制为 ", ["mode"], "。"],
   "bc3eb65b3b8e1dd9": "会话关系",
-  "be81ceabbb653b72": ["正在编辑 ", ["label"]],
-  "0f8f5455c3cd666f": ["已创建 ", ["label"]],
-  "e33b2780c2056117": ["已编辑 ", ["label"]],
   "d68b45e475008816": [["text"], " 更多内容见会话。"],
   "47290c89be393cdb": [
     [
@@ -6014,7 +5996,6 @@
   "6bb2c8872392ed0c": "应用 ID",
   "f2231c316818985c": "工具",
   "30f0893e7ddf0666": "正在读取设备设置…",
-  "224e9839195b63b2": "撤销授权",
   "3c36a7c887389a2b": "截屏失败，请重试。",
   "d42b8c628ac8a27d": "意外的 Android 折叠响应。",
   "c586847a4804bd0e": ["折叠命令失败（", ["status"], "）。"],
@@ -6081,7 +6062,6 @@
   "6b15826a94660c9d": "暂停朗读",
   "e8390228d598643b": "朗读",
   "db2ceba8607de735": "无法播放朗读音频。",
-  "fa7de5b27d4622aa": "在新标签页中打开",
   "c505637f45050dc1": "打开预览",
   "95acc5776c80a51d": "请为此项目打开一个对话后重试。",
   "2610f6db57c5e312": [["projectName"], " 文件"],
@@ -6604,7 +6584,7 @@
     ]
   ],
   "e91952ce5869d80c": "刚刚",
-  "3ea437f214bc0c1d": "返回",
+  "2e1889e28f5f8425": "back",
   "b33f35083757b42c": [
     "请参阅",
     " ",
@@ -7052,7 +7032,6 @@
     ],
     " 检出命令复制到剪贴板。"
   ],
-  "d3e7281c3d7f33f1": "自动合并",
   "659c9447469750cf": [
     [
       "count",
@@ -7477,8 +7456,6 @@
   "73b5306b70c02abc": "正在加载 PR…",
   "afacf4f25b6a2a2a": [["error"], " 以下是上次加载的 pull request。"],
   "3dc32bdc83646cfd": "无法读取此托管平台。",
-  "adb95d3bb4905033": "排序 PR",
-  "096c369a6b22480b": "排序",
   "a3d03da7c8b9912e": [
     "关联于",
     " ",
@@ -7588,16 +7565,7 @@
     ["providerName"],
     " 上查看更改。"
   ],
-  "3e8600bbd366d3b6": "复制链接",
   "830203ba252a48ba": "copy other",
-  "414c9ade40857df8": "编号",
-  "4fc09b0b8e318d50": ["与 ", ["baseBranch"], " 冲突"],
-  "f123603fdca4349c": "检查失败",
-  "f73f0112ae73e143": "你的审查",
-  "a96d64f451f486ff": "检查运行中",
-  "c4da46c1c7f9360f": "需要审查",
-  "8bab2d861adc005b": "可以合并",
-  "6b283ade3bc91978": "检查通过",
   "b7699bf8ae4569c3": [
     [
       "count",
@@ -7677,8 +7645,6 @@
   "9ac86d9a92dfda2c": "当前",
   "bbfee7d6375fc94b": ["第 ", ["position"], " 个，共 ", ["count"], " 个"],
   "f52752fa2ecef485": "当前",
-  "1def7da6605df6de": "最近会话",
-  "8e36744e6d4d7f62": "松开以打开",
   "b22081731a91c44d": ["在 ", ["files"], " 个文件中找到 ", ["results"], "+ 个结果"],
   "3a11ba8042e776cd": ["在 ", ["files"], " 个文件中找到 ", ["results"], " 个结果"],
   "1dba319be363366f": "未找到结果。",
@@ -7750,7 +7716,6 @@
   "f2c54a3cbb70d886": "本地 ACP",
   "bdd4f321d5e8a584": "设置更新失败。",
   "2d287723ff1c491a": ["已添加 ", ["provider"], " 实例 '", ["instanceId"], "'。"],
-  "c269e209043238c5": "显示更多",
   "c3f9fa259cdecbbd": ["在 ", ["environment"], " 上运行已安装的 ACP 可执行文件。"],
   "75f79257fbe9b637": "输入官方注册表 ID，以及要覆盖使用的本地可执行文件或认证设置。",
   "f127c8501fcc93c3": "例如：工作",
@@ -7782,6 +7747,9 @@
   "d63c0bde4186681f": "设置面板展开与收起的速度。",
   "505798f02721ab9f": "会话开始后，仍在输入框下方显示分支和工作树控件。",
   "d0091af66f464127": "正在检查已连接的环境。",
+  "0c8ff194fca8d6b5": "search archived threads",
+  "a15c622a1aa90595": "clear search",
+  "e49e40839f39d1d8": "no matching archived threads",
   "de02a440be900529": "你归档的会话会保留在这里，并可随时恢复。",
   "f0e943bdf993c7da": "通过侧边栏中的会话菜单。",
   "5792186af998d39a": [
@@ -7847,7 +7815,6 @@
   "bae66b38e31db722": "刷新提供方的可用状态、版本和认证状态。模型目录是否更新取决于“提供方更新检查”设置。",
   "c0885aae4883a1ae": "客户端活跃时定期检查主机电源状态。",
   "3943d8479dc44551": "没有活跃的前台客户端时，定期检查主机电源状态。",
-  "d13f97c11d2f322b": "全部重置",
   "79c878a421ba4f25": "选择如何根据你的第一条消息为新工作树分支命名。",
   "72d96966cdca1181": "模型会选择描述任务的前缀，例如 feat/add-search、fix/login-timeout 或 refactor/auth。",
   "19d337d9daa26d6c": "例如，t3 或 t3/ 会生成 t3/add-search。留空则不添加前缀。",
@@ -8049,8 +8016,8 @@
   ],
   "cc02b788b6488cf4": "开启网络访问后即可检测 Tailscale。",
   "0c2a66276421595f": "启动 Tailscale，通过 MagicDNS 设置 HTTPS 访问。",
-  "44493efcb69fb407": ["有可用更新 ", ["version"]],
   "bc180ba81f137d59": "有可用更新",
+  "3ce7d56cd4d83618": "could not check for updates",
   "9cbd84a5ede57a8d": "请输入 SSH 主机或别名。",
   "f3e39020b6a86231": "SSH 端口必须在 1 到 65535 之间。",
   "55db22de95835682": "请输入后端主机。",
@@ -8581,14 +8548,11 @@
   "7649181bd2173f19": "自动",
   "a0027242afc82925": "智能体不会向 T3 团队发送反馈。",
   "305873990baf4738": "按项目文件夹对侧边栏的会话分组。置顶会话保留在顶部，“稍后处理”和“已搞定”分组显示在文件夹下方。",
-  "36cb362e5532a52c": "关闭简洁侧边栏",
-  "2538540e3b2f58ed": "开启简洁侧边栏",
-  "ccc1e5c173b087a2": "简洁侧边栏（按项目分组）",
   "163de303cac06994": "在侧边栏选择“添加到分组…”或“移至分组…”。如有“整理”子菜单，请在其中选择。分叉和智能体发起的会话会自动加入分组。子智能体保持独立。",
   "5e44213d3518a6cd": "测试版 分组 相关 会话 侧边栏 机器 添加到分组 移至分组 整理 按主题 项目 分叉 子智能体",
   "d15c3375b72fa1de": "将文件夹中的线程显示为两行：标题，以及你在“外观”中放到侧边栏线程卡片上的项目。",
   "ce10c93218c1a0df": "用分组图标的颜色为线程分组及其线程着色。",
-  "76d55f86413808ad": "分组颜色背景",
+  "6ce63d8fafd62016": "group color background",
   "0fe6e693462795bc": "测试版 线程 分组 着色 颜色 背景 高亮 侧边栏 tint colour background",
   "53d1365efb943e75": "与访客共享会话，访客可在浏览器中实时查看，并发送需要你批准的消息。登录 T3 Connect 后即可使用访客链接。",
   "612cd1682e2c6ea7": "从此服务器 T3 主目录下 workflows 文件夹中的文件运行多步骤工作流。可从命令面板打开。关闭期间，该文件夹中的内容都不会运行；运行会等到重新开启后继续。",
@@ -8734,10 +8698,6 @@
   "a5f87c8cf33a6fcb": "未找到麦克风。",
   "44e71e90eca5da2f": "无法访问麦克风。",
   "13b2645dcf3f466a": "录制十秒后回放，音频只保存在此设备上。",
-  "c78dc0538d1b2375": "丢弃录音",
-  "4da9ab93c5161448": "暂停回放",
-  "69ec1271f1d3fabd": "播放录音",
-  "ff2669e4562b9ec4": "录音回放位置",
   "efa31f38b611e912": "无法播放此录音，请重新录音。",
   "5e863511e8af63b1": "iPhone 和 iPad",
   "9c44d877725e13a7": "从手机或平板电脑连接你的服务器。",
@@ -8933,7 +8893,7 @@
   "5de5b5e2925cbf52": "作用范围为一个仓库、项目或工作区。请在该项的 Bitbucket 设置中创建。",
   "9e5b039959e38eb3": "使用 API token 而不是访问 token。",
   "6a1b4100eb1d93cb": "可访问你的 Atlassian 账户能访问的所有仓库。",
-  "f747f15315fb3022": "创建 API 令牌",
+  "30fb367744de4cc9": "create an API token",
   "733db4a56e82c7a4": "git.cafe token，优先于 CAFE_TOKEN 和 cafe 登录使用，因此无需登录 CLI 即可使用 GitCafe。",
   "cac6fd72a138de86": "例如：--chrome",
   "517b443f80c8d58e": "例如：300000",
@@ -9150,6 +9110,7 @@
   "cab08d42617e77cc": "请输入任务运行所在的工作副本路径。",
   "38a217dd7e45602f": "环境不可用",
   "7fb7c49543b38696": "例如：检查 Sentry issue",
+  "0763798fa1376a44": "delivery",
   "01782108a7ae1111": [["webhookDenial"], " 将此任务改为定时或按间隔运行，或将其关闭，才能保存。"],
   "a8803e28c879f5a2": [
     "每个请求都会运行提示词。可在提示词中使用 ",
@@ -9270,7 +9231,6 @@
   "cf75eca753221a56": "12 小时制",
   "c9c17730fd1e34cc": "24 小时制",
   "44f0287ad13c4ac1": "从不",
-  "3ef224a6d1edb064": "无法检查更新",
   "57c78e9c8d07f649": [["policy"], " 无法使用 Nightly 版本；切换到 Stable 以继续获取更新。"],
   "ca076b96fd7c5815": [["policy"], " 无法使用 Nightly 版本。"],
   "26ce9e63ab01b36f": [
@@ -9283,8 +9243,8 @@
     ]
   ],
   "5b0e2687bc15a535": "侧边栏线程行",
-  "43ce31475247915b": "自动更新提供商 CLI",
   "f1dda22dd1fee9bf": "在没有智能体工作时安装较新的提供商 CLI。需要启用提供商更新检查；固定版本或手动安装的 CLI 将保持不变。",
+  "ddd4d8eaaa838225": "automatically update provider CLIs",
   "ce96b983f10b7034": "终端关闭确认",
   "76fe26bbd888a7eb": [["modifierLabel"], " + Enter 发送多行提示词"],
   "1c1ab7ec5097e10c": ["始终 ", ["modifierLabel"], " + Enter"],
@@ -9519,7 +9479,6 @@
   "0f7bd4a3bc5eb8e5": "线程的状态（例如“工作中”或“完成”）显示在时间的位置。隐藏时间后，状态会留在第一行末尾。",
   "53943fffe1a49f5a": "将项放到此处即可隐藏。",
   "a6fdb122dbfc803d": "间隔",
-  "fa7abddc6635a0c7": "预览",
   "f605747d4ffbc063": "每个选中环境的服务器使用自己的智能体 token，从你的 Simlock 网关租用设备，并在关闭设备时释放。",
   "7f192f48583b5dd5": "环境的服务器从你的 Simlock 网关租用设备，并在关闭设备时释放。",
   "52b2b7d96f633199": "达到租用时长后，设备即使仍在使用也会结束租用。",
@@ -10081,10 +10040,8 @@
   "f3534942199be85d": "它现在是你的深色主题。",
   "4a1a459e284d0d3e": "标题保持简短，开头点明主题。",
   "66029954dc3532cb": "MCP 服务器",
-  "1ed037385c0ab77b": "此项目的服务器",
   "c05d6d0dace18dc4": "只有在此项目中工作的智能体才会获取它们。",
   "a9a28873cfcc18bd": "这些服务器适用于整个环境。选择“所有项目”即可更改。",
-  "87fb3f6be3f8e816": ["撤销对 ", ["tool"], " 的批准"],
   "7f29049c25857579": ["已退出登录：", ["server"]],
   "3945df5ce3096fc9": ["退出登录：", ["server"]],
   "ca1bdac0c5379462": ["重新检查 ", ["server"]],
@@ -10214,7 +10171,6 @@
   "6c454ad3dfb0f8f3": "思考",
   "5f56e603cfa1d39e": "多个主机匹配这个 SSH 目标。请选择要编辑其主机的环境。",
   "95718a00df63ac3d": "Expo 模拟器",
-  "8666717172688da8": "正在检查提供方状态",
   "f07b905ec4f8c3cb": "未在 PATH 中找到 CLI。",
   "ba7fdeef79575be4": "已知有问题的版本",
   "2b9999cdd82a2860": ["使用 ", ["version"], " 以获得完整支持。"],
@@ -10475,9 +10431,12 @@
   "9842880493c5d4b3": "等待中",
   "4e36ecfa529e06a6": "待批准",
   "853f8ef3cf7eddc8": "待输入",
+  "586a5188025f2c8b": "needs you",
   "6a2627f2d443b9d1": "待响应",
   "f2c2d92538d121a6": "失败",
   "3289313a9cc92802": "完成",
+  "bb9320d1cd617bea": "recent threads",
+  "fff32eec23006e50": "release to open",
   "aa39617918698ec0": [
     [
       "count",
@@ -10739,8 +10698,6 @@
   "d5f8adfb2413e4cc": [["label"], "：剩余 ", ["remaining"], "%，窗口剩余 ", ["timeLeft"], "%"],
   "6977df3fb154ad9c": ["剩余 ", ["remaining"], "% · 窗口剩余 ", ["timeLeft"], "%"],
   "b7d2b3e87fd73e81": ["剩余 ", ["remaining"], "%"],
-  "41f3328940bf1211": ["账户 ", ["initials"]],
-  "b542cf2e60ab1a0a": "剩余",
   "9915572f1f5d2fac": ["此时应剩余 ", ["timeLeft"], "%"],
   "978ddc74c8ebe025": ["+", ["percent"], "%（按共享池总额度计算）"],
   "06ec0d8964fa64d8": [["name"], "：剩余 ", ["remaining"], "%"],
@@ -10830,13 +10787,11 @@
   "b11af3f3da3d494e": "选中的环境仍在扫描，总计暂不完整。",
   "2ffd304d8c1d42b1": "请输入模型 ID。",
   "74860643820a198d": "部分环境的价格不可用。",
-  "54d2358efdae8e57": "模型 ID",
   "c36548f319d7bfff": "新模型",
   "734122215c56149a": [["model"], " 的 ", ["field"], " 价格"],
   "8f20500901849848": "缓存价格留空时使用输入价格。填 0 表示 token 免费。被映射的模型，其用量计入映射目标模型。",
   "e3b21669ee91d865": "混合的单元格会保留各环境的费率，直到你编辑它们。",
   "04dbd50dba035a4c": "美元 / 百万 token",
-  "0d0ebe731397aaf5": "输出",
   "bb2db27d3ed868e3": "请映射到另一个模型。",
   "71d97f138542bbf4": [["target"], " 上的 ", ["field"], " 为必填项。"],
   "ffcc98184d347eb2": [["target"], " 上的模型映射不能形成循环。"],
@@ -11495,7 +11450,6 @@
   "1ce8ed8a85af072d": ["已用 ", ["used"], "% · 窗口剩余 ", ["timeLeft"], "%"],
   "aaece382549a115a": [["name"], "：已用 ", ["used"], "%"],
   "ca834f7ebabb9f37": [["label"], "：", ["accounts"], " 个账号共已用 ", ["used"], "%"],
-  "1d28859f957f9a4b": "已用",
   "4817dcff4ca87b3a": ["此时应已用 ", ["elapsed"], "%"],
   "0385e3e3daecde0e": "将附加图片的长边缩放至最多 2000px。关闭后可在 10 MB 以内保留原始尺寸；部分提供商可能会在长对话中拒绝过大的图片。仅保存在此设备上。",
   "299583213d216715": "缩放 压缩 2000px 原图 原始分辨率 照片 截图 上传 输入框",
@@ -11508,12 +11462,10 @@
   "105692901fd804b5": "复制提交 SHA 时剪贴板 API 不可用。",
   "6073fdce618424d0": "无法将提交 SHA 复制到剪贴板。",
   "10f133661b6c6ca9": "复制链接：右侧面板或会话",
-  "cb6e80b32c4159b4": "排队",
   "a49146194dd37d55": "等待当前轮次结束，然后开始新一轮。",
-  "db00c929f2ff47c0": "引导或开始",
+  "a7b3747afe9ff2b5": "steer or start",
   "8f978068b714399f": "当前轮次可以接收新输入时进行引导；否则与“排队”相同，在会话空闲时开始新一轮。",
   "7434809c62781474": "排队中",
-  "bbf04c5214fca9bb": "发送方式",
   "375a5129f8602c27": [["target"], " 在此应用中已关闭。"],
   "99cddd640ca89e9f": "开启后即可无需配对码直接关联。",
   "a225a064cdcfc41a": [["target"], " 尚未批准此设备。"],
@@ -11528,53 +11480,18 @@
   ],
   "fd57ce952a2aa416": "optional",
   "b751a2090c6d9411": "在每次计划运行前执行。仅当它以 0 退出时才启动代理。",
-  "5ca008b1629ffacb": ["PR：", ["count"]],
   "d35a2f7b216acf35": "Labs 中的所有功能仍在开发中。这些功能可能在任何更新中发生变化、出现故障或被移除，其中一些会影响你的线程和机器。",
   "66825eec862c9c1c": "只开启你想尝试的功能。之后可以随时在这里关闭。",
   "0cba1f5dd57f69fe": "我明白了",
   "7fb7ec3e37bcad13": "无法保存，请重试。",
-  "a1cf50ddc345b7f3": "搜索已归档的会话",
-  "7396d44bd1e6a2d7": "清除搜索",
-  "17465962a6b31078": "没有匹配的已归档会话",
   "bf48d23c0e9359d6": "请尝试其他标题、项目或环境。",
   "50423d47fe8e463f": "此副本无法安装更新。请直接运行 AppImage，或在 Ubuntu 或 Debian 上安装 .deb 软件包。",
-  "c38ec1ad5100c82e": "需要手动更新",
-  "bfd4ecb7c3b3287e": "打开下载页面",
   "280f5129804c69ed": [["label"], "（可选）"],
-  "025dcc42eb22e58a": "在你的最后一条消息处打开线程",
   "a4b4399b75cd2179": "将你最后发送的消息显示在顶部、回复显示在其下方，而不是跳到末尾。",
   "d45c30887b5b3292": "reset open threads at your last message to default",
   "de7ef62c8ef1dcce": "open threads at your last message",
   "e49e4b1059a2797c": "滚动 位置 锚定 跳转 底部 末尾 最后消息 回复 开头 阅读",
   "4ee6b4e9f9d6e111": "更改分组的名称、图标和颜色。",
-  "6e2bc642c17e5d14": "移除图标",
-  "59ca3b2b117d0f54": "工作",
-  "afbbef0baf3004c3": "代码",
-  "24d6ed67b6dcbe09": "文件",
-  "a3a314ba1c5a1eb1": "状态",
-  "ef680014dbe0b225": "物品",
-  "09836b4f20f745f2": "地点",
-  "fa2be7d39b4fcad2": "工作与技术",
-  "a20c235845dc6f7e": "想法与状态",
-  "f98a3eced4876b0c": "娱乐与生活",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已撰写 ", ["count"], " 份 T3 反馈"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试撰写 ", ["count"], " 份 T3 反馈"]
-      }
-    ]
-  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -11589,24 +11506,6 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已搜索 T3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试搜索 T3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
   "0bbbf11cb77ddc50": [
     [
       "status",
@@ -11618,60 +11517,6 @@
         "inProgress": "正在搜索 T3 工具",
         "other": "正在搜索 T3 工具",
         "stopped": "已停止搜索 T3 工具"
-      }
-    ]
-  ],
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已设置主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试设置主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已列出主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试列出主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已删除主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试删除主屏幕小组件 ", ["count"], " 次"]
       }
     ]
   ],
@@ -12662,6 +12507,46 @@
       }
     ]
   ],
+  "88a7772f22bc3f17": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["wrote ", ["count"], " T3 feedback report"],
+        "other": ["wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "936e491b004b7461": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to write ", ["count"], " T3 feedback report"],
+        "other": ["tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "4c38bf4c8b79afa7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["searched T3 tools ", ["count"], " time"],
+        "other": ["searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d96ffc0e0c8eebad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to search T3 tools ", ["count"], " time"],
+        "other": ["tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "55c012231732d317": [
     [
       "count",
@@ -12999,6 +12884,66 @@
       {
         "one": ["tried to check themes ", ["count"], " time"],
         "other": ["tried to check themes ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2ae9126a78923b58": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["set a Home Screen widget ", ["count"], " time"],
+        "other": ["set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ba1430ab3012d106": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "63cadf5340835486": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["listed Home Screen widgets ", ["count"], " time"],
+        "other": ["listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "28a54fab47218d40": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "979e1090d88c9283": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d174ad07607a722d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to delete Home Screen widgets ", ["count"], " times"]
       }
     ]
   ],
@@ -14066,6 +14011,7 @@
   "c30a30941a401ef7": ["running · ", ["label"]],
   "d41b99219b1be02d": ["waiting on ", ["groups"]],
   "572e7895ae5163c7": ["running ", ["groups"]],
+  "e39cc5c71fa50cfd": ["waiting on you · ", ["tasks"]],
   "30168632f6874e90": "running a subagent",
   "ef53164e11d19920": "waiting on a command",
   "1660902cc50de207": "running a command",
@@ -14158,6 +14104,11 @@
   "e67cfeff05b98894": "declined command",
   "b12b11b941c0b537": "stopped command",
   "156514a79db013e1": "ran command",
+  "dcde57df7a1281b1": ["declined · ", ["path"]],
+  "c57d3178630c3e4c": ["stopped · ", ["path"]],
+  "82964b6ccb2d9b9e": ["failed to create ", ["label"]],
+  "08551fe5d713e696": ["failed to edit ", ["label"]],
+  "d0594d1d94d0f5fc": ["creating ", ["label"]],
   "7389af776bd01741": [
     [
       "count",
@@ -14584,6 +14535,13 @@
   "72e8bf63f2fb5d19": "fuchsia",
   "95940f3527bd5e26": "pink",
   "9f4f001bc3ecd625": "rose",
+  "c25ef91a3b4912a3": "work",
+  "082ea38e08d9b48d": "code",
+  "5a82bc918d9c789f": "files",
+  "48389e2017f81683": "status",
+  "af8dc2e679d49cd1": "objects",
+  "ff6f1a33e749d75a": "places",
+  "f9ab96592f92558f": "work and tech",
   "91d56535e2de7568": "computer",
   "b68b245f422176e5": "tools",
   "f2e533da892c3b68": "rocket",
@@ -14599,8 +14557,10 @@
   "01309fedb7b6bab4": "cloud",
   "dfbdfc37ceb7f37a": "package",
   "225370716daa6e87": "books",
+  "3275b65cf38e3cfb": "fun and life",
   "1f70b13b2ca5ffdb": "test tube",
   "9608dd6cc2f71aca": "lock",
+  "537574662214cdc2": "ideas and status",
   "28ba1a11c65f593d": "game",
   "52b56a89f9aa78c0": "music",
   "373c45e117ed5938": "movie",
@@ -14893,6 +14853,8 @@
   "4087abe188b5a224": "go to file",
   "e715b1198b7a1aa4": "add project",
   "ced938bce9e96ed7": "open WSL folder",
+  "fb2fd05ca31e0d1a": "turn off boring sidebar",
+  "f1eb7db76c07032c": "turn on boring sidebar",
   "e7a799d769463081": "open pull requests",
   "f6303475b696dc85": "open issues",
   "f1a2925972210867": "use :3 Code in another app (MCP)",
@@ -15844,6 +15806,7 @@
   "7d6e5e3b9e57406b": ["update ", ["version"], " downloaded. click to restart and install."],
   "6861ac4b8276188f": ["install failed for ", ["version"], ". click to retry."],
   "ba6e7d0074de0474": "update failed",
+  "1d1edd14889ea4fe": "manual update required",
   "90fc25a95009cfba": "up to date",
   "b1d3dc34f763fe68": "an update is ready to download, yay :3",
   "6b34d2e2f62494c7": "an update is ready to install, yay :3",
@@ -16683,6 +16646,7 @@
   "a6939c9de859259c": "next media",
   "586fbaee7cc62bfd": "feedback for the T3 team",
   "a737800fc8db2331": "将这份报告发送给 T3 团队？",
+  "eb8660697e51308b": "This is everything that leaves your machine. Nothing is sent unless you press send.",
   "6dc23cf4bc0a6d3b": "包含对话",
   "93599e054b52a1f8": "不发送",
   "c9e496bd5af6f171": "发送",
@@ -16991,6 +16955,7 @@
   "f230f938f96a9ee3": "智能体对“停止”没有响应",
   "5c4bb987dae442df": "正在强制停止…",
   "bd95f7edf41bd2ad": "强制停止",
+  "5de0c4e0181fdf4e": "waiting on you",
   "f184441b92afbea4": "正在停止…",
   "8a51c7e51113d1b5": "停止",
   "1a6466829f3c6e73": [
@@ -17434,6 +17399,8 @@
   "04802e53772b7bf9": "machine load",
   "31310a6c07482eab": "lineage and side chats",
   "f13621a2e12bb262": ["editing ", ["label"]],
+  "da49f342f4a9f081": ["created ", ["label"]],
+  "09f4a7f39c8c7a62": ["edited ", ["label"]],
   "7039ef536604d13b": ["searching the web for ", ["label"]],
   "941150f1bf57cf53": ["searching for ", ["label"]],
   "c5ccafba0395c650": "aw, couldn't apply that model pick 3:",
@@ -17973,6 +17940,7 @@
   "6c26ecc42c38be88": "refresh workspace files",
   "f98446606a0f042a": "refresh files",
   "0173adc16be824a4": "search files",
+  "b03ff7bad0f0c647": "open in new tab",
   "e112640309e4a362": "download",
   "7edc5a49712e0a8f": "copy mention",
   "1508237cc83eaf72": "aw, couldn't copy the mention 3:",
@@ -19149,6 +19117,12 @@
   "26c9f6480b4e990d": "hmm, nobody with access matches that :3",
   "6e5d3ae9d0b6bd08": "aw, couldn't read who has access 3:",
   "6f7158c7675cd76d": "already asked",
+  "57782e2b4a6513db": "checks failing",
+  "2ca880aac52fdd40": "your review",
+  "99f3728c7e81e700": "checks running",
+  "b44ebfc63c41eb91": "review required",
+  "bc3e815099433729": "ready to merge",
+  "f098021565943cb7": "checks passing",
   "72893953a49e9000": "close",
   "cab29904f38d452b": ["close #", ["number"]],
   "e73895992f780cb9": "close immediately",
@@ -19435,6 +19409,7 @@
   "514261a9b6a092d0": "linked by the agent",
   "665f2fb335269832": "found in the stack",
   "7ba225f7f446a932": "dismissed",
+  "900b3f53b2d7684b": "number",
   "ea7d559887bee188": "waiting for host state",
   "9f88f92f3dc304d1": "watching",
   "ea375e9fdabf8027": ["actions for #", ["number"]],
@@ -21714,6 +21689,7 @@
   "ab3abe302f67b6ef": "布局 · 拖动项目即可移动",
   "297f19bb711542ad": "间隔",
   "35b1a8d1ad474cef": "预览",
+  "c2c2f15f7648d34a": "remove icon",
   "66215501427edebe": "随机",
   "c7bfde9d71de8b07": "行高",
   "514ecb036bc51c90": "add Simlock host",
@@ -22278,6 +22254,8 @@
   "a8ce0b361310a9f9": "reset thread title instructions to default",
   "0094e091e78b507a": "needs attention",
   "e39b7a10b72f3a52": ["failed to start in ", ["provider"]],
+  "592871c563fe57df": "this project's servers",
+  "dee8636f81594bf7": ["revoke approval for ", ["tool"]],
   "3cbe0e400702f493": ["couldn't remove ", ["server"]],
   "15281191ace2d995": ["removed ", ["server"]],
   "cb3813a450bb685f": ["remove ", ["server"], " from :3 Code"],
@@ -22498,6 +22476,7 @@
   "e291ce25f002e7a0": "checking provider status :3",
   "ff36f598f737b578": "hang tight, waiting for the server to report installation and authentication details :3",
   "0f83f56a9bdc2c25": "this provider is installed but disabled for new sessions in :3 Code",
+  "f6b4975b979794c3": "checking provider status",
   "d6bf35248c570f2c": "not found",
   "e5a374fdf272697a": ["not authenticated · ", ["method"]],
   "9f723744268c012b": "installed · sign-in not checked",
@@ -22661,6 +22640,7 @@
   "c06533a56b6660ea": "hmm, no projects match that 3:",
   "2aba66b86799b11d": "dismiss provider update notice",
   "68b859b29b8c852e": "忽略直到提供方状态变化",
+  "a763095eb73e6633": ["pull requests: ", ["count"]],
   "e26ef18583f71f27": ["group actions for ", ["name"]],
   "9a93935e6e1cc4df": "new thread in group",
   "01c709188cac3810": "unpin group",

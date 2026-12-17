@@ -507,7 +507,7 @@ export function buildSidebarThreadMenuItems(
         },
         handOff,
       ),
-      { id: "copy-thread", label: resolve(msg("Copy link")) },
+      { id: "copy-thread", label: resolve(msg("copy link")) },
       {
         id: "copy",
         label: resolve(msg({ context: "submenu of other things to copy" })`copy other`),
@@ -682,7 +682,7 @@ export function buildThreadActionMenuItems(
       : []),
     {
       id: "copy-thread",
-      label: resolve(msg("Copy link")),
+      label: resolve(msg("copy link")),
       icon: "message-square",
       separatorBefore: true,
     },

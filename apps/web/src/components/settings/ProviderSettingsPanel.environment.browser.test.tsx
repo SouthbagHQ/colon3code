@@ -449,7 +449,7 @@ describe("EnvironmentProviderSettings instance removal", () => {
     await setup();
     state.canWriteSettings = false;
     await using _screen = await render(panel());
-    await userEvent.click(page.getByRole("switch", { name: "Automatically update provider CLIs" }));
+    await userEvent.click(page.getByRole("switch", { name: "automatically update provider CLIs" }));
 
     expect(state.updateSettings).toHaveBeenCalledWith({ autoUpdateProviders: true });
   });

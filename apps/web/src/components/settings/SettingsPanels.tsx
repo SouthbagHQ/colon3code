@@ -308,7 +308,7 @@ function AboutVersionSection() {
   const description =
     updateState?.status === "manual" && updateState.availableVersion && !updatesDenial ? (
       <>
-        {gt`Update ${{ version: updateState.availableVersion }} available`}.{" "}
+        {gt`update ${{ version: updateState.availableVersion }} available`}.{" "}
         {messages(manualUpdateGuidance)}{" "}
         <Button
           size="xs"
@@ -604,7 +604,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       : []),
     ...(settings.openThreadsAtLastUserMessage !==
     DEFAULT_UNIFIED_SETTINGS.openThreadsAtLastUserMessage
-      ? [gt`Open threads at your last message`]
+      ? [gt`open threads at your last message`]
       : []),
     ...(settings.screenReaderAnnouncements !== DEFAULT_UNIFIED_SETTINGS.screenReaderAnnouncements
       ? [gt`screen reader announcements`]

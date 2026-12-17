@@ -2639,7 +2639,6 @@
   "5c596848e31e0797": "应用自动搞定默认值",
   "c3634a39f8c033a6": "撤销",
   "fffe0c4762768026": "全部重置",
-  "87fb3f6be3f8e816": ["撤销对 ", ["tool"], " 的批准"],
   "e2c145d54ad3df58": "合并时移除智能体署名",
   "a3fb8ed4e97fd182": "在支持的托管平台上，从合并和压缩合并的提交信息中移除可识别的智能体署名，保留人类共同作者。包括自动合并。不包括合并队列、堆叠合并和已有提交。",
   "35aeafc51ae40ad1": "默认分支",
@@ -4484,6 +4483,7 @@
   "ea21c65daf87e2cb": "请输入此视图的名称。",
   "e904762129dd1de6": ["最多使用 ", ["max"], " 个字符。"],
   "171d2bd28d10fcc1": "已存在同名视图。",
+  "b19c9a8fba3238db": "queue",
   "e72bf3694ce42fdd": "等于",
   "128f0ff976464016": "不等于",
   "5b87f053a6eade85": "属于以下值之一",
@@ -4501,9 +4501,9 @@
     ["number"],
     " 需要 body、headers 或 query 下的路径，以及一个值。"
   ],
+  "bfff3d13489cccb5": "agent access for 24h",
+  "84973a118d889f0b": "hidden from agent",
   "56bee13ecd65205d": "安全存储，绝不会展示给智能体",
-  "ae5217891f33d8de": "智能体可访问 24 小时",
-  "e2e8254c030c566c": "对智能体隐藏",
   "8e204ff0a93b163a": "不会出现在对话中，而是存放在一个私密文件里，此智能体的命令可在 24 小时内读取",
   "383ec0d25615ca90": ["请使用类似 ", ["example"], " 的 1Password 引用。"],
   "ba513bd51a61d626": "已认证",
@@ -5180,7 +5180,7 @@
       }
     ]
   ],
-  "cb0cedce492117a7": "已缓存",
+  "d477e2c5dd48af18": "cached",
   "8d8b53f61fcb4f53": [
     [
       "count",
@@ -5236,17 +5236,8 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " 和 ", ["last"]],
-  "d6e16bc660376879": ["运行中 · ", ["label"]],
   "5caab9cd43475707": ["等待你操作 · ", ["kind"]],
-  "ece450a743ee54dc": [
-    "等待你操作 · ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "3e1325a7c4923f84": "需要你",
-  "94d9357656f20c22": ["等待你操作 · ", ["tasks"]],
   "d0a56145cb89b208": "正在等待子智能体",
   "d76439d85a38e5fe": "正在执行目标",
   "1a1e09aebc2abf9c": "目标已暂停",
@@ -5281,7 +5272,7 @@
     ]
   ],
   "a413c99814db28ad": "推送钩子审批",
-  "c28f422543af48ca": "在此项目中始终允许",
+  "5e4d754497f8fca8": "always allow in this project",
   "a27e1df3756e7612": "运行此仓库的推送钩子？",
   "cd0fd292769f4198": "钩子文件",
   "86fd5e56fce46f08": "已配置的钩子",
@@ -5434,17 +5425,9 @@
   "35bce3e0c031e2f9": "上下文压缩失败",
   "e6f8df86f9a695b1": "上下文压缩已停止",
   "16c02d4e869171fd": "上下文已压缩",
-  "5ef0f0c490befdec": ["已拒绝 · ", ["label"]],
-  "dd7a0e610bf902ea": ["已停止 · ", ["label"]],
-  "9853fc48123a72bc": ["失败 · ", ["label"]],
-  "07376fb60aafbb40": ["已拒绝 · ", ["path"]],
-  "fab434b13ad60559": ["已停止 · ", ["path"]],
-  "ab679a5ba95bf9b2": ["未能创建 ", ["label"]],
-  "ff98175d9ea0ed3b": ["未能编辑 ", ["label"]],
-  "2c35be7a859941f0": ["正在创建 ", ["label"]],
-  "be81ceabbb653b72": ["正在编辑 ", ["label"]],
-  "0f8f5455c3cd666f": ["已创建 ", ["label"]],
-  "e33b2780c2056117": ["已编辑 ", ["label"]],
+  "2b9e638794a0a27c": ["declined · ", ["label"]],
+  "7430d26ca67b1b29": ["stopped · ", ["label"]],
+  "2afc38e179565f0b": ["failed · ", ["label"]],
   "edfda0363ba491fd": [
     [
       "count",
@@ -7150,7 +7133,6 @@
   "cf063d4a1ffd5c6e": "这条评论使消息过长，无法发送。请缩短后保存并关闭。",
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "预览版",
-  "b7fc3c8b11777d62": ["打开 ", ["name"]],
   "ca2186d929e928bc": ["移除 ", ["name"]],
   "1fd8b2ad12d0b7a6": "正在准备粘贴的图片",
   "6201064c845571c1": "请重新连接环境后重试。",
@@ -7222,7 +7204,6 @@
     ]
   ],
   "f060dfc4581205ca": "图片",
-  "9fe5d463353fda2c": "复制思考内容",
   "d10c9348f818220f": "图表渲染器加载失败。",
   "64e950d19d0040cd": "无法渲染图表。",
   "bd0e479a7d43b093": [["name"], " 图表"],
@@ -8218,6 +8199,8 @@
   "1b3952af39e1aec8": "布局",
   "68e78f511158f38e": "按住一个项目可将其拖到另一行，或拖到“隐藏”以隐藏它。点按标题、分支或环境可更改其显示方式。会话的状态（例如“工作中”或“完成”）会显示在时间的位置。隐藏时间后，状态会留在第一行末尾。",
   "6229a06c98d4204f": "相同高度",
+  "3ef1d79e180d3e0c": "swipe actions",
+  "48816c0b20f47e64": "reset swipe actions",
   "7d87cf28496f22d7": "一行",
   "c47dc3908b63dd1e": "换行至两行",
   "e829707b333ba513": [["item"], " 显示方式"],
@@ -8585,7 +8568,6 @@
   "7f26d39b2e4645a9": "加载中",
   "b655b62eded46c1a": "无法加载更早的会话，点击重试",
   "9a471246c0b75e69": "子代理",
-  "9aea90dd2673afd1": "调整命令输出高度",
   "a97a2bca7216d622": "打开审批",
   "820ab9da43259b4a": "打开问题",
   "efecdbff3e0124d7": "先压缩",
@@ -8629,6 +8611,8 @@
   "bb39394924cd6ba0": "无法加载工作内容。轻点以重试。",
   "30bc625b0f991ee2": [["label"], "（不可用）"],
   "980ec2f26bf88a09": "请尝试重新复制此上下文。",
+  "d137961c341ce0b3": "copied",
+  "19b14e972e0d496e": "couldn't copy that 3:",
   "5097fdc4275cdf52": "自动化",
   "3e1fb0fa426dd629": "请改为复制链接。",
   "c0a91279ab9b7a3e": "请发送给一个人。链接仅限使用一次，并在 24 小时后过期。",
@@ -8639,9 +8623,6 @@
   "7fa8a4d836b4d075": "这台机器没有已关联的机器。请在桌面端或网页端的设置中关联一台。",
   "195408eb265c7db4": "关闭文件",
   "b25c8e5689b78802": "音频",
-  "86fd51626c947328": "暂停音频",
-  "8f9d7e25b9257659": "重试音频",
-  "7304ce075cc49112": "播放音频",
   "470e06009bb38fb8": "不可用 · 轻点播放以重试",
   "ed052a9db03205a9": [["appName"], "，会话"],
   "5d10a3131a8d5949": "自动化",
@@ -8669,10 +8650,13 @@
     ]
   ],
   "645c4ef157beeaf7": "无法刷新模型",
+  "d4d4e33f9062364f": "show less",
+  "2ddc472d85be92aa": "show more",
   "8f650c2c0ab967fd": "推理由提示词控制",
   "0492d000917ad57f": "你的提示词中包含“ultrathink”。删除它才能修改这个选项。",
   "cd31d4062208981f": "所有提供方",
   "7e1628e78b2e4870": "选项",
+  "65a02d67a273cc1a": "close",
   "7f2677966de2725a": [["label"], " 工作流，", ["status"]],
   "c61cc5c2f6e0f609": [
     ["title"],
@@ -8715,7 +8699,6 @@
   "d34728de093178e2": "服务器未报告此项目是否位于仓库根目录，因此无法安全地复用此工作树。请更新服务器或选择其他分支。",
   "19884bc2089327b0": "此项目是仓库的子目录。请选择其他分支，或将仓库根目录添加为项目以复用此工作树。",
   "3d99040e64e890ed": "显示完整的 Pi 状态",
-  "fb9c21fffbf9a7a4": ["打开智能体，", ["agents"]],
   "da53e8b2e6b0f117": "打开此轮次的子智能体",
   "f7868e6f4f77c279": [
     [
@@ -9191,7 +9174,7 @@
       }
     ]
   ],
-  "5ca008b1629ffacb": ["PR：", ["count"]],
+  "a763095eb73e6633": ["pull requests: ", ["count"]],
   "3e9a8eef15d24479": "显示分组中的会话。",
   "5de57696f3ecc2e5": "隐藏分组中的会话。",
   "1055bdbfa8f7525f": "同一分组的会话会列在一起，也可跨项目和机器。",
@@ -9572,9 +9555,8 @@
     ]
   ],
   "bbf04c5214fca9bb": "发送方式",
-  "cb6e80b32c4159b4": "排队",
   "a49146194dd37d55": "等待当前轮次结束，然后开始新一轮。",
-  "db00c929f2ff47c0": "引导或开始",
+  "a7b3747afe9ff2b5": "steer or start",
   "8f978068b714399f": "当前轮次可以接收新输入时进行引导；否则与“排队”相同，在会话空闲时开始新一轮。",
   "ed38905fcb789a13": ["你在 ", ["targetName"], " 上的会话无法创建配对码。"],
   "1ea17acfdb86b419": "改用配对码",
@@ -9632,24 +9614,6 @@
   "025dcc42eb22e58a": "在你的最后一条消息处打开线程",
   "3b2d9ef9d4799c03": "打开线程",
   "a4b4399b75cd2179": "将你最后发送的消息显示在顶部、回复显示在其下方，而不是跳到末尾。",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已撰写 ", ["count"], " 份 T3 反馈"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试撰写 ", ["count"], " 份 T3 反馈"]
-      }
-    ]
-  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -9661,24 +9625,6 @@
         "inProgress": "正在撰写 T3 反馈",
         "other": "正在撰写 T3 反馈",
         "stopped": "已停止撰写 T3 反馈"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已搜索 T3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试搜索 T3 工具 ", ["count"], " 次"]
       }
     ]
   ],
@@ -9706,60 +9652,6 @@
   "872dfeaefa15511e": "删除小组件？",
   "d0851f9b44862d3e": "无法删除小组件",
   "e4d992a3791defa9": "小组件",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已设置主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试设置主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已列出主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试列出主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已删除主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试删除主屏幕小组件 ", ["count"], " 次"]
-      }
-    ]
-  ],
   "c2b9464a71145c2c": "选择小组件",
   "25bccb6a4e3571f5": "无法加载该线程。请检查其环境是否已连接。",
   "159da61a487ae4d0": ["已发送到 ", ["title"], "。"],
@@ -10806,6 +10698,46 @@
       }
     ]
   ],
+  "88a7772f22bc3f17": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["wrote ", ["count"], " T3 feedback report"],
+        "other": ["wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "936e491b004b7461": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to write ", ["count"], " T3 feedback report"],
+        "other": ["tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "4c38bf4c8b79afa7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["searched T3 tools ", ["count"], " time"],
+        "other": ["searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d96ffc0e0c8eebad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to search T3 tools ", ["count"], " time"],
+        "other": ["tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "55c012231732d317": [
     [
       "count",
@@ -11143,6 +11075,66 @@
       {
         "one": ["tried to check themes ", ["count"], " time"],
         "other": ["tried to check themes ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2ae9126a78923b58": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["set a Home Screen widget ", ["count"], " time"],
+        "other": ["set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ba1430ab3012d106": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "63cadf5340835486": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["listed Home Screen widgets ", ["count"], " time"],
+        "other": ["listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "28a54fab47218d40": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "979e1090d88c9283": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d174ad07607a722d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to delete Home Screen widgets ", ["count"], " times"]
       }
     ]
   ],
@@ -12210,6 +12202,7 @@
   "c30a30941a401ef7": ["running · ", ["label"]],
   "d41b99219b1be02d": ["waiting on ", ["groups"]],
   "572e7895ae5163c7": ["running ", ["groups"]],
+  "e39cc5c71fa50cfd": ["waiting on you · ", ["tasks"]],
   "30168632f6874e90": "running a subagent",
   "ef53164e11d19920": "waiting on a command",
   "1660902cc50de207": "running a command",
@@ -12302,6 +12295,14 @@
   "e67cfeff05b98894": "declined command",
   "b12b11b941c0b537": "stopped command",
   "156514a79db013e1": "ran command",
+  "dcde57df7a1281b1": ["declined · ", ["path"]],
+  "c57d3178630c3e4c": ["stopped · ", ["path"]],
+  "82964b6ccb2d9b9e": ["failed to create ", ["label"]],
+  "08551fe5d713e696": ["failed to edit ", ["label"]],
+  "d0594d1d94d0f5fc": ["creating ", ["label"]],
+  "f13621a2e12bb262": ["editing ", ["label"]],
+  "da49f342f4a9f081": ["created ", ["label"]],
+  "09f4a7f39c8c7a62": ["edited ", ["label"]],
   "7389af776bd01741": [
     [
       "count",
@@ -12738,6 +12739,7 @@
   "7fe354704b553cfb": "remove from draft",
   "949f46f78e1bd4cb": "实时编码环境的移动控制界面",
   "6a57a08c404e1069": ":3 Code, Threads",
+  "590cd9a9a9d11eeb": "audio",
   "117c980e8dfef4c0": ["retry uploading ", ["name"]],
   "3da29727b2a625f0": ["uploading ", ["name"], ", ", ["percent"], "%"],
   "ff1324882ed08da6": "retry",
@@ -12881,6 +12883,7 @@
   "332e284da70eaca2": "open link",
   "af9ee48dfb766441": "copy link",
   "9ddca25d157ddc27": "share link",
+  "b9e380ccece64cf6": "copy thought",
   "8e69aa2b9abd7247": "cite",
   "5d65a191d09948bd": "read from here",
   "29ba79b716e8b0d2": "copy",
@@ -13601,6 +13604,8 @@
   "e715b1198b7a1aa4": "add project",
   "f0664482da463105": "manage environments",
   "de9f81f55364d353": "usage",
+  "fb2fd05ca31e0d1a": "turn off boring sidebar",
+  "f1eb7db76c07032c": "turn on boring sidebar",
   "874df39ffee25233": "triage an issue",
   "1e18736c5a0b0c8f": ["on ", ["environment"]],
   "1a265f26cd1ba53f": "on this machine",
@@ -13704,6 +13709,7 @@
   "3da9d212d30a9db2": "collapse description",
   "8979ad8ca2588c6e": "expand description",
   "6218b7dd5b6482eb": "show less",
+  "1d35dd2d5d9c4e93": "show more",
   "6714627f67a4dd7f": "描述",
   "fccf355212784cd0": "未提供描述。",
   "ad0fbb96ad87acff": "附件",
@@ -14372,6 +14378,8 @@
   "287980e19bf7c5d4": "queue",
   "9644329c12584139": "steer",
   "d36e83a2327452ed": "while the agent is running",
+  "964d92dbd5ab1a07": "opening threads",
+  "de7ef62c8ef1dcce": "open threads at your last message",
   "89938af45f5a3c4e": "attachments",
   "a8211bbbbfd3660d": "resize image attachments",
   "738c6b0511434cbf": "feedback",
@@ -14500,6 +14508,7 @@
   "78ff3b78a4b8984c": "no models available",
   "b232159f1e432386": "runs go to",
   "1bafefe7248cdf6c": "thread",
+  "0763798fa1376a44": "delivery",
   "c32b56da0ff8bdc9": "workspace",
   "27c17b4da9cdb7f5": "run in",
   "9255acf3a6b73db0": "new worktree",
@@ -14565,6 +14574,9 @@
   "53f5516f3bf525ce": "response streaming",
   "fe81af37868e5e1e": "preview browser",
   "7e3e89f94884cf50": "agent browser access",
+  "dee8636f81594bf7": ["revoke approval for ", ["tool"]],
+  "1e718ddaaa09bd7c": "revoke",
+  "bcac03077d708bce": "reset all",
   "a39fcee07fadad55": "pull requests",
   "7d3b297649bbbced": "remove agent credits when merging",
   "2b28d7e660954b52": "default branch",
@@ -14613,6 +14625,7 @@
   "5509960b6c9bacd3": "no longer paired",
   "fee3aac2bafbde2c": "microphone access",
   "bd5390062645c02e": "allow microphone access",
+  "44ba31606d0fa70b": "raw audio",
   "6c5f8f6e5a1577b4": "models, cloud providers, microphones, and read aloud",
   "96f751be4a08d623": "microphones",
   "9e95ad0b9a396a72": "forget",
@@ -14716,7 +14729,12 @@
   "9e6c973330803e3d": "显示完整消息",
   "f505ac9cf481f487": "take photo",
   "901c75b6ce837693": "photo library",
+  "4a36c243fe209303": "take photo or video",
   "da82664ae213d26b": "add attachment",
+  "802fcf901017aca3": "recording video",
+  "63ec134bb32f3bf7": "tap for a photo or hold to record video with sound",
+  "efe507af43ec321b": "record video",
+  "fec47ea48b49b649": "stop recording video",
   "50c41552fb265782": "commands",
   "3fed9fe66345553d": "skills",
   "8f402ebc41a46bea": "files",
@@ -14905,7 +14923,17 @@
   "ccfce224f246aa2d": "could not load older threads. retry",
   "051dc57bec860f5e": "拖动以重新排序、置顶或收尾。松开时保存更改。",
   "14380c4720a83e3e": "background work",
+  "75bfc5447dc6280d": "subagents",
+  "0538e7265f5563d9": "open approval",
+  "c991dad9217e7809": "open question",
   "04ba184ac48ca62a": "后台没有正在运行的内容。",
+  "d788385246f4eab0": [
+    "waiting on you · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "448276a9aa5be234": "queue",
   "79318ffe34a90354": "steer now",
   "502186e857260c81": "restart turn",
@@ -14915,6 +14943,7 @@
   "0a23b04713893a8e": "choose how to send this message",
   "e5397329c07aa679": "usage limits unavailable 3:",
   "72f3ed54de5a3ea2": "this provider does not currently report limits.",
+  "4f1ca365d6c5ad34": "voice settings",
   "1f33d146143d9c55": "space to use",
   "b4678107057062ee": "attaching pasted text",
   "e665ff7a1e46e4d5": ["next send keeps all ", ["tokens"], " tokens of history"],
@@ -15061,12 +15090,15 @@
   "badd0b1d279e96ce": "archive",
   "a88d029fc72d3c12": ["snooze (", ["count"], ")"],
   "9a0e3a13871a435f": "snooze",
+  "7e5a7530a6356067": "full swipe",
+  "7c9f8534ed856e2b": "second button",
   "d094db7607ada4f6": ["wake (", ["count"], ")"],
   "00b8b68feb92f10f": "wake",
   "f4057147b9399376": ["pin (", ["count"], ")"],
   "59bb3833fd56e78a": "pin",
   "f225d0d780bc8023": ["unpin (", ["count"], ")"],
   "8e0e8096473b10f4": "unpin",
+  "f67e1fbb2e601464": "couldn't snooze that thread 3:",
   "135f5be6975185fc": ["regenerate titles (", ["count"], ")"],
   "d2e4704be8c12555": "regenerate titles",
   "70773a9d3e8e1f68": ["mark unread (", ["count"], ")"],
@@ -15096,6 +15128,7 @@
   "508b04da98c24cfa": "队列已暂停",
   "c4267530539cc22c": "此队列中没有等待的消息。",
   "e5203e41a0b1e883": "立即发送",
+  "f69a885dc2e49d27": "side chats",
   "f30386ae65d06c6d": "opening thread… :3",
   "c99adac521f4e78f": "environment not added",
   "b1d066d630479f4c": ["can't reach ", ["environment"]],
@@ -15163,6 +15196,7 @@
   "2af2e4bc88a6a31c": "sending…",
   "4c239dd4ca9ff001": "provider discovery failed.",
   "44655e094c6451a0": "no output.",
+  "7dcd5733c21b2f49": "resize command output",
   "44f291a4137235f3": "更早的输出未显示",
   "c4cc8dcdbe3b0cde": "thread moved from",
   "881b14a1413352c4": "thread moved",
@@ -15170,6 +15204,7 @@
   "8f6b328613c2b36a": "show provider account",
   "71d6bb6e08424669": "approval",
   "237dd6939010f8ca": "input",
+  "a348974d97cd7e48": "needs you",
   "ce9c056161b5514c": "request",
   "b756d04ded7212b0": "failed",
   "6aac2715a5ae62f8": "limited",
@@ -15205,6 +15240,8 @@
   "dbadf51fb2ea979c": ["un-settle ", ["title"]],
   "1e8be95b5cc42fc4": ["settle ", ["title"]],
   "0b546c91ee05f908": ["choose when to snooze ", ["title"]],
+  "d92757e2b11181c5": "copy",
+  "f4067ad00b258dd6": "unread",
   "9fe2357a5948d19d": "opens the thread",
   "86fa7b973942bcb1": "dismiss Woke notification",
   "509bebba20471869": "草稿",
@@ -15440,7 +15477,9 @@
   "43a98fd76bc32d7c": "loading usage…",
   "58548f5f0c14f1cb": "updating usage…",
   "ee10665f53dc4546": "usage up to date",
+  "39311c29bdfadddc": "all providers",
   "97c652ea0efaa582": "filter usage environments",
+  "6b34e717636de17c": "filters",
   "661bac9a8db4e350": "usage",
   "0cf17418eb790427": "connect an environment to see usage.",
   "35ae2232f41cc7c7": "select an environment to see usage.",
@@ -15459,6 +15498,7 @@
   "e5648add03accf58": "input",
   "1c399f2520df865b": "cache read",
   "88a1ca9570cd7ce1": "cache write",
+  "21be50852f93100e": "other output",
   "607c6bf728afb23e": "other",
   "37c6e4f99a1dc737": "standard",
   "0caf145ccc1b0f8a": "fast",

@@ -212,7 +212,7 @@ const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListStatus, StatusLabel>> = {
   action: {
     label: msg({
       context: "thread status, the agent waits until the user does something outside the thread",
-    })`Needs you`,
+    })`needs you`,
     icon: "person.crop.circle.badge.exclamationmark.fill",
     className: "text-adaptive-indigo-600-300",
     iconTintClassName: "accent-adaptive-indigo-600-300",
@@ -813,7 +813,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
       },
     )}`,
     ...(props.sharedWakeLabelText ? [props.sharedWakeLabelText] : []),
-    ...(heading.pullRequestCount > 0 ? [gt`Pull requests: ${{ count: pullRequestLabel }}`] : []),
+    ...(heading.pullRequestCount > 0 ? [gt`pull requests: ${{ count: pullRequestLabel }}`] : []),
   ].join(", ");
   return (
     <View
@@ -2127,17 +2127,17 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     }
     const [label, icon] =
       id === "pin"
-        ? ([gt({ context: "verb, thread action" })`Pin`, "pin"] as const)
+        ? ([gt({ context: "verb, thread action" })`pin`, "pin"] as const)
         : id === "unpin"
-          ? ([gt({ context: "verb, thread action" })`Unpin`, "pin.slash"] as const)
+          ? ([gt({ context: "verb, thread action" })`unpin`, "pin.slash"] as const)
           : id === "copy-thread"
-            ? ([gt`Copy`, "text.bubble"] as const)
+            ? ([gt`copy`, "text.bubble"] as const)
             : ([
-                gt({ context: "short swipe button to mark a thread unread" })`Unread`,
+                gt({ context: "short swipe button to mark a thread unread" })`unread`,
                 "envelope.badge",
               ] as const);
     const name =
-      id === "copy-thread" ? gt`Copy thread` : id === "mark-unread" ? gt`Mark unread` : label;
+      id === "copy-thread" ? gt`copy thread` : id === "mark-unread" ? gt`mark unread` : label;
     return {
       label,
       icon,

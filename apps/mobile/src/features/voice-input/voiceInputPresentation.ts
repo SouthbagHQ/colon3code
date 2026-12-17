@@ -33,7 +33,7 @@ export function resolveVoiceComposerPresentation(
     case "post-processing":
       return {
         statusLabel: rawAudio
-          ? resolve(msg("Saving…"))
+          ? resolve(msg("saving…"))
           : resolve(msg({ context: "voice input status" })`transcribing…`),
       };
   }

@@ -65,7 +65,7 @@ export function ComposerAttachmentButton(props: {
             ...action,
             title: m(
               action.id === "camera" && props.supportsFiles
-                ? msg("Take Photo or Video")
+                ? msg("take photo or video")
                 : action.title,
             ),
           }))}

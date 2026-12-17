@@ -245,7 +245,7 @@ function ManualUpdateNotice({
     Schema.String,
   );
   if (dismissed === version) return null;
-  const title = gt`Update ${{ version }} available`;
+  const title = gt`update ${{ version }} available`;
   return (
     <SidebarMenuItem data-sidebar-update="" className="ms-auto shrink-0">
       <Popover>
@@ -254,7 +254,7 @@ function ManualUpdateNotice({
             <Button
               variant="warning-outline"
               size="icon-sm-pill"
-              aria-label={gt`Manual update required`}
+              aria-label={gt`manual update required`}
             />
           }
         >
@@ -265,13 +265,13 @@ function ManualUpdateNotice({
           <p className="mt-2 text-sm text-muted-foreground">{messages(manualUpdateGuidance)}</p>
           <div className="mt-3 flex justify-end gap-2">
             <Button size="sm" variant="ghost" onClick={() => dismiss(version)}>
-              <T>Dismiss</T>
+              <T>dismiss</T>
             </Button>
             <Button
               size="sm"
               onClick={() => void ensureLocalApi().shell.openExternal(desktopDownloadPage(channel))}
             >
-              <T>Open downloads</T>
+              <T>open downloads</T>
             </Button>
           </div>
         </PopoverPopup>

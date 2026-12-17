@@ -246,7 +246,7 @@ describe("SettingsServerControlsRouteScreen", () => {
     expect(container.textContent).not.toContain("delegate_task");
     act(() => header.click());
     const revoke = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Revoke approval for delegate_task · /work/second-checkout · Codex · Remote"]',
+      'button[aria-label="revoke approval for delegate_task · /work/second-checkout · Codex · Remote"]',
     )!;
     await act(async () => revoke.click());
 
@@ -279,7 +279,7 @@ describe("SettingsServerControlsRouteScreen", () => {
       'button[aria-label=":3 Code tools, 3 always allowed"]',
     )!;
     act(() => header.click());
-    const reset = container.querySelector<HTMLButtonElement>('button[aria-label="Reset all"]')!;
+    const reset = container.querySelector<HTMLButtonElement>('button[aria-label="reset all"]')!;
     await act(async () => reset.click());
     expect(mocks.updateSettings).toHaveBeenCalledTimes(2);
     expect(mocks.updateSettings).toHaveBeenCalledWith({

@@ -111,9 +111,9 @@ describe("resolveLocalVersionStatusLabel", () => {
   };
 
   it.each([
-    { errorContext: "check", availableVersion: null, expected: "Could not check for updates" },
-    { errorContext: "download", availableVersion: null, expected: "Update failed" },
-    { errorContext: "download", availableVersion: "0.1.17", expected: "Update 0.1.17 available" },
+    { errorContext: "check", availableVersion: null, expected: "could not check for updates" },
+    { errorContext: "download", availableVersion: null, expected: "update failed" },
+    { errorContext: "download", availableVersion: "0.1.17", expected: "update 0.1.17 available" },
   ] as const)("labels a failed $errorContext with $availableVersion", (row) => {
     expect(
       resolveLocalVersionStatusLabel({

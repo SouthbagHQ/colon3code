@@ -247,7 +247,7 @@ export function PullRequestPrimaryAction({
   const gt = useGT();
   const inlineConfirm = useInlineActionConfirm(pullRequestKey);
   const actionPending = pendingAction !== null;
-  const autoMergeButtonLabel = gt`Auto-merge`;
+  const autoMergeButtonLabel = gt`auto-merge`;
   return (
     <>
       {autoMergeArmed && primaryAction !== "auto-merge-armed" ? (

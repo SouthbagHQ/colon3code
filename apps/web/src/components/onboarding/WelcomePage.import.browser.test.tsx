@@ -437,9 +437,9 @@ it("leaves the Settings import with Back or Escape without importing or finishin
       />
     </RegistryContext.Provider>,
   );
-  await vi.waitFor(() => button("Import 2 projects and start"));
+  await vi.waitFor(() => button("import 2 projects and start"));
 
-  await click("Back");
+  await click("back");
   await act(async () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   });

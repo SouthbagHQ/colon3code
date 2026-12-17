@@ -1,8 +1,8 @@
 {
   "a412efdadf33bfca": "이 모델은 오디오를 지원합니다. 음성 설정에서 원본 오디오를 켤 수 있습니다.",
-  "86e2b95d33827ca8": "음성 설정",
+  "4f1ca365d6c5ad34": "voice settings",
   "e5b62c3f63ffccc9": "모델이 오디오를 지원하면 텍스트로 변환하지 않고 녹음 파일을 첨부합니다.",
-  "50b334d6f70f8d11": "원본 오디오",
+  "44ba31606d0fa70b": "raw audio",
   "58340a699c9ec941": "사이드 채팅",
   "80b5e637e4e2b99b": "댓글은 diff 내의 줄에 연결해야 합니다.",
   "ee478f4526b4ca8f": "스레드",
@@ -342,6 +342,7 @@
   "ea21c65daf87e2cb": "이 보기의 이름을 입력하세요.",
   "e904762129dd1de6": [["max"], "자 이하로 입력하세요."],
   "171d2bd28d10fcc1": "같은 이름의 보기가 이미 있습니다.",
+  "b19c9a8fba3238db": "queue",
   "e72bf3694ce42fdd": "같음",
   "128f0ff976464016": "같지 않음",
   "5b87f053a6eade85": "다음 중 하나",
@@ -363,9 +364,9 @@
     ["number"],
     "에는 body, headers 또는 query 아래의 경로와 값이 필요합니다."
   ],
+  "bfff3d13489cccb5": "agent access for 24h",
+  "84973a118d889f0b": "hidden from agent",
   "56bee13ecd65205d": "안전하게 저장되며 에이전트에게 표시되지 않습니다",
-  "ae5217891f33d8de": "에이전트 접근 24시간",
-  "e2e8254c030c566c": "에이전트에게 숨김",
   "8e204ff0a93b163a": "채팅에 표시하지 않고, 이 에이전트의 명령이 24시간 동안 읽을 수 있는 비공개 파일에 보관됩니다",
   "383ec0d25615ca90": [["example"], "과(와) 같은 1Password 참조를 사용하세요."],
   "ba513bd51a61d626": "인증됨",
@@ -1126,7 +1127,7 @@
       }
     ]
   ],
-  "cb0cedce492117a7": "캐시됨",
+  "d477e2c5dd48af18": "cached",
   "9549028c19657d3b": "워크플로",
   "8d8b53f61fcb4f53": [
     [
@@ -1193,9 +1194,6 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " 및 ", ["last"]],
-  "d6e16bc660376879": ["실행 중 · ", ["label"]],
-  "2b33fbdee40824e8": "조치 필요",
-  "94d9357656f20c22": ["사용자 작업 대기 중 · ", ["tasks"]],
   "d0a56145cb89b208": "서브에이전트 대기 중",
   "d76439d85a38e5fe": "목표 진행 중",
   "1a1e09aebc2abf9c": "목표 일시 중지됨",
@@ -1237,7 +1235,7 @@
     ]
   ],
   "a413c99814db28ad": "푸시 훅 승인",
-  "c28f422543af48ca": "이 프로젝트에서 항상 허용",
+  "5e4d754497f8fca8": "always allow in this project",
   "a27e1df3756e7612": "이 저장소의 푸시 훅을 실행할까요?",
   "cd0fd292769f4198": "훅 파일",
   "86fd5e56fce46f08": "설정된 훅",
@@ -1398,15 +1396,10 @@
   "e6f8df86f9a695b1": "컨텍스트 압축 중지됨",
   "9993eae2878cea04": "컨텍스트 압축 중",
   "16c02d4e869171fd": "컨텍스트 압축됨",
-  "5ef0f0c490befdec": ["거부됨 · ", ["label"]],
-  "dd7a0e610bf902ea": ["중지됨 · ", ["label"]],
-  "9853fc48123a72bc": ["실패 · ", ["label"]],
+  "2b9e638794a0a27c": ["declined · ", ["label"]],
+  "7430d26ca67b1b29": ["stopped · ", ["label"]],
+  "2afc38e179565f0b": ["failed · ", ["label"]],
   "88a050751d858e0e": "명령 실행함",
-  "07376fb60aafbb40": ["거부됨 · ", ["path"]],
-  "fab434b13ad60559": ["중지됨 · ", ["path"]],
-  "ab679a5ba95bf9b2": [["label"], " 생성 실패"],
-  "ff98175d9ea0ed3b": [["label"], " 편집 실패"],
-  "2c35be7a859941f0": [["label"], " 생성 중"],
   "edfda0363ba491fd": [
     [
       "count",
@@ -3307,7 +3300,6 @@
   "db4deed9433e0482": "페이지에서 파일을 요청합니다.",
   "730765790c9965e2": "페이지에서 파일을 요청합니다.",
   "d15d4ce9981708e9": "취소",
-  "5a8b7ed8982653e0": "닫기",
   "ac3fff08b014545c": "응답하려면 제어하세요.",
   "be1da3273ffdb5bd": "다시 시도",
   "4a29bb29589a92c0": "브라우저 연결이 거부되었습니다.",
@@ -3506,7 +3498,6 @@
   "c4a57796810f295b": "워크플로 열기",
   "43bf8f748f083289": "다음 작업 영역으로 포커스 이동",
   "b67bb846c01caafa": "이전 작업 영역으로 포커스 이동",
-  "534ca1f3a56c84db": "설정 열기",
   "49bebc42afdc9546": "이 폴더 이름 끝에 공백 문자가 있습니다. 프로젝트 경로에는 끝의 공백을 유지할 수 없습니다. 폴더 이름을 바꾼 후 다시 선택하세요.",
   "26e917e1e9996511": "Windows 형식 경로는 Windows에서만 지원됩니다.",
   "d147f1131d17866e": "프로젝트 보관을 해제하지 못했습니다",
@@ -4317,7 +4308,7 @@
     },
     "개 더 보기"
   ],
-  "4d6f7abb7c73b034": "스택",
+  "4f26be1883087dd2": "stack",
   "0c48e9d021669ff5": [
     [
       "count",
@@ -4414,7 +4405,6 @@
   "2a93fc6963cb16d8": "업데이트 다운로드 중",
   "0290bf8141e1211f": [["version"], " 설치에 실패했습니다. 클릭하여 다시 시도하세요."],
   "4028a06ca7011326": "업데이트가 다운로드되었습니다. 클릭하여 다시 시작하고 설치하세요.",
-  "048f1619c9b7a71d": "업데이트 실패",
   "b80079f025b79057": [
     "이 ",
     ["build"],
@@ -4951,7 +4941,6 @@
   "1bbfd30a652f7e0f": "또는 프로젝트 없이 시작",
   "49e543f73bb88d18": "이 환경에 다시 연결한 후 미디어를 다시 여세요.",
   "d6b607cda6d4b09c": "환경에서 잘못된 미디어 URL을 반환했습니다.",
-  "87d0ae0723ba75d1": "이 내용만 이 컴퓨터에서 전송됩니다. 보내기를 누르기 전에는 아무것도 전송되지 않습니다.",
   "ddb7e6f8ce99e657": "이 컴퓨터에서 에이전트를 실행할 수 있는 사람만 보고서를 보내거나 거절할 수 있습니다.",
   "f63fb71a692af97e": "파일 내용",
   "a74ff7b09cc64019": [
@@ -5196,7 +5185,6 @@
   "6235ffd3f9e6e53e": "계획을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "b2087513c8c98673": "계획을 클립보드에 복사하지 못했습니다.",
   "b1d47cb8da547ee1": "스레드는 현재 목록에 남습니다.",
-  "acd51e3666266cfb": "모델 선택",
   "0be86227fb4a7c00": [["model"], "(사용할 수 없음)"],
   "d6a4c0d3faa2a88f": "모델 선택",
   "b8ba96d6ea8437bd": [
@@ -5260,7 +5248,6 @@
   "7fd704ecd22e0262": "목표를 지우지 못했습니다.",
   "a9586d74868273b7": "중지하는 중",
   "aae1e87a3919b642": "메모리가 부족할 수 있습니다. 강제 중지하면 프로세스가 종료됩니다.",
-  "b1ce6149856a7fd3": "사용자 작업 대기 중",
   "3ec95125ff90f5aa": [
     "대기 중 · ",
     {
@@ -5508,7 +5495,6 @@
   "b4f7b1026cc9d789": "저장소 불러오는 중...",
   "649cf2b56d20bc6c": "이 스레드가 저장소를 변경하면 여기에 표시됩니다.",
   "712008dc3d24f18f": "이 스레드에는 아직 저장소 워크트리가 없습니다.",
-  "97979066245a093e": [["count"], "개 더 보기"],
   "04abeda4a56d909d": "다른 저장소...",
   "320889a026aa8c2a": [["name"], "의 워크트리 추가 중..."],
   "e6724ed783ed298b": [
@@ -5690,7 +5676,6 @@
     }
   ],
   "0832a03c4dc5eac4": "스레드 만듦",
-  "cfabc77556534791": "음성이 들리지 않음",
   "670c758e070f7814": "마이크 목록을 가져올 수 없습니다. 시스템 기본값은 계속 사용할 수 있습니다.",
   "2d305326dda2e5da": "시스템 기본값",
   "f65628d38ac7f74e": [
@@ -5751,9 +5736,6 @@
   "c1a07f59c7c5db2e": "저장하기 전에 실패한 업로드를 다시 시도하거나 제거하세요.",
   "f3e628efe079a3fc": [["organization"], "에서 스레드를 ", ["mode"], " 모드로 제한합니다."],
   "bc3eb65b3b8e1dd9": "계보",
-  "be81ceabbb653b72": [["label"], " 편집 중"],
-  "0f8f5455c3cd666f": [["label"], " 생성 완료"],
-  "e33b2780c2056117": [["label"], " 편집 완료"],
   "d68b45e475008816": [["text"], " 자세한 내용은 스레드에 있습니다."],
   "47290c89be393cdb": [
     [
@@ -6212,7 +6194,6 @@
   "6bb2c8872392ed0c": "앱 ID",
   "f2231c316818985c": "도구",
   "30f0893e7ddf0666": "기기 설정을 읽는 중…",
-  "224e9839195b63b2": "취소",
   "3c36a7c887389a2b": "스크린샷을 캡처하지 못했습니다. 다시 시도하세요.",
   "d42b8c628ac8a27d": "예기치 않은 Android 접기 응답입니다.",
   "c586847a4804bd0e": ["접기 명령에 실패했습니다(", ["status"], ")."],
@@ -6279,7 +6260,6 @@
   "6b15826a94660c9d": "낭독 일시 정지",
   "e8390228d598643b": "소리 내어 읽기",
   "db2ceba8607de735": "낭독을 재생할 수 없습니다.",
-  "fa7de5b27d4622aa": "새 탭에서 열기",
   "c505637f45050dc1": "미리 보기 열기",
   "95acc5776c80a51d": "이 프로젝트의 채팅을 연 후 다시 시도하세요.",
   "2610f6db57c5e312": [["projectName"], " 파일"],
@@ -6813,7 +6793,7 @@
     ]
   ],
   "e91952ce5869d80c": "지금",
-  "3ea437f214bc0c1d": "뒤로",
+  "2e1889e28f5f8425": "back",
   "b33f35083757b42c": [
     {
       "t": "a",
@@ -7258,7 +7238,6 @@
     ],
     " 체크아웃 명령을 클립보드에 복사하지 못했습니다."
   ],
-  "d3e7281c3d7f33f1": "자동 병합",
   "659c9447469750cf": [
     [
       "count",
@@ -7686,8 +7665,6 @@
   "73b5306b70c02abc": "풀 리퀘스트를 불러오는 중…",
   "afacf4f25b6a2a2a": [["error"], " 마지막으로 불러온 풀 리퀘스트를 표시합니다."],
   "3dc32bdc83646cfd": "이 호스트를 읽을 수 없습니다.",
-  "adb95d3bb4905033": "풀 리퀘스트 정렬",
-  "096c369a6b22480b": "정렬",
   "a3d03da7c8b9912e": [
     {
       "i": 1,
@@ -7804,16 +7781,7 @@
     ["providerName"],
     "에서 변경 사항을 보세요."
   ],
-  "3e8600bbd366d3b6": "링크 복사",
   "830203ba252a48ba": "copy other",
-  "414c9ade40857df8": "번호",
-  "4fc09b0b8e318d50": [["baseBranch"], "와(과) 충돌"],
-  "f123603fdca4349c": "검사 실패",
-  "f73f0112ae73e143": "내 검토",
-  "a96d64f451f486ff": "검사 실행 중",
-  "c4da46c1c7f9360f": "검토 필요",
-  "8bab2d861adc005b": "병합 준비됨",
-  "6b283ade3bc91978": "검사 통과",
   "b7699bf8ae4569c3": [
     [
       "count",
@@ -7893,8 +7861,6 @@
   "9ac86d9a92dfda2c": "현재",
   "bbfee7d6375fc94b": [["count"], "개 중 ", ["position"], "번째"],
   "f52752fa2ecef485": "현재",
-  "1def7da6605df6de": "최근 스레드",
-  "8e36744e6d4d7f62": "손을 떼면 열기",
   "b22081731a91c44d": ["파일 ", ["files"], "개에서 결과 ", ["results"], "개 이상"],
   "3a11ba8042e776cd": ["파일 ", ["files"], "개에서 결과 ", ["results"], "개"],
   "1dba319be363366f": "결과가 없습니다.",
@@ -7971,7 +7937,6 @@
   "f2c54a3cbb70d886": "로컬 ACP",
   "bdd4f321d5e8a584": "설정 업데이트에 실패했습니다.",
   "2d287723ff1c491a": [["provider"], " 인스턴스 '", ["instanceId"], "'이(가) 추가되었습니다."],
-  "c269e209043238c5": "더 보기",
   "c3f9fa259cdecbbd": [["environment"], "에 설치된 ACP 실행 파일을 실행합니다."],
   "75f79257fbe9b637": "공식 레지스트리 ID와 로컬 실행 파일 또는 인증 재정의를 입력하세요.",
   "f127c8501fcc93c3": "예: 업무",
@@ -8002,6 +7967,9 @@
   "d63c0bde4186681f": "패널이 열리고 닫히는 속도를 설정합니다.",
   "505798f02721ab9f": "스레드가 시작된 후에도 브랜치 및 워크트리 컨트롤을 입력창 아래에 유지합니다.",
   "d0091af66f464127": "연결된 환경을 확인하는 중입니다.",
+  "0c8ff194fca8d6b5": "search archived threads",
+  "a15c622a1aa90595": "clear search",
+  "e49e40839f39d1d8": "no matching archived threads",
   "de02a440be900529": "보관한 스레드는 여기에 남아 있으며 언제든지 복원할 수 있습니다.",
   "f0e943bdf993c7da": "사이드바의 스레드 메뉴에서.",
   "5792186af998d39a": [
@@ -8067,7 +8035,6 @@
   "bae66b38e31db722": "제공자 사용 가능 여부, 버전, 인증 상태를 새로 고칩니다. 모델 카탈로그 업데이트는 제공자 업데이트 확인을 따릅니다.",
   "c0885aae4883a1ae": "클라이언트가 활성 상태인 동안 호스트 전원 상태를 확인합니다.",
   "3943d8479dc44551": "포그라운드 클라이언트가 없을 때 호스트 전원 상태를 확인합니다.",
-  "d13f97c11d2f322b": "모두 재설정",
   "79c878a421ba4f25": "첫 메시지에서 새 워크트리 브랜치 이름을 정하는 방식을 선택합니다.",
   "72d96966cdca1181": "모델이 feat/add-search, fix/login-timeout, refactor/auth처럼 작업을 설명하는 접두사를 선택합니다.",
   "19d337d9daa26d6c": "예를 들어 t3 또는 t3/를 입력하면 t3/add-search가 됩니다. 접두사를 쓰지 않으려면 비워 두세요.",
@@ -8265,8 +8232,8 @@
   ],
   "cc02b788b6488cf4": "Tailscale을 감지하려면 네트워크 액세스를 켜세요.",
   "0c2a66276421595f": "MagicDNS를 통한 HTTPS 액세스를 설정하려면 Tailscale을 시작하세요.",
-  "44493efcb69fb407": ["업데이트 ", ["version"], " 사용 가능"],
   "bc180ba81f137d59": "업데이트 사용 가능",
+  "3ce7d56cd4d83618": "could not check for updates",
   "9cbd84a5ede57a8d": "SSH 호스트 또는 별칭은 필수입니다.",
   "f3e39020b6a86231": "SSH 포트는 1에서 65535 사이여야 합니다.",
   "55db22de95835682": "백엔드 호스트를 입력하세요.",
@@ -8811,14 +8778,11 @@
   "7649181bd2173f19": "자동",
   "a0027242afc82925": "에이전트가 T3 팀에 피드백을 보내지 않습니다.",
   "305873990baf4738": "사이드바 스레드를 프로젝트 폴더로 묶습니다. 고정된 스레드는 맨 위에, 다시 알림과 정리됨은 폴더 아래에 유지됩니다.",
-  "36cb362e5532a52c": "단순 사이드바 끄기",
-  "2538540e3b2f58ed": "단순 사이드바 켜기",
-  "ccc1e5c173b087a2": "단순 사이드바(프로젝트별 그룹화)",
   "163de303cac06994": "사이드바에서 ‘그룹에 추가…’ 또는 ‘그룹으로 이동…’을 선택하세요. ‘그룹 및 프로젝트’가 있으면 그 안에 있습니다. 포크와 에이전트가 시작한 스레드는 자동으로 추가됩니다. 서브에이전트는 별도로 유지됩니다.",
   "5e44213d3518a6cd": "베타 그룹 관련 스레드 사이드바 머신 그룹에 추가 그룹으로 이동 분류 그룹 및 프로젝트 주제별 프로젝트 포크 서브에이전트",
   "d15c3375b72fa1de": "폴더 스레드를 두 줄로 표시합니다. 제목 아래에 모양 설정에서 사이드바 스레드 카드에 배치한 항목이 표시됩니다.",
   "ce10c93218c1a0df": "스레드 그룹과 그 스레드를 그룹 아이콘 색상으로 물들입니다.",
-  "76d55f86413808ad": "그룹 색상 배경",
+  "6ce63d8fafd62016": "group color background",
   "0fe6e693462795bc": "베타 스레드 그룹 색조 색상 배경 강조 사이드바 tint colour background",
   "53d1365efb943e75": "브라우저에서 실시간으로 지켜보고 승인한 메시지를 보낼 수 있는 게스트와 스레드를 공유합니다. 게스트 링크를 사용하려면 T3 Connect에 로그인하세요.",
   "612cd1682e2c6ea7": "이 서버 T3 홈의 workflows 폴더에 있는 파일로 여러 단계의 워크플로를 실행합니다. 명령 팔레트에서 엽니다. 꺼져 있는 동안에는 그 폴더의 어떤 것도 실행되지 않으며, 실행은 다시 켤 때까지 기다립니다.",
@@ -8967,10 +8931,6 @@
   "a5f87c8cf33a6fcb": "마이크가 없습니다.",
   "44e71e90eca5da2f": "마이크에 액세스할 수 없습니다.",
   "13b2645dcf3f466a": "10초 동안 녹음하고 재생합니다. 오디오는 이 기기에만 남습니다.",
-  "c78dc0538d1b2375": "녹음 삭제",
-  "4da9ab93c5161448": "녹음 일시 중지",
-  "69ec1271f1d3fabd": "녹음 재생",
-  "ff2669e4562b9ec4": "녹음 재생 위치",
   "efa31f38b611e912": "이 녹음을 재생할 수 없습니다. 다시 녹음해 보세요.",
   "5e863511e8af63b1": "iPhone 및 iPad",
   "9c44d877725e13a7": "휴대폰이나 태블릿에서 서버에 연결하세요.",
@@ -9165,7 +9125,7 @@
   "5de5b5e2925cbf52": "하나의 저장소, 프로젝트 또는 작업 영역으로 범위가 지정됩니다. 해당 항목의 Bitbucket 설정에서 만드세요.",
   "9e5b039959e38eb3": "액세스 토큰 대신 API 토큰을 사용합니다.",
   "6a1b4100eb1d93cb": "Atlassian 계정이 접근할 수 있는 모든 저장소에 접근합니다.",
-  "f747f15315fb3022": "API 토큰 만들기",
+  "30fb367744de4cc9": "create an API token",
   "733db4a56e82c7a4": "CAFE_TOKEN과 cafe 로그인보다 먼저 사용되는 git.cafe 토큰입니다. CLI에 로그인하지 않아도 GitCafe를 사용할 수 있습니다.",
   "cac6fd72a138de86": "예: --chrome",
   "517b443f80c8d58e": "예: 300000",
@@ -9392,6 +9352,7 @@
   "cab08d42617e77cc": "실행할 체크아웃 경로를 입력하세요.",
   "38a217dd7e45602f": "사용할 수 없는 환경",
   "7fb7c49543b38696": "예: Sentry 이슈 확인",
+  "0763798fa1376a44": "delivery",
   "01782108a7ae1111": [
     ["webhookDenial"],
     " 저장하려면 이 작업을 시간 또는 간격으로 바꾸거나 끄세요."
@@ -9514,7 +9475,6 @@
   "cf75eca753221a56": "12시간제",
   "c9c17730fd1e34cc": "24시간제",
   "44f0287ad13c4ac1": "안 함",
-  "3ef224a6d1edb064": "업데이트를 확인할 수 없습니다",
   "57c78e9c8d07f649": [
     ["policy"],
     " Nightly 빌드를 사용할 수 없습니다. 계속 업데이트를 받으려면 Stable로 전환하세요."
@@ -9530,8 +9490,8 @@
     ]
   ],
   "5b0e2687bc15a535": "사이드바 스레드 행",
-  "43ce31475247915b": "제공업체 CLI 자동 업데이트",
   "f1dda22dd1fee9bf": "작업 중인 에이전트가 없을 때 최신 제공업체 CLI를 설치합니다. 제공업체 업데이트 확인이 필요하며, 고정되었거나 수동으로 설치된 CLI는 유지됩니다.",
+  "ddd4d8eaaa838225": "automatically update provider CLIs",
   "ce96b983f10b7034": "터미널 닫기 확인",
   "76fe26bbd888a7eb": ["여러 줄 프롬프트는 ", ["modifierLabel"], " + Enter"],
   "1c1ab7ec5097e10c": ["항상 ", ["modifierLabel"], " + Enter"],
@@ -9764,7 +9724,6 @@
   "0f7bd4a3bc5eb8e5": "작업 중, 완료 같은 스레드 상태는 시간 자리에 표시됩니다. 시간을 숨기면 상태는 맨 위 줄 끝에 남습니다.",
   "53943fffe1a49f5a": "숨기려면 항목을 여기에 놓으세요.",
   "a6fdb122dbfc803d": "간격",
-  "fa7abddc6635a0c7": "미리 보기",
   "f605747d4ffbc063": "선택한 각 환경의 서버는 자체 에이전트 토큰으로 Simlock 게이트웨이에서 기기를 임대하고, 기기가 닫히면 반환합니다.",
   "7f192f48583b5dd5": "환경의 서버는 Simlock 게이트웨이에서 기기를 임대하고, 기기가 닫히면 반환합니다.",
   "52b2b7d96f633199": "임대는 사용 중이어도 임대 시간(분)이 지나면 종료됩니다.",
@@ -10333,10 +10292,8 @@
   "f3534942199be85d": "이제 어두운 테마로 사용됩니다.",
   "4a1a459e284d0d3e": "제목은 몇 단어로 작성하세요. 주요 주제로 시작하세요.",
   "66029954dc3532cb": "MCP 서버",
-  "1ed037385c0ab77b": "이 프로젝트의 서버",
   "c05d6d0dace18dc4": "이 프로젝트에서 작업하는 에이전트만 받습니다.",
   "a9a28873cfcc18bd": "이 서버들은 환경 전체에 적용됩니다. 변경하려면 모든 프로젝트를 선택하세요.",
-  "87fb3f6be3f8e816": [["tool"], " 승인 취소"],
   "7f29049c25857579": ["로그아웃함: ", ["server"]],
   "3945df5ce3096fc9": ["로그아웃: ", ["server"]],
   "ca1bdac0c5379462": [["server"], " 다시 확인"],
@@ -10481,7 +10438,6 @@
   "6c454ad3dfb0f8f3": "사고",
   "5f56e603cfa1d39e": "이 SSH 대상과 일치하는 호스트가 여러 개입니다. 호스트를 편집할 환경을 선택하세요.",
   "95718a00df63ac3d": "Expo Simulators",
-  "8666717172688da8": "제공자 상태 확인 중",
   "f07b905ec4f8c3cb": "PATH에서 CLI를 찾을 수 없습니다.",
   "ba7fdeef79575be4": "알려진 문제가 있는 버전",
   "2b9999cdd82a2860": ["완전히 지원받으려면 ", ["version"], "을(를) 사용하세요."],
@@ -10756,9 +10712,12 @@
   "9842880493c5d4b3": "대기 중",
   "4e36ecfa529e06a6": "승인",
   "853f8ef3cf7eddc8": "입력",
+  "586a5188025f2c8b": "needs you",
   "6a2627f2d443b9d1": "요청",
   "f2c2d92538d121a6": "실패",
   "3289313a9cc92802": "완료",
+  "bb9320d1cd617bea": "recent threads",
+  "fff32eec23006e50": "release to open",
   "aa39617918698ec0": [
     [
       "count",
@@ -11028,8 +10987,6 @@
   "d5f8adfb2413e4cc": [["label"], ": ", ["remaining"], "% 남음, 기간 ", ["timeLeft"], "% 남음"],
   "6977df3fb154ad9c": [["remaining"], "% 남음 · 기간 ", ["timeLeft"], "% 남음"],
   "b7d2b3e87fd73e81": [["remaining"], "% 남음"],
-  "41f3328940bf1211": ["계정 ", ["initials"]],
-  "b542cf2e60ab1a0a": "남음",
   "9915572f1f5d2fac": ["지금까지 ", ["timeLeft"], "% 남음"],
   "978ddc74c8ebe025": ["풀의 +", ["percent"], "%"],
   "06ec0d8964fa64d8": [["name"], ": ", ["remaining"], "% 남음"],
@@ -11119,13 +11076,11 @@
   "b11af3f3da3d494e": "선택한 환경을 스캔하는 동안에는 합계가 일부만 표시됩니다.",
   "2ffd304d8c1d42b1": "모델 ID를 입력하세요.",
   "74860643820a198d": "일부 환경의 가격을 사용할 수 없습니다.",
-  "54d2358efdae8e57": "모델 ID",
   "c36548f319d7bfff": "새 모델",
   "734122215c56149a": [["model"], "의 ", ["field"], " 가격"],
   "8f20500901849848": "캐시 요율을 비워 두면 입력 가격을 사용합니다. 무료 토큰은 0을 입력하세요. 매핑된 모델의 사용량은 매핑 대상 모델로 집계됩니다.",
   "e3b21669ee91d865": "혼합된 셀은 편집하기 전까지 각 환경의 요율을 유지합니다.",
   "04dbd50dba035a4c": "USD / 100만 토큰",
-  "0d0ebe731397aaf5": "출력",
   "bb2db27d3ed868e3": "다른 모델에 매핑하세요.",
   "71d97f138542bbf4": [["target"], "에 ", ["field"], "이(가) 필요합니다."],
   "ffcc98184d347eb2": [["target"], "에서 모델 매핑이 순환을 이룰 수 없습니다."],
@@ -11793,7 +11748,6 @@
   "1ce8ed8a85af072d": [["used"], "% 사용 · 기간 ", ["timeLeft"], "% 남음"],
   "aaece382549a115a": [["name"], ": ", ["used"], "% 사용"],
   "ca834f7ebabb9f37": [["label"], ": 계정 ", ["accounts"], "개에서 ", ["used"], "% 사용"],
-  "1d28859f957f9a4b": "사용",
   "4817dcff4ca87b3a": ["지금까지 ", ["elapsed"], "% 사용"],
   "0385e3e3daecde0e": "첨부된 이미지의 긴 변을 최대 2000px로 축소합니다. 끄면 최대 10 MB까지 원본 크기를 유지하지만, 긴 스레드에서는 일부 공급자가 큰 이미지를 거부할 수 있습니다. 이 기기에 저장됩니다.",
   "299583213d216715": "축소 크기 조정 2000px 원본 전체 해상도 사진 스크린샷 업로드 입력창",
@@ -11806,12 +11760,10 @@
   "105692901fd804b5": "커밋 SHA를 복사하는 동안 클립보드 API를 사용할 수 없습니다.",
   "6073fdce618424d0": "커밋 SHA를 클립보드에 복사하지 못했습니다.",
   "10f133661b6c6ca9": "링크 복사: 오른쪽 패널 또는 스레드",
-  "cb6e80b32c4159b4": "대기열",
   "a49146194dd37d55": "현재 턴이 끝날 때까지 기다린 뒤 새 턴을 시작합니다.",
-  "db00c929f2ff47c0": "방향 조정 또는 시작",
+  "a7b3747afe9ff2b5": "steer or start",
   "8f978068b714399f": "현재 턴이 새 입력을 받을 수 있으면 방향을 조정합니다. 그렇지 않으면 ‘대기열’처럼 동작하며, 스레드가 유휴 상태이면 새 턴을 시작합니다.",
   "7434809c62781474": "대기 중",
-  "bbf04c5214fca9bb": "전달 방식",
   "375a5129f8602c27": [["target"], "이(가) 이 앱에서 꺼져 있습니다."],
   "99cddd640ca89e9f": "켜면 페어링 코드 없이 연결할 수 있습니다.",
   "a225a064cdcfc41a": [["target"], "에서 아직 이 기기를 승인하지 않았습니다."],
@@ -11825,53 +11777,18 @@
   ],
   "fd57ce952a2aa416": "optional",
   "b751a2090c6d9411": "예약된 각 실행 전에 실행됩니다. 종료 코드가 0일 때만 에이전트가 시작됩니다.",
-  "5ca008b1629ffacb": ["풀 리퀘스트: ", ["count"]],
   "d35a2f7b216acf35": "Labs의 모든 기능은 아직 개발 중입니다. 업데이트마다 바뀌거나, 작동하지 않거나, 사라질 수 있으며, 일부는 스레드와 머신에 영향을 줍니다.",
   "66825eec862c9c1c": "사용해 보고 싶은 기능만 켜세요. 나중에 여기서 언제든 끌 수 있습니다.",
   "0cba1f5dd57f69fe": "이해했습니다",
   "7fb7ec3e37bcad13": "저장하지 못했습니다. 다시 시도하세요.",
-  "a1cf50ddc345b7f3": "보관된 스레드 검색",
-  "7396d44bd1e6a2d7": "검색어 지우기",
-  "17465962a6b31078": "일치하는 보관된 스레드 없음",
   "bf48d23c0e9359d6": "다른 제목, 프로젝트 또는 환경을 사용해 보세요.",
   "50423d47fe8e463f": "이 복사본은 업데이트를 설치할 수 없습니다. AppImage를 직접 실행하거나 Ubuntu 또는 Debian에서 .deb 패키지를 설치하세요.",
-  "c38ec1ad5100c82e": "수동 업데이트 필요",
-  "bfd4ecb7c3b3287e": "다운로드 페이지 열기",
   "280f5129804c69ed": [["label"], " (선택 사항)"],
-  "025dcc42eb22e58a": "마지막 메시지에서 스레드 열기",
   "a4b4399b75cd2179": "끝으로 이동하는 대신 마지막으로 보낸 메시지를 맨 위에, 답변을 그 아래에 표시합니다.",
   "d45c30887b5b3292": "reset open threads at your last message to default",
   "de7ef62c8ef1dcce": "open threads at your last message",
   "e49e4b1059a2797c": "스크롤 위치 고정 이동 아래 끝 마지막 메시지 답변 시작 읽기",
   "4ee6b4e9f9d6e111": "그룹의 이름, 아이콘, 색상을 변경합니다.",
-  "6e2bc642c17e5d14": "아이콘 제거",
-  "59ca3b2b117d0f54": "업무",
-  "afbbef0baf3004c3": "코드",
-  "24d6ed67b6dcbe09": "파일",
-  "a3a314ba1c5a1eb1": "상태",
-  "ef680014dbe0b225": "사물",
-  "09836b4f20f745f2": "장소",
-  "fa2be7d39b4fcad2": "업무와 기술",
-  "a20c235845dc6f7e": "아이디어와 상태",
-  "f98a3eced4876b0c": "취미와 생활",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 피드백 ", ["count"], "건을 작성함"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 피드백 ", ["count"], "건 작성 시도"]
-      }
-    ]
-  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -11886,24 +11803,6 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 도구 ", ["count"], "회 검색함"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 도구 검색 ", ["count"], "회 시도"]
-      }
-    ]
-  ],
   "0bbbf11cb77ddc50": [
     [
       "status",
@@ -11915,60 +11814,6 @@
         "inProgress": "T3 도구 검색 중",
         "other": "T3 도구 검색 중",
         "stopped": "T3 도구 검색 중지됨"
-      }
-    ]
-  ],
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 ", ["count"], "회 설정함"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 설정 ", ["count"], "회 시도함"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 목록 ", ["count"], "회 조회함"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 목록 조회 ", ["count"], "회 시도함"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 ", ["count"], "회 삭제함"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["홈 화면 위젯 삭제 ", ["count"], "회 시도함"]
       }
     ]
   ],
@@ -12958,6 +12803,46 @@
       }
     ]
   ],
+  "88a7772f22bc3f17": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["wrote ", ["count"], " T3 feedback report"],
+        "other": ["wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "936e491b004b7461": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to write ", ["count"], " T3 feedback report"],
+        "other": ["tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "4c38bf4c8b79afa7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["searched T3 tools ", ["count"], " time"],
+        "other": ["searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d96ffc0e0c8eebad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to search T3 tools ", ["count"], " time"],
+        "other": ["tried to search T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "55c012231732d317": [
     [
       "count",
@@ -13295,6 +13180,66 @@
       {
         "one": ["tried to check themes ", ["count"], " time"],
         "other": ["tried to check themes ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2ae9126a78923b58": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["set a Home Screen widget ", ["count"], " time"],
+        "other": ["set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ba1430ab3012d106": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "63cadf5340835486": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["listed Home Screen widgets ", ["count"], " time"],
+        "other": ["listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "28a54fab47218d40": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "979e1090d88c9283": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "d174ad07607a722d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["tried to delete Home Screen widgets ", ["count"], " times"]
       }
     ]
   ],
@@ -14362,6 +14307,7 @@
   "c30a30941a401ef7": ["running · ", ["label"]],
   "d41b99219b1be02d": ["waiting on ", ["groups"]],
   "572e7895ae5163c7": ["running ", ["groups"]],
+  "e39cc5c71fa50cfd": ["waiting on you · ", ["tasks"]],
   "30168632f6874e90": "running a subagent",
   "ef53164e11d19920": "waiting on a command",
   "1660902cc50de207": "running a command",
@@ -14454,6 +14400,11 @@
   "e67cfeff05b98894": "declined command",
   "b12b11b941c0b537": "stopped command",
   "156514a79db013e1": "ran command",
+  "dcde57df7a1281b1": ["declined · ", ["path"]],
+  "c57d3178630c3e4c": ["stopped · ", ["path"]],
+  "82964b6ccb2d9b9e": ["failed to create ", ["label"]],
+  "08551fe5d713e696": ["failed to edit ", ["label"]],
+  "d0594d1d94d0f5fc": ["creating ", ["label"]],
   "7389af776bd01741": [
     [
       "count",
@@ -14880,6 +14831,13 @@
   "72e8bf63f2fb5d19": "fuchsia",
   "95940f3527bd5e26": "pink",
   "9f4f001bc3ecd625": "rose",
+  "c25ef91a3b4912a3": "work",
+  "082ea38e08d9b48d": "code",
+  "5a82bc918d9c789f": "files",
+  "48389e2017f81683": "status",
+  "af8dc2e679d49cd1": "objects",
+  "ff6f1a33e749d75a": "places",
+  "f9ab96592f92558f": "work and tech",
   "91d56535e2de7568": "computer",
   "b68b245f422176e5": "tools",
   "f2e533da892c3b68": "rocket",
@@ -14895,8 +14853,10 @@
   "01309fedb7b6bab4": "cloud",
   "dfbdfc37ceb7f37a": "package",
   "225370716daa6e87": "books",
+  "3275b65cf38e3cfb": "fun and life",
   "1f70b13b2ca5ffdb": "test tube",
   "9608dd6cc2f71aca": "lock",
+  "537574662214cdc2": "ideas and status",
   "28ba1a11c65f593d": "game",
   "52b56a89f9aa78c0": "music",
   "373c45e117ed5938": "movie",
@@ -15189,6 +15149,8 @@
   "4087abe188b5a224": "go to file",
   "e715b1198b7a1aa4": "add project",
   "ced938bce9e96ed7": "open WSL folder",
+  "fb2fd05ca31e0d1a": "turn off boring sidebar",
+  "f1eb7db76c07032c": "turn on boring sidebar",
   "e7a799d769463081": "open pull requests",
   "f6303475b696dc85": "open issues",
   "f1a2925972210867": "use :3 Code in another app (MCP)",
@@ -16140,6 +16102,7 @@
   "7d6e5e3b9e57406b": ["update ", ["version"], " downloaded. click to restart and install."],
   "6861ac4b8276188f": ["install failed for ", ["version"], ". click to retry."],
   "ba6e7d0074de0474": "update failed",
+  "1d1edd14889ea4fe": "manual update required",
   "90fc25a95009cfba": "up to date",
   "b1d3dc34f763fe68": "an update is ready to download, yay :3",
   "6b34d2e2f62494c7": "an update is ready to install, yay :3",
@@ -16979,6 +16942,7 @@
   "a6939c9de859259c": "next media",
   "586fbaee7cc62bfd": "feedback for the T3 team",
   "a737800fc8db2331": "이 보고서를 T3 팀에 보낼까요?",
+  "eb8660697e51308b": "This is everything that leaves your machine. Nothing is sent unless you press send.",
   "6dc23cf4bc0a6d3b": "대화 포함",
   "93599e054b52a1f8": "보내지 않기",
   "c9e496bd5af6f171": "보내기",
@@ -17287,6 +17251,7 @@
   "f230f938f96a9ee3": "에이전트가 중지에 응답하지 않음",
   "5c4bb987dae442df": "강제 중지하는 중...",
   "bd95f7edf41bd2ad": "강제 중지",
+  "5de0c4e0181fdf4e": "waiting on you",
   "f184441b92afbea4": "중지하는 중…",
   "8a51c7e51113d1b5": "중지",
   "1a6466829f3c6e73": [
@@ -17730,6 +17695,8 @@
   "04802e53772b7bf9": "machine load",
   "31310a6c07482eab": "lineage and side chats",
   "f13621a2e12bb262": ["editing ", ["label"]],
+  "da49f342f4a9f081": ["created ", ["label"]],
+  "09f4a7f39c8c7a62": ["edited ", ["label"]],
   "7039ef536604d13b": ["searching the web for ", ["label"]],
   "941150f1bf57cf53": ["searching for ", ["label"]],
   "c5ccafba0395c650": "aw, couldn't apply that model pick 3:",
@@ -18269,6 +18236,7 @@
   "6c26ecc42c38be88": "refresh workspace files",
   "f98446606a0f042a": "refresh files",
   "0173adc16be824a4": "search files",
+  "b03ff7bad0f0c647": "open in new tab",
   "e112640309e4a362": "download",
   "7edc5a49712e0a8f": "copy mention",
   "1508237cc83eaf72": "aw, couldn't copy the mention 3:",
@@ -19445,6 +19413,12 @@
   "26c9f6480b4e990d": "hmm, nobody with access matches that :3",
   "6e5d3ae9d0b6bd08": "aw, couldn't read who has access 3:",
   "6f7158c7675cd76d": "already asked",
+  "57782e2b4a6513db": "checks failing",
+  "2ca880aac52fdd40": "your review",
+  "99f3728c7e81e700": "checks running",
+  "b44ebfc63c41eb91": "review required",
+  "bc3e815099433729": "ready to merge",
+  "f098021565943cb7": "checks passing",
   "72893953a49e9000": "close",
   "cab29904f38d452b": ["close #", ["number"]],
   "e73895992f780cb9": "close immediately",
@@ -19731,6 +19705,7 @@
   "514261a9b6a092d0": "linked by the agent",
   "665f2fb335269832": "found in the stack",
   "7ba225f7f446a932": "dismissed",
+  "900b3f53b2d7684b": "number",
   "ea7d559887bee188": "waiting for host state",
   "9f88f92f3dc304d1": "watching",
   "ea375e9fdabf8027": ["actions for #", ["number"]],
@@ -22010,6 +21985,7 @@
   "ab3abe302f67b6ef": "레이아웃 · 항목을 드래그해 이동",
   "297f19bb711542ad": "간격",
   "35b1a8d1ad474cef": "미리 보기",
+  "c2c2f15f7648d34a": "remove icon",
   "66215501427edebe": "무작위",
   "c7bfde9d71de8b07": "행 높이",
   "514ecb036bc51c90": "add Simlock host",
@@ -22574,6 +22550,8 @@
   "a8ce0b361310a9f9": "reset thread title instructions to default",
   "0094e091e78b507a": "needs attention",
   "e39b7a10b72f3a52": ["failed to start in ", ["provider"]],
+  "592871c563fe57df": "this project's servers",
+  "dee8636f81594bf7": ["revoke approval for ", ["tool"]],
   "3cbe0e400702f493": ["couldn't remove ", ["server"]],
   "15281191ace2d995": ["removed ", ["server"]],
   "cb3813a450bb685f": ["remove ", ["server"], " from :3 Code"],
@@ -22794,6 +22772,7 @@
   "e291ce25f002e7a0": "checking provider status :3",
   "ff36f598f737b578": "hang tight, waiting for the server to report installation and authentication details :3",
   "0f83f56a9bdc2c25": "this provider is installed but disabled for new sessions in :3 Code",
+  "f6b4975b979794c3": "checking provider status",
   "d6bf35248c570f2c": "not found",
   "e5a374fdf272697a": ["not authenticated · ", ["method"]],
   "9f723744268c012b": "installed · sign-in not checked",
@@ -22957,6 +22936,7 @@
   "c06533a56b6660ea": "hmm, no projects match that 3:",
   "2aba66b86799b11d": "dismiss provider update notice",
   "68b859b29b8c852e": "제공자 상태가 바뀔 때까지 닫기",
+  "a763095eb73e6633": ["pull requests: ", ["count"]],
   "e26ef18583f71f27": ["group actions for ", ["name"]],
   "9a93935e6e1cc4df": "new thread in group",
   "01c709188cac3810": "unpin group",

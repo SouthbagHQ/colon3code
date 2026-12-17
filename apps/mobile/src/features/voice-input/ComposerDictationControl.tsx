@@ -321,7 +321,7 @@ export function ComposerDictationButton(props: {
             : openSettings
               ? gt`open microphone settings`
               : props.rawAudio
-                ? gt`Raw audio`
+                ? gt`raw audio`
                 : gt`start dictation`
       }
       disabled={busy || (!recording && props.disabled)}

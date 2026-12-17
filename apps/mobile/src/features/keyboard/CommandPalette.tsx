@@ -409,12 +409,12 @@ export function CommandPalette(props: {
       actions.push({
         key: "toggleBoringSidebar",
         kind: "action",
-        title: boringSidebarEnabled ? gt`Turn off boring sidebar` : gt`Turn on boring sidebar`,
+        title: boringSidebarEnabled ? gt`turn off boring sidebar` : gt`turn on boring sidebar`,
         searchTerms: [
           "toggle boring sidebar",
           "group by project",
           "project folders",
-          gt`Boring sidebar (group by project)`,
+          gt`boring sidebar (group by project)`,
         ],
         run: () => void savePreferences({ boringSidebarEnabled: !boringSidebarEnabled }),
       });

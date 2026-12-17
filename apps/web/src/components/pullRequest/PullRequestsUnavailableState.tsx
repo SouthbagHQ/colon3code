@@ -49,7 +49,7 @@ export function PullRequestsUnavailableState({
                 <Link to="/settings/source-control" search={{ machine: settingsEnvironmentId }} />
               }
             >
-              {gt`Open settings`}
+              {gt`open settings`}
             </Button>
           ) : null}
           {onRetry ? (

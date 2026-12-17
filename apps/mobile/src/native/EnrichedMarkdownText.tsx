@@ -470,7 +470,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
             props.onCopyThought || props.onCiteText || props.onReadFromSelection
               ? [
                   ...(props.onCopyThought
-                    ? [{ text: gt`Copy thought`, icon: "doc.on.doc", onPress: props.onCopyThought }]
+                    ? [{ text: gt`copy thought`, icon: "doc.on.doc", onPress: props.onCopyThought }]
                     : []),
                   ...(props.onCiteText
                     ? [

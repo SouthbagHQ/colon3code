@@ -880,7 +880,7 @@ export function ThreadPullRequestsMiniList({
               <div className={cn("flex min-w-0 items-center gap-2 text-muted-foreground", inset)}>
                 <PullRequestGlyph.stack aria-hidden className="size-3 shrink-0" />
                 <span className="shrink-0 text-foreground">
-                  <T context="noun, a stack of pull requests">Stack</T>
+                  <T context="noun, a stack of pull requests">stack</T>
                 </span>
                 <span className="min-w-0 truncate">
                   {gt`${plural(

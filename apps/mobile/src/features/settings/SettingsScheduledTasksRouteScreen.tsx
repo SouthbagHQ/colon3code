@@ -1100,11 +1100,11 @@ function TaskForm({
         {draft.threadMode === "continue" &&
         config?.environment.capabilities.scheduledTaskSendMode === true ? (
           <SettingsSection
-            title={gt`Thread`}
+            title={gt`thread`}
             footer={m(SCHEDULED_TASK_SEND_MODE_COPY[draft.sendMode].description)}
           >
             <SelectRow
-              label={gt({ context: "how a scheduled task sends its prompt" })`Delivery`}
+              label={gt({ context: "how a scheduled task sends its prompt" })`delivery`}
               value={m(SCHEDULED_TASK_SEND_MODE_COPY[draft.sendMode].label)}
               actions={
                 saving || dictationPending

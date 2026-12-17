@@ -149,7 +149,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
               <Text
                 accessibilityRole="header"
                 className="py-1.5 font-t3-bold text-sm"
-              >{gt`Subagents`}</Text>
+              >{gt`subagents`}</Text>
               {agents.map((row) => {
                 const { agent, request, item } = row;
                 const child = subagentThreadTarget(
@@ -164,8 +164,8 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
                 const status =
                   request && child
                     ? request.hasPendingApprovals
-                      ? gt`Open approval`
-                      : gt`Open question`
+                      ? gt`open approval`
+                      : gt`open question`
                     : info?.statusLabel;
                 return (
                   <Pressable
@@ -228,7 +228,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
                         <Text className="min-w-0 flex-1 font-t3-medium text-sm" numberOfLines={2}>
                           {item.needsUserAction ? (
                             <T>
-                              Waiting on you · <Var>{actionLabel}</Var>
+                              waiting on you · <Var>{actionLabel}</Var>
                             </T>
                           ) : (
                             title
@@ -266,7 +266,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
             <View className={cn(rows.length > 0 && "border-t border-border pt-1")}>
               <View className="min-h-11 flex-row items-center justify-between gap-2">
                 <Text accessibilityRole="header" className="shrink font-t3-bold text-sm">
-                  {gt`${plural({ count }, { one: part`Watching ${{ count }} pull request`, other: part`Watching ${{ count }} pull requests` })}`}
+                  {gt`${plural({ count }, { one: part`watching ${{ count }} pull request`, other: part`watching ${{ count }} pull requests` })}`}
                 </Text>
                 {count > 3 ? (
                   <Pressable
@@ -276,7 +276,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
                     onPress={() => setExpanded(!expanded)}
                   >
                     <Text className="text-xs text-foreground-muted">
-                      {expanded ? gt`Show less` : gt`Show ${{ count: count - 3 }} more`}
+                      {expanded ? gt`show less` : gt`show ${{ count: count - 3 }} more`}
                     </Text>
                   </Pressable>
                 ) : null}
@@ -315,7 +315,7 @@ function BackgroundCommand({
   const gt = useGT();
   const [expanded, setExpanded] = useState(false);
   const [clipped, setClipped] = useState(false);
-  const toggleLabel = expanded ? gt`Show less` : gt`Show more`;
+  const toggleLabel = expanded ? gt`show less` : gt`show more`;
   return (
     <View className="flex-row items-start gap-2 bg-row-hover px-3 py-2">
       <Pressable

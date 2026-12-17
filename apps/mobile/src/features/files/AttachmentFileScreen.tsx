@@ -260,7 +260,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
   return (
     <View className="flex-1 bg-sheet">
       <AppBar
-        title={voiceMessageDuration({ ...params, sizeBytes }) === null ? params.name : gt`Audio`}
+        title={voiceMessageDuration({ ...params, sizeBytes }) === null ? params.name : gt`audio`}
         subtitle={subtitle}
         onBack={handleBack}
         menus={[fileMenu]}

@@ -71,7 +71,7 @@ function QueuedEditAttachmentChip(props: {
   const { attachment } = props;
   const isImage = attachment.mimeType.startsWith("image/");
   const duration = voiceMessageDuration(attachment);
-  const name = duration === null ? attachment.name : gt`Audio`;
+  const name = duration === null ? attachment.name : gt`audio`;
   const resource = {
     _tag: "attachment",
     attachmentId: attachment.id,

@@ -256,17 +256,17 @@ export function SettingsThreadRowsRouteScreen() {
 
   const swipes = (ready ? preferences.value.threadSwipes : undefined) ?? DEFAULT_THREAD_SWIPES;
   const swipeLabels = {
-    settle: gt({ context: "verb, thread action" })`Settle`,
-    pin: gt({ context: "verb, thread action" })`Pin`,
-    "copy-thread": gt`Copy thread`,
-    "mark-unread": gt`Mark unread`,
-    snooze: gt({ context: "verb, thread action" })`Snooze`,
+    settle: gt({ context: "verb, thread action" })`settle`,
+    pin: gt({ context: "verb, thread action" })`pin`,
+    "copy-thread": gt`copy thread`,
+    "mark-unread": gt`mark unread`,
+    snooze: gt({ context: "verb, thread action" })`snooze`,
   };
   const swipeRows = [
-    { slot: "full", title: gt`Full swipe`, choices: THREAD_SWIPE_ACTIONS },
+    { slot: "full", title: gt`full swipe`, choices: THREAD_SWIPE_ACTIONS },
     {
       slot: "secondary",
-      title: gt`Second button`,
+      title: gt`second button`,
       choices: THREAD_SWIPE_ACTIONS.filter((id) => id !== swipes.full),
     },
   ] as const;
@@ -502,7 +502,7 @@ export function SettingsThreadRowsRouteScreen() {
           />
         </View>
         <SettingsSection
-          title={gt`Swipe actions`}
+          title={gt`swipe actions`}
           footer={gt`A full swipe runs the first button. Snooze opens a time picker.`}
         >
           {swipeRows.map(({ slot, title, choices }) => (
@@ -538,7 +538,7 @@ export function SettingsThreadRowsRouteScreen() {
           ))}
           {!hasDefaultThreadSwipes(swipes) ? (
             <Button
-              label={gt`Reset swipe actions`}
+              label={gt`reset swipe actions`}
               tone="text"
               fullWidth
               onPress={() => void save({ threadSwipes: DEFAULT_THREAD_SWIPES })}

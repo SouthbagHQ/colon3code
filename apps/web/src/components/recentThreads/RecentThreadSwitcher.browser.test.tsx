@@ -233,7 +233,7 @@ async function renderAfterVisitingThreeThreads() {
   return { router, composer, onStash, app: stack.move() };
 }
 
-const recentThreads = () => page.getByRole("listbox", { name: "Recent threads" });
+const recentThreads = () => page.getByRole("listbox", { name: "recent threads" });
 
 it("taps back to the previous thread without drawing the list", async () => {
   const { router, app } = await renderAfterVisitingThreeThreads();

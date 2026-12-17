@@ -234,7 +234,7 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
     "Reaches every repository your Atlassian account can.",
     msg("Reaches every repository your Atlassian account can."),
   ],
-  ["Create an API token", msg("Create an API token")],
+  ["Create an API token", msg("create an API token")],
   [
     "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
     msg(

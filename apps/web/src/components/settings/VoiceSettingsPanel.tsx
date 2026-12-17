@@ -1819,7 +1819,7 @@ export function VoiceSettingsPanel() {
           description={gt`Attach a recording instead of transcribing it when the model supports audio.`}
           control={
             <Switch
-              aria-label={gt`Raw audio`}
+              aria-label={gt`raw audio`}
               checked={rawAudio === true}
               onCheckedChange={setRawAudio}
             />

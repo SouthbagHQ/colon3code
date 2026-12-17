@@ -28,7 +28,7 @@ export default function ThreadGroupIconEditor(props: {
     <div className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor="thread-group-name">
-          <T>Name</T>
+          <T>name</T>
         </Label>
         <Input
           id="thread-group-name"
@@ -51,7 +51,7 @@ export default function ThreadGroupIconEditor(props: {
           <div className="space-y-1.5">
             <div className="flex h-6 items-center justify-between">
               <Label render={<div />}>
-                <T>Preview</T>
+                <T>preview</T>
               </Label>
               {props.icon !== undefined ? (
                 <Button
@@ -60,7 +60,7 @@ export default function ThreadGroupIconEditor(props: {
                   variant="ghost-destructive"
                   onClick={() => props.onIconChange(undefined)}
                 >
-                  <T>Remove icon</T>
+                  <T>remove icon</T>
                 </Button>
               ) : null}
             </div>

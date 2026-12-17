@@ -118,7 +118,7 @@ function EdgeDictationPill() {
                   openSettings
                     ? gt`Open microphone settings`
                     : voice.rawAudio
-                      ? gt`Retry`
+                      ? gt`retry`
                       : gt`Retry dictation`
                 }
                 accessibilityRole="button"

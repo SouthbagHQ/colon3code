@@ -24,8 +24,8 @@ export const secretRequestPrivacyLabel = (
   resolve: M = mSource,
 ) =>
   item.delivery === "file"
-    ? resolve(msg("Agent access for 24h"))
-    : resolve(msg("Hidden from agent"));
+    ? resolve(msg("agent access for 24h"))
+    : resolve(msg("hidden from agent"));
 
 /** A `file` request lets the agent's commands read the value, so its card must not promise more. */
 export const secretRequestPrivacyNote = (

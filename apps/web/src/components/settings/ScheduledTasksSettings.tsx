@@ -2026,7 +2026,7 @@ function ScheduledTaskEditorForm({
           {draft.threadMode === "continue" &&
           environment?.serverConfig?.environment.capabilities.scheduledTaskSendMode === true ? (
             <Field
-              label={gt({ context: "how a scheduled task sends its prompt" })`Delivery`}
+              label={gt({ context: "how a scheduled task sends its prompt" })`delivery`}
               htmlFor="scheduled-task-send-mode"
             >
               <Select

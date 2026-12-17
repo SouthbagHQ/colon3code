@@ -12,7 +12,7 @@ export const PROJECT_ICON_CATEGORIES: ReadonlyArray<{
   readonly icons: ReadonlyArray<string>;
 }> = [
   {
-    label: msg({ context: "icon picker section" })`Work`,
+    label: msg({ context: "icon picker section" })`work`,
     icons: [
       "briefcase",
       "kanban",
@@ -34,7 +34,7 @@ export const PROJECT_ICON_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "icon picker section" })`Code`,
+    label: msg({ context: "icon picker section" })`code`,
     icons: [
       "folder-code",
       "code-2",
@@ -57,7 +57,7 @@ export const PROJECT_ICON_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "icon picker section" })`Files`,
+    label: msg({ context: "icon picker section" })`files`,
     icons: [
       "folder",
       "folder-open",
@@ -76,7 +76,7 @@ export const PROJECT_ICON_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "icon picker section" })`Status`,
+    label: msg({ context: "icon picker section" })`status`,
     icons: [
       "circle-check",
       "circle-alert",
@@ -96,7 +96,7 @@ export const PROJECT_ICON_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "icon picker section" })`Objects`,
+    label: msg({ context: "icon picker section" })`objects`,
     icons: [
       "rocket",
       "wrench",
@@ -116,7 +116,7 @@ export const PROJECT_ICON_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "icon picker section" })`Places`,
+    label: msg({ context: "icon picker section" })`places`,
     icons: [
       "globe-2",
       "cloud",
@@ -141,7 +141,7 @@ export const PROJECT_EMOJI_CATEGORIES: ReadonlyArray<{
   readonly emojis: ReadonlyArray<{ readonly emoji: string; readonly label: string | Msg }>;
 }> = [
   {
-    label: msg({ context: "emoji picker section" })`Work and tech`,
+    label: msg({ context: "emoji picker section" })`work and tech`,
     emojis: [
       { emoji: "💻", label: msg({ context: "emoji name, project icon" })`computer` },
       { emoji: "🖥️", label: msg({ context: "emoji name, project icon" })`desktop` },
@@ -160,7 +160,7 @@ export const PROJECT_EMOJI_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "emoji picker section" })`Ideas and status`,
+    label: msg({ context: "emoji picker section" })`ideas and status`,
     emojis: [
       { emoji: "🚀", label: msg({ context: "emoji name, project icon" })`rocket` },
       { emoji: "✨", label: msg({ context: "emoji name, project icon" })`sparkles` },
@@ -173,7 +173,7 @@ export const PROJECT_EMOJI_CATEGORIES: ReadonlyArray<{
     ],
   },
   {
-    label: msg({ context: "emoji picker section" })`Fun and life`,
+    label: msg({ context: "emoji picker section" })`fun and life`,
     emojis: [
       { emoji: "🎮", label: msg({ context: "emoji name, project icon" })`game` },
       { emoji: "🎵", label: msg({ context: "emoji name, project icon" })`music` },

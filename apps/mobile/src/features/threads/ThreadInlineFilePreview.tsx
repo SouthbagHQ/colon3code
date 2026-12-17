@@ -86,12 +86,12 @@ function VoiceMessage(props: {
 }) {
   const gt = useGT();
   const progress = props.progress ?? 0;
-  const name = gt`Audio`;
+  const name = gt`audio`;
   const toggleLabel = props.playing
-    ? gt`Pause audio`
+    ? gt`pause audio`
     : props.failed
-      ? gt`Retry audio`
-      : gt`Play audio`;
+      ? gt`retry audio`
+      : gt`play audio`;
   const wave = (
     <View className="flex-row" style={{ width: 66 }}>
       <SymbolView name="waveform" size={22} tintColor="#ffffff" />
@@ -134,7 +134,7 @@ function VoiceMessage(props: {
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={props.onOpen ? gt`Open ${{ name }}` : toggleLabel}
+        accessibilityLabel={props.onOpen ? gt`open ${{ name }}` : toggleLabel}
         accessibilityValue={{ text: timestamp(props.duration) }}
         onPress={props.onOpen ?? props.onToggle}
         onLongPress={props.onLongPress}

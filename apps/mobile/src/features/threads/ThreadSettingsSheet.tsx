@@ -1148,8 +1148,8 @@ function ThreadSettingsMainContent(props: {
         >
           <Text className="text-[15px] text-foreground-muted">
             {item.expanded
-              ? gt({ context: "collapses the list of older models" })`Show less`
-              : gt({ context: "expands the list of older models" })`Show more`}
+              ? gt({ context: "collapses the list of older models" })`show less`
+              : gt({ context: "expands the list of older models" })`show more`}
           </Text>
         </Pressable>
       );

@@ -179,7 +179,7 @@ export function getDesktopUpdateButtonTooltip(
     }
     return state.message ?? resolve(msg("update failed"));
   }
-  if (state.status === "manual") return resolve(msg("Manual update required"));
+  if (state.status === "manual") return resolve(msg("manual update required"));
   const disabledReason = getDesktopUpdateDisabledReason(state, undefined, resolve);
   if (disabledReason) {
     return disabledReason;

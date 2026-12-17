@@ -1167,8 +1167,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Wrote ${{ count }} T3 feedback report`,
-                other: part`Wrote ${{ count }} T3 feedback reports`,
+                one: part`wrote ${{ count }} T3 feedback report`,
+                other: part`wrote ${{ count }} T3 feedback reports`,
               },
             )}`,
           )
@@ -1176,8 +1176,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Tried to write ${{ count }} T3 feedback report`,
-                other: part`Tried to write ${{ count }} T3 feedback reports`,
+                one: part`tried to write ${{ count }} T3 feedback report`,
+                other: part`tried to write ${{ count }} T3 feedback reports`,
               },
             )}`,
           );
@@ -1190,8 +1190,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Searched T3 tools ${{ count }} time`,
-                other: part`Searched T3 tools ${{ count }} times`,
+                one: part`searched T3 tools ${{ count }} time`,
+                other: part`searched T3 tools ${{ count }} times`,
               },
             )}`,
           )
@@ -1199,8 +1199,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Tried to search T3 tools ${{ count }} time`,
-                other: part`Tried to search T3 tools ${{ count }} times`,
+                one: part`tried to search T3 tools ${{ count }} time`,
+                other: part`tried to search T3 tools ${{ count }} times`,
               },
             )}`,
           );
@@ -1604,8 +1604,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Set a Home Screen widget ${{ count }} time`,
-                other: part`Set Home Screen widgets ${{ count }} times`,
+                one: part`set a Home Screen widget ${{ count }} time`,
+                other: part`set Home Screen widgets ${{ count }} times`,
               },
             )}`,
           )
@@ -1613,8 +1613,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Tried to set a Home Screen widget ${{ count }} time`,
-                other: part`Tried to set Home Screen widgets ${{ count }} times`,
+                one: part`tried to set a Home Screen widget ${{ count }} time`,
+                other: part`tried to set Home Screen widgets ${{ count }} times`,
               },
             )}`,
           );
@@ -1627,8 +1627,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Listed Home Screen widgets ${{ count }} time`,
-                other: part`Listed Home Screen widgets ${{ count }} times`,
+                one: part`listed Home Screen widgets ${{ count }} time`,
+                other: part`listed Home Screen widgets ${{ count }} times`,
               },
             )}`,
           )
@@ -1636,8 +1636,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Tried to list Home Screen widgets ${{ count }} time`,
-                other: part`Tried to list Home Screen widgets ${{ count }} times`,
+                one: part`tried to list Home Screen widgets ${{ count }} time`,
+                other: part`tried to list Home Screen widgets ${{ count }} times`,
               },
             )}`,
           );
@@ -1650,8 +1650,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Deleted a Home Screen widget ${{ count }} time`,
-                other: part`Deleted Home Screen widgets ${{ count }} times`,
+                one: part`deleted a Home Screen widget ${{ count }} time`,
+                other: part`deleted Home Screen widgets ${{ count }} times`,
               },
             )}`,
           )
@@ -1659,8 +1659,8 @@ export function summarizeT3ToolCalls(
             msg`${plural(
               { count },
               {
-                one: part`Tried to delete a Home Screen widget ${{ count }} time`,
-                other: part`Tried to delete Home Screen widgets ${{ count }} times`,
+                one: part`tried to delete a Home Screen widget ${{ count }} time`,
+                other: part`tried to delete Home Screen widgets ${{ count }} times`,
               },
             )}`,
           );

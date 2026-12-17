@@ -514,11 +514,11 @@ it("treats a silent model test as a quiet note, not an error to retry", async ()
             </SettingsScopeProvider>,
           );
           await userEvent.click(screen.getByRole("button", { name: "Advanced", exact: true }));
-          await userEvent.click(screen.getByRole("button", { name: "Test model", exact: true }));
-          await expect.element(screen.getByText("No speech heard", { exact: true })).toBeVisible();
-          expect(screen.getByRole("button", { name: "Record again" }).query()).toBeNull();
+          await userEvent.click(screen.getByRole("button", { name: "test model", exact: true }));
+          await expect.element(screen.getByText("no speech heard", { exact: true })).toBeVisible();
+          expect(screen.getByRole("button", { name: "record again" }).query()).toBeNull();
           expect(
-            screen.getByRole("button", { name: "Dismiss voice input error" }).query(),
+            screen.getByRole("button", { name: "dismiss voice input error" }).query(),
           ).toBeNull();
         },
       );

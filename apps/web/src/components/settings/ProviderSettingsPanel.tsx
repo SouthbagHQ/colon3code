@@ -1193,7 +1193,7 @@ export function EnvironmentProviderSettings({
               onCheckedChange={(checked) =>
                 updateSettings({ autoUpdateProviders: Boolean(checked) })
               }
-              aria-label={gt`Automatically update provider CLIs`}
+              aria-label={gt`automatically update provider CLIs`}
             />
           }
         />

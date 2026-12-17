@@ -109,7 +109,7 @@ function pullRequestRowStatus(entry: EnvironmentPullRequestEntry, resolve: Messa
         label={<span className="truncate">{label}</span>}
       />
     );
-  if (entry.checksState === "failing") return checks(<T>Checks failing</T>);
+  if (entry.checksState === "failing") return checks(<T>checks failing</T>);
   // A draft's conflict outranks the draft here; the shared resolver hides it for other callers.
   const conflict = resolvePullRequestConflict({ ...entry, isDraft: false }, resolve);
   if (conflict) {
@@ -143,28 +143,28 @@ function pullRequestRowStatus(entry: EnvironmentPullRequestEntry, resolve: Messa
   if (entry.viewerReviewRequested) {
     return (
       <PullRequestRowStatusWord Icon={EyeIcon}>
-        <T>Your review</T>
+        <T>your review</T>
       </PullRequestRowStatusWord>
     );
   }
-  if (entry.checksState === "pending") return checks(<T>Checks running</T>);
+  if (entry.checksState === "pending") return checks(<T>checks running</T>);
   if (review && entry.reviewDecision === "review-required") {
     return (
       <PullRequestRowStatusWord Icon={review.Icon} toneClassName={review.toneClassName}>
-        <T>Review required</T>
+        <T>review required</T>
       </PullRequestRowStatusWord>
     );
   }
   if (review && entry.reviewDecision === "approved") {
     return (
-      checks(<T>Ready to merge</T>) ?? (
+      checks(<T>ready to merge</T>) ?? (
         <PullRequestRowStatusWord Icon={review.Icon} toneClassName={review.toneClassName}>
           {resolve(review.label)}
         </PullRequestRowStatusWord>
       )
     );
   }
-  return checks(<T>Checks passing</T>);
+  return checks(<T>checks passing</T>);
 }
 
 export type PullRequestRowTarget = Pick<

@@ -79,8 +79,8 @@ export function ThreadHeader(props: {
     titleMenu.push({
       id: pin,
       ...(pin === "pinThread"
-        ? { title: gt({ context: "verb, thread action" })`Pin`, icon: "pin" }
-        : { title: gt({ context: "verb, thread action" })`Unpin`, icon: "pin.slash" }),
+        ? { title: gt({ context: "verb, thread action" })`pin`, icon: "pin" }
+        : { title: gt({ context: "verb, thread action" })`unpin`, icon: "pin.slash" }),
       onPress: () => void triage[pin](thread),
     });
     if (snoozeKey) {
@@ -88,7 +88,7 @@ export function ThreadHeader(props: {
       const choices = threadTitleSnoozes(date, serverConfig.settings.snoozePresets, m);
       titleMenu.push({
         id: `${snoozeKey}:${date.toDateString()}`,
-        title: gt`Snooze until`,
+        title: gt`snooze until`,
         icon: "clock",
         items: [
           ...choices.map(({ pick, ...item }) => ({
@@ -98,14 +98,14 @@ export function ThreadHeader(props: {
               if (until) void triage.snoozeThread(thread, until);
               else
                 Dialog.alert(
-                  gt`Could not snooze thread`,
+                  gt`couldn't snooze that thread 3:`,
                   gt`That snooze time has passed. Choose another time.`,
                 );
             },
           })),
           {
             id: "custom",
-            title: gt({ context: "custom snooze time" })`Custom…`,
+            title: gt({ context: "custom snooze time" })`custom…`,
             onPress: () => setCustomFor(snoozeKey),
           },
         ],
@@ -114,13 +114,13 @@ export function ThreadHeader(props: {
     const id = menu.primary;
     const action =
       id === "unsnoozeThread"
-        ? { title: gt`Wake thread`, icon: "clock" }
+        ? { title: gt`wake thread`, icon: "clock" }
         : id === "unsettleThread"
           ? {
-              title: gt({ context: "verb, thread action" })`Un-settle`,
+              title: gt({ context: "verb, thread action" })`un-settle`,
               icon: "arrow.uturn.backward",
             }
-          : { title: gt({ context: "verb, thread action" })`Settle`, icon: "checkmark" };
+          : { title: gt({ context: "verb, thread action" })`settle`, icon: "checkmark" };
     titleMenu.push({ id, ...action, onPress: () => void triage[id](thread) });
   }
   const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);

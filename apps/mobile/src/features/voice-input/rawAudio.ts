@@ -41,7 +41,7 @@ export async function attachVoiceRecording(input: {
       const m = await getMessages();
       throw new VoiceTranscriptionError({
         code: "unavailable",
-        message: fileAttachmentTooLargeMessage(m(msg("Audio")), maxBytes, m),
+        message: fileAttachmentTooLargeMessage(m(msg("audio")), maxBytes, m),
       });
     }
     const attachment = await createGeneratedComposerAttachment({

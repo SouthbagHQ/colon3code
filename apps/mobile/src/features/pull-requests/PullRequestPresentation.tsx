@@ -34,7 +34,7 @@ export function PullRequestReadStatus(props: {
       detail={props.error}
       {...(props.onOpenSettings === undefined
         ? {}
-        : { actionLabel: gt`Open settings`, onAction: props.onOpenSettings })}
+        : { actionLabel: gt`open settings`, onAction: props.onOpenSettings })}
       variant="plain"
     />
   ) : null;
