@@ -1,0 +1,67 @@
+name: Auto release
+
+# Every merge to main cuts a fork release. It calls fork-release.yml directly
+# because a tag pushed with GITHUB_TOKEN does not start other workflows.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - ".github/ISSUE_TEMPLATE/**"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Pick next version
+    if: github.repository == 'gnahiak2/colon3code'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+      skip: ${{ steps.next.outputs.skip }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - id: next
+        name: Bump patch from the latest release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git log -1 --format=%B | grep -qF '[skip release]'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest="$(git tag --list 't3-code-release-*' --sort=-v:refname | head -1)"
+          if [[ -z "$latest" ]]; then
+            version="$(jq -r .version apps/desktop/package.json)"
+          else
+            IFS=. read -r major minor patch <<< "${latest#t3-code-release-}"
+            version="$major.$minor.$((${patch%%-*} + 1))"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Release
+    needs: version
+    if: github.repository == 'gnahiak2/colon3code' && needs.version.outputs.skip != 'true'
+    uses: ./.github/workflows/fork-release.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+    secrets: inherit
+    permissions:
+      actions: read
+      contents: write
