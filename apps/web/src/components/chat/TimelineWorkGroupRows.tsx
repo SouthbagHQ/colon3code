@@ -11,10 +11,6 @@ import { resolveWorkGroupScrollAnchor } from "@t3tools/client-runtime/work-log/s
 import { useAssetUrls } from "~/assets/assetUrls";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { observeResize } from "~/lib/observeResize";
-import { appAtomRegistry } from "~/rpc/atomRegistry";
-import { environmentThreadDetails } from "../../state/threads";
-import { buildLiveRateObservation } from "./TokenSpeedChip.logic";
-import { TokenSpeedChipSlot } from "./TokenSpeedChipSlot";
 import { tickTextContent } from "~/lib/tickTextContent";
 import { observeVisibleAnimation } from "../../lib/visibleAnimation";
 import { T, useGT, useMessages, plural, part } from "gt-react";
@@ -421,22 +417,11 @@ export function WorkDisclosure({
 }
 
 export function WorkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "working" }> }) {
-  const ctx = use(TimelineRowCtx);
-  const { onToggleWorkGroup } = ctx;
-  const { isWorking, isCompacting, isPreparingWorktree, backgroundWorktreeSetup } =
+  const { onToggleWorkGroup } = use(TimelineRowCtx);
+  const { isCompacting, isPreparingWorktree, backgroundWorktreeSetup } =
     use(TimelineRowActivityCtx);
-  const { threadRef, tokenMetricsEnabled } = ctx;
   const compacting = row.compacting === true || isCompacting;
   const shimmer = isPreparingWorktree || compacting;
-  const getLiveRateObservation = useStableCallback(() => {
-    if (threadRef === null) return { runId: null, now: Date.now(), items: [] };
-    const now = toServerClock(threadRef.environmentId, Date.now());
-    const projection =
-      appAtomRegistry.get(environmentThreadDetails.threadAtom(threadRef))?.projection ?? null;
-    return projection === null
-      ? { runId: null, now, items: [] }
-      : buildLiveRateObservation({ projection, now });
-  });
   const label = isPreparingWorktree ? (
     <T>hang tight, setting up your worktree… ^w^</T>
   ) : compacting ? (
@@ -471,17 +456,6 @@ export function WorkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind: 
             {shimmer ? <ActivityShimmerOverlay>{label}</ActivityShimmerOverlay> : null}
           </span>
         )}
-        {tokenMetricsEnabled && threadRef !== null ? (
-          <span className="flex min-w-0 shrink items-center self-center overflow-hidden">
-            <TokenSpeedChipSlot
-              variant="live"
-              environmentId={threadRef.environmentId}
-              threadId={threadRef.threadId}
-              threadRunning={isWorking}
-              getObservation={getLiveRateObservation}
-            />
-          </span>
-        ) : null}
         {backgroundWorktreeSetup ? (
           <BackgroundWorktreeSetupChip snapshot={backgroundWorktreeSetup} />
         ) : null}
