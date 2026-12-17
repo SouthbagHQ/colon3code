@@ -12,9 +12,9 @@ import {
 } from "@t3tools/contracts";
 import { aggregateAverages } from "@t3tools/shared/tokenMetrics";
 import * as DateTime from "effect/DateTime";
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { m, type MessageResolver } from "~/i18n/messages";
+import type { MessageResolver } from "~/i18n/messages";
 
 function formatRateValue(rate: number): string {
   if (!Number.isFinite(rate) || rate <= 0) return "0";
@@ -23,15 +23,18 @@ function formatRateValue(rate: number): string {
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
-export function formatTokenSpeed(rate: number, resolve: MessageResolver = m): string {
+export function formatTokenSpeed(rate: number, resolve: MessageResolver = mSource): string {
   return resolve(msg`${{ rate: formatRateValue(rate) }} tok/s`);
 }
 
-export function formatLiveTokenSpeed(rate: number, resolve: MessageResolver = m): string {
+export function formatLiveTokenSpeed(rate: number, resolve: MessageResolver = mSource): string {
   return resolve(msg`~${{ rate: formatRateValue(rate) }} tok/s`);
 }
 
-export function formatTokenDuration(durationMs: number, resolve: MessageResolver = m): string {
+export function formatTokenDuration(
+  durationMs: number,
+  resolve: MessageResolver = mSource,
+): string {
   const ms = Math.max(0, Number.isFinite(durationMs) ? durationMs : 0);
   if (ms < 1_000) {
     return resolve(msg`${{ ms: String(Math.round(ms)) }}ms`);
@@ -43,13 +46,13 @@ export function formatTokenDuration(durationMs: number, resolve: MessageResolver
   return resolve(msg`${{ seconds: seconds.toFixed(1) }}s`);
 }
 
-export function formatFirstToken(ttftMs: number, resolve: MessageResolver = m): string {
+export function formatFirstToken(ttftMs: number, resolve: MessageResolver = mSource): string {
   return resolve(msg`time to first token: ${{ ttft: formatTokenDuration(ttftMs, resolve) }}`);
 }
 
 export function liveSpeedChipText(
   state: LiveRateState,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string | null {
   switch (state.status) {
     case "waiting":
@@ -150,7 +153,7 @@ function validTtftMs(ttftMs: number | undefined): number | undefined {
   return ttftMs !== undefined && Number.isFinite(ttftMs) && ttftMs >= 0 ? ttftMs : undefined;
 }
 
-export function sampleThroughput(
+function sampleThroughput(
   sample: Pick<TokenMetricsSample, "outputTokens" | "durationMs">,
 ): number | undefined {
   const tokens = sample.outputTokens;
@@ -167,7 +170,7 @@ export function sampleThroughput(
  */
 export function settledSpeedChipView(
   sample: TokenMetricsSample,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): SpeedChipView | null {
   const ttftMs = validTtftMs(sample.ttftMs);
   const ttftLabel = ttftMs === undefined ? null : formatFirstToken(ttftMs, resolve);
@@ -245,10 +248,10 @@ function valuesAriaLabel(
   );
 }
 
-export function formatLifetimeSince(
+function formatLifetimeSince(
   since: DateTime.Utc | null,
   locale: string | undefined,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string | null {
   if (since === null) return null;
   const date = new Intl.DateTimeFormat(locale, {
@@ -301,7 +304,7 @@ function summaryRow(
 
 export function buildTokenMetricsReportView(
   report: TokenMetricsReport,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
   locale?: string,
 ): TokenMetricsReportView {
   const lastAverages =

@@ -65,9 +65,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { mFallback, msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
-
-import { m } from "~/i18n/messages";
+import { mSource, msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
 
 import { observeIntersection } from "~/lib/observeIntersection";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
@@ -236,7 +234,7 @@ function parseSlice(slice: DiffSlice, cacheKey: string, ignoreWhitespace: boolea
     cacheKey,
     { compactPartialHunkOffsets: true, ignoreWhitespace },
     // Cached parses keep a raw patch's reason in English; the view resolves it in the UI language.
-    mFallback,
+    mSource,
   );
   parses.set(cacheKey, parsed);
   return parsed;
@@ -447,9 +445,10 @@ function newestCommitsFirst({ commits, provider }: PullRequestDetailView) {
   // GitHub already lists a PR's commits oldest first, even ones that share a timestamp.
   if (provider === "github") return commits.toReversed();
   // GitLab preserves UTC offsets, so compare instants.
-  return commits.toSorted(
-    (left, right) => Date.parse(right.committedDate) - Date.parse(left.committedDate),
-  );
+  return commits
+    .map((commit) => ({ commit, at: Date.parse(commit.committedDate) }))
+    .sort((a, b) => b.at - a.at)
+    .map(({ commit }) => commit);
 }
 
 // Session-only: switching threads unmounts the panel, and the Code tab comes back as it was left.
@@ -981,7 +980,7 @@ function PullRequestCodeTab({
                   (thread) =>
                     `${thread.id}:${thread.isResolved ? "r" : ""}:${
                       thread.isOutdated ? "o" : ""
-                    }:${thread.comments
+                    }:${thread.commentCount ?? ""}:${thread.nextCommentsCursor ?? ""}:${thread.comments
                       .map(
                         (comment) =>
                           `${comment.id}:${comment.author?.login ?? ""}:${comment.createdAt}:${comment.body}:${(
@@ -1176,7 +1175,7 @@ function PullRequestCodeTab({
       (sourceFile && resolveDiffReviewAnchor(sourceFile, range, rangeComments)) ??
       resolveDiffReviewAnchor(file, range, rangeComments);
     if (anchor === null) {
-      if (explainInvalidSelection) explainUnanchoredReviewSelection();
+      if (explainInvalidSelection) explainUnanchoredReviewSelection(messages);
       return;
     }
     setDraft({
@@ -1293,7 +1292,7 @@ function PullRequestCodeTab({
     loadDiffFiles: (fileDiff: FileDiffMetadata) =>
       cutFiles.has(fileDiff)
         ? Promise.reject(
-            new Error(m(msg("Unchanged lines are unavailable in a file with cut lines."))),
+            new Error(messages(msg("Unchanged lines are unavailable in a file with cut lines."))),
           )
         : loadDiffFiles(fileDiff),
     enableGutterUtility: canSelectLines && draft === null && !withheldRefetching,
@@ -1372,14 +1371,14 @@ function PullRequestCodeTab({
         if (result._tag === "Failure") {
           toastManager.add({
             type: "error",
-            title: m(msg("More comments could not be loaded")),
+            title: messages(msg("More comments could not be loaded")),
           });
           return null;
         }
         return result.value;
       }}
       onReply={(body) =>
-        runThreadCommand(m(msg("mrrp, the reply didn't post 3:")), () =>
+        runThreadCommand(messages(msg("mrrp, the reply didn't post 3:")), () =>
           replyToThread({
             environmentId,
             input: { ...reference, threadId: thread.id, body },
@@ -1394,7 +1393,7 @@ function PullRequestCodeTab({
         })
       }
       onEditComment={(commentId, body) =>
-        runThreadCommand(m(msg("aw, that comment didn't save 3:")), () =>
+        runThreadCommand(messages(msg("aw, that comment didn't save 3:")), () =>
           updateComment({
             environmentId,
             input: { ...reference, commentId, kind: "review-comment", body },
@@ -1402,7 +1401,7 @@ function PullRequestCodeTab({
         )
       }
       onToggleResolved={() =>
-        void runThreadCommand(m(msg("hmm, couldn't update the conversation 3:")), () =>
+        void runThreadCommand(messages(msg("hmm, couldn't update the conversation 3:")), () =>
           setThreadResolution({
             environmentId,
             input: { ...reference, threadId: thread.id, resolved: !thread.isResolved },

@@ -120,6 +120,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
+                COLON3CODE_HOME: " /home/alice/.t3-desktop ",
               }),
             ),
           ),
@@ -128,6 +129,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.equal(identity.desktopName, "com.t3tools.Colon3Code.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.t3tools.Colon3Code/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
+        assert.include(identity.handler ?? "", "COLON3CODE_HOME='/home/alice/.t3-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=:3 Code (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/colon3code;");
         assert.include(

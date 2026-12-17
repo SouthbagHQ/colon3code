@@ -70,7 +70,7 @@ import { LinkAddressWarning, LinkMachineSelect, LinkPairingWait } from "./LinkMa
 import { LinkSeveralEnvironmentsAction } from "./LinkSeveralEnvironments";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
 import { useLiveRefresh } from "../../hooks/useLiveRefresh";
-import { m as resolveMessage } from "../../i18n/messages";
+
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useSearchableSetting } from "./settingsSearch";
 
@@ -469,7 +469,7 @@ export function LinkEnvironmentDialog({
     setMintFailed((failed) => new Set(failed).add(targetId));
     failureToast(
       gt`couldn't link the environment 3:`,
-      linkRequestFailureMessage(minted.failure, resolveMessage),
+      linkRequestFailureMessage(minted.failure, m),
     );
     return null;
   };

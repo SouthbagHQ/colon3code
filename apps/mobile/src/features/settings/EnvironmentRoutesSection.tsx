@@ -368,10 +368,18 @@ function RouteRow(props: {
               {label}
             </Text>
             {props.inUse ? (
-              <StatusPill {...connectionTone("connected")} label={gt`in use`} size="compact" />
+              <StatusPill
+                {...connectionTone("connected", undefined, messages)}
+                label={gt`in use`}
+                size="compact"
+              />
             ) : null}
             {props.refused ? (
-              <StatusPill {...connectionTone("error")} label={gt`sign-in refused`} size="compact" />
+              <StatusPill
+                {...connectionTone("error", undefined, messages)}
+                label={gt`sign-in refused`}
+                size="compact"
+              />
             ) : null}
           </View>
           {address !== null ? (

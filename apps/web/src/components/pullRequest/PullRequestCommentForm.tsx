@@ -2,10 +2,8 @@ import { sourceControlClients } from "@t3tools/client-runtime/source-control-cli
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@t3tools/contracts";
 import { SendIcon } from "~/icons";
-import { msg, T, useGT, select } from "gt-react";
+import { getMessages, msg, T, useGT, select } from "gt-react";
 import { useEffect, useState, type RefObject } from "react";
-
-import { m } from "~/i18n/messages";
 
 import {
   TextFieldDictationCover,
@@ -112,7 +110,10 @@ export function PullRequestCommentForm({
     });
     if (result._tag === "Failure") {
       setSubmitting(null);
-      toastManager.add({ type: "error", title: m(msg("could not post the comment")) });
+      toastManager.add({
+        type: "error",
+        title: (await getMessages())(msg("could not post the comment")),
+      });
       return;
     }
     clearCommentBody(reviewKey, text);

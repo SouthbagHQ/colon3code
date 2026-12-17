@@ -45,7 +45,7 @@ export function T3ConnectHostRequests() {
       type: "error",
       title: decision === "approve" ? gt`could not add machine` : gt`could not reject machine`,
       description:
-        relayFailureReason(cause) ?? thrownErrorMessage(cause, m) ?? gt`Try again in a moment.`,
+        relayFailureReason(cause, m) ?? thrownErrorMessage(cause, m) ?? gt`Try again in a moment.`,
     });
   };
 
