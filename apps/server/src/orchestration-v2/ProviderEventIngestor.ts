@@ -20,6 +20,7 @@ import {
   type RuntimeRequestId,
   ThreadId,
 } from "@t3tools/contracts";
+import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -29,6 +30,7 @@ import * as SqlError from "effect/sql/SqlError";
 
 import { AgentScope } from "@t3tools/shared/AgentScope";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
+import { deriveTurnMetricSample } from "@t3tools/shared/tokenMetrics";
 import {
   ProviderTurnAnalytics,
   type ProviderTurnAnalyticsContext,
@@ -42,6 +44,7 @@ import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import { makeProviderFailureTurnItem } from "@t3tools/provider-core/server/failure";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
+import * as TokenMetrics from "./TokenMetrics.ts";
 import { stripUnservedToolOutputImageBytes } from "./toolOutputImageBytes.ts";
 import { boundFileChangeForStorage } from "./WireProjection.ts";
 
@@ -268,6 +271,7 @@ export const layer: Layer.Layer<
   | ProjectionStore.ProjectionStoreV2
   | ThreadCommandExecutor.ThreadCommandExecutor
   | ProviderInstanceRegistry.ProviderInstanceRegistry
+  | TokenMetrics.TokenMetrics
 > = Layer.effect(
   ProviderEventIngestorV2,
   Effect.gen(function* () {
@@ -276,6 +280,7 @@ export const layer: Layer.Layer<
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const idAllocator = yield* IdAllocator.IdAllocatorV2;
     const threadCommands = yield* ThreadCommandExecutor.ThreadCommandExecutor;
+    const tokenMetrics = yield* TokenMetrics.TokenMetrics;
     const analytics = yield* ProviderTurnAnalytics;
     const agentScope = yield* AgentScope;
     const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
@@ -369,6 +374,39 @@ export const layer: Layer.Layer<
           Effect.map(({ providerTurns }) => providerTurns[0]),
           Effect.catchTags({ ProjectionStoreThreadNotFoundError: () => Effect.undefined }),
         );
+
+    /** Provider turn samples read item spans and the fallback model after the turn commits; failures never reach ingestion. */
+    const recordTurnMetricSample = Effect.fn("ProviderEventIngestor.recordTurnMetricSample")(
+      function* (threadId: ThreadId, providerTurnId: ProviderTurnId) {
+        const stored = yield* storedProviderTurn(threadId, providerTurnId);
+        if (
+          stored === undefined ||
+          stored.runAttemptId === null ||
+          stored.status !== "completed" ||
+          stored.completedAt === null
+        ) {
+          return;
+        }
+        const source = yield* tokenMetrics.readTurnMetricSource({
+          threadId,
+          runAttemptId: stored.runAttemptId,
+          providerTurnId: stored.id,
+        });
+        if (source === null) return;
+        const sample = deriveTurnMetricSample({
+          providerTurn: stored,
+          items: source.items,
+          ...(source.fallbackModel === undefined ? {} : { fallbackModel: source.fallbackModel }),
+        });
+        if (sample === null) return;
+        yield* tokenMetrics.record({
+          providerTurnId: stored.id,
+          threadId,
+          completedAt: stored.completedAt,
+          sample,
+        });
+      },
+    );
 
     /** The root turn's `turn.terminal` ends its stored provider turn; adapters need not repeat it. */
     const endRootProviderTurn = Effect.fn("ProviderEventIngestor.endRootProviderTurn")(function* (
@@ -1044,15 +1082,32 @@ export const layer: Layer.Layer<
                     input.event.type !== "turn.terminal"
                   )
                     return;
-                  let providerTurn: OrchestrationV2ProviderTurn | undefined;
+                  let endedTurn:
+                    | {
+                        readonly threadId: ThreadId;
+                        readonly providerTurn: OrchestrationV2ProviderTurn;
+                      }
+                    | undefined;
                   for (const { event } of storedEvents) {
                     if (
                       event.type === "provider-turn.updated" &&
                       isEndedProviderTurn(event.payload.status)
                     )
-                      providerTurn = event.payload;
+                      endedTurn = { threadId: event.threadId, providerTurn: event.payload };
                   }
-                  if (providerTurn === undefined) return;
+                  if (endedTurn === undefined) return;
+                  const { threadId, providerTurn } = endedTurn;
+                  yield* recordTurnMetricSample(threadId, providerTurn.id).pipe(
+                    Effect.catchCause((cause) =>
+                      Cause.hasInterruptsOnly(cause)
+                        ? Effect.interrupt
+                        : Effect.logWarning("Token metrics sample recording failed", {
+                            threadId,
+                            providerTurnId: providerTurn.id,
+                            cause,
+                          }),
+                    ),
+                  );
                   const key = `${input.providerInstanceId}:${providerTurn.id}`;
                   if (completedTurnAnalytics.has(key)) return;
                   completedTurnAnalytics.add(key);

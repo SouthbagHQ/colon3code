@@ -5,6 +5,7 @@ import type {
   ProviderApprovalDecision,
   ResponseContextRecord,
   RuntimeRequestId,
+  TokenMetricsSample,
   WorktreeSetupSnapshot,
 } from "@t3tools/contracts";
 import {
@@ -109,6 +110,11 @@ export interface TimelineRowSharedState {
   onWorktreeSetupWorkLocally: (() => void) | null;
   onOpenWorktreeSetupTerminal: ((terminalId: string) => void) | null;
   workGroupViewState: WorkGroupViewState;
+  tokenMetricsEnabled: boolean;
+  /** Runs whose turn fold row shows the settled token speed, so reply metadata does not repeat it. */
+  turnFoldRunIds: ReadonlySet<RunId>;
+  /** Rebuilt when the quiet structure or history window changes; rows memoize their run's sample on it. */
+  settledMetric: { readonly read: (runId: RunId) => TokenMetricsSample | null };
 }
 
 export interface TimelineRowActivityState {

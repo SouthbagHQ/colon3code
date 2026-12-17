@@ -31,6 +31,7 @@ import { useV2ItemSupport } from "../../state/v2ItemSupport";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";
 import { MESSAGE_HEADING_LEVEL, MessageAuthorHeading } from "./TimelineRowParts";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { TokenSpeedChipSlot } from "./TokenSpeedChipSlot";
 
 export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" }> }) {
   const ctx = use(TimelineRowCtx);
@@ -233,7 +234,14 @@ function AssistantMessageMeta({
   alwaysVisible?: boolean;
 }) {
   const ctx = use(TimelineRowCtx);
+  const activity = use(TimelineRowActivityCtx);
   const m = useMessages();
+  const { settledMetric, tokenMetricsEnabled, threadRef, turnFoldRunIds } = ctx;
+  const runId = message.runId;
+  const settledSample =
+    runId !== null && tokenMetricsEnabled && threadRef !== null && !turnFoldRunIds.has(runId)
+      ? settledMetric.read(runId)
+      : null;
 
   return (
     <div
@@ -247,6 +255,17 @@ function AssistantMessageMeta({
     >
       {projectedItem && projectedItem.item.status !== "completed" ? (
         <AssistantStatusBadge status={projectedItem.item.status} />
+      ) : null}
+      {settledSample !== null && ctx.threadRef !== null ? (
+        <span className="flex min-w-0 shrink items-center overflow-hidden">
+          <TokenSpeedChipSlot
+            variant="settled"
+            sample={settledSample}
+            environmentId={ctx.threadRef.environmentId}
+            threadId={ctx.threadRef.threadId}
+            threadRunning={activity.isWorking}
+          />
+        </span>
       ) : null}
       <AssistantCopyButton
         message={message}

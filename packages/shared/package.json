@@ -759,6 +759,10 @@
     "./turnFoldReplies": {
       "types": "./src/turnFoldReplies.ts",
       "import": "./src/turnFoldReplies.ts"
+    },
+    "./tokenMetrics": {
+      "types": "./src/tokenMetrics.ts",
+      "import": "./src/tokenMetrics.ts"
     }
   },
   "scripts": {
