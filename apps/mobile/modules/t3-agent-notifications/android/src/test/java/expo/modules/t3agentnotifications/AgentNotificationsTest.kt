@@ -190,7 +190,10 @@ class AgentNotificationsTest : AgentNotificationsFixture() {
     val alert = manager.activeNotifications.single()
     assertEquals("5 agents finished", alert.notification.extras.getString(Notification.EXTRA_TITLE))
     assertEquals(titles, alert.notification.extras.getString(Notification.EXTRA_BIG_TEXT))
-    assertEquals("colon3code-dev://", shadowOf(alert.notification.contentIntent).savedIntent.dataString)
+    assertEquals(
+      "colon3code-dev://",
+      shadowOf(alert.notification.contentIntent).savedIntent.dataString,
+    )
   }
 
   @Test

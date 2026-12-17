@@ -41,7 +41,7 @@ private struct ComposerThemePayload: Decodable {
   let text: String
   let placeholder: String
   /// Caret and selection tint; the system tint when absent.
-  var selection: String? = nil
+  var selection: String?
 }
 
 private enum ComposerEnterBehavior: String {

@@ -407,12 +407,17 @@ it.layer(NodeServices.layer)("server self update", (it) => {
         requestUpdate: () =>
           Effect.sync(() => {
             order.push("accept");
-          }).pipe(Effect.andThen(Deferred.succeed(accepted, undefined)), Effect.as("launcher-id")),
+            return "launcher-id";
+          }),
       });
 
-      const consumed = yield* ServerSelfUpdate.updateProgressStream(selfUpdate, {
-        targetVersion: "1.1.0",
-      }).pipe(
+      // Handoff acceptance follows the launcher call and the marker write into runtime/, so
+      // waiting on it keeps the detached update from writing as the temp directory is removed.
+      const consumed = yield* ServerSelfUpdate.updateProgressStream(
+        selfUpdate,
+        { targetVersion: "1.1.0" },
+        () => Deferred.succeed(accepted, undefined).pipe(Effect.asVoid),
+      ).pipe(
         Stream.tap((event) =>
           event.type === "progress" && event.stage === "downloading"
             ? Deferred.succeed(sawDownloading, undefined)

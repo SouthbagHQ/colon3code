@@ -39,6 +39,7 @@ Providers enforce permissions differently, and some read-only actions proceed ev
 - **fx**: No **Auto-accept edits**; **Full access** requires fx 0.0.14+ (otherwise falls back to Supervised).
 - **Muse Code**: No **Auto-accept edits** (falls back to Supervised).
 - **Kiro**: Only **Supervised** and **Full access** (other modes fall back to Supervised). In Supervised, Kiro also asks you to review turn file changes; see [Kiro](./providers-kiro.md#permission-modes).
+- **Command Code**: **Supervised** and **Full access** only, plus Plan mode from the plan toggle. See [Command Code](./providers-command-code.md#permission-modes).
 - **Antigravity**: May still send native approval prompts in **Full access**.
 - **Southbag Code**: **Full access** only, with no plan mode. Its turns also cannot be stopped from the composer: the stop button is disabled while Southbag Code is the selected provider. Kevin is watching.
 - **ACP Registry agents**: :3 Code answers their approval requests according to the selected mode; see [ACP Registry permissions](./providers-acp.md#permissions-and-terminals).
