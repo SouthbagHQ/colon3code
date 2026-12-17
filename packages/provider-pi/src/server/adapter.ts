@@ -26,6 +26,7 @@ import {
   type ProviderInstanceId,
   type MessageId,
   type OrchestrationV2ProviderTurnTokenUsage,
+  type TurnTokenUsage,
 } from "@t3tools/contracts";
 import type { PiSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
@@ -378,6 +379,40 @@ type PiMessageTokenUsage = Pick<
   "inputTokens" | "cachedInputTokens" | "outputTokens"
 >;
 
+interface PiTurnMessageTokenUsage {
+  readonly inputTokens?: number;
+  readonly cachedInputTokens?: number;
+  readonly cacheCreationTokens?: number;
+  readonly outputTokens?: number;
+  readonly reasoningTokens?: number;
+}
+
+interface PiTurnTokenUsageAccumulator {
+  inputTokens: number | undefined;
+  cachedInputTokens: number | undefined;
+  cacheCreationTokens: number | undefined;
+  outputTokens: number | undefined;
+  reasoningTokens: number | undefined;
+  countedMessages: number;
+  missingUsage: boolean;
+  readonly models: Set<string>;
+  hasSubagents: boolean;
+}
+
+function emptyPiTurnTokenUsage(): PiTurnTokenUsageAccumulator {
+  return {
+    inputTokens: undefined,
+    cachedInputTokens: undefined,
+    cacheCreationTokens: undefined,
+    outputTokens: undefined,
+    reasoningTokens: undefined,
+    countedMessages: 0,
+    missingUsage: false,
+    models: new Set(),
+    hasSubagents: false,
+  };
+}
+
 interface OpenPiSubagentTask {
   readonly agent: string;
   readonly task: string;
@@ -418,6 +453,8 @@ interface ActivePiTurn {
   stopTreeRefs?: PiTurnTreeRefs | null;
   /** The provider/model Pi reported on its latest assistant message. */
   reportedModel?: string;
+  readonly openSubagentCalls: Set<string>;
+  readonly turnTokenUsage: PiTurnTokenUsageAccumulator;
 }
 
 interface PiTurnTreeRefs {
@@ -1026,22 +1063,148 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         return value === undefined ? undefined : Math.max(0, Math.trunc(value));
       };
 
+      const piUsageCounts = (usage: unknown) => ({
+        uncachedInputTokens: nonNegativeInteger(usage, "input"),
+        cachedInputTokens: nonNegativeInteger(usage, "cacheRead"),
+        cacheCreationTokens: nonNegativeInteger(usage, "cacheWrite"),
+        outputTokens: nonNegativeInteger(usage, "output"),
+        reasoningTokens: nonNegativeInteger(usage, "reasoning"),
+      });
+
       // Pi counts uncached input, cache reads and cache writes separately; input includes all three.
       const piMessageTokenUsage = (usage: unknown): PiMessageTokenUsage => {
-        const uncachedInputTokens = nonNegativeInteger(usage, "input");
-        const cachedInputTokens = nonNegativeInteger(usage, "cacheRead");
-        const outputTokens = nonNegativeInteger(usage, "output");
+        const counts = piUsageCounts(usage);
         return {
-          ...(uncachedInputTokens === undefined
+          ...(counts.uncachedInputTokens === undefined
             ? {}
             : {
                 inputTokens:
-                  uncachedInputTokens +
-                  (cachedInputTokens ?? 0) +
-                  (nonNegativeInteger(usage, "cacheWrite") ?? 0),
+                  counts.uncachedInputTokens +
+                  (counts.cachedInputTokens ?? 0) +
+                  (counts.cacheCreationTokens ?? 0),
               }),
-          ...(cachedInputTokens === undefined ? {} : { cachedInputTokens }),
-          ...(outputTokens === undefined ? {} : { outputTokens }),
+          ...(counts.cachedInputTokens === undefined
+            ? {}
+            : { cachedInputTokens: counts.cachedInputTokens }),
+          ...(counts.outputTokens === undefined ? {} : { outputTokens: counts.outputTokens }),
+        };
+      };
+
+      const piTurnMessageTokenUsage = (usage: unknown): PiTurnMessageTokenUsage | undefined => {
+        const counts = piUsageCounts(usage);
+        const inputTokens =
+          counts.uncachedInputTokens === undefined
+            ? undefined
+            : counts.uncachedInputTokens +
+              (counts.cachedInputTokens ?? 0) +
+              (counts.cacheCreationTokens ?? 0);
+        const reasoningTokens =
+          counts.outputTokens !== undefined && counts.reasoningTokens !== undefined
+            ? Math.min(counts.outputTokens, counts.reasoningTokens)
+            : undefined;
+        if (
+          inputTokens === undefined &&
+          counts.cachedInputTokens === undefined &&
+          counts.cacheCreationTokens === undefined &&
+          counts.outputTokens === undefined
+        )
+          return undefined;
+        return {
+          ...(inputTokens === undefined ? {} : { inputTokens }),
+          ...(counts.cachedInputTokens === undefined
+            ? {}
+            : { cachedInputTokens: counts.cachedInputTokens }),
+          ...(counts.cacheCreationTokens === undefined
+            ? {}
+            : { cacheCreationTokens: counts.cacheCreationTokens }),
+          ...(counts.outputTokens === undefined ? {} : { outputTokens: counts.outputTokens }),
+          ...(reasoningTokens === undefined ? {} : { reasoningTokens }),
+        };
+      };
+
+      const addOptionalCount = (total: number | undefined, value: number | undefined) =>
+        value === undefined ? total : (total ?? 0) + value;
+
+      const recordPiTurnTokenUsage = (
+        turn: ActivePiTurn,
+        message: unknown,
+        reportedModel: string | undefined,
+      ) => {
+        const usage = turn.turnTokenUsage;
+        usage.countedMessages += 1;
+        if (reportedModel !== undefined) usage.models.add(reportedModel);
+        const messageUsage = piTurnMessageTokenUsage(recordField(message, "usage"));
+        if (
+          messageUsage === undefined ||
+          messageUsage.inputTokens === undefined ||
+          messageUsage.outputTokens === undefined
+        ) {
+          usage.missingUsage = true;
+        }
+        if (messageUsage === undefined) return;
+        usage.inputTokens = addOptionalCount(usage.inputTokens, messageUsage.inputTokens);
+        usage.cachedInputTokens = addOptionalCount(
+          usage.cachedInputTokens,
+          messageUsage.cachedInputTokens,
+        );
+        usage.cacheCreationTokens = addOptionalCount(
+          usage.cacheCreationTokens,
+          messageUsage.cacheCreationTokens,
+        );
+        usage.outputTokens = addOptionalCount(usage.outputTokens, messageUsage.outputTokens);
+        usage.reasoningTokens = addOptionalCount(
+          usage.reasoningTokens,
+          messageUsage.reasoningTokens,
+        );
+      };
+
+      const settledPiTurnTokenUsage = (
+        turn: ActivePiTurn,
+        status: "completed" | "interrupted" | "failed",
+      ): TurnTokenUsage => {
+        const usage = turn.turnTokenUsage;
+        const common = {
+          usageScope: "main_agent" as const,
+          hasSubagents: usage.hasSubagents,
+          ...(usage.models.size === 0 ? {} : { models: [...usage.models] }),
+          ...(usage.cachedInputTokens === undefined
+            ? {}
+            : { cachedInputTokens: usage.cachedInputTokens }),
+          ...(usage.cacheCreationTokens === undefined
+            ? {}
+            : { cacheCreationTokens: usage.cacheCreationTokens }),
+          ...(usage.reasoningTokens === undefined
+            ? {}
+            : { reasoningTokens: usage.reasoningTokens }),
+        };
+        const hasReportedCounters =
+          usage.inputTokens !== undefined ||
+          usage.outputTokens !== undefined ||
+          usage.cachedInputTokens !== undefined ||
+          usage.cacheCreationTokens !== undefined ||
+          usage.reasoningTokens !== undefined;
+        if (!hasReportedCounters) {
+          return { ...common, usageStatus: "unavailable" };
+        }
+        if (
+          status === "completed" &&
+          usage.countedMessages > 0 &&
+          !usage.missingUsage &&
+          usage.inputTokens !== undefined &&
+          usage.outputTokens !== undefined
+        ) {
+          return {
+            ...common,
+            usageStatus: "complete",
+            inputTokens: usage.inputTokens,
+            outputTokens: usage.outputTokens,
+          };
+        }
+        return {
+          ...common,
+          usageStatus: "partial",
+          ...(usage.inputTokens === undefined ? {} : { inputTokens: usage.inputTokens }),
+          ...(usage.outputTokens === undefined ? {} : { outputTokens: usage.outputTokens }),
         };
       };
 
@@ -1509,6 +1672,11 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         // Pi tags every phase of a call made through ctx.executeTool, such as from a codemode script.
         const parentToolCallId = recordString(event, "parentToolCallId");
         if (toolCallId === undefined) return;
+        if (toolName === "subagent") {
+          turn.turnTokenUsage.hasSubagents = true;
+          if (phase === "start") turn.openSubagentCalls.add(toolCallId);
+          else if (phase === "end") turn.openSubagentCalls.delete(toolCallId);
+        }
         if (phase === "end") {
           openTools.delete(toolCallId);
         } else if (!openTools.has(toolCallId)) {
@@ -1716,6 +1884,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           readonly result: string | null;
         },
       ) {
+        turn.turnTokenUsage.hasSubagents = true;
         const emittedAt = yield* DateTime.now;
         const parentNodeId = idAllocator.derive.nodeFromProviderItem({
           driver: PI_PROVIDER,
@@ -2279,8 +2448,9 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         }
         const treeRefs =
           turn.stopTreeRefs !== undefined ? turn.stopTreeRefs : yield* captureTurnTreeRefs();
-        const tokenUsage = readUsage ? yield* readTokenUsage(turn, completedAt) : undefined;
         const failure = interrupted ? null : (turn.rejectedPromptFailure ?? turn.failure);
+        const status = interrupted ? "interrupted" : failure !== null ? "failed" : "completed";
+        const tokenUsage = readUsage ? yield* readTokenUsage(turn, completedAt) : undefined;
         yield* emit({
           type: "provider_turn.updated",
           driver: PI_PROVIDER,
@@ -2293,9 +2463,10 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             ...(state.providerThread.nativeThreadRef === null
               ? {}
               : { nativeThreadRef: state.providerThread.nativeThreadRef }),
-            status: interrupted ? "interrupted" : failure !== null ? "failed" : "completed",
+            status,
             completedAt,
             ...(tokenUsage === undefined ? {} : { tokenUsage }),
+            turnTokenUsage: settledPiTurnTokenUsage(turn, status),
             ...(turn.reportedModel === undefined ? {} : { model: turn.reportedModel }),
           },
         });
@@ -2620,14 +2791,22 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             yield* completeOpenStreamItems(turn);
             const reportedProvider = recordString(message, "provider");
             const reportedModelId = recordString(message, "model");
-            if (reportedProvider && reportedModelId) {
-              turn.reportedModel = `${reportedProvider}/${reportedModelId}`;
+            const reportedModel =
+              reportedProvider && reportedModelId
+                ? `${reportedProvider}/${reportedModelId}`
+                : undefined;
+            if (reportedModel !== undefined) {
+              turn.reportedModel = reportedModel;
             }
             if (recordString(message, "stopReason") === "error" && turn.failure === null) {
               turn.failure = makeProviderFailure({
                 message: recordString(message, "errorMessage") ?? "Pi reported a model error.",
                 class: "provider_error",
               });
+            }
+            // Compaction summaries and subagents run their own model calls, not main-agent work.
+            if (turn.activeCompaction === null && turn.openSubagentCalls.size === 0) {
+              recordPiTurnTokenUsage(turn, message, reportedModel);
             }
             // Some providers stream zero usage and report it only on the finished message, whose
             // totalTokens is the context Pi compares to its compaction point.
@@ -4104,6 +4283,8 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
               failure: null,
               rejectedPromptFailure: null,
               unreadSteers: [],
+              openSubagentCalls: new Set(),
+              turnTokenUsage: emptyPiTurnTokenUsage(),
             };
             // Lock only install/send/start events; correlated setup must leave the pump free for dialogs.
             while (true) {

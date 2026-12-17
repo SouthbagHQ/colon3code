@@ -154,6 +154,7 @@ import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as Keybindings from "./keybindings.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ThreadManagementService from "./orchestration-v2/ThreadManagementService.ts";
+import * as TokenMetrics from "./orchestration-v2/TokenMetrics.ts";
 import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
 import * as CommandOutputHub from "./orchestration-v2/CommandOutputHub.ts";
 import * as McpAppRequests from "./mcpApps/McpAppRequests.ts";
@@ -2024,6 +2025,7 @@ export const layerWsRpc = (
       const currentSessionId = currentSession.sessionId;
       const sql = yield* SqlClient.SqlClient;
       const threadManagement = yield* ThreadManagementService.ThreadManagementService;
+      const tokenMetrics = yield* TokenMetrics.TokenMetrics;
       const intakeContext = yield* Effect.context<
         | ThreadManagementService.ThreadManagementService
         | ThreadLaunchService.ThreadLaunchService
@@ -3010,6 +3012,9 @@ export const layerWsRpc = (
             ),
           );
         },
+        [ORCHESTRATION_V2_WS_METHODS.getTokenMetrics]: (input) => tokenMetrics.read(input.threadId),
+        [ORCHESTRATION_V2_WS_METHODS.resetTokenMetrics]: (input) =>
+          tokenMetrics.reset(input).pipe(Effect.as({})),
         [ORCHESTRATION_V2_WS_METHODS.launchThread]: (input) =>
           Effect.annotateCurrentSpan({
             "orchestration_v2.command_id": input.commandId,

@@ -16,7 +16,14 @@ import {
   type ThreadHistoryAutoLoadViewport,
   type ThreadHistoryGapSeam,
 } from "@t3tools/client-runtime/state/threads";
-import { threadEnvironment } from "../../state/threads";
+import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
+import { useQuietThreadProjection, useThreadHistory } from "../../state/entities";
+import { appAtomRegistry } from "../../rpc/atomRegistry";
+import {
+  selectSettledTurnMetricSample,
+  type TokenMetricsHistoryWindow,
+} from "@t3tools/client-runtime/state/token-metrics";
+import { TokenSpeedChipSlot } from "./TokenSpeedChipSlot";
 import { useAtomCommand } from "../../state/use-atom-command";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
 import { AudioPreviewUnmountContext } from "../files/AudioPreview";
@@ -36,6 +43,7 @@ import {
   type ServerProviderSkill,
   type RunId,
   ThreadId,
+  type TokenMetricsSample,
 } from "@t3tools/contracts";
 import { parseScopedThreadKey } from "@t3tools/client-runtime/environment";
 import { resolveWorkGroupScrollAnchor } from "@t3tools/client-runtime/work-log/scroll-anchor";
@@ -168,6 +176,22 @@ import { useStableHandoffRuns, useIncrementalTimelineRows, useStableRows } from 
 import { useClientSettings } from "../../hooks/useSettings";
 import { useAtomValue } from "@effect/atom-react";
 import { serverEnvironment } from "../../state/server";
+
+const turnFoldRunIdSets = new Map<string, ReadonlySet<RunId>>();
+
+/** Keeps the set's identity across streamed updates so row context stays memoized. */
+function selectTurnFoldRunIds(rows: ReadonlyArray<MessagesTimelineRow>): ReadonlySet<RunId> {
+  const key = rows.flatMap((row) => (row.kind === "turn-fold" ? [row.runId] : [])).join("\u0000");
+  const cached = turnFoldRunIdSets.get(key);
+  if (cached !== undefined) return cached;
+  const ids = new Set<RunId>(key === "" ? [] : (key.split("\u0000") as RunId[]));
+  if (turnFoldRunIdSets.size >= 32) {
+    const oldest = turnFoldRunIdSets.keys().next().value;
+    if (oldest !== undefined) turnFoldRunIdSets.delete(oldest);
+  }
+  turnFoldRunIdSets.set(key, ids);
+  return ids;
+}
 
 function timelineListStateFor(identity: string): {
   readonly identity: string;
@@ -549,6 +573,43 @@ const ConversationTimeline = memo(function ConversationTimeline({
     setExpandedAttemptIds(paintedExpandedAttemptIds);
   }
   const citationThreadRef = parseScopedThreadKey(routeThreadKey);
+  const quietThreadProjection = useQuietThreadProjection(citationThreadRef);
+  const threadHistory = useThreadHistory(citationThreadRef);
+  const historyWindow: TokenMetricsHistoryWindow = {
+    hasMoreHistory: threadHistory.hasMoreHistory,
+    historyCursor: threadHistory.historyCursor,
+    ...(threadHistory.topSeam === undefined
+      ? {}
+      : { topSeam: { ordinal: threadHistory.topSeam.ordinal } }),
+    ...(threadHistory.gaps === undefined
+      ? {}
+      : {
+          gaps: threadHistory.gaps.map((gap) => ({
+            afterOrdinal: gap.afterOrdinal,
+            ordinal: gap.ordinal,
+          })),
+        }),
+  };
+  // Rebuilt when the quiet projection or history window changes: streamed text keeps its identity.
+  // Rows read lazily on mount, so virtualized-away rows are skipped and memoized per row.
+  const settledMetric = {
+    read: (runId: RunId): TokenMetricsSample | null => {
+      const ref = parseScopedThreadKey(routeThreadKey);
+      const projection =
+        ref === null
+          ? null
+          : (appAtomRegistry.get(environmentThreadDetails.threadAtom(ref))?.projection ?? null);
+      if (projection === null) return null;
+      const fallbackModel = quietThreadProjection?.projection.runs.find((run) => run.id === runId)
+        ?.modelSelection.model;
+      return selectSettledTurnMetricSample({
+        projection,
+        runId,
+        history: historyWindow,
+        ...(fallbackModel === undefined ? {} : { fallbackModel }),
+      });
+    },
+  };
   const openPullRequest = useOpenPrLink(citationThreadRef ?? undefined);
   const [minimapStripMap] = useState(() => new Map<string, HTMLSpanElement>());
   const normalizedFindQuery = findQuery.trim();
@@ -636,6 +697,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     }
   }
 
+  const tokenMetricsEnabled = useClientSettings((settings) => settings.tokenMetricsEnabled);
   const preferredToolCallVisibility = useClientSettings((settings) => settings.toolCallVisibility);
   const screenReaderAnnouncements = useClientSettings(
     (settings) => settings.screenReaderAnnouncements,
@@ -762,6 +824,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     revealedMessageId,
   });
   const rows = useStableRows(rawRows, listIdentityKey);
+  const turnFoldRunIds = selectTurnFoldRunIds(rows);
   // A shrinking bottom inset is a layout settle: it can reveal an earlier row whose measured
   // height the animated follow only chases, so the end follows instantly until new rows land.
   const [insetShrink, setInsetShrink] = useState({
@@ -1471,6 +1534,9 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onWorktreeSetupWorkLocally: onWorktreeSetupWorkLocally ?? null,
     onOpenWorktreeSetupTerminal: onOpenWorktreeSetupTerminal ?? null,
     workGroupViewState,
+    tokenMetricsEnabled,
+    turnFoldRunIds,
+    settledMetric,
   };
   const compactionAwaitingRow =
     isCompacting &&
@@ -2305,13 +2371,16 @@ function WorkHistorySkeleton() {
 
 function TurnFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "turn-fold" }> }) {
   const ctx = use(TimelineRowCtx);
+  const { isWorking } = use(TimelineRowActivityCtx);
   const { loading, error, toggle } = useDeferredWorkLoading(row, () =>
     ctx.onToggleTurnFold(row.runId),
   );
+  const sample =
+    ctx.tokenMetricsEnabled && ctx.threadRef !== null ? ctx.settledMetric.read(row.runId) : null;
 
   return (
     <div className="group/timeline-row border-b border-border/60 pb-2 pe-0.5 pt-1">
-      <div className="relative flex items-center gap-1">
+      <div className="relative flex min-h-6 min-w-0 items-center gap-1">
         <WorkDisclosure
           expanded={row.expanded}
           loading={loading}
@@ -2319,6 +2388,17 @@ function TurnFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "turn-
           agents={row.agents}
           label={error ? `${row.label} · ${error}` : row.label}
         />
+        {sample !== null && ctx.threadRef !== null ? (
+          <span className="flex min-w-0 shrink items-center overflow-hidden">
+            <TokenSpeedChipSlot
+              variant="settled"
+              sample={sample}
+              environmentId={ctx.threadRef.environmentId}
+              threadId={ctx.threadRef.threadId}
+              threadRunning={isWorking}
+            />
+          </span>
+        ) : null}
         <TimelineRowTimestamp
           createdAt={row.createdAt}
           timestampFormat={ctx.timestampFormat}

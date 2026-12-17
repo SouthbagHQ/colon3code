@@ -590,6 +590,10 @@
       "types": "./src/state/threadVisits.ts",
       "default": "./src/state/threadVisits.ts"
     },
+    "./state/token-metrics": {
+      "types": "./src/state/tokenMetrics.ts",
+      "default": "./src/state/tokenMetrics.ts"
+    },
     "./state/turn-item-presentation": {
       "types": "./src/state/turnItemPresentation.ts",
       "default": "./src/state/turnItemPresentation.ts"

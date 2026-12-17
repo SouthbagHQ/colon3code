@@ -62,6 +62,19 @@ and permission claims match what the protocol can enforce.
 - **Reject conversation rollback before touching files** when the provider cannot roll back its
   conversation (see [checkpoints](./01_architecture.md#turn-completion-and-checkpoints)).
 
+## Turn token usage
+
+A provider gets a final token speed only when its settled root provider turn reports complete
+`turnTokenUsage`. The server derives and stores one sample per turn, not per model request: a turn
+with several requests still yields one sample, and the client's live `~N tok/s` estimate is never
+stored. `ProviderEventIngestor` records the sample when the root turn ends ([ingestor](../../apps/server/src/orchestration-v2/ProviderEventIngestor.ts)),
+derived by `deriveTurnMetricSample` ([shared](../../packages/shared/src/tokenMetrics.ts)), into
+the orchestration database `orchestration_v2_token_metrics_samples`, where it survives thread
+deletion. Resets are timestamp cutoffs in `orchestration_v2_token_metrics_resets`, not row
+deletes: resetting a chat hides earlier samples from that chat's session numbers and last turn
+while lifetime and other chats remain, and reset all cuts both ([TokenMetrics](../../apps/server/src/orchestration-v2/TokenMetrics.ts)).
+Lifetime totals therefore start with the first recorded sample and cannot be backfilled.
+
 ## Process, setup, and security boundaries
 
 - **Health checks must stay passive.** Background status and model probes must never open a session

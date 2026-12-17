@@ -451,6 +451,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("latex tex katex equations formulas markdown")],
   },
   {
+    id: "token-metrics",
+    title: msg("show token speed"),
+    to: "/settings/appearance",
+    searchTerms: [msg("tokens per second tps tok/s speed time to first token ttft throughput")],
+  },
+  {
     id: "panel-animations",
     title: msg("panel animations"),
     to: "/settings/appearance",

@@ -64,6 +64,7 @@ import * as EventSink from "../EventSink.ts";
 import * as EventStore from "../EventStore.ts";
 import * as ProjectionStore from "../ProjectionStore.ts";
 import * as ProviderEventIngestor from "../ProviderEventIngestor.ts";
+import * as TokenMetrics from "../TokenMetrics.ts";
 import * as ThreadCommandExecutor from "../ThreadCommandExecutor.ts";
 import { makeTurnInput } from "./AcpAdapterV2.testkit.ts";
 import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
@@ -3179,6 +3180,7 @@ describe("AntigravityAdapterV2 work after the prompt ends", () => {
               stores,
               eventSink,
               IdAllocator.layer,
+              TokenMetrics.layer.pipe(Layer.provide(database)),
               ThreadCommandExecutor.layer,
             ).pipe(Layer.provideMerge(git)),
           ),

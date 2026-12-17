@@ -402,6 +402,31 @@ export function AppearanceSettingsPanel() {
             />
           }
         />
+        <SettingsRow
+          {...searchableSetting("token-metrics")}
+          description={gt`Show tokens per second and time to first token in chats.`}
+          resetAction={
+            settings.tokenMetricsEnabled !== DEFAULT_UNIFIED_SETTINGS.tokenMetricsEnabled ? (
+              <SettingResetButton
+                ariaLabel={gt`reset token speed to default`}
+                onClick={() =>
+                  updateSettings({
+                    tokenMetricsEnabled: DEFAULT_UNIFIED_SETTINGS.tokenMetricsEnabled,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.tokenMetricsEnabled}
+              onCheckedChange={(checked) =>
+                updateSettings({ tokenMetricsEnabled: Boolean(checked) })
+              }
+              aria-label={gt`show token speed`}
+            />
+          }
+        />
         <AdvancedSettings
           targetIds={[
             searchableSetting("panel-animations").id,

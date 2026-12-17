@@ -91,6 +91,11 @@ import {
 } from "./providerPolicy.ts";
 import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 import { OrchestrationProjectShell } from "./orchestrationProject.ts";
+import {
+  TokenMetricsReport,
+  TokenMetricsReportInput,
+  TokenMetricsResetInput,
+} from "./tokenMetrics.ts";
 import { PROJECT_TRACKED_FOLDERS_MAX } from "./project.ts";
 import {
   TurnTokenUsage,
@@ -4354,6 +4359,8 @@ export const ORCHESTRATION_V2_WS_METHODS = {
   getWorktreeThreadIds: "orchestration.getWorktreeThreadIds",
   getOlderSettledThreads: "orchestration.getOlderSettledThreads",
   getThreadProjection: "orchestration.getThreadProjection",
+  getTokenMetrics: "orchestration.getTokenMetrics",
+  resetTokenMetrics: "orchestration.resetTokenMetrics",
   getWorkflowScript: "orchestration.getWorkflowScript",
   getNativeChildWork: "orchestration.getNativeChildWork",
   stopWorkflow: "orchestration.stopWorkflow",
@@ -5198,6 +5205,14 @@ export const OrchestrationV2RpcSchemas = {
   getThreadProjection: {
     input: OrchestrationV2GetThreadProjectionInput,
     output: OrchestrationV2ThreadProjection,
+  },
+  getTokenMetrics: {
+    input: TokenMetricsReportInput,
+    output: TokenMetricsReport,
+  },
+  resetTokenMetrics: {
+    input: TokenMetricsResetInput,
+    output: Schema.Struct({}),
   },
   stopWorkflow: {
     input: OrchestrationV2StopWorkflowInput,
