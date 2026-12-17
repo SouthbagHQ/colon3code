@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m as resolveMessage } from "~/i18n/messages";
+
 import { ProcessSignalActions } from "./ProcessSignalActions";
 import { resolveUsageAccess } from "@t3tools/client-runtime/state/usage-access";
 import { environmentSession } from "../../state/session";
@@ -830,7 +830,7 @@ function DiagnosticsSettingsBody() {
         const error = squashAtomCommandFailure(result);
         setOpenLogsDirectoryError(
           error instanceof Error
-            ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
+            ? (thrownErrorMessage(error, m) ?? error.message)
             : gt`oops, couldn't open the logs folder 3:`,
         );
       }
@@ -882,7 +882,7 @@ function DiagnosticsSettingsBody() {
           title: gt`couldn't confirm signal 3:`,
           description:
             error instanceof Error
-              ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
+              ? (thrownErrorMessage(error, m) ?? error.message)
               : gt`Failed to send ${{ signal }}.`,
         });
         return;
@@ -912,7 +912,7 @@ function DiagnosticsSettingsBody() {
           title: gt`couldn't send ${{ signal }} 3:`,
           description:
             error instanceof Error
-              ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
+              ? (thrownErrorMessage(error, m) ?? error.message)
               : gt`Failed to send ${{ signal }}.`,
         });
       }

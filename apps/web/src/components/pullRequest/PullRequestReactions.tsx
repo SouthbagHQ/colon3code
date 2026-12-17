@@ -9,7 +9,6 @@ import { msg, useGT, useLocale, useMessages } from "gt-react";
 import { SmilePlusIcon } from "~/icons";
 import { useState } from "react";
 
-import { m } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 
@@ -74,7 +73,7 @@ export function ReactionBar({
       return { signature: current.signature, values: next };
     });
     if (saved) return;
-    toastManager.add({ type: "error", title: m(msg("aw, that reaction didn't save 3:")) });
+    toastManager.add({ type: "error", title: messages(msg("aw, that reaction didn't save 3:")) });
   };
 
   if (shown.length === 0 && !canReact) return null;

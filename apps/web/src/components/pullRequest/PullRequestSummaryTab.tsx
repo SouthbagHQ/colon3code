@@ -35,7 +35,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { m, type MessageResolver } from "~/i18n/messages";
+import { type MessageResolver } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
@@ -672,7 +672,7 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
       console.error(error);
       toastManager.add({
         type: "error",
-        title: m(msg("oops, couldn't open the check details 3:")),
+        title: resolve(msg("oops, couldn't open the check details 3:")),
       });
     });
   };
@@ -796,7 +796,10 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
     const saved = result._tag === "Success";
     setDescriptionDraft((draft) => settleDescriptionSave(draft, key, saved));
     if (!saved) {
-      toastManager.add({ type: "error", title: m(msg("aw, the description didn't save 3:")) });
+      toastManager.add({
+        type: "error",
+        title: resolve(msg("aw, the description didn't save 3:")),
+      });
     }
     if (descriptionSavesRunning.current === 0) onRefresh();
     return saved;
@@ -831,7 +834,7 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
       });
       setCommentSaving(false);
       if (result._tag === "Failure") {
-        toastManager.add({ type: "error", title: m(msg("aw, the comment didn't save 3:")) });
+        toastManager.add({ type: "error", title: resolve(msg("aw, the comment didn't save 3:")) });
         return;
       }
       setCommentScope(null);
@@ -1101,7 +1104,6 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
           ) : null}
         </div>
         <WorkflowRunsAbout
-          environmentId={environmentId}
           item={{
             subject: detail.url,
             pullRequest: {

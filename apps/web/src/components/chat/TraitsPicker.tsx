@@ -27,7 +27,7 @@ import {
   cuteOptionDescription,
   cuteOptionLabel,
 } from "@t3tools/client-runtime/cuteTraits";
-import { msg, T, useMessages, type Msg } from "gt-react";
+import { type M, mSource, msg, T, useMessages, type Msg } from "gt-react";
 import { memo } from "react";
 import { GaugeIcon } from "~/icons";
 import {
@@ -41,7 +41,7 @@ import {
 } from "../ui/menu";
 import { useComposerDraftStore, DraftId } from "../../composerDraftStore";
 import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../providerModels";
-import { m, type MessageResolver } from "~/i18n/messages";
+import type { MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { Badge } from "../ui/badge";
 import { ComposerControl, ComposerControlIcon, type ComposerControlSize } from "./ComposerControl";
@@ -129,7 +129,7 @@ function getSelectedTraits(
   modelOptions: ProviderOptions | null | undefined,
   allowPromptInjectedEffort: boolean,
   includePlanAgent: boolean | undefined,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) {
   const caps = getProviderModelCapabilities(models, model, provider, includePlanAgent);
   const modelIsUnavailable =
@@ -250,17 +250,20 @@ export function getTraitsSectionVisibility(input: {
  * `withImplicitFastModeDefault`) so the persisted selection matches what the
  * picker would write.
  */
-export function getReasoningTraitStep(input: {
-  provider: ProviderDriverKind;
-  instanceId: ProviderInstanceId;
-  model: string;
-  models: ReadonlyArray<ServerProviderModel>;
-  modelOptions: ProviderOptions | undefined;
-  reportedModelSelection: ModelSelection | null | undefined;
-  prompt: string;
-  includePlanAgent?: boolean | undefined;
-  direction: 1 | -1;
-}) {
+export function getReasoningTraitStep(
+  input: {
+    provider: ProviderDriverKind;
+    instanceId: ProviderInstanceId;
+    model: string;
+    models: ReadonlyArray<ServerProviderModel>;
+    modelOptions: ProviderOptions | undefined;
+    reportedModelSelection: ModelSelection | null | undefined;
+    prompt: string;
+    includePlanAgent?: boolean | undefined;
+    direction: 1 | -1;
+  },
+  m: M,
+) {
   const selected = getSelectedTraits(
     input.provider,
     input.models,
@@ -269,6 +272,7 @@ export function getReasoningTraitStep(input: {
     input.modelOptions,
     true,
     input.includePlanAgent,
+    m,
   );
   if (selected.modelIsUnavailable || selected.ultrathinkInBodyText) return null;
   const descriptor = selected.selectDescriptors.find(isReasoningSelect);
@@ -393,7 +397,12 @@ export const ULTRATHINK_IN_BODY_NOTE = msg(
   'your prompt says "ultrathink", so it picks this option. remove it to choose your own ^w^',
 );
 
-const TraitsMenuContent = memo(function TraitsMenuContentImpl(props: TraitsSelectionInput) {
+type TraitsPickerProps = TraitsSelectionInput & { closeOnClick?: boolean };
+
+const TraitsMenuContent = memo(function TraitsMenuContentImpl({
+  closeOnClick = true,
+  ...props
+}: TraitsPickerProps) {
   const traits = useTraitsSelection(props);
   const resolve = useMessages();
   const {
@@ -457,7 +466,7 @@ const TraitsMenuContent = memo(function TraitsMenuContentImpl(props: TraitsSelec
                   key={option.id}
                   value={option.id}
                   hideIndicator
-                  closeOnClick
+                  closeOnClick={closeOnClick}
                   disabled={ultrathinkInBodyText && descriptor.id === primarySelectDescriptor?.id}
                 >
                   <span className="flex w-full min-w-0 flex-col">
@@ -489,7 +498,7 @@ const TraitsMenuContent = memo(function TraitsMenuContentImpl(props: TraitsSelec
               onValueChange={(value) => traits.changeBoolean(descriptor.id, value === "on")}
             >
               {(["on", "off"] as const).map((value) => (
-                <MenuRadioItem key={value} value={value} hideIndicator closeOnClick>
+                <MenuRadioItem key={value} value={value} hideIndicator closeOnClick={closeOnClick}>
                   <span className="flex w-full min-w-0 items-center justify-between gap-3">
                     <span>
                       {value === "on" ? (
@@ -514,7 +523,7 @@ export const TraitsPicker = memo(function TraitsPicker({
   hidden = false,
   disabled = false,
   ...props
-}: TraitsSelectionInput & {
+}: TraitsPickerProps & {
   size?: ComposerControlSize;
   hidden?: boolean;
   disabled?: boolean;

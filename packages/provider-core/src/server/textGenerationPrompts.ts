@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
-import { limitTitleMessage } from "./threadTitleContext.ts";
+import { limitTitleMessage, VOICE_MESSAGE } from "./threadTitleContext.ts";
 import type { BranchNamingOptions, ChatAttachment } from "@t3tools/contracts";
 
 import { limitSection } from "./textGenerationUtils.ts";
@@ -409,10 +409,13 @@ function avoidRule(projectTitle: string | undefined, others: string): string {
     : `- Avoid project names already visible in the UI, ${others}.`;
 }
 
-function lengthRule(hasInstructions: boolean): string {
-  return hasInstructions
-    ? "- Follow the user's title instructions at the end of this prompt. Where they conflict with these rules, including on length and format, they win."
-    : "- 3-8 words, fewer than 40 characters.";
+function titleStyleRules(hasInstructions: boolean): string {
+  if (hasInstructions) {
+    return "- Follow the user's title instructions at the end of this prompt. Where they conflict with these rules, including on length and format, they win.";
+  }
+  return `- Write a natural, specific sidebar label in the user's language, in the lowercase voice above. Aim for 24 characters and 2-4 words.
+- Before shortening, identify what would make a similar title wrong. Keep that distinction: the affected platform rather than the working one, an exact code name, or both sides of a comparison. Use “vs” for a true comparison.
+- Omit the project even if spaced differently. Cut generic verbs, process words, and redundant modifiers first. Go longer to keep meaning. Never clip a word or use ellipses.`;
 }
 
 // Keep shared editorial rules in these two prompts in sync.
@@ -437,10 +440,9 @@ Voice:
 - Titles are labels, not chat prose. No cat noises, no emoticons such as ":3" or "^w^", no trailing punctuation. The cuteness is in the tone, not the content.
 
 Editorial rules:
-${lengthRule(hasInstructions)}
-- Use a compact noun phrase or clear action phrase.
+${titleStyleRules(hasInstructions)}
 - Capture the umbrella goal when the request lists several symptoms or steps.
-- When asked about thread behavior, never include the referenced titles' topics. "[Fix login] why didn't this thread start?" means "Thread Startup Failure". Use linked topics only for requests about that work.
+- When asked about thread behavior, never include the referenced titles' topics. "[Fix login] why didn't this thread start?" means "thread startup failure". Use linked topics only for requests about that work.
 - Name the product change, not the mock, plan, report, branch, or PR used to produce it.
 - Models, subagents, tools, output formats, and monitoring instructions do not belong in the title unless they are themselves the topic.
 - For reviews, name what is being reviewed and the relevant concern. Avoid generic titles such as "Review PR 123" when linked or attached context reveals the subject.
@@ -451,7 +453,7 @@ ${avoidRule(projectTitle, "quotes, labels, filler, and trailing punctuation")}
 - Use attached images as primary context for UI issues.
 - When a URL or attachment is the only source of the subject, use available tools to inspect it directly.
 - Local git history is not evidence of what a linked PR or issue is about. Never title the thread after branch names, commit messages, or merged commits found in the checkout.
-- If a linked PR or issue cannot be read, fall back to the user's stated action plus its number, such as "take over PR 8588". This is the one case where a PR or issue number belongs in the title.`;
+- If a linked PR or issue cannot be read, fall back to the user's stated action plus its number, such as "PR 8588 takeover". This is the one case where a PR or issue number belongs in the title.`;
 }
 
 function regenerateThreadTitlePrompt(
@@ -465,7 +467,7 @@ Return JSON with keys title and needsRefinement. Set needsRefinement to false.
 
 Determine the title in this order:
 1. Read all USER messages first, from first to last, and find the durable subject they share. When the user explicitly switches to a new goal, the new goal is the subject. When the requests grew past the opening one into a broader body of work, such as many changes across one product, that broader work is the subject; the opening and latest requests are each only part of it. Weigh how many requests touch a topic, not how much text, assistant output, or linked context one request has.
-2. Use ASSISTANT messages to resolve vague links, unnamed code, and discovered product nouns. Do not promote one assistant finding into the thread subject unless the user adopts it as a new goal.
+2. Use ASSISTANT messages to resolve vague links, unnamed code, and discovered product nouns. A USER ${JSON.stringify(VOICE_MESSAGE)} asked for what the ASSISTANT's reply to it shows; title that request, never the recording. Do not promote one assistant finding into the thread subject unless the user adopts it as a new goal.
 3. Compare that subject with the previous title. Preserve accurate scope words, especially when earlier content is truncated. Replace the previous title when it is generic, artifact-based, a completion update, or contradicted by the thread.
 4. Title the durable subject and desired outcome, not the current workflow state.
 
@@ -475,10 +477,9 @@ Voice:
 - Titles are labels, not chat prose. No cat noises, no emoticons such as ":3" or "^w^", no trailing punctuation. The cuteness is in the tone, not the content.
 
 Editorial rules:
-${lengthRule(hasInstructions)}
-- Use a compact noun phrase or clear action phrase.
+${titleStyleRules(hasInstructions)}
 - Preserve the umbrella subject when later messages focus on one finding, provider, platform, or implementation detail.
-- When asked about thread behavior, never include the referenced titles' topics. "[Fix login] why didn't this thread start?" means "Thread Startup Failure". Use linked topics only for requests about that work.
+- When asked about thread behavior, never include the referenced titles' topics. "[Fix login] why didn't this thread start?" means "thread startup failure". Use linked topics only for requests about that work.
 - A thread progressing through research, planning, implementation, review, CI, merge, and monitoring has usually not changed subjects.
 - Ignore deliverables and operations such as mocks, plans, HTML, branches, PRs, tests, CI, commits, merging, and monitoring unless they are the actual topic.
 - Models, subagents, tools, output formats, and monitoring instructions do not belong in the title unless they are themselves the topic.
@@ -491,12 +492,12 @@ ${avoidRule(projectTitle, "PR numbers, quotes, labels, filler, and trailing punc
 - Use attached images as primary context for UI issues.
 - When a URL or attachment is the only source of the subject, use available tools to inspect it directly.
 - Local git history is not evidence of what a linked PR or issue is about. Never title the thread after branch names, commit messages, or merged commits found in the checkout.
-- If a linked PR or issue cannot be read, fall back to the user's stated action plus its number, such as "take over PR 8588". This is the one case where a PR or issue number belongs in the title.
-- Keep the previous title unchanged if it still covers the thread. A title that names only one early or recent part of a broader thread is not accurate. Otherwise return a meaningfully improved title, not a cosmetic paraphrase.
+- If a linked PR or issue cannot be read, fall back to the user's stated action plus its number, such as "PR 8588 takeover". This is the one case where a PR or issue number belongs in the title.
+- Keep the previous title unchanged if it still covers the thread and follows the title rules. Otherwise preserve the accurate details while correcting the scope or style.
 
 Examples of the distinction:
-- A subagent-monitoring review that finds a Codex roster bug remains "review subagent monitoring risks," not "Codex roster bug review."
-- A vague failing-test request later identified as a lazy thread-feed mismatch becomes "fix lazy thread feed test," not "prevent mobile feed regressions."
+- A subagent-monitoring review that finds a Codex roster bug remains "subagent monitoring risks," not "Codex roster bug."
+- A vague failing-test request later identified as a lazy thread-feed mismatch becomes "lazy thread feed test," not "mobile feed regressions."
 - A QR-sharing overhaul that ends with CI and merge work remains about QR sharing, not the PR lifecycle.`;
 }
 

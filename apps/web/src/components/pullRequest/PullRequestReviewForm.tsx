@@ -1,10 +1,8 @@
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId, PullRequestRef, PullRequestReviewVerdict } from "@t3tools/contracts";
 import { CheckIcon, MessageSquareIcon, XCircleIcon } from "~/icons";
-import { msg, useGT, useMessages, type Msg } from "gt-react";
+import { getMessages, msg, useGT, useMessages, type Msg } from "gt-react";
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
-
-import { m } from "~/i18n/messages";
 
 import {
   TextFieldDictationCover,
@@ -34,25 +32,25 @@ import { ApprovalNote } from "./pullRequestPresentation";
 const VERDICTS: ReadonlyArray<{
   readonly value: PullRequestReviewVerdict;
   readonly label: string | Msg;
-  readonly sent: () => string;
+  readonly sent: () => string | Msg;
   readonly icon: ReactNode;
 }> = [
   {
     value: "comment",
     label: msg({ context: "review verdict" })`comment`,
-    sent: () => m(msg("review submitted, all done :3")),
+    sent: () => msg("review submitted, all done :3"),
     icon: <MessageSquareIcon className="size-3" />,
   },
   {
     value: "approve",
     label: msg({ context: "review verdict" })`approve`,
-    sent: () => m(msg("review submitted, all done :3")),
+    sent: () => msg("review submitted, all done :3"),
     icon: <CheckIcon className="size-3" />,
   },
   {
     value: "request-changes",
     label: msg("request changes"),
-    sent: () => m(msg("changes requested :3")),
+    sent: () => msg("changes requested :3"),
     icon: <XCircleIcon className="size-3" />,
   },
 ];
@@ -135,13 +133,14 @@ export function PullRequestReviewForm({
       },
     });
     onPendingChange(false);
+    const messages = await getMessages();
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: m(msg("mrrp, the review didn't go through 3:")),
+        title: messages(msg("mrrp, the review didn't go through 3:")),
         description: readableFailure(
           squashAtomCommandFailure(result),
-          m(msg("The host said no to the review. Your draft is still here to try again 3:")),
+          messages(msg("The host said no to the review. Your draft is still here to try again 3:")),
         ),
       });
       onRefused();
@@ -153,7 +152,7 @@ export function PullRequestReviewForm({
       submittedComments.map((comment) => comment.id),
     );
     clearSummary(reviewKey, submittedBody);
-    toastManager.add({ type: "success", title: verdict.sent() });
+    toastManager.add({ type: "success", title: messages(verdict.sent()) });
     onSubmitted();
   };
 

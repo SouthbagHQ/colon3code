@@ -7,9 +7,9 @@ import type {
 } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 
-export const CHARS_PER_TOKEN = 4;
+const CHARS_PER_TOKEN = 4;
 export const LIVE_WINDOW_MS = 2_000;
-export const MIN_WINDOW_MS = 500;
+const MIN_WINDOW_MS = 500;
 
 export interface TurnMetricItemSpan {
   type: string;

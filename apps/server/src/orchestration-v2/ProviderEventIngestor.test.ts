@@ -60,7 +60,7 @@ const plan: OrchestrationV2PlanArtifact = {
   steps: [{ id: "1", text: "Count to three", status: "running" }],
 };
 
-const makeLayer = (customTokenMetrics?: Layer.Layer<TokenMetrics.TokenMetrics>) => {
+const makeLayer = <E = never>(customTokenMetrics?: Layer.Layer<TokenMetrics.TokenMetrics, E>) => {
   const database = SqlitePersistence.layerMemory;
   const tokenMetricsLayer = customTokenMetrics ?? TokenMetrics.layer.pipe(Layer.provide(database));
   const stores = Layer.merge(
@@ -247,7 +247,7 @@ const seedMetricsRun = Effect.gen(function* () {
   yield* eventSink.write({ events });
 });
 
-const ingestMetricsEvent = (event: ProviderAdapter.ProviderAdapterV2Event) =>
+const ingestMetricsEvent = (event: ProviderAdapter.ProviderAdapterEvent) =>
   Effect.gen(function* () {
     const ingestor = yield* ProviderEventIngestor.ProviderEventIngestorV2;
     return yield* ingestor.ingestNormalized({
@@ -262,7 +262,7 @@ const ingestMetricsEvent = (event: ProviderAdapter.ProviderAdapterV2Event) =>
 
 const turnItemEvent = (
   turnItem: OrchestrationV2TurnItem,
-): ProviderAdapter.ProviderAdapterV2Event => ({
+): ProviderAdapter.ProviderAdapterEvent => ({
   type: "turn_item.updated",
   driver: metricsDriver,
   turnItem,
@@ -270,7 +270,7 @@ const turnItemEvent = (
 
 const turnUpdatedEvent = (
   providerTurn: OrchestrationV2ProviderTurn,
-): ProviderAdapter.ProviderAdapterV2Event => ({
+): ProviderAdapter.ProviderAdapterEvent => ({
   type: "provider_turn.updated",
   driver: metricsDriver,
   providerTurn,
@@ -466,22 +466,25 @@ describe("ProviderEventIngestor token metrics", () => {
       const attempts = yield* Ref.make(0);
       const failingMetrics = Layer.effect(
         TokenMetrics.TokenMetrics,
-        Effect.succeed(
+        Effect.map(Effect.service(TokenMetrics.TokenMetrics), (real) =>
           TokenMetrics.TokenMetrics.of({
+            ...real,
+            readTurnMetricSource: () => Effect.succeed({ fallbackModel: "run-model", items: [] }),
             record: () =>
               Ref.updateAndGet(attempts, (count) => count + 1).pipe(
                 Effect.andThen(
                   Effect.fail(new TokenMetricsError({ message: "metrics store unavailable." })),
                 ),
               ),
-            read: () => Effect.die("unused"),
-            readTurnMetricSource: () => Effect.succeed({ fallbackModel: "run-model", items: [] }),
-            reset: () => Effect.die("unused"),
           }),
         ),
       );
 
-      const testLayer = makeLayer(failingMetrics);
+      const testLayer = makeLayer(
+        failingMetrics.pipe(
+          Layer.provide(TokenMetrics.layer.pipe(Layer.provide(SqlitePersistence.layerMemory))),
+        ),
+      );
       yield* Effect.gen(function* () {
         yield* seedMetricsRun;
         const stored = yield* ingestMetricsEvent(
@@ -499,17 +502,20 @@ describe("ProviderEventIngestor token metrics", () => {
       const started = yield* Deferred.make<void>();
       const interruptedMetrics = Layer.effect(
         TokenMetrics.TokenMetrics,
-        Effect.succeed(
+        Effect.map(Effect.service(TokenMetrics.TokenMetrics), (real) =>
           TokenMetrics.TokenMetrics.of({
-            record: () => Deferred.succeed(started, undefined).pipe(Effect.andThen(Effect.never)),
-            read: () => Effect.die("unused"),
+            ...real,
             readTurnMetricSource: () => Effect.succeed({ fallbackModel: "run-model", items: [] }),
-            reset: () => Effect.die("unused"),
+            record: () => Deferred.succeed(started, undefined).pipe(Effect.andThen(Effect.never)),
           }),
         ),
       );
 
-      const testLayer = makeLayer(interruptedMetrics);
+      const testLayer = makeLayer(
+        interruptedMetrics.pipe(
+          Layer.provide(TokenMetrics.layer.pipe(Layer.provide(SqlitePersistence.layerMemory))),
+        ),
+      );
       yield* Effect.gen(function* () {
         yield* seedMetricsRun;
         const recording = yield* ingestMetricsEvent(

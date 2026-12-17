@@ -1,6 +1,6 @@
 import { T, msg, useGT, useMessages } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
+
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   isAtomCommandInterrupted,
@@ -44,7 +44,8 @@ export function useProjectCloneBanner(activeProjectRef: ScopedProjectRef | null)
         stackedThreadToast({
           type: "error",
           title,
-          description: thrownErrorMessage(error, m) ?? m(msg("oops, something went wrong 3:")),
+          description:
+            thrownErrorMessage(error, messages) ?? messages(msg("oops, something went wrong 3:")),
         }),
       );
     }
@@ -87,8 +88,9 @@ export function useProjectCloneBanner(activeProjectRef: ScopedProjectRef | null)
             size="xs"
             variant="ghost"
             onClick={() =>
-              void runProjectCloneActionStable(m(msg("aw, couldn't cancel the clone 3:")), () =>
-                cancelProjectClone({ environmentId, input: { projectId } }),
+              void runProjectCloneActionStable(
+                messages(msg("aw, couldn't cancel the clone 3:")),
+                () => cancelProjectClone({ environmentId, input: { projectId } }),
               )
             }
           >
@@ -119,8 +121,9 @@ export function useProjectCloneBanner(activeProjectRef: ScopedProjectRef | null)
             size="xs"
             variant="ghost"
             onClick={() =>
-              void runProjectCloneActionStable(m(msg("aw, couldn't retry the clone 3:")), () =>
-                retryProjectClone({ environmentId, input: { projectId } }),
+              void runProjectCloneActionStable(
+                messages(msg("aw, couldn't retry the clone 3:")),
+                () => retryProjectClone({ environmentId, input: { projectId } }),
               )
             }
           >

@@ -20,7 +20,7 @@ import { CheckIcon, UserPlusIcon } from "~/icons";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
-import { m, type MessageResolver } from "~/i18n/messages";
+import { type MessageResolver } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
@@ -116,11 +116,11 @@ export function PullRequestReviewerPicker({
     toastManager.add({
       type: "error",
       title: requested
-        ? m(msg`aw, couldn't ask ${{ logins }} for a review 3:`)
-        : m(msg`oops, couldn't take back the review request to ${{ logins }} 3:`),
+        ? resolve(msg`aw, couldn't ask ${{ logins }} for a review 3:`)
+        : resolve(msg`oops, couldn't take back the review request to ${{ logins }} 3:`),
       description: readableFailure(
         squashAtomCommandFailure(result),
-        m(
+        resolve(
           msg(
             "the host said no. check that you have write access on this repository, and that they still have access to it 3:",
           ),

@@ -1,7 +1,7 @@
 import { useOwnerWindow } from "../../lib/ownerWindow";
 import { T, msg, useGT, useMessages } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
+
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { type EnvironmentId } from "@t3tools/contracts";
 import { type EnvironmentConnectionPresentation } from "@t3tools/client-runtime/connection";
@@ -102,8 +102,8 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: m(msg("oops, couldn't reconnect to that environment 3:")),
-          description: thrownErrorMessage(error, m) ?? m(msg("failed to reconnect.")),
+          title: messages(msg("oops, couldn't reconnect to that environment 3:")),
+          description: thrownErrorMessage(error, messages) ?? messages(msg("failed to reconnect.")),
         }),
       );
     }
@@ -131,8 +131,9 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: m(msg("oops, couldn't disconnect that server 3:")),
-            description: thrownErrorMessage(error, m) ?? m(msg("failed to disconnect.")),
+            title: messages(msg("oops, couldn't disconnect that server 3:")),
+            description:
+              thrownErrorMessage(error, messages) ?? messages(msg("failed to disconnect.")),
           }),
         );
       }

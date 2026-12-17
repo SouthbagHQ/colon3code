@@ -12,7 +12,7 @@ import {
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
 import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import { makePiAdapterV2, type PiAdapterV2DriverEnv } from "@t3tools/provider-pi/server";
+import { makePiAdapter, type PiAdapterDriverEnv } from "@t3tools/provider-pi/server";
 import type { PiSettings } from "@t3tools/provider-pi/settings";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
@@ -34,7 +34,7 @@ export function southbagCodeLaunchArgs(): ReadonlyArray<string> {
   return ["--append-system-prompt", buildRuntimeInstructions({ harness: "Southbag Code" })];
 }
 
-export type SouthbagCodeAdapterV2DriverEnv = PiAdapterV2DriverEnv;
+export type SouthbagCodeAdapterV2DriverEnv = PiAdapterDriverEnv;
 
 export const SouthbagCodeAdapterV2Driver: ProviderAdapterDriver<
   SouthbagCodeSettings,
@@ -44,7 +44,7 @@ export const SouthbagCodeAdapterV2Driver: ProviderAdapterDriver<
     function* (input: ProviderAdapterDriverCreateInput<SouthbagCodeSettings>) {
       const hostEnvironment = yield* HostProcess.Environment;
       const continuationRequests = yield* ProviderContinuationRequests.ProviderContinuationRequests;
-      return yield* makePiAdapterV2({
+      return yield* makePiAdapter({
         instanceId: input.instanceId,
         settings: southbagCodePiSettings({ ...input.config, enabled: input.enabled }),
         environment: yield* mergeProviderInstanceEnvironment(input.environment, hostEnvironment),

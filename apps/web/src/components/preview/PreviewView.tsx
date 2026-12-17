@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { m } from "~/i18n/messages";
+
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { settlePromise } from "@t3tools/client-runtime/state/runtime";
@@ -339,7 +339,7 @@ export function PreviewView({
         title: gt`hmm, couldn't open this address 3:`,
         description: isPreviewUrlNormalizationError(error)
           ? gt`Enter an http or https URL.`
-          : (thrownErrorMessage(error, m) ?? gt`an error occurred.`),
+          : (thrownErrorMessage(error, messages) ?? gt`an error occurred.`),
       });
     }
   };
@@ -359,7 +359,7 @@ export function PreviewView({
         title: gt`hmm, couldn't open this address 3:`,
         description: isPreviewUrlNormalizationError(error)
           ? gt`Enter an http or https URL.`
-          : (thrownErrorMessage(error, m) ?? gt`an error occurred.`),
+          : (thrownErrorMessage(error, messages) ?? gt`an error occurred.`),
       });
     }
   };
@@ -385,7 +385,7 @@ export function PreviewView({
       toastManager.add({
         type: "error",
         title: gt`hmm, couldn't change the browser tab 3:`,
-        description: thrownErrorMessage(error, m) ?? gt`an error occurred.`,
+        description: thrownErrorMessage(error, messages) ?? gt`an error occurred.`,
       });
       return;
     }
@@ -517,7 +517,7 @@ export function PreviewView({
       toastManager.add({
         type: "error",
         title: gt`hmm, couldn't move the browser tab 3:`,
-        description: thrownErrorMessage(error, m) ?? gt`an error occurred.`,
+        description: thrownErrorMessage(error, messages) ?? gt`an error occurred.`,
       });
       return;
     }
@@ -588,7 +588,7 @@ export function PreviewView({
       toastManager.add({
         type: "error",
         title: gt`oops, couldn't update the popped-out preview 3:`,
-        description: thrownErrorMessage(error, m) ?? gt`an error occurred.`,
+        description: thrownErrorMessage(error, messages) ?? gt`an error occurred.`,
       });
     });
   };
@@ -626,7 +626,7 @@ export function PreviewView({
       if (artifact.blob === undefined || artifact.sizeBytes > maxBytes) {
         return "error" in limit
           ? limit.error
-          : fileAttachmentTooLargeMessage(name, artifact.blob ? maxBytes : readableBytes, m);
+          : fileAttachmentTooLargeMessage(name, artifact.blob ? maxBytes : readableBytes, messages);
       }
       if (composerRef?.current?.getAttachmentTargetKey() !== draftKey) return wrongChat;
       file = new File([artifact.blob], name, { type: artifact.mimeType });
@@ -693,7 +693,7 @@ export function PreviewView({
       renderCaptureToast();
     };
     const failureDescription = (error: unknown) =>
-      thrownErrorMessage(error, m) ?? gt`an error occurred.`;
+      thrownErrorMessage(error, messages) ?? gt`an error occurred.`;
 
     function attachToChat() {
       if (attaching) return;
@@ -756,7 +756,7 @@ export function PreviewView({
           toastManager.add({
             type: "error",
             title: gt`hmm, couldn't stop the recording 3:`,
-            description: thrownErrorMessage(error, m) ?? gt`an error occurred.`,
+            description: thrownErrorMessage(error, messages) ?? gt`an error occurred.`,
           });
         },
       );
@@ -764,7 +764,7 @@ export function PreviewView({
     }
     if (record) {
       void startBrowserRecording(runtimeTabId, threadRef, tabId).catch((error) => {
-        const description = thrownErrorMessage(error, m) ?? gt`an error occurred.`;
+        const description = thrownErrorMessage(error, messages) ?? gt`an error occurred.`;
         if (isBrowserRecordingStartCancelledError(error)) return;
         toastManager.add({
           type: "error",
@@ -780,7 +780,7 @@ export function PreviewView({
         toastManager.add({
           type: "error",
           title: gt`aw, couldn't capture a screenshot 3:`,
-          description: thrownErrorMessage(error, m) ?? gt`an error occurred.`,
+          description: thrownErrorMessage(error, messages) ?? gt`an error occurred.`,
         });
       },
     );
