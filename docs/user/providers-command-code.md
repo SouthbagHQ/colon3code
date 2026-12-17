@@ -26,6 +26,6 @@ Turn on the plan toggle to have Command Code plan before it changes anything.
 
 ## Usage limits
 
-Command Code reads its API key from `COMMAND_CODE_API_KEY` or `~/.commandcode/auth.json` to report your plan's limits. Until you allow usage access for Command Code in **Settings → Providers → Usage access**, :3 Code doesn't read either.
+Command Code reads its API key from `COMMAND_CODE_API_KEY` or `~/.commandcode/auth.json` to report your plan's limits. Until you allow usage access for Command Code in **Settings → Providers → Usage access**, :3 Code doesn't read either to fetch usage limits.
 
-Once allowed, **Usage → Limits** shows your 5-hour, weekly, and monthly windows, plus a daily window when your plan has one. Pay-as-you-go accounts don't have these windows and show no limits.
+Once allowed, **Usage → Limits** shows your 5-hour and weekly windows, plus a daily window when your plan has one, and a monthly window for recognized subscription plans. Pay-as-you-go accounts don't have these windows and show no limits.

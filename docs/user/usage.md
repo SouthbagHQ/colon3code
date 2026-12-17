@@ -38,7 +38,7 @@ Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigr
 - **Reset credits**: Click an account segment/row to inspect plan details and redeem banked Codex/Claude reset credits via **Use reset** (Claude resets unavailable on macOS Keychain logins).
 - **Provider notes**:
   - **OpenCode**: OpenCode 2 servers with usage reporting show Go allowances and Console budgets for the connected workspace. Local servers can also report Go usage from a Go API key (`OPENCODE_API_KEY`).
-  - **Command Code**: Reports 5-hour, weekly, and monthly windows (plus a daily window when your plan has one) with its API key (`COMMAND_CODE_API_KEY` or `~/.commandcode/auth.json`) after you allow usage access. Pay-as-you-go accounts show no limits.
+  - **Command Code**: Reports 5-hour and weekly windows (plus a daily window when your plan has one, and a monthly window for recognized plans) with its API key (`COMMAND_CODE_API_KEY` or `~/.commandcode/auth.json`) after you allow usage access. Pay-as-you-go accounts show no limits.
   - **Grok Build**: Reports monthly Auto + API quotas via `CURSOR_AUTH_TOKEN` or default-endpoint sign-in/`CURSOR_API_KEY`.
   - **Antigravity**: Google sign-ins report the Gemini and Claude/GPT 5-hour and weekly limits through `agy usage`, which needs Antigravity 1.5.22 or newer. The same Google account is not matched across environments, so it can appear once per environment.
   - **Muse Code**: Reports session/weekly limits after running in a thread (not persisted across restarts).

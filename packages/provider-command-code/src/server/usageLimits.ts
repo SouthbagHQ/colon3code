@@ -99,8 +99,10 @@ function monthlyWindow(
   const purchased = nonNegative(credits?.purchasedCredits);
   const free = nonNegative(credits?.freeCredits);
   const remaining = monthly + purchased + free;
-  // The CLI only shows the bar when some credit balance is reported.
-  if (remaining <= 0) return undefined;
+  // The CLI only shows the bar when some credit balance is reported; an explicit zero is exhausted.
+  const reportedZero =
+    credits?.monthlyCredits === 0 && credits.purchasedCredits === 0 && credits.freeCredits === 0;
+  if (remaining <= 0 && !reportedZero) return undefined;
   const pool = Math.max(planTotal, monthly) + purchased + free;
   const usedPercent = clampPercent(((pool - remaining) / pool) * 100);
   const periodEnd =

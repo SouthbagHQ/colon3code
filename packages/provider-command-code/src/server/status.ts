@@ -83,8 +83,8 @@ const snapshot = (
   checkedAt: string,
   probe: ProviderProbeResult,
   listed: ReadonlyArray<ServerProviderModel> = COMMAND_CODE_BUILT_IN_MODELS,
-) =>
-  buildServerProvider({
+): ServerProviderDraft => ({
+  ...buildServerProvider({
     driver: COMMAND_CODE_DRIVER_KIND,
     presentation: COMMAND_CODE_PRESENTATION,
     enabled: settings.enabled,
@@ -95,7 +95,10 @@ const snapshot = (
       COMMAND_CODE_MODEL_CAPABILITIES,
     ),
     probe,
-  });
+  }),
+  // Text generation has no Command Code backend; see `unsupportedTextGeneration`.
+  supportsTextGeneration: false,
+});
 
 /**
  * The models a Command Code session advertises, with "default" first. The CLI

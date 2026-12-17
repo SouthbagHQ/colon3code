@@ -121,6 +121,23 @@ describe("Command Code usage limits", () => {
     expect(limits.unavailable).toBeUndefined();
   });
 
+  it("reports an exhausted monthly window only when every balance is explicitly zero", () => {
+    const zero = { monthlyCredits: 0, purchasedCredits: 0, freeCredits: 0 };
+    const exhausted = commandCodeUsageToLimits(
+      { credits: { credits: zero, windowLimits: { limited: false } }, subscription: activePro },
+      checkedAt,
+    );
+    expect(exhausted.windows).toEqual([{ ...monthlyWindow, usedPercent: 100 }]);
+    const missing = commandCodeUsageToLimits(
+      {
+        credits: { credits: { monthlyCredits: 0 }, windowLimits: { limited: false } },
+        subscription: activePro,
+      },
+      checkedAt,
+    );
+    expect(missing.windows).toEqual([]);
+  });
+
   it("reports accounts with neither windows nor a monthly plan as unsupported", () => {
     for (const credits of [
       { windowLimits: { limited: false, fiveHour: { used: 1, cap: 100 } } },

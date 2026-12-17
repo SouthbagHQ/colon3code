@@ -187,6 +187,7 @@ export const CommandCodeDriver: ProviderDriver<CommandCodeSettings, CommandCodeD
       snapshot,
       orchestrationAdapter,
       textGeneration: unsupportedTextGeneration,
+      invalidateCaches: Ref.set(probedModels, Option.none()),
     } satisfies ProviderInstance;
   }),
 };
