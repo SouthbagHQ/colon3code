@@ -998,9 +998,9 @@ describe("MessagesTimeline work rows", () => {
       }),
     );
     const row = screen.button(/Which target\?/);
-    expect(row.textContent).toContain("Submit empty value · None selected");
+    expect(row.textContent).toContain("Submit empty value · none selected");
     await click(row);
-    await vi.waitFor(() => expect(screen.text()).toContain("Which extras?None selected"));
+    await vi.waitFor(() => expect(screen.text()).toContain("Which extras?none selected"));
   });
 });
 
@@ -2806,7 +2806,7 @@ it("keeps the selected minimap turn on assistive activation without pointer coor
     { router: false },
   );
   const button = screen.container.querySelector<HTMLButtonElement>(
-    'button[aria-label^="Jump to message"]',
+    'button[aria-label^="jump to message"]',
   )!;
   await act(() => ref.current?.setCurrentIndex(2));
   await act(() => button.focus());

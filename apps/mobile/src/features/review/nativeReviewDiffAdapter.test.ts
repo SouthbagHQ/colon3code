@@ -60,7 +60,7 @@ describe("getCachedNativeReviewDiffData", () => {
     const input = { parsedDiff: { ...parsedDiff, files: [file] } };
     const before = getCachedNativeReviewDiffData(input);
     expect(before.rows.find((row) => row.kind === "notice")?.text).toBe(
-      "This file was renamed without modifications.",
+      "this file was renamed without modifications.",
     );
     const after = getCachedNativeReviewDiffData({
       ...input,

@@ -51,6 +51,6 @@ describe("buildTraitsTriggerDisplay", () => {
       ultrathinkPromptControlled: false,
     });
 
-    expect(display).toMatchObject({ label: "Rápido", speedIcon: "fast" });
+    expect(display).toMatchObject({ label: "rápido", speedIcon: "fast" });
   });
 });

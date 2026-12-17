@@ -129,7 +129,7 @@ it("focuses the checked permission and navigates with Left and Right arrows in a
   });
 
   await vi.waitFor(() => {
-    expect(popoutWindow.document.activeElement?.getAttribute("aria-label")).toBe("Full access");
+    expect(popoutWindow.document.activeElement?.getAttribute("aria-label")).toBe("full access");
   });
 
   const press = (key: string) =>
@@ -141,8 +141,8 @@ it("focuses the checked permission and navigates with Left and Right arrows in a
     });
 
   await press("ArrowLeft");
-  expect(popoutWindow.document.activeElement?.getAttribute("aria-label")).toBe("Auto");
+  expect(popoutWindow.document.activeElement?.getAttribute("aria-label")).toBe("auto");
 
   await press("ArrowRight");
-  expect(popoutWindow.document.activeElement?.getAttribute("aria-label")).toBe("Full access");
+  expect(popoutWindow.document.activeElement?.getAttribute("aria-label")).toBe("full access");
 });

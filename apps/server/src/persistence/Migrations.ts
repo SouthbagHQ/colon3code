@@ -495,6 +495,11 @@ const forgetForkLegacyMigrations = Effect.fn("forgetForkLegacyMigrations")(funct
     SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'effect_sql_migrations'
   `;
   if (tables.length === 0) return;
+  // Only write when the row is there, so a read-only recheck of an up-to-date database stays read-only.
+  const legacy = yield* sql`
+    SELECT 1 FROM effect_sql_migrations WHERE migration_id = 137 AND name = 'TokenMetrics'
+  `;
+  if (legacy.length === 0) return;
   yield* sql`DELETE FROM effect_sql_migrations WHERE migration_id = 137 AND name = 'TokenMetrics'`;
 });
 

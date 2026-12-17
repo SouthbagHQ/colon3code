@@ -173,7 +173,7 @@ it("uses Shift+Enter to go backward through matching PDF pages", async () => {
     await expect.element(screen.getByText("1 / 3 pages"), { timeout: 10_000 }).toBeVisible();
     (screen.getByRole("region", { name: "Budget PDF" }).element() as HTMLElement).focus();
     await userEvent.keyboard("{ControlOrMeta>}f{/ControlOrMeta}");
-    const find = screen.getByRole("searchbox", { name: "Find in PDF" });
+    const find = screen.getByRole("searchbox", { name: "find in PDF" });
     await find.fill("budget");
     const status = screen.getByRole("status");
     await expect.element(status).toHaveTextContent("1/3");

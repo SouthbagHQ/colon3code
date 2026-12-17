@@ -74,7 +74,7 @@ describe("confirm dialog coordinator", () => {
 describe("resolveConfirmDialogCopy", () => {
   it("does not split mid-URL on query-string question marks", () => {
     expect(resolveConfirmDialogCopy("Open https://example.com?foo=bar", mSource)).toEqual({
-      title: "Confirm action",
+      title: "confirm action",
       description: "Open https://example.com?foo=bar",
     });
 

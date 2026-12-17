@@ -111,12 +111,12 @@ it("finds a command with no shortcut in search and assigns one", async () => {
     async () => {
       await using screen = await render(<KeybindingsSettingsPanel />);
 
-      await userEvent.type(screen.getByRole("searchbox", { name: "Search keybindings" }), "cite");
+      await userEvent.type(screen.getByRole("searchbox", { name: "search keybindings" }), "cite");
       await screen
-        .getByRole("button", { name: "Edit shortcut for Chat: Cite Selection: Unassigned" })
+        .getByRole("button", { name: "edit shortcut for Chat: Cite Selection: unassigned" })
         .click();
       await userEvent.keyboard("{Control>}{Alt>}j{/Alt}{/Control}");
-      await screen.getByRole("button", { name: "Save" }).click();
+      await screen.getByRole("button", { name: "save" }).click();
       expect(mutate).toHaveBeenLastCalledWith({
         environmentId: "env",
         input: { command: "chat.citeSelection", key: expect.any(String) },

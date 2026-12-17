@@ -355,7 +355,7 @@ describe("deriveMessagesTimelineRows", () => {
       supportsConversationRollback: false,
     });
     expect(rows.find((row) => row.kind === "context-compaction")).toMatchObject({
-      label: "Context compacted 45,6K → 12,5K tokens",
+      label: "context compacted 45,6K → 12,5K tokens",
       tokenCounts: { before: "45,6K", after: "12,5K" },
     });
   });

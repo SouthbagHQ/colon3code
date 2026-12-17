@@ -614,14 +614,14 @@ it("refreshes inline review pagination when comment count or cursor changes", as
     },
   ];
   await using screen = await render(tab(0, null, undefined, undefined, thread(1)), { container });
-  await expect.element(screen.getByRole("button", { name: "Open · 1 comment" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "open · 1 comment" })).toBeVisible();
   await screen.rerender(tab(0, null, undefined, undefined, thread(2)));
-  await expect.element(screen.getByRole("button", { name: "Open · 2 comments" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "open · 2 comments" })).toBeVisible();
   await expect
-    .element(screen.getByRole("button", { name: "Load more comments", exact: true }))
+    .element(screen.getByRole("button", { name: "load more comments", exact: true }))
     .not.toBeInTheDocument();
   await screen.rerender(tab(0, null, undefined, undefined, thread(2, "page-2")));
   await expect
-    .element(screen.getByRole("button", { name: "Load more comments", exact: true }))
+    .element(screen.getByRole("button", { name: "load more comments", exact: true }))
     .toBeVisible();
 });

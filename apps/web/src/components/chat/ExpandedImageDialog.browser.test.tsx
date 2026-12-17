@@ -55,7 +55,7 @@ describe("ExpandedImageDialog", () => {
       const firstRequest = await pausedRequests[0]!.promise;
       expect(firstRequest).toBeDefined();
       expect(pausedCount).toBe(1);
-      await userEvent.click(page.getByRole("button", { name: "Next media" }));
+      await userEvent.click(page.getByRole("button", { name: "next media" }));
       await cancellation(firstRequest!).promise;
       const secondRequest = await pausedRequests[1]!.promise;
       expect(secondRequest).toBeDefined();
@@ -275,7 +275,7 @@ describe("ExpandedImageDialog", () => {
 
     const drawButton = await vi.waitFor(() => {
       const button = popoutWindow.document.querySelector<HTMLButtonElement>(
-        'button[aria-label="Draw on image"]:not(:disabled)',
+        'button[aria-label="draw on image"]:not(:disabled)',
       );
       if (button === null) throw new Error("waiting for enabled Draw on image button");
       return button;
@@ -286,7 +286,7 @@ describe("ExpandedImageDialog", () => {
 
     const overlay = await vi.waitFor(() => {
       const svg = popoutWindow.document.querySelector<SVGSVGElement>(
-        'svg[aria-label="Draw on shot.png"]',
+        'svg[aria-label="draw on shot.png"]',
       );
       if (svg === null) throw new Error("waiting for annotation overlay");
       return svg;
@@ -303,7 +303,7 @@ describe("ExpandedImageDialog", () => {
 
     // Tool shortcut `t` switches to Text tool in the pop-out.
     const textTool = popoutWindow.document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Add a text label (T)"]',
+      'button[aria-label="add a text label (T)"]',
     );
     if (textTool === null) throw new Error("expected Text tool button");
     expect(textTool.getAttribute("aria-pressed")).toBe("false");
@@ -332,7 +332,7 @@ describe("ExpandedImageDialog", () => {
     await press("Escape");
     expect(popoutWindow.document.querySelector('input[aria-label="Text label"]')).toBeNull();
     expect(
-      popoutWindow.document.querySelector('svg[aria-label="Draw on shot.png"]'),
+      popoutWindow.document.querySelector('svg[aria-label="draw on shot.png"]'),
     ).not.toBeNull();
 
     // Committing a text label and pressing Mod+Z undoes it in the pop-out.

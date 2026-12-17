@@ -176,7 +176,7 @@ it("keeps the citation comment open and draft intact when undoing past the comme
     .toHaveAttribute("data-prompt", "my draft message");
 
   await userEvent.click(screen.getByRole("button", { name: "Cite" }));
-  const comment = page.getByLabelText("Comment on selected text");
+  const comment = page.getByLabelText("comment on selected text");
   await expect.element(comment).toHaveFocus();
   await expect
     .element(screen.getByRole("status"))

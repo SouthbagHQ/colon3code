@@ -221,7 +221,7 @@ it.each([
     await act(async () => control.focus());
     await userEvent.keyboard("{Escape}");
     await expect
-      .element(screen.getByRole("list", { name: "Stashed prompts" }))
+      .element(screen.getByRole("list", { name: "stashed prompts" }))
       .not.toBeInTheDocument();
     expect(speech.cancel).not.toHaveBeenCalled();
     await act(async () => control.focus());
@@ -237,7 +237,7 @@ it("cancels dictation on Escape from a control the open stash drawer does not se
   await act(async () => row.focus());
   await userEvent.keyboard("{Escape}");
   expect(speech.cancel).toHaveBeenCalledOnce();
-  await expect.element(screen.getByRole("list", { name: "Stashed prompts" })).toBeInTheDocument();
+  await expect.element(screen.getByRole("list", { name: "stashed prompts" })).toBeInTheDocument();
 });
 
 it("leaves Escape to an open find bar unless the terminal has focus outside it", async () => {

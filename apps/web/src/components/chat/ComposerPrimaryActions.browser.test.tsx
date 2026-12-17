@@ -116,7 +116,7 @@ it("shows a shortcut stop as Stopping without guarding the action that replaces 
   await using screen = await render(<ComposerPrimaryActions {...props} stopRef={stopRef} />);
   await act(() => stopRef.current?.requestStop());
   await act(() => stopRef.current?.requestStop());
-  expect(screen.getByRole("button", { name: "Stopping", exact: true }).element()).toBeDisabled();
+  expect(screen.getByRole("button", { name: "stopping", exact: true }).element()).toBeDisabled();
   expect(props.onInterrupt).toHaveBeenCalledTimes(1);
   await screen.rerender(
     <ComposerPrimaryActions
@@ -128,7 +128,7 @@ it("shows a shortcut stop as Stopping without guarding the action that replaces 
     />,
   );
   await act(() =>
-    (screen.getByRole("button", { name: "Resume thread" }).element() as HTMLButtonElement).click(),
+    (screen.getByRole("button", { name: "resume thread" }).element() as HTMLButtonElement).click(),
   );
   expect(props.onResume).toHaveBeenCalledTimes(1);
 });

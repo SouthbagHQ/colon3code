@@ -568,7 +568,7 @@ it("Escape in the empty composer shows Stop as Stopping, like a click", async ()
     // AppRoot brings its own router.
     router: false,
   });
-  await expect.element(page.getByRole("button", { name: "Stop generation" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "stop generation" })).toBeVisible();
 
   await userEvent.click(page.getByTestId("composer-editor"));
   await userEvent.keyboard("{Escape}");
@@ -581,7 +581,7 @@ it("Escape in the empty composer shows Stop as Stopping, like a click", async ()
   // The accepted interrupt's events never arrive, so the run stays active, as it does while
   // the provider is still stopping.
   await expect
-    .element(page.getByRole("button", { name: "Stopping" }), { timeout: 2_000 })
+    .element(page.getByRole("button", { name: "stopping" }), { timeout: 2_000 })
     .toBeDisabled();
 });
 
@@ -742,7 +742,7 @@ it("returns focus to the pop-out composer when one of its menus closes", async (
   const popoutWindow = threadPopoutWindow(threadRef)!;
   const popout = popoutWindow.document;
   const trigger = await vi.waitFor(() => {
-    const button = popout.querySelector<HTMLButtonElement>('button[aria-label="GPT-5.4"]');
+    const button = popout.querySelector<HTMLButtonElement>('button[aria-label="gpt-5.4 ^w^"]');
     expect(button).not.toBeNull();
     return button!;
   });
@@ -834,7 +834,7 @@ it("focuses the composer without accepting a suggestion when clicking the Tab hi
     // AppRoot brings its own router.
     router: false,
   });
-  await page.getByRole("button", { name: "Use suggested prompt" }).click();
+  await page.getByRole("button", { name: "use suggested prompt" }).click();
   const editor = page.getByTestId("composer-editor");
   await expect.element(editor).toHaveFocus();
   expect(editor.element().textContent).toBe("");
@@ -1175,7 +1175,7 @@ it("a sent message keeps its prompt in the saved draft until its file finishes u
   await userEvent.click(editor);
   await insertText("Summarise the slowest steps");
   await userEvent.keyboard("{Enter}");
-  await expect.element(page.getByText("Sending…").first()).toBeVisible();
+  await expect.element(page.getByText("sending…").first()).toBeVisible();
 
   expect(dispatchedCommands().map((sent) => sent.type)).not.toContain("message.dispatch");
   // The composer is empty again; a reload must still bring back the unsent prompt.

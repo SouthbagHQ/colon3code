@@ -443,7 +443,7 @@ describe("bounded binary previews", () => {
     );
     await vi.waitFor(() =>
       expect(screen.container.querySelector('[role="alert"]')?.textContent).toContain(
-        "The attachment is unavailable.",
+        "aw, that attachment isn't available 3:",
       ),
     );
     await screen.getByRole("button", { name: "try again" }).click();
