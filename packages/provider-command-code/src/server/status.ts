@@ -1,3 +1,4 @@
+import { loadProviderModule } from "@t3tools/provider-core/server/lazyAdapter";
 import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
 import {
   type ModelCapabilities,
@@ -20,11 +21,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { ChildProcess, type ChildProcessSpawner } from "effect/process";
 
-import {
-  commandCodeCliEnvironment,
-  makeCommandCodeAcpRuntime,
-  resolveCommandCodeBinary,
-} from "./acpSupport.ts";
+import { commandCodeCliEnvironment, resolveCommandCodeBinary } from "./constants.ts";
 import {
   AUTH_PROBE_TIMEOUT_MS,
   buildSelectOptionDescriptor,
@@ -136,6 +133,7 @@ const probeCommandCodeModels = Effect.fn("CommandCodeProvider.probeCommandCodeMo
   settings: CommandCodeSettings,
   environment: NodeJS.ProcessEnv,
 ) {
+  const { makeCommandCodeAcpRuntime } = yield* loadProviderModule(() => import("./acpSupport.ts"));
   const runtime = yield* makeCommandCodeAcpRuntime({
     settings,
     environment,
@@ -154,7 +152,7 @@ export const buildInitialCommandCodeProviderSnapshot = Effect.fn(
 )(function* (settings: CommandCodeSettings): Effect.fn.Return<ServerProviderDraft> {
   const now = yield* DateTime.now;
   return snapshot(settings, DateTime.formatIso(now), {
-    installed: settings.enabled,
+    installed: false,
     version: null,
     status: "warning",
     auth: { status: "unknown" },

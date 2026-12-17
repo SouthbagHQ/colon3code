@@ -31,7 +31,10 @@ import {
   type ProviderSnapshotSettings,
 } from "@t3tools/provider-core/server/snapshotSettings";
 import type { ProviderTextGeneration } from "@t3tools/provider-core/server/textGeneration";
-import { type CommandCodeAdapterV2DriverEnv, commandCodeAdapterV2Driver } from "./adapter.ts";
+import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+import type { CommandCodeAdapterDriverEnv } from "./adapter.ts";
+import { CommandCodeProviderCapabilities } from "./constants.ts";
 import {
   buildInitialCommandCodeProviderSnapshot,
   checkCommandCodeProviderStatus,
@@ -66,7 +69,7 @@ const unsupportedTextGeneration: ProviderTextGeneration = (() => {
 })();
 
 export type CommandCodeDriverEnv =
-  | CommandCodeAdapterV2DriverEnv
+  | CommandCodeAdapterDriverEnv
   | ChildProcessSpawner.ChildProcessSpawner
   | SecureRandom.SecureRandom
   | ProviderHost.ProviderHost
@@ -157,26 +160,22 @@ export const CommandCodeDriver: ProviderDriver<CommandCodeSettings, CommandCodeD
       ),
     );
 
-    const orchestrationAdapter = yield* commandCodeAdapterV2Driver
-      .create({
-        instanceId,
-        displayName,
-        accentColor,
-        environment,
-        enabled,
-        config: effectiveConfig,
-      })
-      .pipe(
-        Effect.mapError(
-          (cause) =>
-            new ProviderDriverError({
-              driver: DRIVER_KIND,
-              instanceId,
-              detail: "Failed to build Command Code orchestration adapter.",
-              cause,
-            }),
-        ),
-      );
+    const orchestrationAdapter = yield* makeLazyProviderAdapter({
+      instanceId,
+      driver: DRIVER_KIND,
+      getCapabilities: () => Effect.succeed(CommandCodeProviderCapabilities),
+      planSelectionTransition: (transition) => Effect.succeed(acpSelectionTransition(transition)),
+      loadModule: () => import("./adapter.ts"),
+      create: ({ commandCodeAdapterDriver }) =>
+        commandCodeAdapterDriver.create({
+          instanceId,
+          displayName,
+          accentColor,
+          environment,
+          enabled,
+          config: effectiveConfig,
+        }),
+    });
 
     return {
       instanceId,
