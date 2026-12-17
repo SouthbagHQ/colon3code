@@ -8,25 +8,11 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 
 import * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import { commandCodeCliEnvironment, resolveCommandCodeBinary } from "./constants.ts";
+
+export { commandCodeCliEnvironment, resolveCommandCodeBinary };
 
 const COMMAND_CODE_ACP_ARGS = ["acp"] as const;
-
-/** Keeps the CLI from replacing itself while T3 runs it. */
-export function commandCodeCliEnvironment(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return { ...environment, COMMANDCODE_SKIP_UPDATES: "1" };
-}
-
-/**
- * The default `cmd` is the Windows shell there, so Windows runs Command Code's
- * `cmdc` bin. Custom paths are used as configured.
- */
-export function resolveCommandCodeBinary(
-  binaryPath: string | null | undefined,
-  platform: NodeJS.Platform,
-): string {
-  const configured = binaryPath || "cmd";
-  return configured === "cmd" && platform === "win32" ? "cmdc" : configured;
-}
 
 export function buildCommandCodeAcpSpawnInput(
   settings: Pick<CommandCodeSettings, "binaryPath"> | null | undefined,

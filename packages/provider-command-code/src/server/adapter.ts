@@ -1,6 +1,6 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveSelfInvocation, type SelfInvocation } from "@t3tools/shared/nodeRuntime";
-import { ProviderDriverKind, type OrchestrationV2ProviderCapabilities } from "@t3tools/contracts";
+import { ProviderDriverKind } from "@t3tools/contracts";
 import { readCustomModelEntries } from "@t3tools/shared/model";
 import type { CommandCodeSettings } from "../settings.ts";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
@@ -14,10 +14,9 @@ import * as EffectAcpErrors from "effect-acp/errors";
 
 import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
 import {
-  AcpProviderCapabilitiesV2,
-  makeAcpAdapterV2,
-  type AcpAdapterV2Flavor,
-  type AcpAdapterV2RuntimeInput,
+  makeAcpAdapter,
+  type AcpAdapterFlavor,
+  type AcpAdapterRuntimeInput,
 } from "@t3tools/provider-acp/server/adapter";
 import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/nativeLogging";
 import {
@@ -32,38 +31,27 @@ import type * as McpProviderSessions from "@t3tools/provider-core/server/McpProv
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import type * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import { makeCommandCodeAcpRuntime } from "./acpSupport.ts";
+import { CommandCodeProviderCapabilities } from "./constants.ts";
 import { commandCodeUsageLimitResetAt, isCommandCodeUsageLimitError } from "./usageLimits.ts";
 
 const COMMAND_CODE_PROVIDER = ProviderDriverKind.make("command-code");
 
-const CommandCodeProviderCapabilitiesV2 = {
-  ...AcpProviderCapabilitiesV2,
-  sessions: {
-    ...AcpProviderCapabilitiesV2.sessions,
-    supportsModelSwitchInSession: true,
-  },
-  tools: {
-    ...AcpProviderCapabilitiesV2.tools,
-    supportsMcpTools: true,
-  },
-} satisfies OrchestrationV2ProviderCapabilities;
-
-interface CommandCodeAdapterV2Options {
-  readonly instanceId: Parameters<typeof makeAcpAdapterV2>[0]["instanceId"];
+interface CommandCodeAdapterOptions {
+  readonly instanceId: Parameters<typeof makeAcpAdapter>[0]["instanceId"];
   readonly settings: CommandCodeSettings;
   readonly environment: NodeJS.ProcessEnv;
   readonly selfInvocation: SelfInvocation;
-  readonly nativeLogging?: Parameters<typeof makeAcpAdapterV2>[0]["nativeLogging"];
+  readonly nativeLogging?: Parameters<typeof makeAcpAdapter>[0]["nativeLogging"];
   /** Replaces the `cmd acp` launch (replay tests). Command Code's session setup still applies. */
   readonly makeRuntime?: (
-    input: AcpAdapterV2RuntimeInput,
+    input: AcpAdapterRuntimeInput,
   ) => Effect.Effect<
     AcpSessionRuntime.AcpSessionRuntime["Service"],
     EffectAcpErrors.AcpError,
     ChildProcessSpawner.ChildProcessSpawner | SecureRandom.SecureRandom | Scope.Scope
   >;
   readonly assertComplete?: Effect.Effect<void, EffectAcpErrors.AcpError>;
-  readonly testHooks?: Parameters<typeof makeAcpAdapterV2>[0]["testHooks"];
+  readonly testHooks?: Parameters<typeof makeAcpAdapter>[0]["testHooks"];
 }
 
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
@@ -80,10 +68,10 @@ function commandCodePromptFailure(cause: unknown) {
   });
 }
 
-function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterV2Options): AcpAdapterV2Flavor {
+function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterOptions): AcpAdapterFlavor {
   const makeRuntime =
     options.makeRuntime ??
-    ((input: AcpAdapterV2RuntimeInput) => {
+    ((input: AcpAdapterRuntimeInput) => {
       const { runtimePolicy: _runtimePolicy, processEnvironment, ...runtimeInput } = input;
       return makeCommandCodeAcpRuntime({
         ...runtimeInput,
@@ -94,7 +82,7 @@ function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterV2Options): 
   return {
     driver: COMMAND_CODE_PROVIDER,
     runtimeHarness: "Command Code",
-    capabilities: CommandCodeProviderCapabilitiesV2,
+    capabilities: CommandCodeProviderCapabilities,
     // Command Code can't start a stdio MCP bridge on Windows: it spawns MCP commands through
     // cmd.exe, which splits the unquoted ":3 Code" executable path. So it always takes T3's endpoint over HTTP.
     mcpOverHttp: true,
@@ -113,10 +101,10 @@ function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterV2Options): 
   };
 }
 
-const makeCommandCodeAdapterV2 = Effect.fn("makeCommandCodeAdapterV2")(function* (
-  options: CommandCodeAdapterV2Options,
+export const makeCommandCodeAdapter = Effect.fn("makeCommandCodeAdapter")(function* (
+  options: CommandCodeAdapterOptions,
 ) {
-  return yield* makeAcpAdapterV2({
+  return yield* makeAcpAdapter({
     instanceId: options.instanceId,
     flavor: makeCommandCodeAcpAdapterFlavor(options),
     selfInvocation: options.selfInvocation,
@@ -125,7 +113,7 @@ const makeCommandCodeAdapterV2 = Effect.fn("makeCommandCodeAdapterV2")(function*
   });
 });
 
-export type CommandCodeAdapterV2DriverEnv =
+export type CommandCodeAdapterDriverEnv =
   | ChildProcessSpawner.ChildProcessSpawner
   | SecureRandom.SecureRandom
   | FileSystem.FileSystem
@@ -135,17 +123,17 @@ export type CommandCodeAdapterV2DriverEnv =
   | ProviderEventLoggers.ProviderEventLoggers
   | ProviderHost.ProviderHost;
 
-export const commandCodeAdapterV2Driver: ProviderAdapterDriver<
+export const commandCodeAdapterDriver: ProviderAdapterDriver<
   CommandCodeSettings,
-  CommandCodeAdapterV2DriverEnv
+  CommandCodeAdapterDriverEnv
 > = {
-  create: Effect.fn("CommandCodeAdapterV2Driver.create")(
+  create: Effect.fn("CommandCodeAdapterDriver.create")(
     function* (input: ProviderAdapterDriverCreateInput<CommandCodeSettings>) {
       const hostEnvironment = yield* HostProcess.Environment;
       const selfInvocation = yield* resolveSelfInvocation();
       const providerEventLoggers = yield* ProviderEventLoggers.ProviderEventLoggers;
       const makeNativeLogger = yield* makeAcpNativeLoggerFactory();
-      return yield* makeCommandCodeAdapterV2({
+      return yield* makeCommandCodeAdapter({
         instanceId: input.instanceId,
         settings: { ...input.config, enabled: input.enabled },
         environment: yield* mergeProviderInstanceEnvironment(input.environment, hostEnvironment),
