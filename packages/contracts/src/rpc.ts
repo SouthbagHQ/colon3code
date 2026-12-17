@@ -318,6 +318,7 @@ import {
   OrchestrationV2ThreadHandoff,
   OrchestrationV2ThreadLaunchError,
 } from "./orchestrationV2.ts";
+import { TokenMetricsError } from "./tokenMetrics.ts";
 import {
   ProjectCreateNewInput,
   ProjectCreateNewResult,
@@ -2446,6 +2447,21 @@ const WsOrchestrationV2GetNativeChildWorkRpc = Rpc.make(
   },
 );
 
+const WsOrchestrationV2GetTokenMetricsRpc = Rpc.make(ORCHESTRATION_V2_WS_METHODS.getTokenMetrics, {
+  payload: OrchestrationV2RpcSchemas.getTokenMetrics.input,
+  success: OrchestrationV2RpcSchemas.getTokenMetrics.output,
+  error: Schema.Union([TokenMetricsError, EnvironmentAuthorizationError]),
+});
+
+const WsOrchestrationV2ResetTokenMetricsRpc = Rpc.make(
+  ORCHESTRATION_V2_WS_METHODS.resetTokenMetrics,
+  {
+    payload: OrchestrationV2RpcSchemas.resetTokenMetrics.input,
+    success: OrchestrationV2RpcSchemas.resetTokenMetrics.output,
+    error: Schema.Union([TokenMetricsError, EnvironmentAuthorizationError]),
+  },
+);
+
 const WsOrchestrationV2GetTurnItemRpc = Rpc.make(ORCHESTRATION_V2_WS_METHODS.getTurnItem, {
   payload: OrchestrationV2RpcSchemas.getTurnItem.input,
   success: OrchestrationV2RpcSchemas.getTurnItem.output,
@@ -2961,6 +2977,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsOrchestrationV2DispatchCommandRpc,
   WsOrchestrationV2GetWorkflowScriptRpc,
   WsOrchestrationV2GetNativeChildWorkRpc,
+  WsOrchestrationV2GetTokenMetricsRpc,
+  WsOrchestrationV2ResetTokenMetricsRpc,
   WsOrchestrationV2StopWorkflowRpc,
   WsOrchestrationV2ForceStopThreadRpc,
   WsOrchestrationV2GetTurnItemRpc,

@@ -91,6 +91,16 @@ const FAKE_PID = 999_999_999;
 
 const at = (seconds: number) => DateTime.makeUnsafe(seconds * 1000);
 
+const assistantMessage = (
+  usage: Readonly<Record<string, number>> | undefined,
+  model = "model-a",
+) => ({
+  role: "assistant",
+  provider: "anthropic",
+  model,
+  ...(usage === undefined ? {} : { usage }),
+});
+
 const sessionMessage = (
   id: string,
   parentId: string | null,
@@ -3761,6 +3771,317 @@ describe("PiAdapterV2", () => {
       assert.deepInclude(
         completed.type === "provider_turn.updated" ? completed.providerTurn.tokenUsage : undefined,
         { inputTokens: 50_668, cachedInputTokens: 40_101 },
+      );
+    }).pipe(Effect.scoped, Effect.provide(layerTest)),
+  );
+
+  it.effect.each([false, true])(
+    "sums settled turn token usage per assistant message and resets each turn (background compaction: %s)",
+    (backgroundCompaction) =>
+      Effect.gen(function* () {
+        const fake = yield* makeFakePi;
+        fake.queueState({
+          sessionFile: FAKE_SESSION_FILE,
+          model: { provider: "anthropic", id: "model-a", contextWindow: 1_000_000 },
+        });
+        const { runtime, takeEvent } = yield* openRuntime(
+          fake,
+          "default",
+          THREAD_ID,
+          SESSION_ID,
+          undefined,
+          undefined,
+          undefined,
+          Effect.succeed(backgroundCompaction),
+        );
+        const providerThread = yield* runtime.ensureThread({
+          threadId: THREAD_ID,
+          modelSelection: modelSelection("default"),
+          runtimePolicy,
+        });
+        yield* startTurn(runtime, providerThread);
+        yield* fake.takeRequest("prompt");
+        yield* fake.emit({ type: "response", command: "prompt", success: true });
+        yield* fake.emit({ type: "agent_start" });
+
+        const firstUsage = {
+          input: 10,
+          cacheRead: 100,
+          cacheWrite: 20,
+          output: 5,
+          reasoning: 3,
+          totalTokens: 135,
+        };
+        yield* fake.emit({ type: "message_start", message: { role: "assistant" } });
+        yield* fake.emit({
+          type: "message_update",
+          usage: firstUsage,
+          assistantMessageEvent: { type: "text_delta", contentIndex: 0, delta: "one" },
+        });
+        yield* fake.emit({
+          type: "message_update",
+          usage: firstUsage,
+          assistantMessageEvent: { type: "text_delta", contentIndex: 0, delta: " two" },
+        });
+        yield* fake.emit({ type: "message_end", message: assistantMessage(firstUsage) });
+
+        // Compaction summaries and nested tool work are not main-agent output.
+        yield* fake.emit({ type: "compaction_start", reason: "threshold" });
+        yield* fake.emit({
+          type: "message_end",
+          message: assistantMessage({
+            input: 900,
+            cacheRead: 0,
+            cacheWrite: 0,
+            output: 90,
+            reasoning: 80,
+            totalTokens: 990,
+          }),
+        });
+        yield* fake.emit({
+          type: "compaction_end",
+          reason: "threshold",
+          result: {
+            summary: "summary",
+            tokensBefore: 1_000,
+            estimatedTokensAfter: 200,
+            usage: { input: 900, output: 90 },
+          },
+          aborted: false,
+          willRetry: false,
+        });
+
+        const secondUsage = {
+          input: 7,
+          cacheRead: 30,
+          cacheWrite: 5,
+          output: 12,
+          reasoning: 9,
+          totalTokens: 54,
+        };
+        yield* fake.emit({ type: "message_start", message: { role: "assistant" } });
+        yield* fake.emit({ type: "message_end", message: assistantMessage(secondUsage) });
+        yield* fake.emit({
+          type: "message_end",
+          message: {
+            role: "toolResult",
+            toolCallId: "call_nested",
+            toolName: "subagent",
+            usage: { input: 9_999, cacheRead: 9_999, cacheWrite: 9_999, output: 9_999 },
+          },
+        });
+        yield* fake.emit({ type: "agent_settled" });
+
+        const settled = yield* takeEvent(
+          (event) =>
+            event.type === "provider_turn.updated" && event.providerTurn.status === "completed",
+        );
+        assert.deepEqual(
+          settled.type === "provider_turn.updated"
+            ? settled.providerTurn.turnTokenUsage
+            : undefined,
+          {
+            usageScope: "main_agent",
+            usageStatus: "complete",
+            inputTokens: 10 + 100 + 20 + 7 + 30 + 5,
+            cachedInputTokens: 130,
+            cacheCreationTokens: 25,
+            outputTokens: 17,
+            reasoningTokens: 12,
+            models: ["anthropic/model-a"],
+            hasSubagents: false,
+          },
+        );
+        yield* takeEvent((event) => event.type === "turn.terminal");
+
+        yield* startTurn(runtime, providerThread, "default", [], "Next", undefined, 2);
+        yield* fake.takeRequest("prompt");
+        yield* fake.emit({ type: "response", command: "prompt", success: true });
+        yield* fake.emit({ type: "agent_start" });
+        yield* fake.emit({ type: "message_start", message: { role: "assistant" } });
+        const thirdUsage = {
+          input: 3,
+          cacheRead: 4,
+          cacheWrite: 5,
+          output: 6,
+          reasoning: 2,
+          totalTokens: 18,
+        };
+        yield* fake.emit({
+          type: "message_end",
+          message: assistantMessage(thirdUsage, "model-b"),
+        });
+        yield* fake.emit({ type: "agent_settled" });
+        const secondSettled = yield* takeEvent(
+          (event) =>
+            event.type === "provider_turn.updated" && event.providerTurn.status === "completed",
+        );
+        assert.deepEqual(
+          secondSettled.type === "provider_turn.updated"
+            ? secondSettled.providerTurn.turnTokenUsage
+            : undefined,
+          {
+            usageScope: "main_agent",
+            usageStatus: "complete",
+            inputTokens: 12,
+            cachedInputTokens: 4,
+            cacheCreationTokens: 5,
+            outputTokens: 6,
+            reasoningTokens: 2,
+            models: ["anthropic/model-b"],
+            hasSubagents: false,
+          },
+        );
+        yield* takeEvent((event) => event.type === "turn.terminal");
+      }).pipe(Effect.scoped, Effect.provide(layerTest)),
+  );
+
+  it.effect.each([
+    {
+      name: "a message without usage",
+      usages: [{ input: 10, cacheRead: 5, cacheWrite: 2, output: 4, reasoning: 1 }, undefined],
+      aborted: false,
+      terminal: "completed",
+      usageStatus: "partial",
+      expected: {
+        inputTokens: 17,
+        cachedInputTokens: 5,
+        cacheCreationTokens: 2,
+        outputTokens: 4,
+        reasoningTokens: 1,
+      },
+    },
+    {
+      name: "no reported usage",
+      usages: [undefined],
+      aborted: false,
+      terminal: "completed",
+      usageStatus: "unavailable",
+      expected: {},
+    },
+    {
+      name: "an interrupted turn",
+      usages: [{ input: 10, cacheRead: 5, cacheWrite: 2, output: 4, reasoning: 1 }],
+      aborted: true,
+      terminal: "interrupted",
+      usageStatus: "partial",
+      expected: {
+        inputTokens: 17,
+        cachedInputTokens: 5,
+        cacheCreationTokens: 2,
+        outputTokens: 4,
+        reasoningTokens: 1,
+      },
+    },
+  ] as const)("does not report complete settled usage for $name", (scenario) =>
+    Effect.gen(function* () {
+      const fake = yield* makeFakePi;
+      const { runtime, takeEvent } = yield* openRuntime(fake);
+      const providerThread = yield* runtime.ensureThread({
+        threadId: THREAD_ID,
+        modelSelection: modelSelection("default"),
+        runtimePolicy,
+      });
+      yield* startTurn(runtime, providerThread);
+      yield* fake.takeRequest("prompt");
+      yield* fake.emit({ type: "response", command: "prompt", success: true });
+      yield* fake.emit({ type: "agent_start" });
+      for (const usage of scenario.usages) {
+        yield* fake.emit({ type: "message_start", message: { role: "assistant" } });
+        yield* fake.emit({ type: "message_end", message: assistantMessage(usage) });
+      }
+      yield* fake.emit(
+        scenario.aborted ? { type: "agent_settled", aborted: true } : { type: "agent_settled" },
+      );
+      const settled = yield* takeEvent(
+        (event) =>
+          event.type === "provider_turn.updated" && event.providerTurn.status === scenario.terminal,
+      );
+      assert.deepEqual(
+        settled.type === "provider_turn.updated" ? settled.providerTurn.turnTokenUsage : undefined,
+        {
+          usageScope: "main_agent",
+          usageStatus: scenario.usageStatus,
+          models: ["anthropic/model-a"],
+          hasSubagents: false,
+          ...scenario.expected,
+        },
+      );
+      const terminal = yield* takeEvent((event) => event.type === "turn.terminal");
+      assert.isTrue(terminal.type === "turn.terminal" && terminal.status === scenario.terminal);
+    }).pipe(Effect.scoped, Effect.provide(layerTest)),
+  );
+
+  it.effect("excludes subagent output during a subagent call and marks subagents", () =>
+    Effect.gen(function* () {
+      const fake = yield* makeFakePi;
+      const { runtime, takeEvent } = yield* openRuntime(fake);
+      const providerThread = yield* runtime.ensureThread({
+        threadId: THREAD_ID,
+        modelSelection: modelSelection("default"),
+        runtimePolicy,
+      });
+      yield* startTurn(runtime, providerThread);
+      yield* fake.takeRequest("prompt");
+      yield* fake.emit({ type: "response", command: "prompt", success: true });
+      yield* fake.emit({ type: "agent_start" });
+      yield* fake.emit({
+        type: "tool_execution_start",
+        toolCallId: "call_subagent",
+        toolName: "subagent",
+        args: {},
+      });
+      yield* fake.emit({
+        type: "message_end",
+        message: assistantMessage({
+          input: 900,
+          cacheRead: 0,
+          cacheWrite: 0,
+          output: 90,
+          reasoning: 80,
+        }),
+      });
+      yield* fake.emit({
+        type: "tool_execution_end",
+        toolCallId: "call_subagent",
+        toolName: "subagent",
+        result: {
+          content: [{ type: "text", text: "done" }],
+          details: {
+            results: [{ agent: "scout", task: "check", step: 1, finished: true, exitCode: 0 }],
+          },
+        },
+        isError: false,
+      });
+      yield* fake.emit({ type: "message_start", message: { role: "assistant" } });
+      yield* fake.emit({
+        type: "message_end",
+        message: assistantMessage({
+          input: 10,
+          cacheRead: 5,
+          cacheWrite: 0,
+          output: 4,
+          reasoning: 2,
+        }),
+      });
+      yield* fake.emit({ type: "agent_settled" });
+      const settled = yield* takeEvent(
+        (event) =>
+          event.type === "provider_turn.updated" && event.providerTurn.status === "completed",
+      );
+      assert.deepEqual(
+        settled.type === "provider_turn.updated" ? settled.providerTurn.turnTokenUsage : undefined,
+        {
+          usageScope: "main_agent",
+          usageStatus: "complete",
+          inputTokens: 15,
+          cachedInputTokens: 5,
+          cacheCreationTokens: 0,
+          outputTokens: 4,
+          reasoningTokens: 2,
+          models: ["anthropic/model-a"],
+          hasSubagents: true,
+        },
       );
     }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );

@@ -16,6 +16,16 @@ To replace the desktop interface with your own build or try live edits, see [Cus
 
 Git-backed projects show branch and worktree controls below the composer before the first message. Turn on **Settings → Appearance → Composer context** (web and desktop) to keep those controls visible after the thread starts.
 
+## Token speed
+
+On web and desktop, :3 Code can show how fast replies stream and how fast they finished. Turn it off with **Settings → Appearance → Show token speed** (saved per device).
+
+- **Live speed**: While a reply streams, `~N tok/s` estimates speed from text arriving on screen, counting about four characters per token over the last couple of seconds. It updates at most once a second and says "waiting for first token" before output appears. Because it counts streamed characters, it is approximate: hidden reasoning and tool-call input do not count.
+- **Final speed**: When a turn finishes, `N tok/s` is reported output tokens divided by model time. That time includes waiting for the first token and excludes time spent in tools, approvals, questions, subagents, and compaction. Time to first token measures from the turn's start to the first model or tool output.
+- **Report**: Open a speed to see the last turn, this chat, lifetime across every chat on the environment, and a breakdown by model. Averages weigh turns by reported tokens; turns without both tokens and time do not count toward speed. Lifetime starts with the feature's first recorded turn and is not backfilled.
+- **Missing usage**: Some providers do not report token usage. Their speed shows as "no reported usage" in the report and no speed appears on the reply.
+- **Resets**: **reset this chat** clears this chat's numbers, including its last turn, without touching lifetime. **reset all** clears every chat after a confirmation. Resets leave messages untouched and are unavailable while a chat is running.
+
 ## Math
 
 Turn on **Settings → Appearance → Render math** (per device) to render LaTeX in agent replies and Markdown previews on web, desktop, and mobile.

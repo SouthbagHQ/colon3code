@@ -46,6 +46,7 @@ import * as ProviderRuntimeRecoveryService from "../ProviderRuntimeRecoveryServi
 import type * as ProviderSessionManager from "../ProviderSessionManager.ts";
 import * as ProviderTurnStartServiceTestkit from "../ProviderTurnStartService.testkit.ts";
 import * as RuntimeLayer from "../runtimeLayer.ts";
+import * as TokenMetrics from "../TokenMetrics.ts";
 import * as RuntimePolicy from "../RuntimePolicy.ts";
 import * as ThreadCommandExecutor from "../ThreadCommandExecutor.ts";
 import * as CommandOutputRecorder from "./CommandOutputRecorder.ts";
@@ -359,6 +360,7 @@ export function layerWithRegistry<Error>(
       ),
     ),
     layerProjectionStore,
+    TokenMetrics.layer,
     CommandOutputRecorder.layer.pipe(
       Layer.provide(Layer.merge(RuntimeLayer.layerEventSink, ProjectionStore.layer)),
     ),

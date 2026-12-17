@@ -60,6 +60,7 @@ import * as ProjectStore from "./ProjectStore.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
+import * as TokenMetrics from "./TokenMetrics.ts";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
@@ -772,6 +773,7 @@ function layerTest(input: {
         layerConfiguredEventSink,
         IdAllocator.layer,
         layerTestStores,
+        TokenMetrics.layer.pipe(Layer.provide(layerTestDatabase)),
         ThreadCommandExecutor.layer,
       ).pipe(Layer.provideMerge(layerRealGit)),
     ),
