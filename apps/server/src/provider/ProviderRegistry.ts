@@ -275,6 +275,12 @@ const shouldRetainMissingProviderModels = (provider: ServerProvider): boolean =>
     return true;
   }
 
+  if (provider.driver === ProviderDriverKind.make("command-code")) {
+    // Command Code's model list comes from an ACP session probe that can time out; keep the
+    // cached list instead of collapsing to "default".
+    return true;
+  }
+
   if (provider.driver === ProviderDriverKind.make("claudeAgent")) {
     // Claude Code keeps one gateway model cache per Claude home, for one base URL at a time, so a
     // ready probe can omit this instance's gateway models after another instance or a terminal

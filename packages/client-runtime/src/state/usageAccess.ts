@@ -81,6 +81,8 @@ export function usageAccessReadsLabel(driver: string, resolve: M = mFallback): s
       return resolve(msg("Session history and sign-in"));
     case "opencode":
       return resolve(msg("Usage database and Go key"));
+    case "command-code":
+      return resolve(msg("API key for usage limits"));
     case "cursor":
       return resolve(msg("Account usage from Cursor"));
     default:
