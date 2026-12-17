@@ -7,6 +7,8 @@ import claudeAgentLight from "./claudeAgent-light.svg";
 import claudeAgentDark from "./claudeAgent-dark.svg";
 import codexLight from "./codex-light.svg";
 import codexDark from "./codex-dark.svg";
+import commandcodeLight from "./commandcode-light.svg";
+import commandcodeDark from "./commandcode-dark.svg";
 import cursorLight from "./cursor-light.svg";
 import cursorDark from "./cursor-dark.svg";
 import fxLight from "./fx-light.svg";
@@ -29,6 +31,7 @@ export const providerIcons: Record<string, { light: ImageLoader; dark: ImageLoad
   acpRegistry: { light: acpRegistryLight, dark: acpRegistryDark },
   claudeAgent: { light: claudeAgentLight, dark: claudeAgentDark },
   codex: { light: codexLight, dark: codexDark },
+  "command-code": { light: commandcodeLight, dark: commandcodeDark },
   cursor: { light: cursorLight, dark: cursorDark },
   fx: { light: fxLight, dark: fxDark },
   grok: { light: grokLight, dark: grokDark },
