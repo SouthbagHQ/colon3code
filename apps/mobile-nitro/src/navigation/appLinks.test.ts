@@ -163,7 +163,7 @@ describe("parseAppLink", () => {
       ),
     ).toEqual({
       kind: "new-chat",
-      promptSearch: "prompt=Fix+the+bug&repo=pingdotgg%2Fcolon3code&provider=codex&model=gpt-5",
+      promptSearch: "prompt=Fix+the+bug&repo=SouthbagHQ%2Fcolon3code&provider=codex&model=gpt-5",
     });
     expect(parseAppLink("colon3code://threads/env-1/thread-1?prompt=Follow+up")).toEqual({
       kind: "thread",

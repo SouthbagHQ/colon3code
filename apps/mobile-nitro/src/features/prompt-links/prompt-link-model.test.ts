@@ -19,12 +19,12 @@ describe("prompt-link-model", () => {
         repo: "SouthbagHQ/colon3code",
         extra: "ignored",
       }),
-    ).toBe("prompt=Review+this&repo=pingdotgg%2Fcolon3code");
+    ).toBe("prompt=Review+this&repo=SouthbagHQ%2Fcolon3code");
     expect(
       promptLinkSearchFromQuery(
         new URLSearchParams("prompt=Hi&pr=SouthbagHQ/colon3code/12&foo=bar"),
       ),
-    ).toBe("prompt=Hi&pr=pingdotgg%2Fcolon3code%2F12");
+    ).toBe("prompt=Hi&pr=SouthbagHQ%2Fcolon3code%2F12");
     expect(withoutPromptLinkParams({ prompt: "Hi", repo: "a/b", keep: 1 })).toEqual({ keep: 1 });
   });
 
