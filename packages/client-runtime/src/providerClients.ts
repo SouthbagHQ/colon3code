@@ -17,6 +17,7 @@ import {
 import { modelShortName } from "@t3tools/provider-core/modelShortName";
 import { cursorClient } from "@t3tools/provider-cursor/client";
 import { fxClient } from "@t3tools/provider-fx/client";
+import { commandCodeClient } from "@t3tools/provider-command-code/client";
 import { kiroClient } from "@t3tools/provider-kiro/client";
 import { museClient } from "@t3tools/provider-muse/client";
 import { openCodeClient } from "@t3tools/provider-opencode/client";
@@ -88,6 +89,7 @@ const definitions: ReadonlyArray<ProviderClientDefinition> = [
     nativeCommandsShadowSkills: true,
   },
   kiroClient,
+  commandCodeClient,
   museClient,
   piClient,
   acpRegistryClient,

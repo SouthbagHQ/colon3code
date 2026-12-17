@@ -6011,6 +6011,7 @@
   "89e943b7b71b1bef": "To połączenie nie ma dostępu do diagnostyki i użycia.",
   "9f57a1daf0a75a15": "Historia sesji i dane logowania",
   "a8c1a1e41c6653b5": "Baza danych użycia i klucz Go",
+  "fcce84055bdb8b06": "Klucz API do limitów użycia",
   "38d3b175ee996092": "Użycie konta z Cursor",
   "991b6ef93df44316": "Historia sesji",
   "e47bff1f4fec4e62": ["Operacja kontroli wersji '", ["operation"], "' jest niedostępna."],
