@@ -360,13 +360,14 @@ export const layer = Layer.effect(ServerSelfUpdate, make()).pipe(
 export const updateProgressStream = (
   selfUpdate: ServerSelfUpdate["Service"],
   input: ServerSelfUpdateInput,
+  onHandoffAccepted?: () => Effect.Effect<void>,
 ) =>
   Stream.callback<ServerSelfUpdateProgressEvent, ServerSelfUpdateError>((queue) => {
     const offer = (event: ServerSelfUpdateProgressEvent) =>
       Queue.offer(queue, event).pipe(Effect.ignore);
 
     return selfUpdate
-      .update(input, (stage) => offer({ type: "progress", stage }))
+      .update(input, (stage) => offer({ type: "progress", stage }), onHandoffAccepted)
       .pipe(
         Effect.flatMap((result) => offer({ type: "complete", result })),
         Effect.catchTags({
