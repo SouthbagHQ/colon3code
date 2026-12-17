@@ -2,6 +2,16 @@
 
 Unified release workflow: `.github/workflows/release.yml`. Beta is a product label, not a release channel—channels remain `stable` and `nightly` (plus `preview` for maintainer test builds).
 
+## Fork releases
+
+The fork ships through `.github/workflows/fork-release.yml`, which upstream's `release.yml` cannot run here.
+
+- **Merges to `main` release automatically.** `auto-release.yml` bumps the patch of the latest `t3-code-release-X.Y.Z` tag (or uses `apps/desktop/package.json`'s version when there is none), then calls `fork-release.yml`. That builds the desktop installers, CLI archives and a signed Android APK, and publishes a GitHub Release. Docs-only pushes are skipped.
+- **Skip a release** by putting `[skip release]` in the head commit message.
+- **Minor or major bumps** are manual: `git tag t3-code-release-0.2.0 && git push origin t3-code-release-0.2.0`. The next automatic release then bumps from that tag.
+- **Installers are unsigned** (no Apple or Windows certificates), so Gatekeeper and SmartScreen will warn on first launch.
+- **Android signing** uses the `ANDROID_*` repository secrets. The keystore must stay the same across releases, or installed copies cannot upgrade.
+
 ## Channels and triggers
 
 - **Stable (`channel=stable` on `main`, or pushing a `vX.Y.Z` tag):** Manual dispatch promotes the commit from the **highest published nightly version** using its base version unless overridden. Pushing a `vX.Y.Z` tag ships that exact commit. Finalization commits version bumps to `main` using `RELEASE_APP_ID` / `RELEASE_APP_PRIVATE_KEY`.

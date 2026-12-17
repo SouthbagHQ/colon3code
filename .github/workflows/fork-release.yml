@@ -2,10 +2,12 @@ name: Fork release
 
 # The fork's release train. Upstream's release.yml needs the T3 Connect relay,
 # Clerk, npm trusted publishing, Vercel and Blacksmith runners, none of which
-# this fork has. This workflow builds the same six desktop installers and CLI
-# archives on GitHub-hosted runners, unsigned, plus a signed Android APK, and
-# attaches them to a GitHub Release for the pushed `t3-code-release-<version>`
-# tag. There is no iOS build: it needs a Mac runner and Apple signing.
+# this fork has. This workflow builds five desktop installers (two macOS DMGs,
+# two Linux AppImages, one Windows NSIS), the CLI archives on GitHub-hosted
+# runners, unsigned because the fork has no Apple or Windows certificates, plus
+# a signed Android APK. It attaches them to a GitHub Release for the
+# `t3-code-release-<version>` tag. There is no iOS build: it needs a Mac runner
+# and Apple signing.
 
 on:
   push:
@@ -13,6 +15,21 @@ on:
       - "t3-code-release-*"
   # Run it by hand on a tag ref when the tag push did not fire the workflow.
   workflow_dispatch:
+  # auto-release.yml calls this. A tag pushed with GITHUB_TOKEN would not start it.
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+    secrets:
+      ANDROID_KEYSTORE_BASE64:
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEY_PASSWORD:
+        required: false
 
 permissions:
   # release-desktop.yml reads this run's artifact list; a called workflow cannot
@@ -35,23 +52,27 @@ jobs:
       ref: ${{ github.sha }}
     steps:
       - id: meta
-        name: Derive version from tag
+        name: Derive version from input or tag
         shell: bash
         env:
-          TAG: ${{ github.ref_name }}
+          VERSION_INPUT: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          if [[ "${TAG}" != t3-code-release-* ]]; then
-            echo "Run this workflow on a t3-code-release-<version> tag ref, not '${TAG}'." >&2
+          if [[ -n "$VERSION_INPUT" ]]; then
+            version="$VERSION_INPUT"
+          elif [[ "$REF_NAME" == t3-code-release-* ]]; then
+            version="${REF_NAME#t3-code-release-}"
+          else
+            echo "Run this workflow on a t3-code-release-<version> tag ref, not '$REF_NAME'." >&2
             exit 1
           fi
-          version="${TAG#t3-code-release-}"
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
-            echo "Tag '$TAG' must be t3-code-release-<semver>, got version '$version'." >&2
+            echo "Version '$version' must be semver (X.Y.Z with an optional -prerelease)." >&2
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "tag=t3-code-release-$version" >> "$GITHUB_OUTPUT"
 
   build_bundle:
     name: Build JS bundle
