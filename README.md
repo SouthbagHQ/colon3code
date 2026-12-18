@@ -1,6 +1,6 @@
 # :3 Code
 
-> **Unofficial community fork.** This is a fork of [:3 Code](https://github.com/SouthbagHQ/colon3code) with more features. It is not affiliated with or endorsed by the upstream maintainers.
+> **Unofficial fork.** This is a fork of [:3 Code](https://github.com/SouthbagHQ/colon3code) with more features. It is not affiliated with or endorsed by the upstream maintainers.
 >
 > What this fork adds:
 >
