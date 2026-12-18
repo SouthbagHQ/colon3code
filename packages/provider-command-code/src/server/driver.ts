@@ -140,10 +140,17 @@ export const CommandCodeDriver: ProviderDriver<CommandCodeSettings, CommandCodeD
       haveSettingsChanged: haveProviderSnapshotSettingsChanged,
       initialSnapshot: (settings) =>
         buildInitialCommandCodeProviderSnapshot(settings.provider).pipe(Effect.map(stampIdentity)),
+      // Limits ride on the check so a full refresh never erases what the last one loaded.
       checkProvider: checkCommandCodeProviderStatus(effectiveConfig, processEnv, probedModels).pipe(
-        Effect.map(stampIdentity),
         Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
         Effect.provideService(SecureRandom.SecureRandom, crypto),
+        Effect.filterOrElse(
+          (provider) =>
+            !(provider.enabled && provider.installed && provider.auth.status === "authenticated"),
+          (provider) =>
+            checkUsageLimits.pipe(Effect.map((usageLimits) => ({ ...provider, usageLimits }))),
+        ),
+        Effect.map(stampIdentity),
       ),
       checkUsageLimits,
       recoverUsageOnInterval: true,
