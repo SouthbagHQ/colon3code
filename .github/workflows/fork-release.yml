@@ -2,8 +2,8 @@ name: Fork release
 
 # The fork's release train. Upstream's release.yml needs the T3 Connect relay,
 # Clerk, npm trusted publishing, Vercel and Blacksmith runners, none of which
-# this fork has. This workflow builds five desktop installers (two macOS DMGs,
-# two Linux AppImages, one Windows NSIS), the CLI archives on GitHub-hosted
+# this fork has. This workflow builds six desktop installers (two macOS DMGs,
+# two Linux AppImages, two Windows NSIS), the CLI archives on GitHub-hosted
 # runners, unsigned because the fork has no Apple or Windows certificates, plus
 # a signed Android APK. It attaches them to a GitHub Release for the
 # `t3-code-release-<version>` tag. There is no iOS build: it needs a Mac runner
@@ -154,6 +154,35 @@ jobs:
       cli_archive: true
       timeout_minutes: 60
 
+  # GitHub-hosted macos-26 arm64 runners are scarce. Run 50147665045 queued this
+  # job for 15 minutes with no runner and was cancelled, though the same label
+  # had started a job minutes earlier. Retry once on that failure; nothing here
+  # tells a missing runner from a failing build, so a real failure runs twice.
+  desktop_mac_arm64_retry:
+    name: Desktop macOS arm64 (retry)
+    needs: [preflight, build_bundle, desktop_mac_arm64]
+    if: ${{ !cancelled() && contains(fromJSON('["failure","cancelled"]'), needs.desktop_mac_arm64.result) }}
+    uses: ./.github/workflows/release-desktop.yml
+    secrets: inherit
+    with:
+      version: ${{ needs.preflight.outputs.version }}
+      ref: ${{ needs.preflight.outputs.ref }}
+      release_channel: stable
+      relay_client_tracing: false
+      clerk_publishable_key: ""
+      clerk_jwt_template: ""
+      clerk_cli_oauth_client_id: ""
+      relay_url: ""
+      label: macOS arm64
+      runner: macos-26
+      platform: mac
+      target: dmg
+      arch: arm64
+      rust_target: aarch64-apple-darwin
+      resource_key: darwin-arm64
+      cli_archive: true
+      timeout_minutes: 60
+
   desktop_mac_x64:
     name: Desktop macOS x64
     needs: [preflight, build_bundle]
@@ -227,8 +256,36 @@ jobs:
       cli_archive: true
       timeout_minutes: 60
 
-  # The fork doesn't ship Windows x64. Windows embeds the same-arch Linux CLI
-  # archive as its WSL runtime, so the arm64 job waits for the Linux arm64 job.
+  # Windows embeds the same-arch Linux CLI archive as its WSL runtime, so each
+  # Windows job waits for the matching Linux job. Both are cross-built on Linux
+  # like upstream: a native Windows build writes the server compile cache, which
+  # pushes the payload past its file limit (93 files against 80). Linux can't run
+  # the Windows build, so the Verify job smoke-tests it on Windows.
+  desktop_win_x64:
+    name: Desktop Windows x64
+    needs: [preflight, build_bundle, desktop_linux_x64]
+    uses: ./.github/workflows/release-desktop.yml
+    secrets: inherit
+    with:
+      version: ${{ needs.preflight.outputs.version }}
+      ref: ${{ needs.preflight.outputs.ref }}
+      release_channel: stable
+      relay_client_tracing: false
+      clerk_publishable_key: ""
+      clerk_jwt_template: ""
+      clerk_cli_oauth_client_id: ""
+      relay_url: ""
+      label: Windows x64
+      runner: ubuntu-24.04
+      verify_runner: windows-2025
+      platform: win
+      target: nsis
+      arch: x64
+      rust_target: x86_64-pc-windows-msvc
+      resource_key: win32-x64
+      cli_archive: true
+      timeout_minutes: 90
+
   desktop_win_arm64:
     name: Desktop Windows arm64
     needs: [preflight, build_bundle, desktop_linux_arm64]
@@ -244,9 +301,6 @@ jobs:
       clerk_cli_oauth_client_id: ""
       relay_url: ""
       label: Windows arm64
-      # Cross-built on Linux like upstream. A native build also writes the server
-      # compile cache, which pushes the payload past its file limit. Linux can't
-      # run the Windows build, so the Verify job smoke-tests it on Windows.
       runner: ubuntu-24.04
       verify_runner: windows-11-arm
       platform: win
@@ -356,12 +410,24 @@ jobs:
       [
         preflight,
         desktop_mac_arm64,
+        desktop_mac_arm64_retry,
         desktop_mac_x64,
         desktop_linux_x64,
         desktop_linux_arm64,
+        desktop_win_x64,
         desktop_win_arm64,
         android,
       ]
+    if: >-
+      ${{ !cancelled()
+      && (needs.desktop_mac_arm64.result == 'success' || needs.desktop_mac_arm64_retry.result == 'success')
+      && needs.preflight.result == 'success'
+      && needs.desktop_mac_x64.result == 'success'
+      && needs.desktop_linux_x64.result == 'success'
+      && needs.desktop_linux_arm64.result == 'success'
+      && needs.desktop_win_x64.result == 'success'
+      && needs.desktop_win_arm64.result == 'success'
+      && needs.android.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
