@@ -36,6 +36,11 @@ export const PROVIDER_CHIP_ICONS: Readonly<
     source: require("../../assets/context-chip-icons/provider-codex.png"),
     tintsIcon: true,
   },
+  "command-code": {
+    source: require("../../assets/context-chip-icons/provider-command-code.png"),
+    tintsIcon: false,
+    accent: "#000000",
+  },
   cursor: {
     source: require("../../assets/context-chip-icons/provider-cursor.png"),
     tintsIcon: true,

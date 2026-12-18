@@ -100,7 +100,7 @@ function bundledPath(viewBox) {
   return path;
 }
 const packageClients = await Promise.all(
-  ["cursor", "fx", "kiro", "muse", "opencode", "pi"].map(async (name) => {
+  ["command-code", "cursor", "fx", "kiro", "muse", "opencode", "pi"].map(async (name) => {
     const module = await import(
       NodeURL.pathToFileURL(
         NodePath.join(repositoryRoot, `packages/provider-${name}/src/client.ts`),
@@ -175,7 +175,7 @@ const providerSource = `\nexport const PROVIDER_CHIP_ICONS: Readonly<\n  Record<
     .toSorted((left, right) => left.driverKind.localeCompare(right.driverKind))
     .map(
       ({ driverKind, tintsIcon, accent }) =>
-        `  ${driverKind}: {\n    source: require("../../assets/context-chip-icons/provider-${driverKind}.png"),\n    tintsIcon: ${tintsIcon},\n${accent ? `    accent: "${accent}",\n` : ""}  },`,
+        `  ${/^\w+$/.test(driverKind) ? driverKind : JSON.stringify(driverKind)}: {\n    source: require("../../assets/context-chip-icons/provider-${driverKind}.png"),\n    tintsIcon: ${tintsIcon},\n${accent ? `    accent: "${accent}",\n` : ""}  },`,
     )
     .join(
       "\n",
