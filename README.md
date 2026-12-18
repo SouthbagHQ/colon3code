@@ -1,5 +1,15 @@
 # :3 Code
 
+> **Unofficial fork.** This is a fork of [:3 Code](https://github.com/SouthbagHQ/colon3code) with more features. It is not affiliated with or endorsed by the upstream maintainers.
+>
+> What this fork adds:
+>
+> - A [Command Code](./docs/user/providers-command-code.md) provider: models, sign-in status, and usage limits for the 5-hour, weekly, daily, and monthly windows.
+> - A GitHub Release on every merge to `main`, with desktop installers (macOS arm64/x64, Linux x64/arm64, Windows x64/arm64), CLI archives, and a signed Android APK. macOS and Windows installers are unsigned.
+> - CI on GitHub-hosted runners.
+>
+> Download builds from [this fork's Releases](https://github.com/gnahiak2/colon3code/releases).
+
 :3 Code is an "agent harness control surface" (＾• ω •＾). It lets you pet, poke, and direct every agent on your machine from a best-in-class mobile app ([iOS](https://apps.apple.com/us/app/colon3-code-remote-claude-more/id6787819824), [Android](https://play.google.com/store/apps/details?id=com.t3tools.colon3code)), [web app](https://app.t3.codes) and [Electron-based desktop app](https://t3.codes). Start a thread at your desk, then approve the next step from your phone.
 
 Works with your subscriptions on Claude Code, Codex, OpenCode, Grok Build, Google Antigravity, Kiro, Command Code, Pi, Muse Code, fx, Southbag Code, and any [ACP](./docs/user/providers-acp.md) agent. If they're set up on your computer, :3 Code can control them.
