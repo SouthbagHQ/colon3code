@@ -44,7 +44,7 @@ function HtmlArtifact({
   if (html === undefined) {
     return (
       <div className="p-3 text-sm text-muted-foreground">
-        {error ?? (data ? gt`Preview unavailable` : <Spinner tone="muted" size="sm" />)}
+        {error ?? (data ? gt`preview unavailable` : <Spinner tone="muted" size="sm" />)}
       </div>
     );
   }
@@ -61,11 +61,11 @@ function HtmlArtifact({
         >
           <Toggle value="source">
             <CodeXmlIcon />
-            <T>Source</T>
+            <T>source</T>
           </Toggle>
           <Toggle value="preview">
             <EyeIcon />
-            <T>Preview</T>
+            <T>preview</T>
           </Toggle>
         </ToggleGroup>
         <span className="px-2 font-mono text-xs text-muted-foreground">HTML</span>
@@ -129,7 +129,7 @@ export default function PullRequestArtifactsTab({
         </EmptyMedia>
         <EmptyHeader>
           <EmptyTitle>
-            <T>No artifacts for this revision</T>
+            <T>no artifacts for this revision yet :3</T>
           </EmptyTitle>
         </EmptyHeader>
       </Empty>
@@ -144,7 +144,7 @@ export default function PullRequestArtifactsTab({
     >
       {error ? (
         <PullRequestsUnavailableState
-          title={gt`Could not load artifacts`}
+          title={gt`aw, couldn't load artifacts 3:`}
           error={error}
           host={host}
           refreshing={isPending}
@@ -231,13 +231,13 @@ export default function PullRequestArtifactsTab({
             variant="outline"
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
-          >{gt`Previous`}</Button>
+          >{gt`previous`}</Button>
           <Button
             size="xs"
             variant="outline"
             disabled={!data?.hasNextPage}
             onClick={() => setPage(page + 1)}
-          >{gt`Next`}</Button>
+          >{gt`next`}</Button>
         </div>
       ) : null}
     </div>

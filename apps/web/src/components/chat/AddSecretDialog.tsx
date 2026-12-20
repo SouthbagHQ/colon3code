@@ -101,7 +101,7 @@ export function AddSecretDialog(props: {
       <DialogPopup className="max-w-md">
         <DialogHeader>
           <DialogTitle>
-            <T>Add a secret</T>
+            <T>add a secret</T>
           </DialogTitle>
           <DialogDescription>
             {secretRequestPrivacyNote({ delivery: "file" }, messages)}
@@ -118,7 +118,7 @@ export function AddSecretDialog(props: {
           >
             <div className="grid gap-1.5">
               <Label htmlFor={`${formId}-value`}>
-                <T>Value</T>
+                <T>value</T>
               </Label>
               <div className="flex min-w-0 items-center gap-1.5">
                 {sources.length > 0 ? (
@@ -137,7 +137,7 @@ export function AddSecretDialog(props: {
                     <SecretInput
                       id={`${formId}-value`}
                       autoFocus
-                      placeholder={gt`Paste the secret`}
+                      placeholder={gt`paste the secret`}
                       maxLength={4096}
                       value={value}
                       onChange={(event) => {
@@ -175,7 +175,7 @@ export function AddSecretDialog(props: {
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor={`${formId}-name`}>
-                <T>Name</T>
+                <T>name</T>
               </Label>
               <Input
                 id={`${formId}-name`}
@@ -203,10 +203,10 @@ export function AddSecretDialog(props: {
         </DialogPanel>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={props.close}>
-            <T>Cancel</T>
+            <T>cancel</T>
           </Button>
           <Button type="submit" form={formId} disabled={!canAdd}>
-            <T>Add to message</T>
+            <T>add to message</T>
           </Button>
         </DialogFooter>
       </DialogPopup>

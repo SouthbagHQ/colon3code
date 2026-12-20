@@ -1396,7 +1396,7 @@ export default function DiffPanel({
               {latestTurn !== undefined ? (
                 <DropdownMenuRadioItem value="latest" closeOnClick>
                   <span>
-                    <T>Latest turn</T>
+                    <T>latest turn</T>
                   </span>
                 </DropdownMenuRadioItem>
               ) : null}

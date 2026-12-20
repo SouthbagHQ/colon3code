@@ -243,12 +243,12 @@ function LocalSpeechModel({
             </Button>
           ) : selectLock === undefined ? (
             <Button size="sm" variant="outline" onClick={onSelect}>
-              <T>Use model</T>
+              <T>use model</T>
             </Button>
           ) : (
             <SettingsInertControl reason={selectLock}>
               <Button size="sm" variant="outline">
-                <T>Use model</T>
+                <T>use model</T>
               </Button>
             </SettingsInertControl>
           )}
@@ -746,7 +746,7 @@ export function ReadAloudSettingsSection() {
                         )}
                         <span className="truncate">
                           {settings.provider === "local" ? (
-                            (selectedEnvironment?.label ?? gt`Chosen environment (unavailable)`)
+                            (selectedEnvironment?.label ?? gt`chosen environment (unavailable)`)
                           ) : remote ? (
                             // The environment is muted, as in the transcription picker.
                             <T>
@@ -825,7 +825,7 @@ export function ReadAloudSettingsSection() {
                       </SelectGroup>
                     ))}
                     {remote && !selectedEnvironment && (
-                      <SelectItem value={source}>{gt`Chosen environment (unavailable)`}</SelectItem>
+                      <SelectItem value={source}>{gt`chosen environment (unavailable)`}</SelectItem>
                     )}
                   </SelectPopup>
                 </Select>

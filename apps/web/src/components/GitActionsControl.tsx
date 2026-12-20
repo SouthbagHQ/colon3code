@@ -1870,7 +1870,7 @@ function CheckoutGitActionsControl({
                   <Skeleton shape="pill" className="h-3 w-5" />
                   <Skeleton shape="pill" className="h-3 w-5" />
                   <span className="sr-only">
-                    <T>Loading totals</T>
+                    <T>loading totals</T>
                   </span>
                 </span>
               )}

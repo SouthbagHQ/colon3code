@@ -27,15 +27,15 @@ export function hostPressureSummary(strained: ReadonlyArray<ShownHostPressure>) 
 export function hostPressureTitle(kind: HostPressureKind, name: string | null) {
   switch (kind) {
     case "memory":
-      return name === null ? msg("Low on memory") : msg`${{ name }} is low on memory`;
+      return name === null ? msg("low on memory") : msg`${{ name }} is low on memory`;
     case "disk":
       return name === null
-        ? msg("Almost out of disk space")
+        ? msg("almost out of disk space")
         : msg`${{ name }} is almost out of disk space`;
     case "io":
-      return name === null ? msg("Disk I/O waits") : msg`Disk I/O waits on ${{ name }}`;
+      return name === null ? msg("disk I/O waits") : msg`Disk I/O waits on ${{ name }}`;
     case "cpu":
-      return name === null ? msg("Machine overloaded") : msg`${{ name }} is overloaded`;
+      return name === null ? msg("machine overloaded") : msg`${{ name }} is overloaded`;
   }
 }
 

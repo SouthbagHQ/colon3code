@@ -2280,7 +2280,7 @@ function ContextCompactionTimelineRow({
     <>
       {row.tokenCounts ? (
         <>
-          {row.title ?? <T>Context compacted</T>}{" "}
+          {row.title ?? <T>context compacted</T>}{" "}
           <span className="ml-1 text-muted-foreground text-xs tabular-nums">
             <T>
               (<Var>{row.tokenCounts.before}</Var>

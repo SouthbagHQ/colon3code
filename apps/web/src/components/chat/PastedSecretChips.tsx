@@ -88,7 +88,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
         </p>
         <div className="flex flex-wrap justify-end gap-1">
           <Button type="button" variant="ghost" size="xs" onClick={() => setConfirming(false)}>
-            <T>Cancel</T>
+            <T>cancel</T>
           </Button>
           <Button
             type="button"
@@ -97,7 +97,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
             size="xs"
             onClick={() => props.onPlain(item.id)}
           >
-            <T>Paste as is</T>
+            <T>paste as is</T>
           </Button>
         </div>
       </div>
@@ -108,7 +108,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
         <Input
           size="compact"
           font="mono"
-          aria-label={gt`Key name`}
+          aria-label={gt`key name`}
           autoComplete="off"
           spellCheck={false}
           value={name}
@@ -129,7 +129,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
             disabled={!canRename || busy}
             onClick={() => props.onRename(item.id, name)}
           >
-            <T>Rename</T>
+            <T>rename</T>
           </Button>
         ) : null}
       </div>
@@ -141,7 +141,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
           type="button"
           variant="ghost"
           size="icon-xs"
-          aria-label={gt`Show ${{ label: item.name }}`}
+          aria-label={gt`show ${{ label: item.name }}`}
           aria-pressed={revealed}
           onClick={() => setRevealed(!revealed)}
         >
@@ -150,7 +150,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
       </div>
       {duplicate ? (
         <div className="flex flex-wrap items-center justify-between gap-1 text-warning-foreground">
-          <T>Duplicate key name</T>
+          <T>duplicate key name</T>
           <Button
             type="button"
             size="xs"
@@ -158,7 +158,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
             disabled={busy}
             onClick={() => props.onReplace(item.id)}
           >
-            <T>Replace existing</T>
+            <T>replace existing</T>
           </Button>
         </div>
       ) : null}
@@ -173,7 +173,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
           disabled={busy}
           onClick={() => props.onRemove(item.id)}
         >
-          <T>Remove</T>
+          <T>remove</T>
         </Button>
         <Button
           type="button"
@@ -182,7 +182,7 @@ function KeyDetails(props: PastedSecretChipsProps & { item: PastedKey; duplicate
           disabled={busy}
           onClick={() => setConfirming(true)}
         >
-          <T>Paste as is</T>
+          <T>paste as is</T>
         </Button>
       </div>
     </div>

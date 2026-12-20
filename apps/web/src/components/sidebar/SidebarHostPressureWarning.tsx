@@ -280,7 +280,7 @@ function HostPressureAgentRow(props: {
           render={<InlineButton tone="muted" />}
           onClick={() => openThreadHandoffDialog(threadRef)}
         >
-          <T>Move</T>
+          <T>move</T>
         </PopoverClose>
       ) : null}
       {threadId !== null && forceStop.canForceStop ? (

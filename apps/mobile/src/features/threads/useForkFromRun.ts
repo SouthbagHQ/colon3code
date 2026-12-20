@@ -37,7 +37,7 @@ export function useForkFromRun(environmentId: EnvironmentId, sourceTitle: string
         if (isAtomCommandInterrupted(result)) return;
         if (result._tag !== "Success") {
           Dialog.alert(
-            gt`Could not confirm fork`,
+            gt`aw, couldn't confirm the fork 3:`,
             gt`Reconnect and check the thread list before trying again.`,
           );
           return;
@@ -47,7 +47,7 @@ export function useForkFromRun(environmentId: EnvironmentId, sourceTitle: string
         );
         if (!targetThreadReady) {
           Dialog.alert(
-            gt`Fork created`,
+            gt`fork created`,
             gt`Its thread data did not reach this client. Reconnect and try opening it from the thread list.`,
           );
           return;

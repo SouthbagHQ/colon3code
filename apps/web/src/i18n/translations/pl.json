@@ -3860,7 +3860,7 @@
   ],
   "9223c987b1aa4fd1": [["section"], ": pliki"],
   "d293587abc871e7c": "Niezcommitowane",
-  "8f3906e1adcda127": "Ostatnia tura",
+  "405a00834d1c950c": "latest turn",
   "c35ff689e28afdcf": "Tura",
   "82a4da72cb6480e3": [
     "Tura ",
@@ -4046,6 +4046,7 @@
   "1f1233e893f475ff": "Publikacja nie powiodła się",
   "f22254f79a6d8ae3": "Opublikuj repozytorium...",
   "f138b297bd462725": "Opcje działań git",
+  "eaf721e8e0db143e": "loading totals",
   "49ab62abc64e7594": "Domyślna gałąź",
   "105f99a4e5b6c362": "Pliki",
   "f780864e3218484a": "brak",
@@ -10862,7 +10863,6 @@
   ],
   "963b4ce2bc568961": ["Przełącz widoczność konta kontroli wersji: ", ["account"]],
   "f4e96c8d0d637a89": "Przełącz widoczność konta kontroli wersji",
-  "988c50e4064bcff2": ["Account ", ["number"]],
   "c8725cc6e6144255": ["Konto ", ["label"], " dla ", ["host"]],
   "b3951900097e0820": [
     "Zaloguj się za pomocą",
@@ -10964,6 +10964,7 @@
       ]
     }
   ],
+  "3c21e7dfaff4ac5f": "overrides",
   "745025392ac984d3": [
     {
       "i": 1,
@@ -10971,6 +10972,7 @@
     },
     " jest ustawiona na serwerze, więc nadpisuje konto wybrane tutaj, dopóki nie zostanie usunięta."
   ],
+  "71fc03d35979e723": "clear override",
   "4cdbd7e464b7ab7b": "Clipboard API jest niedostępne podczas kopiowania kodu logowania.",
   "8379d108a0f6c0ab": "Nie udało się skopiować kodu logowania do schowka.",
   "7979a498bb621ce5": "Znacznie wyższy limit zapytań API GitHuba niż token osobisty lub login gh.",
@@ -11510,7 +11512,6 @@
     " nie może transkrybować audio lokalnie. Wybierz inne miejsce docelowe."
   ],
   "74f386d545336418": "Miejsce, w którym Twoja mowa zamienia się w tekst.",
-  "2852779774344558": "Wybrane środowisko (niedostępne)",
   "53e6bb4bce806746": "niedostępne środowisko",
   "5e9c9a38a3605adb": "Sprawdzanie, jakie języki obsługuje model…",
   "93fbea9e08d34925": "Automatycznie używa języka Twojego Maca. Pierwsze użycie języka pobiera go.",
@@ -11531,7 +11532,6 @@
   "a828c1aab4c856c6": "Fraza, którą mówisz, aby poprawić błąd, na przykład „scratch that”.",
   "bff944189ba9c100": "Download",
   "b3976c9787134fd1": "Selected",
-  "f4c5cba0cd5dbb68": "Use model",
   "111dbc8f88feacff": "No languages match.",
   "0b5ab0399461fdbd": "Use existing",
   "a3eda37e8d337ebb": "Powiedz zdanie. Czyszczenie jest pomijane, więc widzisz dokładnie to, co usłyszał model.",
@@ -11866,10 +11866,12 @@
       }
     ]
   ],
-  "a5f1381358ff85c4": "Low on memory",
+  "f2feb779aa7d5bb0": "low on memory",
   "17cd422cc04c96ad": [["name"], " ma mało pamięci"],
+  "85f73776bfb6fed4": "almost out of disk space",
   "73c1c19ec2b2398d": "Prawie brak miejsca na dysku",
   "ac73cf5a2fe2e009": ["Na ", ["name"], " prawie brak miejsca na dysku"],
+  "6ed0b5f50e98bc14": "disk I/O waits",
   "20de429f218cecde": [["name"], " jest przeciążona"],
   "cc68f10e6c5a1150": "Agenci ciągle czekają, aż system zwolni pamięć, więc mogą przestać odpowiadać. Zatrzymanie największego agenta pomoże pozostałym.",
   "86bfd4007360f1b2": "Gdy dysk się zapełni, agenci przestaną działać. Usuń niepotrzebne worktree.",
@@ -17158,6 +17160,7 @@
   "49e052278fab3d5a": "couldn't load older threads, retry",
   "f2d82624c1cfaa45": "no projects yet, let's add one :3",
   "4c171e60f9e05835": "Pokaż wszystkie projekty",
+  "f0b4f44164743d32": "hmm, no threads in the selected environments :3",
   "fb99a3e6f7fbe49c": "nothing here yet, all quiet 3:",
   "67ffa73947c566fd": ["thread, ", ["title"]],
   "4098e5590e46abb9": "some threads could not be updated",
@@ -18437,6 +18440,7 @@
   "bd9c69f2363f2f61": "loading work history",
   "cd352aee2af5b1fb": "no messages yet",
   "ebed4f8581d5b5ad": "Wyślij wiadomość, aby rozpocząć rozmowę.",
+  "56dff1da23bd1159": "context compacted",
   "2359b4e2e15e4be9": "Ucięte przez sterowanie",
   "3582f0e09d4e529d": "new",
   "df5ec9f6153a75a3": "remove from favorites",
@@ -18487,6 +18491,7 @@
   "c4c8cc5e88f38b2b": "maximize panel",
   "85c128a9196c4cbe": ["restore panel size (", ["shortcut"], ")"],
   "42d14cde1a1d19ab": ["maximize panel (", ["shortcut"], ")"],
+  "d7b5d75ff2fc05d1": "key name",
   "e0cc00929e0208ae": "aw, couldn't copy the plan 3:",
   "2577fbd53d159967": "something went wrong while copying.",
   "9db18251c869cef9": "proposed plan",
@@ -20254,6 +20259,12 @@
     " ",
     "activity 3:"
   ],
+  "909dbf3e17f325fb": "preview unavailable",
+  "5a61682aeaac52e5": "aw, couldn't load artifacts 3:",
+  "1cb5fba93802825a": "previous",
+  "0cf7a434fc600513": "next",
+  "7d66515ad08b624b": "source",
+  "fee90d179ee25aad": "no artifacts for this revision yet :3",
   "d845f1a96cf663b2": "update with rebase",
   "2dc123bf7b57fe0b": "update branch",
   "1bef7c9ae006be25": "stacked pull request",
@@ -23521,6 +23532,7 @@
   "00c2bd8be3865ffb": ["reveal ", ["label"], " accounts"],
   "9b6a968dc706d30a": ["use ", ["label"], " on ", ["host"]],
   "c8bca6b761507569": ["account ", ["number"]],
+  "b45bb3671274547a": ["remove override for ", ["name"]],
   "3cda77259ecc680c": "Zalogowano jako",
   "c3f14442d84913f9": "default account",
   "1bacfa236b6de4c5": "Użyj aktywnego loginu",
@@ -24930,10 +24942,7 @@
   "5862b59a59f2ffb3": "Wersja robocza zostanie tutaj. Jeśli zapomnisz tę próbę, ponowne wysłanie rozpocznie osobny czat boczny.",
   "b4761d662bed1fc9": "Nie można utworzyć forka z ostatniej odpowiedzi.",
   "9934be8a15d616f3": [["amount"], " (częściowo)"],
-  "2f138fe15b316411": "Wczytywanie sum",
   "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
-  "2c9a9539e606d4fd": "Brak wątków w wybranych środowiskach",
-  "067beea7d8f6e2c9": "Show all environments",
   "7bac7ac07f4f49f6": [
     [
       "count",
@@ -24947,18 +24956,15 @@
     ]
   ],
   "d6c1accd646153b4": "To przeniesie te wątki poza sekcję przypiętych.",
-  "b2df1f5aabfaddb7": "Dodaj do wiadomości",
   "27418c5d14b935cf": "Użyj liter, cyfr i podkreśleń, zaczynając od litery lub podkreślenia.",
+  "6392d8a8833b7909": "add to message",
   "706af922fb7e59d9": "Ta wiadomość ma już klucz o tej nazwie.",
-  "cabc718fa1a5c436": "Wartość",
-  "34aabf4a37fed1e5": "Dodaj sekret",
   "f375755981ab2e2b": "Przed wysłaniem usuń duplikaty nazw kluczy.",
   "32137d14e14a2f21": "Przed wysłaniem zabezpiecz lub usuń oczekujące klucze.",
   "107939c6a1f8b95e": "Ta odpowiedź wymaga wyboru. Po udzieleniu odpowiedzi sprawdź wklejone klucze w wersji roboczej.",
   "ceb38970ff933095": "Nie udało się zabezpieczyć wszystkich kluczy. Spróbuj ponownie.",
   "6f4555929091e289": "Zabezpiecz klucz",
   "c26bcadea290b1d5": ["Zabezpiecz wszystkie (", ["count"], ")"],
-  "34cd7ecdba15034c": "Kontekst skompaktowany",
   "6e66ea25a61c51a4": [
     "(",
     {
@@ -24975,24 +24981,15 @@
     },
     " tokenów)"
   ],
-  "e899a947a2091ee6": "Nazwa klucza",
-  "d11234c744676a1e": ["Show ", ["label"]],
-  "0754bbb9be3c7dbc": "Wklej bez zmian",
-  "9b20df3e21a3d401": "Zmień nazwę",
-  "8cbef9d49220e19b": "Powtórzona nazwa klucza",
-  "8322e484448eb9c1": "Zastąp istniejący",
   "fe7cbb7c366db384": "Cały klucz pojawi się w wersji roboczej, a po wysłaniu również w historii czatu.",
+  "d4f2d655d81c37e4": "paste as is",
+  "d52fd3adf661cedf": "rename",
+  "0bccda5a23678c61": "duplicate key name",
+  "3894a0040e205d8b": "replace existing",
   "18617c48ad63b6fb": "Forkuj z ostatniej odpowiedzi",
   "fca93266dde179b4": "Przed odłożeniem szkicu zabezpiecz lub usuń oczekujące klucze.",
   "fd0322cdd77dacec": "Przygotowywanie pobierania pliku…",
   "04251538afa1eaf4": "Właściciel",
-  "8ee720af9d54a762": "Podgląd niedostępny",
-  "21143872c444ccc5": "Nie udało się wczytać artefaktów",
-  "8a1f9bbe21d7c3c8": "Wstecz",
-  "5eb8c8980296dbfb": "Dalej",
-  "c317fa79a76d4963": "Źródło",
-  "fa7abddc6635a0c7": "Preview",
-  "552a619e54d5a384": "Brak artefaktów dla tej wersji",
   "ddadb39f4b251309": [["count"], "+ plików"],
   "45b09710cf223ed7": "Ukryj na ekranie wykryte adresy e-mail, adresy IP i klucze API. Niektóre dane mogą pozostać widoczne. Wysyłany i kopiowany tekst pozostaje bez zmian.",
   "a81738c75c1f0847": "Tryb transmisji",
@@ -25014,9 +25011,8 @@
   "7baeba88b961ec4c": "Ustawienie dla całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "613ad09677b05c45": "Ustawienie dla całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "5941295d99a5750d": ["Oczekiwanie na operacje dyskowe na ", ["count"], " maszynach"],
-  "761dcc4ab9495a43": "Oczekiwanie na operacje dyskowe",
   "7a223883fd320bba": ["Oczekiwanie na operacje dyskowe na ", ["name"]],
-  "d931ea4a823c5243": "Machine overloaded",
+  "4b5f6b83008aaeec": "machine overloaded",
   "a2ef71d438eccb33": "Niektóre zadania czekają na wolny procesor.",
   "17fa2f20e4ca5c3f": "Niektóre zadania czekają na odczyt lub zapis danych na dysku.",
   "6595ad358d877e28": "Filtruj środowiska",
@@ -25033,8 +25029,6 @@
   "7617d40445b3d64c": "Używaj tej samej szerokości prawego panelu w każdym wątku",
   "ecc1823f3b7b99dc": ["Konto ", ["label"], " dla ", ["owner"], " na ", ["host"]],
   "371d90deafc56de4": ["Konto ", ["label"], " dla ", ["repository"], " na ", ["host"]],
-  "b3ecd2fef85e360b": ["Hide ", ["label"], " accounts"],
-  "469be3e7bdb53dde": ["Reveal ", ["label"], " accounts"],
   "54603e12d94d2b7d": ["Konto ", ["label"], " · ", ["environment"]],
   "d9d03bb9f1e156ab": ["Konto ", ["label"]],
   "639231705b9eebf8": "Wybrany login nie jest już zalogowany, więc używane jest konto domyślne.",
@@ -25054,7 +25048,7 @@
     },
     ")"
   ],
-  "affaa9baf4210546": "Domyślne",
+  "a22ac05a0c821e91": "default",
   "9074ac3bf0bf490a": [
     "Ten login nie jest już zalogowany, więc ",
     {
@@ -25063,20 +25057,18 @@
     },
     " używa konta domyślnego."
   ],
-  "4e1b110c75783939": "Usuń nadpisanie",
-  "8c55d525001ecbb6": "Właściciele repozytoriów",
-  "4e15e440ba9dc3f5": "Repozytoria",
+  "18733885a827307c": "all of this owner's repositories",
+  "a768ec9c127d263e": "add override",
+  "2c481953e3461c0a": "repository owners",
+  "9d39b7fb83843512": "repositories",
   "3835b3c7433ed636": [
     ["variable"],
     " jest ustawione na serwerze, więc zastępuje ten wybór, dopóki nie zostanie usunięte."
   ],
-  "aaa9c9ba42349d8f": ["Usuń nadpisanie dla ", ["name"]],
-  "db7510b9fd01d062": "Nadpisania",
   "4b0d04596075e4c8": "Każde repozytorium używa konta domyślnego. Dodaj nadpisanie, aby użyć innego loginu dla właściciela lub repozytorium.",
-  "1c62629150f90c20": "Wszystkie repozytoria tego właściciela",
-  "d474542c17ada902": "Dodaj nadpisanie",
   "8077d6efcae6cf94": "Wczytywanie zgłoszeń",
   "cd87cdd348f8dc82": "Nie udało się wczytać zgłoszeń",
   "8d152cc8a5489b5d": "Wartość",
-  "a5d0450a81e31cfa": "Paste the secret"
+  "5d5d0424be30b409": "add a secret",
+  "33b21f7963269b9f": "value"
 }

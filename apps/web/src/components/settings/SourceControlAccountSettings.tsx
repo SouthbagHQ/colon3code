@@ -116,7 +116,7 @@ function HostAccountSelect(props: {
               <RedactedLogin
                 revealed={props.revealed}
                 account={account}
-                label={gt`Account ${{ number: index + 1 }}`}
+                label={gt`account ${{ number: index + 1 }}`}
               />
             </SelectItem>
           ))}
@@ -137,7 +137,7 @@ function DefaultAccountLabel(props: {
           Default (<RedactedLogin revealed={props.revealed} account={props.account} />)
         </T>
       ) : (
-        <T>Default</T>
+        <T>default</T>
       )}
     </span>
   );
@@ -170,7 +170,7 @@ function AccountOverrideRow(props: {
           </p>
         ) : props.kind === "owner" ? (
           <p className="text-2xs text-muted-foreground">
-            <T>All of this owner&apos;s repositories</T>
+            <T>all of this owner&apos;s repositories</T>
           </p>
         ) : null}
       </div>
@@ -186,7 +186,7 @@ function AccountOverrideRow(props: {
         size="icon-xs"
         variant="ghost-muted"
         disabled={props.disabled}
-        aria-label={gt`Remove override for ${{ name: props.name }}`}
+        aria-label={gt`remove override for ${{ name: props.name }}`}
         onClick={() => props.onChange(null)}
       >
         <XIcon />
@@ -210,13 +210,13 @@ function AddAccountOverrideMenu(props: {
         }
       >
         <PlusIcon />
-        <T>Add override</T>
+        <T>add override</T>
       </MenuTrigger>
       <MenuPopup align="end" className="max-h-80">
         {props.owners.length > 0 ? (
           <MenuGroup>
             <MenuGroupLabel>
-              <T>Repository owners</T>
+              <T>repository owners</T>
             </MenuGroupLabel>
             {props.owners.map((owner) => (
               <MenuItem key={owner} onClick={() => props.onAdd("owner", owner)}>
@@ -229,7 +229,7 @@ function AddAccountOverrideMenu(props: {
         {props.repositories.length > 0 ? (
           <MenuGroup>
             <MenuGroupLabel>
-              <T>Repositories</T>
+              <T>repositories</T>
             </MenuGroupLabel>
             {props.repositories.map((repository) => (
               <MenuItem key={repository} onClick={() => props.onAdd("repository", repository)}>
@@ -493,7 +493,7 @@ export function SourceControlAccountSettings({
               <div className="grid gap-2">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs text-muted-foreground">
-                    <T>Overrides</T>
+                    <T>overrides</T>
                   </span>
                   <AddAccountOverrideMenu
                     owners={candidates.owners}
@@ -647,7 +647,7 @@ export function ProjectSourceControlAccountRow({
         size="icon-xs"
         variant="ghost-muted"
         onClick={() => setRevealed((current) => !current)}
-        aria-label={revealed ? gt`Hide ${{ label }} accounts` : gt`Reveal ${{ label }} accounts`}
+        aria-label={revealed ? gt`hide ${{ label }} accounts` : gt`reveal ${{ label }} accounts`}
         aria-pressed={revealed}
       >
         {revealed ? <EyeOffIcon /> : <EyeIcon />}
@@ -659,7 +659,7 @@ export function ProjectSourceControlAccountRow({
           disabled={saving || !writable}
           onClick={() => void save(null)}
         >
-          <T>Clear override</T>
+          <T>clear override</T>
         </Button>
       ) : null}
       <HostAccountSelect
