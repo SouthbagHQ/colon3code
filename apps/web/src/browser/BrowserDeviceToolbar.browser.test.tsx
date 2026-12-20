@@ -72,7 +72,7 @@ it("keeps another client's resize when an untouched field loses focus", async ()
 
 it("applies a typed size when Enter is pressed", async () => {
   await using screen = await render(<Viewport width={1280} height={720} />);
-  const input = screen.getByRole("spinbutton", { name: "Viewport width" });
+  const input = screen.getByRole("spinbutton", { name: "viewport width" });
   await userEvent.clear(input);
   await userEvent.type(input, "1024{Enter}");
   await expect.element(input).toHaveFocus();

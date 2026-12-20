@@ -97,6 +97,8 @@ const outdatedManagedRuntime: ProviderInstallState = {
   canRemove: true,
 };
 
+const FORK_RELEASE_VERSION = "0.1.15";
+
 const makeTestInstallation = (
   managedDirectory: string,
   overrides: Partial<AntigravityInstallation.AntigravityInstallation["Service"]> = {},
@@ -112,6 +114,8 @@ const makeTestInstallation = (
           ModelManifest.BUNDLED_MODEL_MANIFEST.compatibility,
           ProviderDriverKind.make("antigravity"),
           version,
+          // :3 Code keeps 0.1.0 in the tree and stamps the tag version at release.
+          FORK_RELEASE_VERSION,
         ),
       ),
     resolveCompatiblePath: () => Effect.succeed(null),

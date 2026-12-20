@@ -353,14 +353,14 @@ describe("ScheduledTasksSettings", () => {
       await expect
         .element(screen.getByRole("status", { name: "Loading scheduled tasks…" }))
         .toBeVisible();
-      await expect.element(screen.getByText("Environment disconnected")).not.toBeInTheDocument();
+      await expect.element(screen.getByText("environment disconnected")).not.toBeInTheDocument();
     }
     state.secondary = true;
     await screen.rerender(<ScheduledTasksSettings key="multi" />);
-    await expect.element(screen.getByText(/Not connected/)).not.toBeInTheDocument();
+    await expect.element(screen.getByText(/not connected/)).not.toBeInTheDocument();
     state.pendingPhase = null;
     await screen.rerender(<ScheduledTasksSettings key="disconnected" />);
-    await expect.element(screen.getByText(/Not connected: Laptop/)).toBeVisible();
+    await expect.element(screen.getByText(/not connected: Laptop/)).toBeVisible();
   });
 
   it("creates on a permitted secondary and reacts to permission changes", async () => {

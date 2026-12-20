@@ -196,10 +196,10 @@ it("ticks a description checkbox placed after an attachment and edits from the t
 it("shows placeholders, not zero reviewers and comments, until activity loads", async () => {
   setup();
   await using screen = await renderUi(tab(detail, undefined, true));
-  expect(screen.container.innerText).toContain("Comments (…)");
-  expect(screen.container.innerText).not.toContain("None");
+  expect(screen.container.innerText).toContain("comments (…)");
+  expect(screen.container.innerText).not.toContain("none");
 
   await screen.rerender(tab(detail));
-  expect(screen.container.innerText).toContain("Comments (0)");
-  expect(screen.container.innerText).toContain("None");
+  expect(screen.container.innerText).toContain("comments (0)");
+  expect(screen.container.innerText).toContain("none");
 });

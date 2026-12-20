@@ -891,13 +891,13 @@ it("hides Latest turn in the diff scope menu until a turn completes", async () =
     </RegistryContext.Provider>,
   );
 
-  const scopeButton = screen.getByRole("button", { name: "Diff scope: Changes" });
+  const scopeButton = screen.getByRole("button", { name: "diff scope: changes" });
   await userEvent.click(scopeButton);
   await expect
-    .element(page.getByRole("menuitemradio", { name: "Changes", exact: true }))
+    .element(page.getByRole("menuitemradio", { name: "changes", exact: true }))
     .toBeVisible();
   await expect
-    .element(page.getByRole("menuitemradio", { name: "Latest turn", exact: true }))
+    .element(page.getByRole("menuitemradio", { name: "latest turn", exact: true }))
     .not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
@@ -924,10 +924,10 @@ it("hides Latest turn in the diff scope menu until a turn completes", async () =
   );
 
   await userEvent.click(scopeButton);
-  const latestTurnItem = page.getByRole("menuitemradio", { name: "Latest turn", exact: true });
+  const latestTurnItem = page.getByRole("menuitemradio", { name: "latest turn", exact: true });
   await expect.element(latestTurnItem).toBeVisible();
   await userEvent.click(latestTurnItem);
   await expect
-    .element(screen.getByRole("button", { name: "Diff scope: Latest turn" }))
+    .element(screen.getByRole("button", { name: "diff scope: latest turn" }))
     .toBeVisible();
 });

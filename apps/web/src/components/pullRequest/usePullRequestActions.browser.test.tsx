@@ -94,8 +94,8 @@ it("blocks immediate actions when the window missed Shift being released", async
   await act(() => {
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Shift", shiftKey: true }));
   });
-  const close = screen.getByRole("button", { name: "Close #1" }).element();
-  const merge = screen.getByRole("button", { name: "Merge #1" }).element();
+  const close = screen.getByRole("button", { name: "close #1" }).element();
+  const merge = screen.getByRole("button", { name: "merge #1" }).element();
   await act(() => {
     merge.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
     close.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, isPrimary: true }));

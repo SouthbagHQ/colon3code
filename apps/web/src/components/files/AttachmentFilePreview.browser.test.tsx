@@ -213,7 +213,7 @@ describe("bounded binary previews", () => {
       list().scrollTop = list().scrollHeight;
       expect(list().scrollTop).toBeGreaterThan(0);
       await act(() =>
-        screen.container.querySelector<HTMLButtonElement>('[aria-label="Parent folder"]')!.click(),
+        screen.container.querySelector<HTMLButtonElement>('[aria-label="parent folder"]')!.click(),
       );
       expect(button("z")).toBeDefined();
       expect(list().scrollTop).toBe(0);
@@ -747,10 +747,10 @@ it("stays in HTML source mode when the file cannot be decoded", async () => {
       file={file}
     />,
   );
-  await screen.getByRole("button", { name: "Show HTML source" }).click();
-  await expect.element(screen.getByText("No preview for this file")).toBeVisible();
+  await screen.getByRole("button", { name: "show HTML source" }).click();
+  await expect.element(screen.getByText("no preview for this one :3")).toBeVisible();
   expect(screen.container.querySelector("iframe")).toBeNull();
-  await screen.getByRole("button", { name: "Show rendered page" }).click();
+  await screen.getByRole("button", { name: "show rendered page" }).click();
   await vi.waitFor(() => expect(screen.container.querySelector("iframe")).not.toBeNull());
 });
 
@@ -764,9 +764,9 @@ it.each([
   await using screen = await render(
     <AttachmentFilePreview name={name} mimeType={mimeType} sizeBytes={file.size} file={file} />,
   );
-  await expect.element(screen.getByText("No preview for this file")).toBeVisible();
-  expect(screen.getByRole("button", { name: "Copy contents" }).query()).toBeNull();
-  expect(screen.getByRole("button", { name: "Try again" }).query()).toBeNull();
+  await expect.element(screen.getByText("no preview for this one :3")).toBeVisible();
+  expect(screen.getByRole("button", { name: "copy contents" }).query()).toBeNull();
+  expect(screen.getByRole("button", { name: "try again" }).query()).toBeNull();
 });
 
 it.each(["draft", "thread"] as const)(

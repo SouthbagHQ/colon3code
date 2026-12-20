@@ -278,7 +278,7 @@ it("closes the tab even when the pointer moves past the drag threshold", async (
   await using screen = await render(
     panel(BROWSER_SURFACE, undefined, { onCloseSurface, onMoveSurfaces }),
   );
-  const close = screen.getByRole("button", { name: "Close Diff" }).element();
+  const close = screen.getByRole("button", { name: "close diff" }).element();
   const pointer = (type: string, clientX: number) =>
     close.dispatchEvent(
       new PointerEvent(type, {

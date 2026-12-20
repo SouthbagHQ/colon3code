@@ -729,7 +729,7 @@ describe("ChatMarkdown raw HTML code block", () => {
       ),
     );
     using write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
-    await screen.getByRole("button", { name: "Copy code" }).click();
+    await screen.getByRole("button", { name: "copy code" }).click();
     expect(write).toHaveBeenCalledWith("npm install\nnpm test");
   });
 });

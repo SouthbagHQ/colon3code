@@ -47,7 +47,7 @@ describe("AudioPreview", () => {
     await act(() => audio.dispatchEvent(new Event("loadedmetadata")));
     await screen.rerender(preview(renewed));
     const play = vi.spyOn(audio, "play").mockResolvedValue();
-    await screen.getByRole("button", { name: "Play clip.wav" }).click();
+    await screen.getByRole("button", { name: "play clip.wav" }).click();
     expect(play).toHaveBeenCalledOnce();
     expect(audio.getAttribute("src")).toBe(renewed);
   });

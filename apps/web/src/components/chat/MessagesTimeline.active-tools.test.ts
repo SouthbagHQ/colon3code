@@ -51,8 +51,8 @@ describe("long active tool groups", () => {
 });
 
 it.each([
-  { status: "inProgress", label: "Running pwd" },
-  { status: "completed", label: "Ran pwd" },
+  { status: "inProgress", label: "running pwd" },
+  { status: "completed", label: "ran pwd" },
 ] as const)("labels a $status command in an active turn as $label", ({ status, label }) => {
   const runId = RunId.make("active-run");
   const createdAt = "2026-10-12T00:00:00Z";

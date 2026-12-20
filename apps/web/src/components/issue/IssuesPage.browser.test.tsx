@@ -11,6 +11,7 @@ import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";
+import { IssueGlyph } from "./issuePresentation";
 
 const selectedIssue = {
   who: "all",
@@ -185,11 +186,13 @@ describe("IssuesPage selection", () => {
         <IssuesPage />
       </RegistryContext>,
     );
-    await expect.element(screen.getByText("Could not load issues")).toBeVisible();
+    await expect.element(screen.getByText("could not load issues")).toBeVisible();
     expect(screen.container.textContent).not.toContain("pull requests");
-    expect(
-      screen.container.querySelector('[data-slot="empty-media"] svg.lucide-circle-dot'),
-    ).not.toBeNull();
+    // Hugeicons carry no per-glyph class, so compare the drawn shape with the issue glyph.
+    const shown = screen.container.querySelector('[data-slot="empty-media"] svg')?.innerHTML;
+    expect(shown).toBeTruthy();
+    await using issueGlyph = await render(<IssueGlyph.issue />);
+    expect(shown).toBe(issueGlyph.container.querySelector("svg")?.innerHTML);
   });
 
   it("hides the issue panel when Back clears the selection and reopens it on Forward", async () => {

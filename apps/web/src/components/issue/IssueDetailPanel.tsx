@@ -532,7 +532,7 @@ export function IssueDetailPanel({
                 host: {
                   url: hostUrl,
                   threadRef,
-                  openLabel: gt`Open on ${{ provider: issueTrackerPresentation(reference.tracker).providerName }}`,
+                  openLabel: gt`open on ${{ provider: issueTrackerPresentation(reference.tracker).providerName }}`,
                 },
               }
             : {})}

@@ -135,7 +135,7 @@ describe("SidebarHostPressureWarning", () => {
     setup({ cups: { memory: "severe" } });
     await using screen = await render(<SidebarProvider>{warning}</SidebarProvider>);
     await screen.getByRole("button", { name: "cups is low on memory" }).click();
-    await page.getByRole("button", { name: "Move", exact: true }).click();
+    await page.getByRole("button", { name: "move", exact: true }).click();
     expect(state.openHandoff).toHaveBeenCalledWith({
       environmentId: "cups",
       threadId: "cups-thread",
@@ -164,7 +164,7 @@ describe("SidebarHostPressureWarning", () => {
     await screen.getByRole("button", { name: "cups is low on memory" }).click();
     await expect.element(page.getByText("Big build")).toBeVisible();
     await expect
-      .element(page.getByRole("button", { name: "Move", exact: true }))
+      .element(page.getByRole("button", { name: "move", exact: true }))
       .not.toBeInTheDocument();
   });
 });

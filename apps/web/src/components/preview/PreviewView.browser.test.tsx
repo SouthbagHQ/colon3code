@@ -323,14 +323,14 @@ describe("PreviewView", () => {
     mocks.idleServerTab = true;
     await using screen = await render(view());
     await expect
-      .element(page.getByRole("button", { name: "Float preview over chat" }))
+      .element(page.getByRole("button", { name: "float preview over chat" }))
       .toBeDisabled();
 
     mocks.idleServerTab = false;
     mocks.streamedServerTab = true;
     await screen.rerender(view());
     await expect
-      .element(page.getByRole("button", { name: "Float preview over chat" }))
+      .element(page.getByRole("button", { name: "float preview over chat" }))
       .toBeEnabled();
   });
 });

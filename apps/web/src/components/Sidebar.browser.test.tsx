@@ -200,13 +200,13 @@ it("hides and restores an environment's threads and drafts from the project pick
   const remoteThread = screen.getByText("Thread 1").first();
   await expect.element(draft).toBeInTheDocument();
   await expect.element(remoteThread).toBeInTheDocument();
-  await screen.getByRole("combobox", { name: "Projects", exact: true }).click();
-  await page.getByRole("button", { name: "All environments" }).click();
+  await screen.getByRole("combobox", { name: "projects", exact: true }).click();
+  await page.getByRole("button", { name: "all environments" }).click();
   await page.getByRole("checkbox", { name: "Studio" }).click();
   await expect.element(screen.getByText("Thread 0").first()).toBeInTheDocument();
   await expect.element(remoteThread).not.toBeInTheDocument();
   await expect.element(draft).not.toBeInTheDocument();
-  await page.getByRole("checkbox", { name: "All environments" }).click();
+  await page.getByRole("checkbox", { name: "all environments" }).click();
   await expect.element(remoteThread).toBeInTheDocument();
   await expect.element(draft).toBeInTheDocument();
 });
@@ -237,9 +237,9 @@ it("offers a way back when the environment filter hides every thread", async () 
     </SidebarProvider>,
   );
   await expect
-    .element(screen.getByText("No threads in the selected environments"))
+    .element(screen.getByText("hmm, no threads in the selected environments :3"))
     .toBeInTheDocument();
-  await screen.getByRole("button", { name: "Show all environments" }).click();
+  await screen.getByRole("button", { name: "show all environments" }).click();
   await expect.element(screen.getByText("Thread 0").first()).toBeInTheDocument();
   expect(useUiStateStore.getState().sidebarExcludedEnvironmentIds).toEqual([]);
 });

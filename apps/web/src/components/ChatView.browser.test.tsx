@@ -1441,7 +1441,7 @@ it("/fork in an embedded side chat forks from its last completed response", asyn
     );
   });
   await expect
-    .element(page.getByRole("textbox", { name: `Message ${sideChat.title} fork`, exact: true }))
+    .element(page.getByRole("textbox", { name: `message ${sideChat.title} fork`, exact: true }))
     .toBeVisible();
   expect(readComposerDraftPrompt(sideChatRef)).toBe("");
 });

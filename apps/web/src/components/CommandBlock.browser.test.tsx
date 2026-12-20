@@ -13,8 +13,8 @@ describe("CommandBlock", () => {
       { router: false },
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Copy command" }));
-    await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "copy command" }));
+    await expect.element(screen.getByRole("button", { name: "copied" })).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledWith("curl -fsSL https://t3.codes/install.sh | sh");
     writeText.mockRestore();
   });

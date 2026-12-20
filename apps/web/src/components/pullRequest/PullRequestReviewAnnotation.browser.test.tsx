@@ -156,8 +156,8 @@ it("keeps a reply typed while the previous one was sending", async () => {
       onReacted={() => {}}
     />,
   );
-  const reply = () => screen.getByRole("textbox", { name: "Reply to this conversation" });
-  await screen.getByRole("button", { name: "Reply", exact: true }).click();
+  const reply = () => screen.getByRole("textbox", { name: "reply to this conversation" });
+  await screen.getByRole("button", { name: "reply", exact: true }).click();
   await reply().fill("First");
   await userEvent.keyboard("{Control>}{Enter}{/Control}");
   await reply().fill("Second");

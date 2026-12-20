@@ -13,8 +13,8 @@ describe("DiffFilePathCopyButton", () => {
       { router: false },
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Copy file path" }));
-    await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "copy file path" }));
+    await expect.element(screen.getByRole("button", { name: "copied" })).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledOnce();
     writeText.mockRestore();
   });

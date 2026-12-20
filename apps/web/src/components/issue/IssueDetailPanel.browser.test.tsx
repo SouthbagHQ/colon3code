@@ -269,9 +269,9 @@ describe("IssueDetailPanel", () => {
         url="https://github.com/owner/repo/issues/404#issuecomment-1"
       />,
     );
-    await expect.element(page.getByText("Could not load this issue")).toBeVisible();
+    await expect.element(page.getByText("could not load this issue")).toBeVisible();
     await expect
-      .element(page.getByRole("link", { name: "Open on GitHub" }))
+      .element(page.getByRole("link", { name: "open on GitHub" }))
       .toHaveAttribute("href", "https://github.com/owner/repo/issues/404#issuecomment-1");
   });
 });

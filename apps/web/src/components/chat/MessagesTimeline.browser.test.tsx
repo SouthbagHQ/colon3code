@@ -1522,7 +1522,7 @@ describe("MessagesTimeline citations", () => {
     viewport.addEventListener("wheel", record);
     using _listener = { [Symbol.dispose]: () => viewport.removeEventListener("wheel", record) };
 
-    await userEvent.wheel(screen.button(/^Jump to message/), { delta: { x: 180, y: -100 } });
+    await userEvent.wheel(screen.button(/^jump to message/), { delta: { x: 180, y: -100 } });
 
     await vi.waitFor(() => expect(viewport.scrollTop).toBeLessThan(start));
     expect(
@@ -1533,7 +1533,7 @@ describe("MessagesTimeline citations", () => {
         event.defaultPrevented,
       ]),
     ).toEqual([[true, true, false]]);
-    await expect.element(screen.getByRole("button", { name: "Scroll to end" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "scroll to end" })).toBeVisible();
   });
 
   it("shows Scroll to end when opening a remembered scrolled-up thread", async () => {
@@ -3002,7 +3002,7 @@ it("captures rendered opening text when replying to a formatted response in a th
 
   const replyButton = await vi.waitFor(() => {
     const button = popoutWindow.document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Reply to this response"]',
+      'button[aria-label="reply to this response"]',
     );
     expect(button).not.toBeNull();
     expect(popoutWindow.document.querySelector("[data-assistant-citation-source]")).not.toBeNull();

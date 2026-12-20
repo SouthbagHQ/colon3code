@@ -219,10 +219,10 @@ it("requires a preview click to run an HTML report in an isolated frame with con
     ),
   );
   await using screen = await render(renderPanel(7, false));
-  await userEvent.click(screen.getByRole("button", { name: "Artifacts" }));
+  await userEvent.click(screen.getByRole("button", { name: "artifacts" }));
   await userEvent.click(screen.getByRole("button", { name: "Visual diff" }));
   await expect.element(screen.getByText(/<script>fetch/)).toBeVisible();
-  await expect.element(screen.getByRole("link", { name: "Open on GitHub" })).toBeVisible();
+  await expect.element(screen.getByRole("link", { name: "open on GitHub" })).toBeVisible();
   expect(screen.container.querySelector("iframe")).toBeNull();
   const ready = Promise.withResolvers<string>();
   const receive = (event: MessageEvent) => {
@@ -230,9 +230,9 @@ it("requires a preview click to run an HTML report in an isolated frame with con
   };
   window.addEventListener("message", receive);
   try {
-    await userEvent.click(screen.getByRole("button", { name: "Preview", exact: true }));
+    await userEvent.click(screen.getByRole("button", { name: "preview", exact: true }));
     expect(await ready.promise).toBe("null");
-    await userEvent.click(screen.getByRole("button", { name: "Source", exact: true }));
+    await userEvent.click(screen.getByRole("button", { name: "source", exact: true }));
     expect(screen.container.querySelector("iframe")).toBeNull();
   } finally {
     window.removeEventListener("message", receive);

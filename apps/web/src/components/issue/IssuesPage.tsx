@@ -601,11 +601,11 @@ export function IssuesPage() {
       error={gt`Update this environment's :3 Code server to browse issues.`}
     />
   ) : noneAnswered && list.isPending ? (
-    <PullRequestListGhost ariaLabel={gt`Loading issues`} />
+    <PullRequestListGhost ariaLabel={gt`loading issues`} />
   ) : noneAnswered && list.error ? (
     <PullRequestsUnavailableState
       icon={<IssueGlyph.issue />}
-      title={gt`Could not load issues`}
+      title={gt`could not load issues`}
       error={list.error}
       onRetry={list.retry}
       refreshing={list.isPending}

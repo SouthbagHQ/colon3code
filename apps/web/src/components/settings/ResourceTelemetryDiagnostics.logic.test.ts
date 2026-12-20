@@ -66,6 +66,6 @@ describe("duration formatters", () => {
 describe("formatSamplingStatus", () => {
   it("writes the interval in the app language", () => {
     runtime.formattingLocale = "de";
-    expect(formatSamplingStatus(1_500, mSource)).toBe("Sampling every 1,5 seconds");
+    expect(formatSamplingStatus(1_500, mSource)).toBe("sampling every 1,5 seconds");
   });
 });

@@ -181,12 +181,12 @@ describe("PairingClientsList", () => {
     using execCommand = vi.spyOn(document, "execCommand").mockReturnValue(true);
     const options = { endpointUrl: "http://192.168.1.5:3773", shareOpen: false };
     await using screen = await renderList(options);
-    await expect.element(screen.getByRole("button", { name: "Copy link" })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole("button", { name: "copy link" })).not.toBeInTheDocument();
 
     await screen.rerender(list({ ...options, shareOpen: true }));
-    await screen.getByRole("button", { name: "Copy link" }).click();
+    await screen.getByRole("button", { name: "copy link" }).click();
 
-    await expect.element(screen.getByRole("button", { name: "Copied" })).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "copied" })).toBeVisible();
     expect(execCommand).toHaveBeenCalledWith("copy");
   });
 });

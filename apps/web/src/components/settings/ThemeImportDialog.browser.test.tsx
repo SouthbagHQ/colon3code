@@ -125,7 +125,7 @@ describe("ThemeImportDialog batch imports", () => {
       );
 
       if (alreadyInstalled) {
-        await expect.element(page.getByText("Already installed")).toBeVisible();
+        await expect.element(page.getByText("already installed")).toBeVisible();
       } else {
         await vi.waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
       }

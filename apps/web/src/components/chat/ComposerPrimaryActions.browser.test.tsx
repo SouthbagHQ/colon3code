@@ -217,7 +217,7 @@ it("swaps the collapsed composer's send button for Stop while a turn can be stop
 it("previews the action the held modifier selects after paste resets shortcut state", async () => {
   const props = setup();
   await using screen = await render(<ComposerPrimaryActions {...props} hasSendableContent />);
-  const send = () => screen.getByRole("button", { name: /(Steer|Queue) message/ }).element();
+  const send = () => screen.getByRole("button", { name: /(steer|queue) message/ }).element();
   const modifier = navigator.platform.toLowerCase().includes("mac") ? "metaKey" : "ctrlKey";
   const key = modifier === "metaKey" ? "Meta" : "Control";
 
@@ -226,8 +226,8 @@ it("previews the action the held modifier selects after paste resets shortcut st
     window.dispatchEvent(new Event("paste"));
     send().dispatchEvent(new PointerEvent("pointermove", { bubbles: true, [modifier]: true }));
   });
-  expect(send()).toHaveAccessibleName("Queue message");
+  expect(send()).toHaveAccessibleName("queue message");
 
   await act(() => window.dispatchEvent(new KeyboardEvent("keyup", { key })));
-  expect(send()).toHaveAccessibleName("Steer message");
+  expect(send()).toHaveAccessibleName("steer message");
 });

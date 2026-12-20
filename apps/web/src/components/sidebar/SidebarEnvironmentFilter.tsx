@@ -44,7 +44,7 @@ export function SidebarEnvironmentFilter(props: {
         <div
           id={panelId}
           role="group"
-          aria-label={gt`Filter environments`}
+          aria-label={gt`filter environments`}
           className="max-h-[min(14rem,calc(var(--available-height)-10rem))] overflow-y-auto"
         >
           <label className="flex min-h-8 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-base hover:bg-accent sm:min-h-7 sm:text-sm">
@@ -62,7 +62,7 @@ export function SidebarEnvironmentFilter(props: {
                 )
               }
             />
-            <span>{gt`All environments`}</span>
+            <span>{gt`all environments`}</span>
           </label>
           {props.environments.map((environment) => (
             <label
@@ -85,7 +85,7 @@ export function SidebarEnvironmentFilter(props: {
               />
               <span className="min-w-0 flex-1 truncate">{environment.label}</span>
               {environment.environmentId === props.primaryEnvironmentId ? (
-                <span className="text-xs text-muted-foreground">{gt`This machine`}</span>
+                <span className="text-xs text-muted-foreground">{gt`this machine`}</span>
               ) : null}
             </label>
           ))}
