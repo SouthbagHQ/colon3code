@@ -96,7 +96,7 @@ export function SnapShotCopyButton({
         render={
           <Button
             ref={ref}
-            aria-label={gt`copy snapshot`}
+            aria-label={copied ? gt`copied` : gt`copy snapshot`}
             disabled={copied}
             onClick={(event) => {
               event.stopPropagation();

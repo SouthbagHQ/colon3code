@@ -3406,7 +3406,6 @@
   "094778b30d68d027": "각 모델은 자체 워크트리에서 시작합니다.",
   "780bf019846f3721": "브랜치 이름을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "3dad39d8368e9841": "브랜치 이름을 클립보드에 복사하지 못했습니다.",
-  "707019ccc7785f68": "참조를 불러오는 중...",
   "8dfc8635a4ea9bc3": "참조를 더 불러오는 중...",
   "669c523c18fcea29": [
     [
@@ -5113,40 +5112,6 @@
   "c2cd1abeed1da46d": "컨텍스트 압축",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " 토큰"],
   "be8f34b3eb795bd9": "작업을 불러올 수 없습니다. 클릭하여 다시 시도하세요.",
-  "8c2d81e40e6a8454": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " 토큰 ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 3
-    },
-    {
-      "i": 4,
-      "v": "v"
-    }
-  ],
-  "1ef62b9636671aea": [
-    "컨텍스트 압축됨: 토큰 ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 2
-    },
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
   "d0caab10e0d663f5": ["모델 ", ["label"]],
   "fb5da2e7b41533ea": [["provider"], " 설정"],
   "d410bd202b803e05": "즐겨찾기",
@@ -5313,7 +5278,6 @@
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "사용할 수 없음",
   "9086c514bf648d6b": ["CPU ", ["count"], "개"],
-  "84abaaf04253aea5": "작업이 여유 CPU나 디스크를 기다리고 있어 에이전트가 느리게 실행됩니다.",
   "74e11fa4858279e7": "메모리",
   "1c528b5b00db717f": [["available"], " 사용 가능"],
   "2a38ecc77815d9a8": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리고 있습니다.",
@@ -5516,7 +5480,6 @@
   "98221e86b713e652": "확인 중…",
   "2df76011417604dd": "이 대화는 빈 폴더에서 계속됩니다. 대화 기록은 여기에 남습니다.",
   "9ed416604a3e6a5f": "대화 기록은 유지됩니다. 파일은 현재 폴더에 남습니다.",
-  "cf13d3cec58613fb": "프로젝트 없음",
   "7ac4455553fe632a": "계속",
   "b7419ed1c775db7e": "제공자 프로세스가 종료되었습니다. 응답하려면 실행을 중단하거나 다시 시작하세요.",
   "d7dd8bda8962c48f": "붙여 넣은 텍스트",
@@ -5652,6 +5615,7 @@
       }
     }
   ],
+  "889b229bf94c6f70": "waiting to retry",
   "79a3055f03746fc2": "ChatGPT 사용량 한도에 도달함",
   "17c5901350cb0438": "다른 앱에서 ChatGPT 요금제를 사용할 수 있는 작업 공간 한도에 도달했습니다.",
   "c91d9833437dbf90": "초기화 시간이 지났습니다. 스레드를 직접 다시 시도하세요.",
@@ -7310,6 +7274,7 @@
     ],
     " 아니라 이슈이거나, 이 계정으로는 볼 수 없는 항목일 수 있습니다."
   ],
+  "da538f16f19de0d3": "Loading…",
   "9c81bb6cea0a08fa": [
     {
       "i": 1,
@@ -8354,6 +8319,7 @@
   "66d57dda38bd60f6": "이 머신에 설정되지 않았습니다.",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Simlock 풀(알파)",
+  "99400bbd48a5e2e1": "Environment-wide setting. Select all projects to change it.",
   "1936a63ac805b25d": "추적 ID를 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "03820481d442c134": "추적 ID를 클립보드에 복사하지 못했습니다.",
   "a12ba629b93d7100": [["label"], " 세부 정보"],
@@ -9416,7 +9382,6 @@
   "efb19324bb4104ae": [["label"], " 참조"],
   "5207923ffaa3ba45": ["음성 · ", ["provider"]],
   "13d4f258e93f1dc1": "제공자 변수가 읽는 시크릿 제공자를 관리하려면 환경을 연결하세요.",
-  "88466f5a03be2419": "환경 전체 설정입니다. 변경하려면 환경을 선택하세요.",
   "7702fc857b2ebb7c": [
     {
       "i": 1,
@@ -9831,6 +9796,7 @@
   ],
   "963b4ce2bc568961": ["소스 제어 계정 표시 전환: ", ["account"]],
   "f4e96c8d0d637a89": "소스 제어 계정 표시 전환",
+  "988c50e4064bcff2": ["Account ", ["number"]],
   "c8725cc6e6144255": [["host"], "의 ", ["label"], " 계정"],
   "b3951900097e0820": [
     "서버 호스트에서",
@@ -10676,14 +10642,13 @@
   "dbf65348c52b51c2": [["count"], "대의 머신에 메모리가 부족합니다"],
   "a7bebb258ce00a08": [["count"], "대의 머신에 디스크 공간이 거의 없습니다"],
   "363c45212a7c270b": [["count"], "대의 머신이 과부하 상태입니다"],
+  "a5f1381358ff85c4": "Low on memory",
   "17cd422cc04c96ad": [["name"], "의 메모리 부족"],
   "73c1c19ec2b2398d": "디스크 공간이 거의 없음",
   "ac73cf5a2fe2e009": [["name"], "의 디스크 공간이 거의 없음"],
   "20de429f218cecde": [["name"], " 과부하"],
   "cc68f10e6c5a1150": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리므로 응답하지 않을 수 있습니다. 가장 큰 에이전트를 중지하면 나머지에 도움이 됩니다.",
   "86bfd4007360f1b2": "디스크가 가득 차면 에이전트가 실패합니다. 더 이상 필요 없는 워크트리를 삭제하세요.",
-  "79c1175191d93fb9": "작업이 대부분의 시간 동안 여유 CPU를 기다리고 있어 에이전트와 빌드가 느리게 실행됩니다.",
-  "a6932d527b6e3772": "작업이 대부분의 시간 동안 디스크 읽기와 쓰기를 기다리고 있어 에이전트가 느리게 실행됩니다.",
   "3bcac46e6636e88c": [["count"], "코어"],
   "7737f15cc36390b8": ", 응답 필요",
   "47b0ec14afc8d78e": ", 실패",
@@ -10728,6 +10693,7 @@
     ]
   ],
   "5d951bbad16901a1": "고정됨",
+  "b7776aebe747e223": "no environments",
   "c44f94c59e5d5430": [
     [
       "count",
@@ -11384,6 +11350,7 @@
   "5b89593fcd070edf": "멈췄을 수 있음",
   "16f1a3f1b6ae2035": "이 스레드는 더 이상 존재하지 않습니다.",
   "4963c6955bddfb92": "스레드를 불러오는 중…",
+  "fa32ec58bd3d6125": "All servers",
   "5a91caa9e89d9378": "정의",
   "1f4cbbe2dbf718ea": "환경을 연결하면 해당 환경의 워크플로 실행을 볼 수 있습니다.",
   "20f194e003885e95": [
@@ -14170,6 +14137,24 @@
       }
     ]
   ],
+  "e6923dd37872e51a": "Gray",
+  "f49d6ba6c406a5f7": "Red",
+  "0785d19a6f4077ec": "Orange",
+  "a00d971844a867cc": "Amber",
+  "8c80d344438840fa": "Yellow",
+  "8eb77e1d870796b9": "Lime",
+  "dc615616e350315f": "Green",
+  "07002b88ac8fb6b8": "Emerald",
+  "262b629fedc268a3": "Teal",
+  "40a5dc7485c8277f": "Cyan",
+  "57e9fd618c72e663": "Sky",
+  "6e7978865df6e703": "Blue",
+  "7994d267536a0f7b": "Indigo",
+  "f673f3346658d88e": "Violet",
+  "36e77667a9ed5c1a": "Purple",
+  "9bd3a944bac22f40": "Fuchsia",
+  "4650289399883fd1": "Pink",
+  "24ad1d8afab5ea75": "Rose",
   "56a6e8069b938869": "thread copied :3",
   "d7463b3eb2d9850f": "failed to copy thread 3:",
   "7438e31a2396cfbb": "PR link copied :3",
@@ -14993,7 +14978,6 @@
   "fc44b5e9789d45aa": "작업 영역",
   "4530f26bf8f8191d": "stop the current turn to switch worktrees",
   "c72d463dbbbe00d1": "loading refs…",
-  "c6a42c20f69ce8c4": "loading more refs…",
   "2cf4b0e76371ebc7": "aw, couldn't copy the branch name 3:",
   "b9f4cae608a0c047": "copy branch name",
   "5230870526039d70": "action unavailable",
@@ -15202,6 +15186,7 @@
   "811ab6eb4e266e07": "select",
   "433f2b0e579703d8": ["open in ", ["app"]],
   "255e8945f4ee3bf0": "back",
+  "dacf5e91681c0bf1": "Back",
   "566976f50ba2be8d": "enter a Git clone URL and press Enter to keep going :3",
   "ed994995237a2c4e": "enter a repository path and press Enter, we'll look it up ^w^",
   "993dc96c27d61343": "choose a destination path, then press Enter and we'll clone it uwu",
@@ -16789,10 +16774,12 @@
   "51994ca2fb58b073": "draft",
   "c91578dffabc9b35": "attach files",
   "238ba4c06eebdd59": "attach files or a folder",
+  "2b7e5c4ac4b19435": "attach files or a secret",
+  "178f7cd2eb661407": "attach",
   "b84864487e97a35b": "파일 첨부",
-  "6ec2e1956690a426": "pop some files or a folder in :3",
   "70e43327da002d9c": "파일",
   "c390ee7466be7e1b": "폴더",
+  "5b2cb184035cd2f3": "secret…",
   "e1d0d28677c3d75b": "notice details",
   "4f7d64c26dd47634": ["show full title: ", ["title"]],
   "ba70969b2dd3d906": ["show details: ", ["title"]],
@@ -17449,6 +17436,7 @@
   "5b142c2844fc7ed9": "continue without project",
   "cd7a6f7f5b09cdf7": "move thread to project",
   "f42958f9f426bcb8": "current folder",
+  "330aec6768cb4f28": "no project",
   "920da336a3cc25cb": "move thread",
   "77b1c6d6dc86b1a7": "(hmm, an empty response) 3:",
   "1a053ac6c74f3867": "fork from this response",
@@ -17726,6 +17714,7 @@
   "2d6c10b331bdd79d": "downloading it from the source failed.",
   "82d47946d7123a40": "the draft rejected this attachment (duplicate or attachment limit reached).",
   "eaf013bf434af43c": "switch response model for this thread",
+  "0f70e2b42467a0a1": "add a key or password, kept out of chat",
   "4bb79833898b91b0": "run provider command",
   "43a7deb5b16e1f2f": "run provider skill",
   "56379111c9be7522": "aw, pull requests aren't available for this project 3:",
@@ -18356,6 +18345,7 @@
   "4c759d114b4ea1e4": "search people",
   "85136ed062f79d92": "assigned",
   "b10c23f2ff57b52b": "could not load this issue",
+  "30eb15110eddb5cc": ["Open on ", ["provider"]],
   "36936bb543ac4d21": ["issue state, ", ["state"]],
   "314232ad3b7b334f": ["open ", ["issue"], " on ", ["provider"]],
   "e08d5bcae82dee33": "refresh issue",
@@ -18683,7 +18673,6 @@
   "78818294d99e1d7f": "aw, couldn't add it to chat 3:",
   "3fbfae4463b40d09": "oops, couldn't copy the screenshot path 3:",
   "fce628ddba3997bd": "oops, couldn't copy the recording path 3:",
-  "a0d8ef49f3984170": "The clipboard API isn't available here 3:",
   "3613225ada618fc5": "hmm, couldn't stop the recording 3:",
   "f7347ca4149e9d06": "hmm, couldn't start the recording 3:",
   "25b9d1c6aeb64737": "aw, couldn't capture a screenshot 3:",
@@ -19137,6 +19126,7 @@
   "ca11fcd04224edc1": "guide",
   "a365df9705b921e8": "timeline",
   "6ba32c3ac96a18c2": "code",
+  "dfc0e5e08786e9c6": "artifacts",
   "81245671fe68312c": "could not copy checkout command",
   "63cac979ce11020a": [
     "revert ",
@@ -20271,6 +20261,7 @@
     ["path"],
     " runs first in a new terminal. Remove it to use :3 Code's."
   ],
+  "a0de6218484ea6c9": ["Run :3 Code's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "de0176d89fbaa925": "Run :3 Code's CLI as `t3` from any terminal.",
   "d6f019019b432520": "remove",
   "afafd7cfe5d09318": "install",
@@ -20824,6 +20815,7 @@
   "535c9f942f91608c": "composer",
   "e8d675eb4804f6b1": "preview & diff",
   "c77edda46f36f809": "other",
+  "5cc061b32f25fe0a": "Unassigned",
   "829812f6e7f68647": "composer: Send and Go to Next Thread",
   "328131c9b2764a50": "search keybindings",
   "70c9e53d930eef26": ["unknown condition: ", ["condition"]],
@@ -22140,6 +22132,7 @@
   "9b6a968dc706d30a": ["use ", ["label"], " on ", ["host"]],
   "c8bca6b761507569": ["account ", ["number"]],
   "3cda77259ecc680c": "로그인 계정",
+  "c3f14442d84913f9": "default account",
   "1bacfa236b6de4c5": "활성 로그인 사용",
   "d7af73a329926300": "signed-in GitHub account",
   "35facdf288c2f5f9": "show account",
@@ -22822,7 +22815,7 @@
   "9a3a6808971f5f0b": "built-in default :3",
   "d1840428f62c935c": ["managed by ", ["organization"]],
   "77dab01008c3872c": "reconnect the selected environment and we can change this setting ;3",
-  "78c6fd90fcf1d6dd": "this one's environment-wide, pick an environment to change it ^w^",
+  "de244f331b4ead81": "this one's environment-wide, pick all projects to change it ^w^",
   "76787cea2821d88a": "saved on this device, pick all projects to change it ^w^",
   "c5cfe6a07aa706f5": "reset to default",
   "32e3ac2462193740": "pick a project first, then one of its checkouts ;3",
@@ -22901,6 +22894,7 @@
   "75a4c06193f913ba": ["could not save on ", ["label"], ": ", ["message"]],
   "6fc0bf20b27ae269": "oops, couldn't start recording your shortcut 3:",
   "6c224edbe3e67dfc": "hmm, add a letter, number, or function key to your shortcut :3",
+  "3f6cbae9912730a2": "Try a shortcut such as Ctrl+Shift+2.",
   "1006955769509c07": ["record snapshot shortcut, currently ", ["shortcut"]],
   "404189b5584389f2": "change snapshot shortcut",
   "3206725540ec0f30": "press shortcut…",
@@ -22918,9 +22912,6 @@
   "4cb89975ff081497": ":3 Code could not read the folder's path.",
   "677ecc9e62d136a7": "only folders can be added as projects",
   "c80b5ae609201fe5": "drop folders to add projects",
-  "f2feb779aa7d5bb0": "low on memory",
-  "85f73776bfb6fed4": "almost out of disk space",
-  "4b5f6b83008aaeec": "machine overloaded",
   "d734dd6a4def6349": [
     ["free"],
     " left where :3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
@@ -23226,6 +23217,7 @@
   "26605b891908802d": "loading",
   "256bd7aea2b41842": "copied error",
   "ffa40caf40a96685": "show details",
+  "c269e209043238c5": "Show more",
   "379391443e00fba9": "notifications",
   "cd5ea21e4bbfcc40": "dismiss notification",
   "0fe87bfe6782b908": "setup progress",
@@ -23542,5 +23534,156 @@
       "v": "v"
     }
   ],
-  "cde685fc09a71146": "couldn't start a review guide 3:"
+  "cde685fc09a71146": "couldn't start a review guide 3:",
+  "d6064ab3de2ceb9b": "이번 전송 시도를 잊을까요?",
+  "95f6e6eb39eb739a": "전송 여부를 확인할 수 없습니다. 원래 메시지가 나중에 도착할 수도 있습니다.",
+  "5862b59a59f2ffb3": "초안은 여기에 남습니다. 이번 시도를 잊으면 다시 보낼 때 별도의 사이드 채팅이 시작됩니다.",
+  "b4761d662bed1fc9": "마지막 응답에서 포크할 수 없습니다.",
+  "9934be8a15d616f3": [["amount"], " (일부)"],
+  "2f138fe15b316411": "합계 불러오는 중",
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
+  "2c9a9539e606d4fd": "선택한 환경에 스레드가 없습니다",
+  "067beea7d8f6e2c9": "Show all environments",
+  "7bac7ac07f4f49f6": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["스레드 ", ["count"], "개의 고정을 해제할까요?"]
+      }
+    ]
+  ],
+  "d6c1accd646153b4": "이 스레드들이 고정 섹션에서 빠집니다.",
+  "b2df1f5aabfaddb7": "메시지에 추가",
+  "27418c5d14b935cf": "영문자, 숫자, 밑줄을 사용하고 영문자나 밑줄로 시작하세요.",
+  "706af922fb7e59d9": "이 메시지에 같은 이름의 키가 이미 있습니다.",
+  "cabc718fa1a5c436": "값",
+  "34aabf4a37fed1e5": "시크릿 추가",
+  "f375755981ab2e2b": "전송하기 전에 중복된 키 이름을 해결하세요.",
+  "32137d14e14a2f21": "전송하기 전에 대기 중인 키를 보호하거나 삭제하세요.",
+  "107939c6a1f8b95e": "이 답변에는 선택이 필요합니다. 답변한 후 초안에서 붙여넣은 키를 확인하세요.",
+  "ceb38970ff933095": "일부 키를 보호하지 못했습니다. 다시 시도하세요.",
+  "6f4555929091e289": "키 보호",
+  "c26bcadea290b1d5": ["모두 보호(", ["count"], ")"],
+  "34cd7ecdba15034c": "컨텍스트 압축됨",
+  "6e66ea25a61c51a4": [
+    "(토큰 ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "ArrowRightIcon",
+      "i": 2
+    },
+    {
+      "i": 3,
+      "v": "v"
+    },
+    ")"
+  ],
+  "e899a947a2091ee6": "키 이름",
+  "d11234c744676a1e": ["Show ", ["label"]],
+  "0754bbb9be3c7dbc": "그대로 붙여넣기",
+  "9b20df3e21a3d401": "이름 변경",
+  "8cbef9d49220e19b": "중복된 키 이름",
+  "8322e484448eb9c1": "기존 키 교체",
+  "fe7cbb7c366db384": "키 전체가 초안에 표시되며 전송하면 채팅 기록에도 남습니다.",
+  "18617c48ad63b6fb": "마지막 응답에서 포크",
+  "fca93266dde179b4": "임시 보관하기 전에 대기 중인 키를 보호하거나 삭제하세요.",
+  "fd0322cdd77dacec": "파일 다운로드 준비 중…",
+  "04251538afa1eaf4": "소유자",
+  "8ee720af9d54a762": "미리보기를 사용할 수 없습니다",
+  "21143872c444ccc5": "아티팩트를 불러올 수 없습니다",
+  "8a1f9bbe21d7c3c8": "이전",
+  "5eb8c8980296dbfb": "다음",
+  "c317fa79a76d4963": "소스",
+  "fa7abddc6635a0c7": "Preview",
+  "552a619e54d5a384": "이 리비전에는 아티팩트가 없습니다",
+  "ddadb39f4b251309": ["파일 ", ["count"], "+개"],
+  "45b09710cf223ed7": "감지된 이메일 주소, IP 주소 및 API 키를 화면에서 숨깁니다. 일부 정보는 계속 표시될 수 있습니다. 전송하거나 복사한 텍스트는 변경되지 않습니다.",
+  "a81738c75c1f0847": "방송 모드",
+  "2b918a120ee107fa": "스트리밍 화면 공유 개인정보 비밀",
+  "985671631c3dd1db": [
+    "WSL (",
+    ["distro"],
+    ")의 ",
+    ["path"],
+    "에 설치되었습니다. 사용하려면 새 WSL 터미널을 여세요."
+  ],
+  "b5de56eab5cea1d8": [
+    "WSL (",
+    ["distro"],
+    ")의 ",
+    ["path"],
+    "에 설치되었지만 아직 PATH에 없습니다. `t3`를 실행하려면 해당 폴더를 PATH에 추가하세요."
+  ],
+  "7baeba88b961ec4c": "환경 전체 설정입니다. 변경하려면 모든 프로젝트를 선택하세요.",
+  "613ad09677b05c45": "환경 전체 설정입니다. 변경하려면 모든 프로젝트를 선택하세요.",
+  "5941295d99a5750d": ["머신 ", ["count"], "대에서 디스크 I/O 대기 중"],
+  "761dcc4ab9495a43": "디스크 I/O 대기",
+  "7a223883fd320bba": [["name"], "에서 디스크 I/O 대기 중"],
+  "d931ea4a823c5243": "Machine overloaded",
+  "a2ef71d438eccb33": "일부 작업이 CPU를 사용할 수 있을 때까지 기다리고 있습니다.",
+  "17fa2f20e4ca5c3f": "일부 작업이 디스크 읽기 또는 쓰기가 끝날 때까지 기다리고 있습니다.",
+  "6595ad358d877e28": "환경 필터링",
+  "51bac5d7ec223674": "All environments",
+  "26ae99e654c28a70": "This machine",
+  "1e8399e4f616e26d": "디스크 I/O",
+  "e8b1eff0331c7115": "대기 시간 김",
+  "4c87b38125336ea7": "대기 시간 다소 김",
+  "c626556267b04869": "받아쓰기 내용이 전송되지 않았습니다. 원래 초안에서 키를 안전하게 저장하거나 삭제한 후 다시 보내세요.",
+  "1774ab1bf4f8947d": "공유 패널 너비",
+  "0a29678f5952bd2d": "오른쪽 사이드 패널 diff 변경 사항 브라우저 크기 조절 크기 모든 각 스레드 panel width",
+  "b782e83d7a9d58a7": "모든 스레드에서 동일한 오른쪽 패널 너비를 사용합니다. 끄면 각 스레드가 자체 너비를 유지합니다.",
+  "73002d07c97d5cdf": "공유 패널 너비 기본값으로 재설정",
+  "7617d40445b3d64c": "모든 스레드에서 동일한 오른쪽 패널 너비 사용",
+  "ecc1823f3b7b99dc": [["host"], "의 ", ["owner"], "에 대한 ", ["label"], " 계정"],
+  "371d90deafc56de4": [["host"], "의 ", ["repository"], "에 대한 ", ["label"], " 계정"],
+  "b3ecd2fef85e360b": ["Hide ", ["label"], " accounts"],
+  "469be3e7bdb53dde": ["Reveal ", ["label"], " accounts"],
+  "54603e12d94d2b7d": [["label"], " 계정 · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " 계정"],
+  "639231705b9eebf8": "선택한 로그인이 더 이상 로그인되어 있지 않아 기본 계정을 사용합니다.",
+  "cdea84304882e4b6": [
+    ["repository"],
+    "의 풀 리퀘스트를 읽고 쓰는 로그인입니다. 기본값은 소스 제어 설정의 ",
+    ["owner"],
+    " 소유자 설정을 따릅니다."
+  ],
+  "a21254b9f28477f8": [["repository"], "에 대한 ", ["label"], " 계정"],
+  "ee6b90e6f14ca6b5": [
+    "기본값(",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "기본값",
+  "9074ac3bf0bf490a": [
+    "이 로그인이 더 이상 로그인되어 있지 않아 ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "은(는) 기본 계정을 사용합니다."
+  ],
+  "4e1b110c75783939": "재정의 해제",
+  "8c55d525001ecbb6": "저장소 소유자",
+  "4e15e440ba9dc3f5": "저장소",
+  "3835b3c7433ed636": [
+    "서버에 ",
+    ["variable"],
+    "이(가) 설정되어 있어 해제할 때까지 이 선택보다 우선합니다."
+  ],
+  "aaa9c9ba42349d8f": [["name"], "의 재정의 해제"],
+  "db7510b9fd01d062": "재정의",
+  "4b0d04596075e4c8": "모든 저장소가 기본 계정을 사용합니다. 소유자나 저장소별로 다른 로그인을 사용하려면 재정의를 추가하세요.",
+  "1c62629150f90c20": "이 소유자의 모든 저장소",
+  "d474542c17ada902": "재정의 추가",
+  "8077d6efcae6cf94": "이슈 목록 불러오는 중",
+  "cd87cdd348f8dc82": "이슈 목록을 불러올 수 없습니다",
+  "8d152cc8a5489b5d": "값",
+  "a5d0450a81e31cfa": "Paste the secret"
 }

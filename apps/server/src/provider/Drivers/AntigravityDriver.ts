@@ -339,6 +339,15 @@ function withVersionAdvisory(input: {
     };
   }
   if (state.installedVersion == null || state.version === null) return snapshot;
+  // Without an observed runtime (a disabled instance), the version shown is the one last saved,
+  // which can be a PATH agy; the managed update then belongs only in the setup section.
+  if (
+    activeObservation === undefined &&
+    snapshot.version !== null &&
+    snapshot.version !== state.installedVersion
+  ) {
+    return snapshot;
+  }
   return {
     ...snapshot,
     versionAdvisory: createProviderVersionAdvisory({
@@ -533,15 +542,17 @@ export const AntigravityDriver: ProviderDriver<
     });
     let activeObservation: AntigravityActiveObservation | undefined;
     const resolveMaintenance = Effect.gen(function* () {
-      const state = yield* managedRuntimeState;
-      if (state === undefined) return manualAntigravityMaintenance;
+      const initial = yield* managedRuntimeState;
+      if (initial === undefined) return manualAntigravityMaintenance;
       // Resolving can spawn PATH probes; a disabled instance must not launch `agy`.
       if (!settings.enabled) {
-        return antigravityManagedMaintenanceCapabilities(state, updateManagedRuntime);
+        return antigravityManagedMaintenanceCapabilities(initial, updateManagedRuntime);
       }
       const resolved = yield* installation
         .resolve(settings.binaryPath, processEnvironment)
         .pipe(Effect.option);
+      // Resolving re-reads active.json and can refresh the managed installation state.
+      const state = (yield* managedRuntimeState) ?? initial;
       if (Option.isSome(resolved)) {
         if (resolved.value.source === "path") {
           return yield* resolveAntigravityPathMaintenance({
@@ -675,7 +686,7 @@ export const AntigravityDriver: ProviderDriver<
         Effect.orElseSucceed((): ReadonlyArray<string> => []),
       );
       const logFile =
-        profileMcpLogFile === undefined || profileMcpNames.length === 0
+        profileMcpLogFile === undefined
           ? undefined
           : yield* fileSystem
               .makeDirectory(path.dirname(profileMcpLogFile), { recursive: true })
@@ -1222,6 +1233,7 @@ export const AntigravityDriver: ProviderDriver<
           makeRuntime,
           withProcess: authFlow.withProcess,
           defaultModel,
+          models: Effect.map(provider.snapshot.getSnapshot, (snapshot) => snapshot.models),
           supportsNativeGoals,
           profileDirectory,
           onSessionStarted: (started, cwd, session) =>

@@ -12,6 +12,7 @@ import {
 import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
+  countLiveSubagentTurnItems,
   createSubagentWakeMatcher,
   waitingOnSubagentsLabel,
 } from "@t3tools/client-runtime/state/subagentRuntime";
@@ -1351,9 +1352,11 @@ function deriveFoldRetainedAssistantEntryIds(
   for (const group of groupsByRunId.values()) {
     if (turnGroupIsStreaming(group)) continue;
     const steerIndexes = new Set(group.steerSegments.map((segment) => segment.startIndex));
+    const wakeIndexes = new Set(group.wakeSegments.map((segment) => segment.startIndex));
     const replies: TurnFoldReplyEntry[] = [];
     for (let index = 0; index <= group.entries.length; index += 1) {
       if (steerIndexes.has(index)) replies.push({ kind: "steer" });
+      if (wakeIndexes.has(index)) replies.push({ kind: "wake" });
       const entry = group.entries[index];
       const reply = entry === undefined ? null : timelineEntryToTurnFoldReplyEntry(entry);
       if (reply !== null) replies.push(reply);
@@ -1829,7 +1832,7 @@ export function liveAnswerPreview(entries: ReadonlyArray<TimelineEntry>): string
 
 /** Reads entries before tool visibility filters them, so hidden newer parent work still counts. */
 function runningSubagentsAtRunTail(entries: ReadonlyArray<TimelineEntry>, runId: RunId): number {
-  let running = 0;
+  const items: Array<OrchestrationV2ProjectedTurnItem["item"]> = [];
   for (let index = entries.length - 1; index >= 0; index -= 1) {
     const entry = entries[index]!;
     // The run's own finished reply is the parent parking on the children, not new work.
@@ -1844,9 +1847,9 @@ function runningSubagentsAtRunTail(entries: ReadonlyArray<TimelineEntry>, runId:
     if (entry.kind !== "event") break;
     const { item } = entry.projectedItem;
     if (item.type !== "subagent" || item.runId !== runId) break;
-    if (isLiveSubagentTurnItem(item)) running += 1;
+    items.push(item);
   }
-  return running;
+  return countLiveSubagentTurnItems(items);
 }
 
 function timelineRowEntries(
@@ -1966,6 +1969,23 @@ export function deriveMessagesTimelineRows(
   },
   resolve: MessageResolver = mSource,
 ): MessagesTimelineRow[] {
+  // A pending steer hasn't started a reply yet. Keep the current tools and live
+  // thinking row together until the provider places the steer in the transcript.
+  const unsettledRunId = deriveUnsettledRunId(input.latestRun ?? null, input.runningRunId ?? null);
+  const isPendingSteer = (
+    entry: TimelineEntry,
+  ): entry is Extract<TimelineEntry, { kind: "message" }> =>
+    entry.kind === "message" &&
+    (entry.optimistic === true ||
+      (entry.projectedItem?.item.status === "pending" && entry.message.runId === unsettledRunId)) &&
+    timelineEntryIsSteer(entry);
+  const pendingSteers = input.timelineEntries.filter(isPendingSteer);
+  if (pendingSteers.length) {
+    input = {
+      ...input,
+      timelineEntries: input.timelineEntries.filter((entry) => !isPendingSteer(entry)),
+    };
+  }
   const timelineEntries = timelineRowEntries(input);
   const embeddedResultRunIds = new Set<RunId>();
   for (const entry of timelineEntries) {
@@ -1980,7 +2000,6 @@ export function deriveMessagesTimelineRows(
       input.pendingApprovalRequestIds?.has(item.requestId) === true
     );
   };
-  const unsettledRunId = deriveUnsettledRunId(input.latestRun ?? null, input.runningRunId ?? null);
   const revertTurnCountByUserMessageId = input.supportsConversationRollback
     ? deriveRevertTurnCountByUserMessageId({
         timelineEntries: input.timelineEntries,
@@ -2098,13 +2117,13 @@ export function deriveMessagesTimelineRows(
     const agentIds: string[] = [];
     const running: string[] = [];
     const settled: string[] = [];
-    let live = 0;
+    const items: Array<OrchestrationV2ProjectedTurnItem["item"]> = [];
     for (const entry of group.entries) {
       if (entry.kind !== "event" || entry.projectedItem.item.type !== "subagent") continue;
       const item = entry.projectedItem.item;
       agentIds.push(entry.id);
+      items.push(item);
       const isLive = isLiveSubagentTurnItem(item);
-      if (isLive) live++;
       if (
         item.status === "failed" ||
         item.status === "waiting" ||
@@ -2121,7 +2140,7 @@ export function deriveMessagesTimelineRows(
     if (agentIds.length === 0) continue;
     const groupId = `collapsed-work:${runId}`;
     const collapsed = active && input.expandedWorkGroupIds?.has(groupId);
-    const agents = { running: live };
+    const agents = { running: countLiveSubagentTurnItems(items) };
     if (active) workingAgents = { ...agents, groupId, expanded: !collapsed };
     else agentsByRun.set(runId, agents);
     const count = running.length + settled.length - INLINE_AGENT_LIMIT;
@@ -2936,6 +2955,15 @@ export function deriveMessagesTimelineRows(
     }
   }
 
+  for (const steer of pendingSteers) {
+    nextRows.push({
+      ...steer,
+      showAssistantMeta: false,
+      showAssistantCopyButton: false,
+      assistantCopyStreaming: false,
+      revertTurnCount: revertTurnCountByUserMessageId.get(steer.message.id),
+    });
+  }
   const result = attachTrailingToolGroupsToAssistant(
     attachCreatedThreadSummaries(nextRows, timelineEntries, collapsedFoldMemberIds),
   );
@@ -3288,6 +3316,12 @@ export function computeStableMessagesTimelineRows(
   return anyChanged ? { byId: rebuiltIndex ?? previous.byId, result } : previous;
 }
 
+// Reused entries keep their references; only redecoded or rebuilt entries need deep equality.
+function sameWorkEntries(a: ReadonlyArray<WorkLogEntry>, b: ReadonlyArray<WorkLogEntry>): boolean {
+  if (a.length === b.length && a.every((entry, index) => entry === b[index])) return true;
+  return Equal.equals(a, b);
+}
+
 function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean {
   if (a.kind !== b.kind || a.id !== b.id || a.continuesWorkLog !== b.continuesWorkLog) return false;
 
@@ -3403,7 +3437,7 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
       return (
         a.isExpandedToolGroup === bw.isExpandedToolGroup &&
         a.displayLabel === bw.displayLabel &&
-        Equal.equals(a.groupedEntries, bw.groupedEntries)
+        sameWorkEntries(a.groupedEntries, bw.groupedEntries)
       );
     }
 
@@ -3415,7 +3449,7 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
         a.expanded === bw.expanded &&
         a.active === bw.active &&
         Equal.equals(a.entry, bw.entry) &&
-        Equal.equals(a.groupedEntries, bw.groupedEntries)
+        sameWorkEntries(a.groupedEntries, bw.groupedEntries)
       );
     }
 

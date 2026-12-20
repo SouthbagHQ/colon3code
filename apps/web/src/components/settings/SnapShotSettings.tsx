@@ -247,6 +247,7 @@ export function SnapShotSettings() {
 
   const {
     recording,
+    hint: recordingHint,
     stopRecording,
     input: shortcutInput,
   } = useSnapShotShortcutRecorder({
@@ -269,7 +270,7 @@ export function SnapShotSettings() {
   });
 
   const shortcutStatus = recording
-    ? gt`go ahead, press your shortcut. Esc cancels ;3`
+    ? (recordingHint ?? gt`go ahead, press your shortcut. Esc cancels ;3`)
     : candidateConflict
       ? gt`:3 Code already uses this for "${{ command: commandLabel(candidateConflict, messages) }}".`
       : shortcutCheck.status === "checking"
@@ -434,7 +435,13 @@ export function SnapShotSettings() {
                     ? gt`pick a window to capture from any app :3`
                     : gt`grab the window you're using without switching apps ;3`
                 }
-                status={managedShortcut ? undefined : shortcutStatus}
+                status={
+                  managedShortcut ? undefined : (
+                    <span role="status" className={shortcutStatus ? undefined : "sr-only"}>
+                      {shortcutStatus}
+                    </span>
+                  )
+                }
                 control={
                   managedShortcut ? (
                     <Button

@@ -1,3 +1,4 @@
+import type { WorkEntryIconName as RuntimeWorkEntryIconName } from "@t3tools/client-runtime/work-log/entry-icon";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { type ToolActivityIcon } from "@t3tools/contracts";
 import { toolActivityFaviconUrl } from "@t3tools/shared/favicon";
@@ -34,29 +35,8 @@ export function toolIconAcceptsTint(toolIcon: ToolActivityIcon | undefined): boo
   return toolIcon === undefined;
 }
 
-export type WorkEntryIconName =
-  | "bot"
-  | "brain"
-  | "browser"
-  | "check"
-  | "list-todo"
-  | "circle-alert"
-  | "sad-face"
-  | "computer"
-  | "code"
-  | "device"
-  | "eye"
-  | "globe"
-  | "hammer"
-  | "message-circle"
-  | "search"
-  | "square-pen"
-  | "terminal"
-  | "pull-request"
-  | "colon3-code"
-  | "wrench"
-  | "x"
-  | "zap";
+/** The fork adds a sad cat face for failed rows on top of the shared glyph names. */
+export type WorkEntryIconName = RuntimeWorkEntryIconName | "sad-face";
 
 function BrowserAppIcon({ className }: { className: string }) {
   return (

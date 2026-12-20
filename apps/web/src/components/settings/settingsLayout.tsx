@@ -635,12 +635,14 @@ export function useSettingsControlLock({
       ? gt`managed by ${{ organization: managedBy }}`
       : unavailable
         ? !(context ? context.connectedEnvironments.length > 0 : primarySettingsAvailable)
-          ? context && (context.environments.length > 0 || primarySettingsAvailable)
-            ? gt`reconnect the selected environment and we can change this setting ;3`
-            : PRIMARY_SETTINGS_UNAVAILABLE_MESSAGE
+          ? context?.configPending
+            ? gt`loading…`
+            : context && (context.environments.length > 0 || primarySettingsAvailable)
+              ? gt`reconnect the selected environment and we can change this setting ;3`
+              : PRIMARY_SETTINGS_UNAVAILABLE_MESSAGE
           : lackingPermissionMessage()
         : environmentWide
-          ? gt`this one's environment-wide, pick an environment to change it ^w^`
+          ? gt`this one's environment-wide, pick all projects to change it ^w^`
           : deviceReadOnly
             ? gt`saved on this device, pick all projects to change it ^w^`
             : undefined);

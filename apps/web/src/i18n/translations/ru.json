@@ -3615,7 +3615,6 @@
   "094778b30d68d027": "Каждая модель запускается в своём рабочем дереве.",
   "780bf019846f3721": "API буфера обмена недоступен при копировании имени ветки.",
   "3dad39d8368e9841": "Не удалось скопировать имя ветки в буфер обмена.",
-  "707019ccc7785f68": "Загрузка ссылок...",
   "8dfc8635a4ea9bc3": "Загрузка других ссылок...",
   "669c523c18fcea29": [
     [
@@ -5517,42 +5516,6 @@
   "c2cd1abeed1da46d": "Сжатие контекста",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " токенов"],
   "be8f34b3eb795bd9": "Не удалось загрузить работу. Нажмите, чтобы повторить.",
-  "8c2d81e40e6a8454": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 3
-    },
-    {
-      "i": 4,
-      "v": "v"
-    },
-    " токенов"
-  ],
-  "1ef62b9636671aea": [
-    "Контекст сжат: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 2
-    },
-    {
-      "i": 3,
-      "v": "v"
-    },
-    " токенов"
-  ],
   "d0caab10e0d663f5": ["Модель ", ["label"]],
   "fb5da2e7b41533ea": ["Настроить ", ["provider"]],
   "d410bd202b803e05": "Избранное",
@@ -5745,7 +5708,6 @@
       }
     ]
   ],
-  "84abaaf04253aea5": "Работа ждёт свободного процессора или диска, поэтому агенты работают медленно.",
   "74e11fa4858279e7": "Память",
   "1c528b5b00db717f": ["Доступно ", ["available"]],
   "2a38ecc77815d9a8": "Агенты постоянно ждут, пока система освобождает память.",
@@ -5957,7 +5919,6 @@
   "98221e86b713e652": "Проверка…",
   "2df76011417604dd": "Эта ветка продолжится в пустой папке. История разговора сохранится здесь.",
   "9ed416604a3e6a5f": "История разговора сохранится в ветке. Файлы останутся в текущей папке.",
-  "cf13d3cec58613fb": "Без проекта",
   "7ac4455553fe632a": "Продолжить",
   "b7419ed1c775db7e": "Процесс провайдера завершился. Прервите или перезапустите запуск, чтобы ответить.",
   "d7dd8bda8962c48f": "Вставленный текст",
@@ -6096,6 +6057,7 @@
       }
     }
   ],
+  "889b229bf94c6f70": "waiting to retry",
   "79a3055f03746fc2": "Достигнут лимит использования ChatGPT",
   "17c5901350cb0438": "Вы достигли лимита рабочего пространства на использование тарифа ChatGPT в других приложениях.",
   "c91d9833437dbf90": "Время сброса прошло. Повторите тред вручную.",
@@ -7896,6 +7858,7 @@
       }
     ]
   ],
+  "da538f16f19de0d3": "Loading…",
   "9c81bb6cea0a08fa": [
     "обновлено",
     " ",
@@ -9186,6 +9149,7 @@
   "66d57dda38bd60f6": "Не настроено на этой машине.",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Пул Simlock (альфа)",
+  "99400bbd48a5e2e1": "Environment-wide setting. Select all projects to change it.",
   "1936a63ac805b25d": "API буфера обмена недоступен при копировании ID трассировки.",
   "03820481d442c134": "Не удалось скопировать ID трассировки в буфер обмена.",
   "a12ba629b93d7100": ["Подробности: ", ["label"]],
@@ -10382,7 +10346,6 @@
   "efb19324bb4104ae": ["Ссылка ", ["label"]],
   "5207923ffaa3ba45": ["Голос · ", ["provider"]],
   "13d4f258e93f1dc1": "Подключите окружение, чтобы управлять провайдерами секретов, из которых читают его переменные провайдеров.",
-  "88466f5a03be2419": "Настройка для всего окружения. Выберите окружение, чтобы изменить её.",
   "7702fc857b2ebb7c": [
     "Из ",
     {
@@ -10819,6 +10782,7 @@
   ],
   "963b4ce2bc568961": ["Показать или скрыть аккаунт контроля версий: ", ["account"]],
   "f4e96c8d0d637a89": "Показать или скрыть аккаунт контроля версий",
+  "988c50e4064bcff2": ["Account ", ["number"]],
   "c8725cc6e6144255": ["Аккаунт ", ["label"], " для ", ["host"]],
   "b3951900097e0820": [
     "Войдите с помощью",
@@ -11817,14 +11781,13 @@
       }
     ]
   ],
+  "a5f1381358ff85c4": "Low on memory",
   "17cd422cc04c96ad": ["На ", ["name"], " мало памяти"],
   "73c1c19ec2b2398d": "Почти нет места на диске",
   "ac73cf5a2fe2e009": ["На ", ["name"], " почти нет места на диске"],
   "20de429f218cecde": [["name"], " перегружен"],
   "cc68f10e6c5a1150": "Агенты постоянно ждут, пока система освобождает память, и могут перестать отвечать. Остановка самого крупного агента поможет остальным.",
   "86bfd4007360f1b2": "Когда диск заполнится, агенты начнут завершаться с ошибкой. Удалите ненужные рабочие деревья.",
-  "79c1175191d93fb9": "Большую часть времени работа ждёт свободного процессора, поэтому агенты и сборки работают медленно.",
-  "a6932d527b6e3772": "Большую часть времени работа ждёт чтения и записи на диск, поэтому агенты работают медленно.",
   "3bcac46e6636e88c": [
     [
       "count",
@@ -11886,6 +11849,7 @@
     ]
   ],
   "5d951bbad16901a1": "Закреплённые",
+  "b7776aebe747e223": "no environments",
   "c44f94c59e5d5430": [
     [
       "count",
@@ -12662,6 +12626,7 @@
   "5b89593fcd070edf": "возможно, завис",
   "16f1a3f1b6ae2035": "Этого треда больше нет.",
   "4963c6955bddfb92": "Загрузка треда…",
+  "fa32ec58bd3d6125": "All servers",
   "5a91caa9e89d9378": "Определения",
   "1f4cbbe2dbf718ea": "Подключите окружение, чтобы увидеть его запуски воркфлоу.",
   "20f194e003885e95": [
@@ -15507,6 +15472,24 @@
       }
     ]
   ],
+  "e6923dd37872e51a": "Gray",
+  "f49d6ba6c406a5f7": "Red",
+  "0785d19a6f4077ec": "Orange",
+  "a00d971844a867cc": "Amber",
+  "8c80d344438840fa": "Yellow",
+  "8eb77e1d870796b9": "Lime",
+  "dc615616e350315f": "Green",
+  "07002b88ac8fb6b8": "Emerald",
+  "262b629fedc268a3": "Teal",
+  "40a5dc7485c8277f": "Cyan",
+  "57e9fd618c72e663": "Sky",
+  "6e7978865df6e703": "Blue",
+  "7994d267536a0f7b": "Indigo",
+  "f673f3346658d88e": "Violet",
+  "36e77667a9ed5c1a": "Purple",
+  "9bd3a944bac22f40": "Fuchsia",
+  "4650289399883fd1": "Pink",
+  "24ad1d8afab5ea75": "Rose",
   "56a6e8069b938869": "thread copied :3",
   "d7463b3eb2d9850f": "failed to copy thread 3:",
   "7438e31a2396cfbb": "PR link copied :3",
@@ -16330,7 +16313,6 @@
   "fc44b5e9789d45aa": "Рабочая область",
   "4530f26bf8f8191d": "stop the current turn to switch worktrees",
   "c72d463dbbbe00d1": "loading refs…",
-  "c6a42c20f69ce8c4": "loading more refs…",
   "2cf4b0e76371ebc7": "aw, couldn't copy the branch name 3:",
   "b9f4cae608a0c047": "copy branch name",
   "5230870526039d70": "action unavailable",
@@ -16539,6 +16521,7 @@
   "811ab6eb4e266e07": "select",
   "433f2b0e579703d8": ["open in ", ["app"]],
   "255e8945f4ee3bf0": "back",
+  "dacf5e91681c0bf1": "Back",
   "566976f50ba2be8d": "enter a Git clone URL and press Enter to keep going :3",
   "ed994995237a2c4e": "enter a repository path and press Enter, we'll look it up ^w^",
   "993dc96c27d61343": "choose a destination path, then press Enter and we'll clone it uwu",
@@ -18126,10 +18109,12 @@
   "51994ca2fb58b073": "draft",
   "c91578dffabc9b35": "attach files",
   "238ba4c06eebdd59": "attach files or a folder",
+  "2b7e5c4ac4b19435": "attach files or a secret",
+  "178f7cd2eb661407": "attach",
   "b84864487e97a35b": "Прикрепить файлы",
-  "6ec2e1956690a426": "pop some files or a folder in :3",
   "70e43327da002d9c": "Файлы",
   "c390ee7466be7e1b": "Папка",
+  "5b2cb184035cd2f3": "secret…",
   "e1d0d28677c3d75b": "notice details",
   "4f7d64c26dd47634": ["show full title: ", ["title"]],
   "ba70969b2dd3d906": ["show details: ", ["title"]],
@@ -18786,6 +18771,7 @@
   "5b142c2844fc7ed9": "continue without project",
   "cd7a6f7f5b09cdf7": "move thread to project",
   "f42958f9f426bcb8": "current folder",
+  "330aec6768cb4f28": "no project",
   "920da336a3cc25cb": "move thread",
   "77b1c6d6dc86b1a7": "(hmm, an empty response) 3:",
   "1a053ac6c74f3867": "fork from this response",
@@ -19063,6 +19049,7 @@
   "2d6c10b331bdd79d": "downloading it from the source failed.",
   "82d47946d7123a40": "the draft rejected this attachment (duplicate or attachment limit reached).",
   "eaf013bf434af43c": "switch response model for this thread",
+  "0f70e2b42467a0a1": "add a key or password, kept out of chat",
   "4bb79833898b91b0": "run provider command",
   "43a7deb5b16e1f2f": "run provider skill",
   "56379111c9be7522": "aw, pull requests aren't available for this project 3:",
@@ -19693,6 +19680,7 @@
   "4c759d114b4ea1e4": "search people",
   "85136ed062f79d92": "assigned",
   "b10c23f2ff57b52b": "could not load this issue",
+  "30eb15110eddb5cc": ["Open on ", ["provider"]],
   "36936bb543ac4d21": ["issue state, ", ["state"]],
   "314232ad3b7b334f": ["open ", ["issue"], " on ", ["provider"]],
   "e08d5bcae82dee33": "refresh issue",
@@ -20020,7 +20008,6 @@
   "78818294d99e1d7f": "aw, couldn't add it to chat 3:",
   "3fbfae4463b40d09": "oops, couldn't copy the screenshot path 3:",
   "fce628ddba3997bd": "oops, couldn't copy the recording path 3:",
-  "a0d8ef49f3984170": "The clipboard API isn't available here 3:",
   "3613225ada618fc5": "hmm, couldn't stop the recording 3:",
   "f7347ca4149e9d06": "hmm, couldn't start the recording 3:",
   "25b9d1c6aeb64737": "aw, couldn't capture a screenshot 3:",
@@ -20474,6 +20461,7 @@
   "ca11fcd04224edc1": "guide",
   "a365df9705b921e8": "timeline",
   "6ba32c3ac96a18c2": "code",
+  "dfc0e5e08786e9c6": "artifacts",
   "81245671fe68312c": "could not copy checkout command",
   "63cac979ce11020a": [
     "revert ",
@@ -21608,6 +21596,7 @@
     ["path"],
     " runs first in a new terminal. Remove it to use :3 Code's."
   ],
+  "a0de6218484ea6c9": ["Run :3 Code's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "de0176d89fbaa925": "Run :3 Code's CLI as `t3` from any terminal.",
   "d6f019019b432520": "remove",
   "afafd7cfe5d09318": "install",
@@ -22161,6 +22150,7 @@
   "535c9f942f91608c": "composer",
   "e8d675eb4804f6b1": "preview & diff",
   "c77edda46f36f809": "other",
+  "5cc061b32f25fe0a": "Unassigned",
   "829812f6e7f68647": "composer: Send and Go to Next Thread",
   "328131c9b2764a50": "search keybindings",
   "70c9e53d930eef26": ["unknown condition: ", ["condition"]],
@@ -23477,6 +23467,7 @@
   "9b6a968dc706d30a": ["use ", ["label"], " on ", ["host"]],
   "c8bca6b761507569": ["account ", ["number"]],
   "3cda77259ecc680c": "Вход выполнен как",
+  "c3f14442d84913f9": "default account",
   "1bacfa236b6de4c5": "Использовать активный вход",
   "d7af73a329926300": "signed-in GitHub account",
   "35facdf288c2f5f9": "show account",
@@ -24159,7 +24150,7 @@
   "9a3a6808971f5f0b": "built-in default :3",
   "d1840428f62c935c": ["managed by ", ["organization"]],
   "77dab01008c3872c": "reconnect the selected environment and we can change this setting ;3",
-  "78c6fd90fcf1d6dd": "this one's environment-wide, pick an environment to change it ^w^",
+  "de244f331b4ead81": "this one's environment-wide, pick all projects to change it ^w^",
   "76787cea2821d88a": "saved on this device, pick all projects to change it ^w^",
   "c5cfe6a07aa706f5": "reset to default",
   "32e3ac2462193740": "pick a project first, then one of its checkouts ;3",
@@ -24238,6 +24229,7 @@
   "75a4c06193f913ba": ["could not save on ", ["label"], ": ", ["message"]],
   "6fc0bf20b27ae269": "oops, couldn't start recording your shortcut 3:",
   "6c224edbe3e67dfc": "hmm, add a letter, number, or function key to your shortcut :3",
+  "3f6cbae9912730a2": "Try a shortcut such as Ctrl+Shift+2.",
   "1006955769509c07": ["record snapshot shortcut, currently ", ["shortcut"]],
   "404189b5584389f2": "change snapshot shortcut",
   "3206725540ec0f30": "press shortcut…",
@@ -24255,9 +24247,6 @@
   "4cb89975ff081497": ":3 Code could not read the folder's path.",
   "677ecc9e62d136a7": "only folders can be added as projects",
   "c80b5ae609201fe5": "drop folders to add projects",
-  "f2feb779aa7d5bb0": "low on memory",
-  "85f73776bfb6fed4": "almost out of disk space",
-  "4b5f6b83008aaeec": "machine overloaded",
   "d734dd6a4def6349": [
     ["free"],
     " left where :3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
@@ -24563,6 +24552,7 @@
   "26605b891908802d": "loading",
   "256bd7aea2b41842": "copied error",
   "ffa40caf40a96685": "show details",
+  "c269e209043238c5": "Show more",
   "379391443e00fba9": "notifications",
   "cd5ea21e4bbfcc40": "dismiss notification",
   "0fe87bfe6782b908": "setup progress",
@@ -24879,5 +24869,159 @@
       "v": "v"
     }
   ],
-  "cde685fc09a71146": "couldn't start a review guide 3:"
+  "cde685fc09a71146": "couldn't start a review guide 3:",
+  "d6064ab3de2ceb9b": "Забыть эту попытку отправки?",
+  "95f6e6eb39eb739a": "Доставка не подтверждена. Исходное сообщение ещё может прийти.",
+  "5862b59a59f2ffb3": "Черновик останется здесь. Если забыть эту попытку, при повторной отправке откроется отдельный боковой чат.",
+  "b4761d662bed1fc9": "Не удалось создать ветку от последнего ответа.",
+  "9934be8a15d616f3": [["amount"], " (частично)"],
+  "2f138fe15b316411": "Загрузка итогов",
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
+  "2c9a9539e606d4fd": "В выбранных окружениях нет тредов",
+  "067beea7d8f6e2c9": "Show all environments",
+  "7bac7ac07f4f49f6": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Открепить ", ["count"], " треда?"],
+        "many": ["Открепить ", ["count"], " тредов?"],
+        "one": ["Открепить ", ["count"], " тред?"],
+        "other": ["Открепить ", ["count"], " треда?"]
+      }
+    ]
+  ],
+  "d6c1accd646153b4": "Эти треды будут убраны из раздела закреплённых.",
+  "b2df1f5aabfaddb7": "Добавить в сообщение",
+  "27418c5d14b935cf": "Используйте буквы, цифры и подчёркивания; имя должно начинаться с буквы или подчёркивания.",
+  "706af922fb7e59d9": "В этом сообщении уже есть ключ с таким именем.",
+  "cabc718fa1a5c436": "Значение",
+  "34aabf4a37fed1e5": "Добавить секрет",
+  "f375755981ab2e2b": "Устраните повторы имён ключей перед отправкой.",
+  "32137d14e14a2f21": "Перед отправкой защитите или удалите ожидающие ключи.",
+  "107939c6a1f8b95e": "Для ответа нужно выбрать вариант. После ответа проверьте вставленные ключи в черновике.",
+  "ceb38970ff933095": "Не удалось защитить все ключи. Попробуйте ещё раз.",
+  "6f4555929091e289": "Защитить ключ",
+  "c26bcadea290b1d5": ["Защитить все (", ["count"], ")"],
+  "34cd7ecdba15034c": "Контекст сжат",
+  "6e66ea25a61c51a4": [
+    "(",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "ArrowRightIcon",
+      "i": 2
+    },
+    {
+      "i": 3,
+      "v": "v"
+    },
+    " токенов)"
+  ],
+  "e899a947a2091ee6": "Имя ключа",
+  "d11234c744676a1e": ["Show ", ["label"]],
+  "0754bbb9be3c7dbc": "Вставить как есть",
+  "9b20df3e21a3d401": "Переименовать",
+  "8cbef9d49220e19b": "Имя ключа повторяется",
+  "8322e484448eb9c1": "Заменить существующий",
+  "fe7cbb7c366db384": "Ключ целиком появится в черновике, а после отправки — в истории чата.",
+  "18617c48ad63b6fb": "Ответвить от последнего ответа",
+  "fca93266dde179b4": "Защитите или удалите ожидающие ключи, прежде чем отложить черновик.",
+  "fd0322cdd77dacec": "Подготовка загрузки файла…",
+  "04251538afa1eaf4": "Владелец",
+  "8ee720af9d54a762": "Предпросмотр недоступен",
+  "21143872c444ccc5": "Не удалось загрузить артефакты",
+  "8a1f9bbe21d7c3c8": "Назад",
+  "5eb8c8980296dbfb": "Далее",
+  "c317fa79a76d4963": "Исходный код",
+  "fa7abddc6635a0c7": "Preview",
+  "552a619e54d5a384": "Для этой версии нет артефактов",
+  "ddadb39f4b251309": [["count"], "+ файлов"],
+  "45b09710cf223ed7": "Скрывать на экране обнаруженные адреса электронной почты, IP-адреса и ключи API. Некоторые данные могут остаться видимыми. Отправляемый и копируемый текст не меняется.",
+  "a81738c75c1f0847": "Режим трансляции",
+  "2b918a120ee107fa": "стрим демонстрация экрана конфиденциальность секреты",
+  "985671631c3dd1db": [
+    "Установлено в WSL (",
+    ["distro"],
+    ") в ",
+    ["path"],
+    ". Откройте новый терминал WSL, чтобы использовать."
+  ],
+  "b5de56eab5cea1d8": [
+    "Установлено в WSL (",
+    ["distro"],
+    ") в ",
+    ["path"],
+    ", но этот путь ещё не в PATH. Добавьте его папку в PATH, чтобы запускать `t3`."
+  ],
+  "7baeba88b961ec4c": "Настройка для всего окружения. Выберите «Все проекты», чтобы изменить её.",
+  "613ad09677b05c45": "Настройка для всего окружения. Выберите «Все проекты», чтобы изменить её.",
+  "5941295d99a5750d": ["Ожидание дисковых операций на ", ["count"], " машинах"],
+  "761dcc4ab9495a43": "Ожидание дисковых операций",
+  "7a223883fd320bba": ["Ожидание дисковых операций на ", ["name"]],
+  "d931ea4a823c5243": "Machine overloaded",
+  "a2ef71d438eccb33": "Некоторые задачи ожидают свободного процессора.",
+  "17fa2f20e4ca5c3f": "Некоторые задачи ожидают завершения чтения с диска или записи на диск.",
+  "6595ad358d877e28": "Фильтровать окружения",
+  "51bac5d7ec223674": "All environments",
+  "26ae99e654c28a70": "This machine",
+  "1e8399e4f616e26d": "I/O диска",
+  "e8b1eff0331c7115": "Долгое ожидание",
+  "4c87b38125336ea7": "Заметное ожидание",
+  "c626556267b04869": "Продиктованный текст не отправлен. Сохраните ключи из исходного черновика в защищённом виде или удалите их и повторите отправку.",
+  "1774ab1bf4f8947d": "Общая ширина панели",
+  "0a29678f5952bd2d": "правая боковая панель diff изменения браузер изменение размера размер каждый все треды",
+  "b782e83d7a9d58a7": "Использовать одну ширину правой панели во всех тредах. Если выключено, каждый тред сохраняет свою ширину.",
+  "73002d07c97d5cdf": "Сбросить общую ширину панели к значению по умолчанию",
+  "7617d40445b3d64c": "Использовать одинаковую ширину правой панели во всех тредах",
+  "ecc1823f3b7b99dc": ["Аккаунт ", ["label"], " для ", ["owner"], " на ", ["host"]],
+  "371d90deafc56de4": ["Аккаунт ", ["label"], " для ", ["repository"], " на ", ["host"]],
+  "b3ecd2fef85e360b": ["Hide ", ["label"], " accounts"],
+  "469be3e7bdb53dde": ["Reveal ", ["label"], " accounts"],
+  "54603e12d94d2b7d": ["Аккаунт ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Аккаунт ", ["label"]],
+  "639231705b9eebf8": "Выбранный вход больше не активен, поэтому используется аккаунт по умолчанию.",
+  "cdea84304882e4b6": [
+    "Вход, от имени которого читаются и пишутся пул-реквесты в ",
+    ["repository"],
+    ". «По умолчанию» следует правилу владельца ",
+    ["owner"],
+    " в настройках контроля версий."
+  ],
+  "a21254b9f28477f8": ["Аккаунт ", ["label"], " для ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "По умолчанию (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "По умолчанию",
+  "9074ac3bf0bf490a": [
+    "Этот вход больше не активен, поэтому ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " использует аккаунт по умолчанию."
+  ],
+  "4e1b110c75783939": "Сбросить переопределение",
+  "8c55d525001ecbb6": "Владельцы репозиториев",
+  "4e15e440ba9dc3f5": "Репозитории",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " задана на сервере, поэтому переопределяет этот выбор, пока её не уберут."
+  ],
+  "aaa9c9ba42349d8f": ["Удалить переопределение для ", ["name"]],
+  "db7510b9fd01d062": "Переопределения",
+  "4b0d04596075e4c8": "Все репозитории используют аккаунт по умолчанию. Добавьте переопределение, чтобы использовать другой вход для владельца или репозитория.",
+  "1c62629150f90c20": "Все репозитории этого владельца",
+  "d474542c17ada902": "Добавить переопределение",
+  "8077d6efcae6cf94": "Загрузка issues",
+  "cd87cdd348f8dc82": "Не удалось загрузить issues",
+  "8d152cc8a5489b5d": "Значение",
+  "a5d0450a81e31cfa": "Paste the secret"
 }

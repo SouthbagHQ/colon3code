@@ -28,6 +28,7 @@ type RecoveryProps = {
   runId: RunId;
   errorCode: string | null;
   resetAt: string | null;
+  isRetry: boolean;
   stoppedAt: string;
   settled: boolean;
   requestPending: boolean;
@@ -106,13 +107,15 @@ function usageLimitRecoveryBannerItem(
     ? formatUpcomingTimestamp(shownAt, timestampFormat, undefined, undefined, resolve)
     : null;
   const resetDescription =
-    formattedTime !== null
-      ? resumesUpcoming
-        ? resolve(msg`resumes ${{ time: formattedTime }}`)
-        : resetPassed
-          ? resolve(msg`reset ${{ time: formattedTime }}`)
-          : resolve(msg`resets ${{ time: formattedTime }}`)
-      : resolve(msg("reset time unavailable; retry manually"));
+    props.isRetry && displayPassed
+      ? resolve(msg("waiting to retry"))
+      : formattedTime !== null
+        ? resumesUpcoming
+          ? resolve(msg`resumes ${{ time: formattedTime }}`)
+          : resetPassed
+            ? resolve(msg`reset ${{ time: formattedTime }}`)
+            : resolve(msg`resets ${{ time: formattedTime }}`)
+        : resolve(msg("reset time unavailable; retry manually"));
   if (!chatGptLimit) {
     return {
       id: `usage-limit-recovery:${runId}`,
@@ -138,6 +141,9 @@ function usageLimitRecoveryBannerItem(
       : resetDescription,
     actions: (
       <>
+        {workspaceLimit && props.isRetry && resumes ? (
+          <span className="text-muted-foreground">{resetDescription}</span>
+        ) : null}
         {recoveryActions}
         {workspaceLimit ? (
           <Button size="xs" variant="ghost" onClick={copyAdminRequest}>
